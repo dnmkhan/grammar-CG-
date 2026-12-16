@@ -5,7 +5,7 @@ function sessUndo(box){const s=SESS;const u=s&&s.undo;if(!u)return;const c=CARD[
   const us=JSON.parse(u.us);if(us)P.us[c.u]=us;else delete P.us[c.u];
   const dd=JSON.parse(u.day);const k=dayKey(today());if(dd)P.m.days[k]=dd;else delete P.m.days[k];
   P.m.mx=JSON.parse(u.mx);s.first=JSON.parse(u.first);s.stats=u.stats;s.done=u.done;s.again=u.again;s.queue=u.queue;s.pos=u.pos;
-  s.flipped=true;s.res=u.res;s.ai=u.ai;s.ex=u.ex;s.order=u.order;s.orderFor=u.cid;s.lat=u.lat;s.hid=u.hid;s.said=true;s.undo=null;
+  s.flipped=true;s.res=u.res;s.ai=u.ai;s.ex=u.ex;s.order=u.order;s.orderFor=u.cid;s.lat=u.lat;s.hid=u.hid;s.said=true;s.undo=null;s.sayr=null;
   touchUnit(c.u);touchMeta();renderSession(box);toast('Ответ отменён — оцени карточку заново',1600);}
 /* ===== slow but correct → «было трудно» ===== */
 const SLOW_LIM={c:12,b:25,g:18,e:40,t:40};

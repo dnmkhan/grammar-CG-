@@ -13,3 +13,6 @@
 body.rd-open{overflow:hidden}
 .recbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 12px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;background:var(--soft)}
 .recbar .btn.rec{background:var(--bad);border-color:var(--bad);color:#fff}
+/* «Скажи правильно» after a card session */
+.sayr-i{padding:10px 0;border-top:1px solid var(--line)}.sayr-i:first-of-type{border-top:0}
+.sayr-i .full{margin:0 0 6px;text-align:left}.sayr-in{width:100%;box-sizing:border-box;margin-top:6px}.sayr-i .res{margin:6px 0}.sayr-i .act{margin-top:6px}.sayr-n{margin-top:8px}
