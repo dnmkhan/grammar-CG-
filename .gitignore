@@ -7,3 +7,4 @@ tools/audio/audio_manifest.json
 tools/audio/missing.json
 node_modules/
 shots/
+.ai-out/

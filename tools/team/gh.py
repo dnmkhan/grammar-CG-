@@ -1,0 +1,136 @@
+"""Small helpers for the AI-team workflows: GitHub API through the `gh` CLI (GH_TOKEN in the environment),
+JSON extraction from model answers, GitHub Actions outputs. Used only inside .github/workflows."""
+import json, os, re, subprocess, sys
+
+REPO = os.environ.get('GITHUB_REPOSITORY', 'dnmkhan/grammar-CG-')
+OUT = os.path.join(os.getcwd(), '.ai-out')
+os.makedirs(OUT, exist_ok=True)
+
+LABELS = {  # name: (colour, description)
+    'idea': ('c5def5', 'Идея улучшения от ИИ-команды'),
+    'from-claude': ('d4c5f9', 'Предложил Claude'),
+    'from-gemini': ('bfdadc', 'Предложил Gemini'),
+    'from-owner': ('fbca04', 'Задача от владельца — в приоритете'),
+    'ready': ('0e8a16', 'Одобрено: можно делать'),
+    'needs-owner': ('d93f0b', 'Ждёт решения владельца'),
+    'in-progress': ('1d76db', 'Сейчас в работе'),
+    'ai': ('ededed', 'Сделано ИИ-командой'),
+    'size-S': ('f9f9f9', 'Маленькая задача'), 'size-M': ('f9f9f9', 'Средняя задача'), 'size-L': ('f9f9f9', 'Большая задача'),
+}
+
+
+def gh(*args, input=None, check=True):
+    r = subprocess.run(['gh', *args], input=input, capture_output=True, text=True)
+    if check and r.returncode:
+        sys.stderr.write(f"gh {' '.join(args[:3])} failed: {r.stderr[-800:]}\n")
+        raise SystemExit(1)
+    return r.stdout
+
+
+def api(path, method='GET', fields=None, check=True):
+    args = ['api', path, '-X', method, '-H', 'Accept: application/vnd.github+json']
+    body = json.dumps(fields) if fields is not None else None
+    if body is not None:
+        args += ['--input', '-']
+    out = gh(*args, input=body, check=check)
+    try:
+        return json.loads(out) if out.strip() else None
+    except json.JSONDecodeError:
+        return None
+
+
+def ensure_labels():
+    have = {l['name'] for l in api(f'repos/{REPO}/labels?per_page=100') or []}
+    for name, (color, desc) in LABELS.items():
+        if name not in have:
+            api(f'repos/{REPO}/labels', 'POST', {'name': name, 'color': color, 'description': desc}, check=False)
+
+
+def comment(num, body):
+    api(f'repos/{REPO}/issues/{num}/comments', 'POST', {'body': body}, check=False)
+
+
+def add_labels(num, labels):
+    api(f'repos/{REPO}/issues/{num}/labels', 'POST', {'labels': labels}, check=False)
+
+
+def remove_label(num, label):
+    api(f'repos/{REPO}/issues/{num}/labels/{label}', 'DELETE', check=False)
+
+
+def open_issues():
+    out = []
+    for page in range(1, 4):
+        batch = api(f'repos/{REPO}/issues?state=open&per_page=100&page={page}') or []
+        out += [i for i in batch if 'pull_request' not in i]
+        if len(batch) < 100:
+            break
+    return out
+
+
+def issue_comments(num, last=6):
+    cs = api(f'repos/{REPO}/issues/{num}/comments?per_page=100') or []
+    return cs[-last:]
+
+
+def extract_json(text):
+    """First JSON object in a model answer (code fences and chatter around it are ignored)."""
+    if not text:
+        return None
+    t = re.sub(r'```(?:json)?', '', text)
+    start = t.find('{')
+    while start >= 0:
+        depth, ins, esc = 0, False, False
+        for i in range(start, len(t)):
+            ch = t[i]
+            if ins:
+                esc = (ch == '\\' and not esc)
+                if ch == '"' and not esc:
+                    ins = False
+                continue
+            if ch == '"':
+                ins = True
+            elif ch == '{':
+                depth += 1
+            elif ch == '}':
+                depth -= 1
+                if depth == 0:
+                    try:
+                        return json.loads(t[start:i + 1])
+                    except json.JSONDecodeError:
+                        break
+        start = t.find('{', start + 1)
+    return None
+
+
+def set_output(name, value):
+    path = os.environ.get('GITHUB_OUTPUT')
+    value = str(value)
+    if not path:
+        print(f'[output] {name}={value[:200]}')
+        return
+    with open(path, 'a', encoding='utf-8') as f:
+        if '\n' in value:
+            f.write(f'{name}<<__EOF_{name}__\n{value}\n__EOF_{name}__\n')
+        else:
+            f.write(f'{name}={value}\n')
+
+
+def var(name, default):
+    v = os.environ.get(name, '')
+    return v if v.strip() else default
+
+
+def diary(text):
+    """Append to the pinned «Дневник команды» issue (created on first use)."""
+    found = api(f'search/issues?q=repo:{REPO}+in:title+%22Дневник+команды%22+is:issue', check=False) or {}
+    items = [i for i in found.get('items', []) if i['title'].startswith('📓 Дневник команды')]
+    if items:
+        num = items[0]['number']
+    else:
+        made = api(f'repos/{REPO}/issues', 'POST', {'title': '📓 Дневник команды', 'body':
+            'Сюда Claude и Gemini каждый день пишут, что сделали. Подпишись на этот issue (Subscribe), '
+            'чтобы получать сводки в приложении GitHub на телефоне.'}, check=False) or {}
+        num = made.get('number')
+    if num:
+        comment(num, text)

@@ -105,7 +105,10 @@ dist/               build output — never edit, never commit
 
 ## 6. Workflow (both AIs, every session)
 
-1. `git pull` — always start from the latest version. Only one AI works on the repo at a time.
+1. `git pull` — always start from the latest version.
+   **Never push to `main` directly** (it deploys the site). Work on a branch and open a pull request:
+   `git checkout -b <short-name>` … `git push -u origin <short-name>` … open a PR. The AI team reviews it
+   (tests + the other AI) and the owner merges. Only the automated team may merge its own `ai/*` PRs.
 2. Read `AGENTS.md` and the top of `CHANGELOG.md`.
 3. Make focused changes in `src/`, `data/`, `content/` (never in `dist/`).
 4. `python3 tools/build.py --check` (bundle + JS syntax check).
@@ -113,7 +116,7 @@ dist/               build output — never edit, never commit
    Add or update a test for any new behaviour. For visual changes, look at the page at 390 px, light and dark.
 6. If you added English sentences: `python3 tools/audio/missing.py` and mention the result in CHANGELOG.
 7. Add a dated entry at the top of `CHANGELOG.md` (what changed and why, in Russian, 2–6 lines).
-8. Commit with a clear message and push.
+8. Commit with a clear message, push the branch and open a pull request.
 
 Never: commit `dist/`, keys or tokens; rewrite large parts "for style"; rename card ids or `localStorage`
 keys; remove tests to make them pass; add a server component (the site is static by design — there is no
@@ -130,9 +133,24 @@ backend and no proxy; AI providers are called directly from the browser with the
   Python 3.12 venv with misaki — this is done in Claude's workspace; Gemini should leave a note in CHANGELOG
   ("N phrases need audio") instead.
 
-## 8. Publishing
+## 8. The AI team (automation in GitHub)
 
-- **Website:** https://grammar-cg.pages.dev — Cloudflare Pages project `grammar-cg`, connected to the GitHub repo
+Claude and Gemini work on this repo on their own every night (see `docs/TEAM.md` for the owner's view):
+- `.github/workflows/team-daily.yml` — Gemini proposes ≤2 ideas and critiques Claude's; Claude critiques Gemini's,
+  proposes ≤2, promotes good ideas to `ready`, picks one task and implements it in a PR (`ai/issue-N-…`).
+- `.github/workflows/team-review.yml` — for every PR: tests, Gemini's review (and Claude's review for PRs that
+  Claude did not write), then merge (both approve + tests pass), another fix round (max 3), or `needs-owner`.
+- `.github/workflows/claude.yml` — the owner can write `@claude …` in any issue/PR.
+- Labels: `idea`, `from-claude`, `from-gemini`, `from-owner` (owner's request, top priority), `ready`,
+  `needs-owner`, `in-progress`, `ai`, `size-S/M/L`. The diary issue «📓 Дневник команды» gets a daily summary.
+- Helper scripts in `tools/team/` do all GitHub operations; the models only read files and edit code.
+  The team must not change `.github/` or `tools/team/` itself — such PRs always wait for the owner.
+- Pause: repository variable `TEAM_PAUSED=true`. No auto-merge: `TEAM_AUTOMERGE=false`.
+- Gemini working interactively in Antigravity follows the same rules: branch + PR, never `main`.
+
+## 9. Publishing
+
+- **Website:** https://grammar-cg.pages.dev (every merge into `main` deploys it; each PR gets a preview link from Cloudflare) — Cloudflare Pages project `grammar-cg`, connected to the GitHub repo
   `dnmkhan/grammar-CG-` (private). Build command `python3 tools/build.py`,
   output directory `dist/site`. Every push to `main` deploys automatically.
 - **Claude artifact:** published only from a Claude session with the artifact tools: build, then publish the

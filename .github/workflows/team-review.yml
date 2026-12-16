@@ -1,0 +1,93 @@
+# AI team · review of one pull request: tests, Gemini's review (and Claude's for PRs not made by Claude),
+# then merge / one more fix round by Claude / hand over to the owner (label needs-owner).
+name: Team · review
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: 'PR number'
+        required: true
+      round:
+        description: 'Review round'
+        default: '1'
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  actions: write
+  id-token: write
+concurrency:
+  group: review-${{ inputs.pr || github.event.pull_request.number }}
+  cancel-in-progress: false
+env:
+  GH_TOKEN: ${{ github.token }}
+  PR: ${{ inputs.pr || github.event.pull_request.number }}
+  ROUND: ${{ inputs.round || '1' }}
+jobs:
+  review:
+    if: vars.TEAM_PAUSED != 'true' && (github.event_name == 'workflow_dispatch' || (!github.event.pull_request.draft && !startsWith(github.head_ref, 'ai/')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - id: meta
+        run: |
+          echo "ref=$(gh pr view $PR -R $GITHUB_REPOSITORY --json headRefName -q .headRefName)" >> $GITHUB_OUTPUT
+          echo "ai=$(gh pr view $PR -R $GITHUB_REPOSITORY --json headRefName -q '.headRefName|startswith("ai/")')" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.meta.outputs.ref }}
+          fetch-depth: 50
+      - uses: ./.github/actions/setup
+      - id: tests
+        continue-on-error: true
+        run: |
+          mkdir -p .ai-out
+          set -o pipefail
+          python3 tests/run_all.py 2>&1 | tail -n 80 | tee .ai-out/tests.txt
+      - id: ctx
+        run: python3 tools/team/context.py review $PR $ROUND
+      - id: gemini
+        continue-on-error: true
+        uses: google-github-actions/run-gemini-cli@v0
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          prompt: ${{ steps.ctx.outputs.gemini_prompt }}
+      - name: Claude review (PRs made by the owner or by Gemini in Antigravity)
+        if: steps.meta.outputs.ai != 'true'
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          allowed_bots: '*'
+          prompt: |
+            Read tools/team/prompts/review.md (you are Claude) and review the pull request described in .ai-out/review.md.
+            Write the review with the Write tool to .ai-out/claude-review.md, ending with the VERDICT line.
+          claude_args: |
+            --permission-mode default
+            --allowedTools "Read,Glob,Grep,Write"
+            --max-turns 40
+      - id: decide
+        env:
+          TESTS: ${{ steps.tests.outcome }}
+          GEMINI_OUT: ${{ steps.gemini.outputs.summary }}
+        run: python3 tools/team/pr.py decide $PR $ROUND
+      - name: Claude fixes the review points
+        if: steps.decide.outputs.action == 'fix'
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          allowed_bots: '*'
+          prompt: |
+            Follow the instructions in tools/team/prompts/claude_fix.md exactly.
+          claude_args: |
+            --permission-mode default
+            --allowedTools "Read,Glob,Grep,Edit,Write,Bash(python3 tools/build.py:*),Bash(python3 tests/run_all.py:*),Bash(python3 tests/*),Bash(python3 tools/extra_parse.py:*),Bash(python3 tools/audio/missing.py:*),Bash(node --check:*),Bash(git status:*),Bash(git diff:*),Bash(ls:*)"
+            --max-turns 100
+      - name: Push the fixes and start the next round
+        if: steps.decide.outputs.action == 'fix'
+        run: |
+          if [ -f .ai-out/pr-note.md ]; then gh pr comment $PR -R $GITHUB_REPOSITORY -F .ai-out/pr-note.md; fi
+          python3 tools/team/pr.py push $PR $ROUND
