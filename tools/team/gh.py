@@ -127,6 +127,8 @@ def diary(text):
     items.sort(key=lambda i: i['number'])
     if items:
         num = items[0]['number']
+        for extra in items[1:]:   # keep a single diary
+            api(f'repos/{REPO}/issues/{extra["number"]}', 'PATCH', {'state': 'closed', 'state_reason': 'not_planned'}, check=False)
     else:
         made = api(f'repos/{REPO}/issues', 'POST', {'title': '📓 Дневник команды', 'body':
             'Сюда Claude и Gemini каждый день пишут, что сделали. Подпишись на этот issue (Subscribe), '
