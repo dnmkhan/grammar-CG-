@@ -35,7 +35,15 @@ jobs:
           fetch-depth: 30
       - id: ctx
         run: python3 tools/team/context.py daily
-      - id: gemini
+      - id: gemini_pro
+        continue-on-error: true
+        uses: google-github-actions/run-gemini-cli@v0
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          gemini_model: ${{ vars.GEMINI_MODEL || 'gemini-pro-latest' }}
+          prompt: ${{ steps.ctx.outputs.gemini_prompt }}
+      - id: gemini_fallback
+        if: steps.gemini_pro.outcome != 'success'
         continue-on-error: true
         uses: google-github-actions/run-gemini-cli@v0
         with:
@@ -43,7 +51,7 @@ jobs:
           prompt: ${{ steps.ctx.outputs.gemini_prompt }}
       - id: gemini_apply
         env:
-          MODEL_OUT: ${{ steps.gemini.outputs.summary }}
+          MODEL_OUT: ${{ steps.gemini_pro.outputs.summary || steps.gemini_fallback.outputs.summary }}
         run: python3 tools/team/apply.py gemini
       - id: claude
         continue-on-error: true

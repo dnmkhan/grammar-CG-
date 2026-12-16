@@ -48,7 +48,15 @@ jobs:
           python3 tests/run_all.py 2>&1 | tail -n 80 | tee .ai-out/tests.txt
       - id: ctx
         run: python3 tools/team/context.py review $PR $ROUND
-      - id: gemini
+      - id: gemini_pro
+        continue-on-error: true
+        uses: google-github-actions/run-gemini-cli@v0
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          gemini_model: ${{ vars.GEMINI_MODEL || 'gemini-pro-latest' }}
+          prompt: ${{ steps.ctx.outputs.gemini_prompt }}
+      - id: gemini_fallback
+        if: steps.gemini_pro.outcome != 'success'
         continue-on-error: true
         uses: google-github-actions/run-gemini-cli@v0
         with:
@@ -72,7 +80,7 @@ jobs:
       - id: decide
         env:
           TESTS: ${{ steps.tests.outcome }}
-          GEMINI_OUT: ${{ steps.gemini.outputs.summary }}
+          GEMINI_OUT: ${{ steps.gemini_pro.outputs.summary || steps.gemini_fallback.outputs.summary }}
         run: python3 tools/team/pr.py decide $PR $ROUND
       - name: Claude fixes the review points
         if: steps.decide.outputs.action == 'fix'
