@@ -136,7 +136,9 @@ backend and no proxy; AI providers are called directly from the browser with the
 ## 8. The AI team (automation in GitHub)
 
 Claude and Gemini work on this repo on their own every night (see `docs/TEAM.md` for the owner's view):
-- `.github/workflows/team-daily.yml` — Gemini proposes ≤2 ideas and critiques Claude's; Claude critiques Gemini's,
+- `.github/workflows/gemini-daily.yml` (evening) — Gemini proposes ≤2 ideas and critiques Claude's. With `GEMINI_MAC=true`
+  it runs on the owner's Mac (self-hosted runner `gemini-mac`, Antigravity CLI `agy`, Google AI Pro); else via `GEMINI_API_KEY`.
+- `.github/workflows/team-daily.yml` (night) — Claude critiques Gemini's ideas,
   proposes ≤2, promotes good ideas to `ready`, picks one task and implements it in a PR (`ai/issue-N-…`).
 - `.github/workflows/team-review.yml` — for every PR: tests, Gemini's review (and Claude's review for PRs that
   Claude did not write), then merge (both approve + tests pass), another fix round (max 3), or `needs-owner`.

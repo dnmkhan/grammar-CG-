@@ -51,6 +51,7 @@ def daily():
     todo = [i['number'] for i in claude_ideas if not any('Gemini' in c['body'][:40] for c in issue_comments(i['number'], 20))]
     prompt = rd(os.path.join(P, 'gemini_daily.md')).replace('{{CRITIQUE}}', ', '.join(f'#{n}' for n in todo) or 'none')
     prompt += '\n\n---\nAGENTS.md (project rules):\n' + rd(os.path.join(ROOT, 'AGENTS.md'), 11000) + '\n\n---\n' + ctx[:60000]
+    open(os.path.join(OUT, 'gemini-prompt.md'), 'w', encoding='utf-8').write(prompt)
     set_output('gemini_prompt', prompt)
 
 
@@ -75,6 +76,7 @@ def review(pr, rnd):
                     '## Diff', cut(diff, 70000)])
     open(os.path.join(OUT, 'review.md'), 'w', encoding='utf-8').write(md)
     prompt = rd(os.path.join(P, 'review.md')).replace('{{WHO}}', 'Gemini') + '\n\n---\nAGENTS.md (project rules):\n' + rd(os.path.join(ROOT, 'AGENTS.md'), 11000) + '\n\n---\n' + md[:85000]
+    open(os.path.join(OUT, 'gemini-prompt.md'), 'w', encoding='utf-8').write(prompt)
     set_output('gemini_prompt', prompt)
 
 

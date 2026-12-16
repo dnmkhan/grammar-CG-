@@ -5,8 +5,8 @@
 GitHub — общий офис. Задачи и идеи — это **Issues**, изменения — **Pull Requests (PR)**.
 Каждую ночь (около 02:17 по Алматы) запускается цикл:
 
-1. **Gemini** читает проект и список задач, предлагает до 2 идей и пишет отзывы на идеи Claude.
-2. **Claude** пишет отзывы на идеи Gemini, предлагает до 2 своих, одобряет лучшие (метка `ready`)
+1. **Вечером (21:05)** — ход **Gemini**: читает проект и задачи, предлагает до 2 идей и пишет отзывы на идеи Claude.
+2. **Ночью (02:17)** — ход **Claude**: пишет отзывы на идеи Gemini, предлагает до 2 своих, одобряет лучшие (метка `ready`)
    и выбирает **одну задачу** на сегодня. Твои задачи (`from-owner`) — всегда первые.
 3. **Claude делает задачу** в отдельной ветке, прогоняет тесты и открывает PR.
 4. **Проверка:** тесты запускаются сами, **Gemini** проверяет изменения. Есть замечания — Claude исправляет,
@@ -42,3 +42,22 @@ GitHub — общий офис. Задачи и идеи — это **Issues**, 
 4. **Settings → Actions → General** → Workflow permissions: **Read and write permissions** и галочка
    **Allow GitHub Actions to create and approve pull requests** → Save.
 5. Проверка: **Actions → Team · daily → Run workflow**. Через 10–40 минут — сводка в «Дневнике команды».
+
+## Gemini на твоей подписке Google AI Pro (через твой Mac)
+
+Сильный Gemini из подписки работает только через Antigravity CLI на твоём компьютере, поэтому часть Gemini
+выполняется на твоём Mac как «помощник GitHub» (self-hosted runner). Mac должен быть включён и не спать —
+если он спит, задача Gemini подождёт и выполнится, когда ты откроешь крышку (до 24 часов). Если Gemini долго
+недоступен, проверку делает отдельный запуск Claude, чтобы работа не стояла.
+
+Настройка (один раз, ~10 минут, в Терминале Mac):
+1. **Antigravity CLI:** `curl -fsSL https://antigravity.google/cli/install.sh | bash`, затем `agy` —
+   войди аккаунтом Google с подпиской AI Pro, выбери самую сильную модель (`/model`), выйди (`/quit`).
+   Проверка: `agy -p "Скажи привет"` должно ответить.
+2. **Помощник GitHub:** репозиторий → Settings → Actions → **Runners → New self-hosted runner** → macOS, ARM64.
+   Выполни показанные команды по очереди. На вопрос *Enter any additional labels* введи `gemini-mac`,
+   остальное — Enter. Затем в той же папке: `./svc.sh install` и `./svc.sh start` (запуск в фоне при входе в систему).
+3. Settings → Secrets and variables → Actions → **Variables → New repository variable**: `GEMINI_MAC` = `true`.
+4. Проверка: Actions → **Team · Gemini daily** → Run workflow. Через пару минут в «Дневнике команды» появится ход Gemini.
+
+Выключить: переменная `GEMINI_MAC` = `false` (тогда Gemini работает через ключ API) или `./svc.sh stop`.

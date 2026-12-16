@@ -1,5 +1,6 @@
-# AI team · review of one pull request: tests, Gemini's review (and Claude's for PRs not made by Claude),
-# then merge / one more fix round by Claude / hand over to the owner (label needs-owner).
+# AI team · review of one pull request: tests → Gemini's review (owner's Mac with Google AI Pro when
+# GEMINI_MAC=true, else Gemini API) → decision: merge / one more fix round by Claude / hand over to the owner.
+# Claude also reviews PRs that it did not write, and steps in when Gemini is unavailable.
 name: Team · review
 on:
   workflow_dispatch:
@@ -27,10 +28,14 @@ env:
   PR: ${{ inputs.pr || github.event.pull_request.number }}
   ROUND: ${{ inputs.round || '1' }}
 jobs:
-  review:
+  tests:
     if: vars.TEAM_PAUSED != 'true' && (github.event_name == 'workflow_dispatch' || (!github.event.pull_request.draft && !startsWith(github.head_ref, 'ai/')))
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 40
+    outputs:
+      ref: ${{ steps.meta.outputs.ref }}
+      ai: ${{ steps.meta.outputs.ai }}
+      result: ${{ steps.tests.outcome }}
     steps:
       - id: meta
         run: |
@@ -47,27 +52,100 @@ jobs:
           mkdir -p .ai-out
           set -o pipefail
           python3 tests/run_all.py 2>&1 | tail -n 80 | tee .ai-out/tests.txt
-      - id: ctx
-        run: python3 tools/team/context.py review $PR $ROUND
-      - id: gemini_pro
+      - run: python3 tools/team/context.py review $PR $ROUND
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review-in
+          path: |
+            .ai-out/review.md
+            .ai-out/tests.txt
+            .ai-out/gemini-prompt.md
+
+  gemini_mac:
+    needs: tests
+    if: vars.GEMINI_MAC == 'true'
+    runs-on: [self-hosted, gemini-mac]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/team
+      - uses: actions/download-artifact@v4
+        with:
+          name: review-in
+          path: .ai-out
+      - env:
+          AGY_MODEL: ${{ vars.AGY_MODEL }}
+        run: python3 tools/team/agy_run.py .ai-out/gemini-prompt.md .ai-out/gemini-out.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gemini-out
+          path: .ai-out/gemini-out.txt
+
+  gemini_api:
+    needs: tests
+    if: vars.GEMINI_MAC != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/team
+      - uses: actions/download-artifact@v4
+        with:
+          name: review-in
+          path: .ai-out
+      - id: prompt
+        run: |
+          { echo 'text<<__P__'; cat .ai-out/gemini-prompt.md; echo; echo '__P__'; } >> "$GITHUB_OUTPUT"
+      - id: pro
         continue-on-error: true
         timeout-minutes: 8
         uses: google-github-actions/run-gemini-cli@v0
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
           gemini_model: ${{ vars.GEMINI_MODEL || 'gemini-pro-latest' }}
-          prompt: ${{ steps.ctx.outputs.gemini_prompt }}
-      - id: gemini_fallback
-        if: steps.gemini_pro.outcome != 'success'
+          prompt: ${{ steps.prompt.outputs.text }}
+      - id: flash
+        if: steps.pro.outcome != 'success'
         continue-on-error: true
         timeout-minutes: 6
         uses: google-github-actions/run-gemini-cli@v0
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
           gemini_model: ${{ vars.GEMINI_FALLBACK_MODEL || 'gemini-flash-latest' }}
-          prompt: ${{ steps.ctx.outputs.gemini_prompt }}
-      - name: Claude review (PRs made by the owner or by Gemini in Antigravity, or when Gemini is unavailable)
-        if: steps.meta.outputs.ai != 'true' || (steps.gemini_pro.outcome != 'success' && steps.gemini_fallback.outcome != 'success')
+          prompt: ${{ steps.prompt.outputs.text }}
+      - env:
+          OUT: ${{ steps.pro.outputs.summary || steps.flash.outputs.summary }}
+        run: printf '%s' "$OUT" > .ai-out/gemini-out.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gemini-out
+          path: .ai-out/gemini-out.txt
+
+  decide:
+    needs: [tests, gemini_mac, gemini_api]
+    if: always() && needs.tests.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.tests.outputs.ref }}
+          fetch-depth: 50
+      - uses: actions/download-artifact@v4
+        with:
+          name: review-in
+          path: .ai-out
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: gemini-out
+          path: .ai-out
+      - id: g
+        run: |
+          if grep -qE 'VERDICT:\s*(APPROVE|CHANGES)' .ai-out/gemini-out.txt 2>/dev/null; then echo "ok=true" >> $GITHUB_OUTPUT; else echo "ok=false" >> $GITHUB_OUTPUT; fi
+      - name: Claude review (PRs not written by Claude, or Gemini unavailable)
+        if: needs.tests.outputs.ai != 'true' || steps.g.outputs.ok != 'true'
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
@@ -83,9 +161,12 @@ jobs:
             --max-turns 40
       - id: decide
         env:
-          TESTS: ${{ steps.tests.outcome }}
-          GEMINI_OUT: ${{ steps.gemini_pro.outputs.summary || steps.gemini_fallback.outputs.summary }}
-        run: python3 tools/team/pr.py decide $PR $ROUND
+          TESTS: ${{ needs.tests.outputs.result }}
+        run: |
+          if [ "${{ steps.g.outputs.ok }}" = "true" ]; then export GEMINI_OUT="$(cat .ai-out/gemini-out.txt)"; fi
+          python3 tools/team/pr.py decide $PR $ROUND
+      - uses: ./.github/actions/setup
+        if: steps.decide.outputs.action == 'fix'
       - name: Claude fixes the review points
         if: steps.decide.outputs.action == 'fix'
         continue-on-error: true
