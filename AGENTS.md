@@ -132,7 +132,8 @@ backend and no proxy; AI providers are called directly from the browser with the
 
 ## 8. Publishing
 
-- **Website:** Cloudflare Pages connected to the GitHub repo. Build command `python3 tools/build.py`,
+- **Website:** https://grammar-cg.pages.dev — Cloudflare Pages project `grammar-cg`, connected to the GitHub repo
+  `dnmkhan/grammar-CG-` (private). Build command `python3 tools/build.py`,
   output directory `dist/site`. Every push to `main` deploys automatically.
 - **Claude artifact:** published only from a Claude session with the artifact tools: build, then publish the
   changed files of `dist/app` to slug `a41d60bc-a244-4796-9978-ec2bf1048a23` (read the live version first and
