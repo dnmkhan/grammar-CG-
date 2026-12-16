@@ -103,7 +103,7 @@ jobs:
           claude_args: |
             --model claude-opus-5-5
             --permission-mode default
-            --allowedTools "Read,Glob,Grep,Edit,Write,Bash(python3 tools/build.py:*),Bash(python3 tests/run_all.py:*),Bash(python3 tests/*),Bash(python3 tools/extra_parse.py:*),Bash(python3 tools/audio/missing.py:*),Bash(node --check:*),Bash(git status:*),Bash(git diff:*),Bash(ls:*)"
+            --allowedTools "Read,Glob,Grep,Edit,Write,Bash(python3 tools/build.py:*),Bash(python3 tests/run_all.py:*),Bash(python3 tests/*),Bash(python3 tools/extra_parse.py:*),Bash(python3 tools/audio/missing.py:*),Bash(node --check:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(ls:*),Bash(grep:*),Bash(find:*),Bash(wc:*),Bash(head:*),Bash(tail:*),Bash(cat:*),Bash(python3 -c:*)"
             --max-turns 120
       - name: Open pull request
         run: python3 tools/team/pr.py open ${{ needs.plan.outputs.task }}

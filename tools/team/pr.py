@@ -54,7 +54,15 @@ def cmd_open(issue):
     if bad:
         sh('git', 'reset', '-q', '--', *bad); sh('git', 'checkout', '--', *bad, check=False)
     branch = f"ai/issue-{issue}-{time.strftime('%m%d-%H%M')}"
-    sh('git', 'checkout', '-q', '-b', branch)
+    # start the branch from the newest main: a token without the `workflows` permission may not push a branch
+    # whose workflow files differ from the default branch
+    sh('git', 'stash', 'push', '-q')
+    sh('git', 'fetch', '-q', '--depth', '20', 'origin', 'main')
+    sh('git', 'checkout', '-q', '-b', branch, 'origin/main')
+    if subprocess.run(['git', 'stash', 'pop', '-q']).returncode:
+        comment(issue, '🤖 **Claude**: пока я работал, `main` изменился в тех же файлах — повторю задачу в следующем цикле.')
+        remove_label(issue, 'in-progress'); return
+    sh('git', 'add', '-A')
     title, body = pr_text(issue)
     commit(f'{title} (#{issue})')
     sh('git', 'push', '-q', 'origin', branch)
