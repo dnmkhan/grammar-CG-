@@ -190,7 +190,7 @@ function gradeCard(g,box){
   if(!ok)mxAdd(c.id);else if(s.mode==='mist'&&(c.id in s.first))mxDel(c.id);else if(s.mode==='mist')mxDel(c.id);
   if(!(c.id in s.first))s.first[c.id]=ok;
   s.stats[g]++;s.done++;
-  if(!ok){const wr=s.wr||(s.wr={});wr[c.id]=(wr[c.id]||0)+1;}
+  if(!ok){const wr=s.wr||(s.wr={});wr[c.id]=(wr[c.id]||0)+1;const wg=s.wg||(s.wg={});if(!(c.id in wg)&&s.res&&String(s.res.given||'').trim())wg[c.id]=String(s.res.given);}
   if(isSusp(c.id))s.queue=s.queue.filter((x,i)=>i<=s.pos||x!==c.id);
   else if(g===1){const at=Math.min(s.queue.length,s.pos+3+Math.floor(Math.random()*2));s.queue.splice(at,0,c.id);s.again++;}
   s.pos++;s.flipped=false;s.res=null;s.ai=null;s.orderFor=null;s.ex=null;renderSession(box);
@@ -201,11 +201,12 @@ function sessDone(s,box){
   const wrong=ids.filter(id=>!s.first[id]&&CARD[id]&&!isSusp(id));
   const head=s.done?`<div class="acc ${acc>=90?'ok':acc>=70?'mid':'bad'}">${acc}%</div><p class="muted">С первой попытки верно: ${okN} из ${ids.length}${s.again?` · исправлено ошибок: ${wrong.length}`:''}</p>`:'<p class="muted">Карточек для этого режима нет.</p>';
   const list=wrong.length?`<div class="panel qlist" style="margin-top:16px;text-align:left"><h3 style="font-size:19px;margin:0 0 4px">Над чем поработать</h3><p class="small muted" style="margin:0 0 6px">Эти карточки вызвали ошибку. Они уже стоят в повторении на ближайшие дни.</p>${wrong.map(id=>{const c=CARD[id];return `<div class="qi"><div class="small muted">${esc(unitLabel(UB[c.u]))} · ${typeLabel(c)}</div><div>${md(c.f)}</div><div class="small"><b>Верно:</b> ${esc(ansOf(c))}</div>${c.x?`<div class="small muted">${md(c.x)}</div>`:''}</div>`;}).join('')}</div>`:'';
-  if(s.mode==='plan'){planDone(s.pi);box.innerHTML=`<div class="sess"><div class="done panel"><h2>Шаг выполнен ✓</h2>${head}${u?msSessionNote(u):''}<div class="row" style="justify-content:center;margin-top:12px">${planNextBtn()}</div></div>${list}</div>`;bindPlanNext(box);updateBadge();return;}
+  sayRItems(s,wrong);const sr=sayRHTML(s);
+  if(s.mode==='plan'){planDone(s.pi);box.innerHTML=`<div class="sess"><div class="done panel"><h2>Шаг выполнен ✓</h2>${head}${u?msSessionNote(u):''}<div class="row" style="justify-content:center;margin-top:12px">${planNextBtn()}</div></div>${sr}${list}</div>`;bindPlanNext(box);bindSayR(box,s);updateBadge();return;}
   const nextU=u&&U[u.i+1];
   box.innerHTML=`<div class="sess"><div class="done panel"><h2>${s.done?(acc===100?'Без ошибок!':'Готово!'):'Здесь пока пусто'}</h2>${head}${u?msSessionNote(u):''}
     <div class="row" style="justify-content:center;margin-top:12px">${u?`<button class="btn pri" id="toQuiz">Тест по юниту</button>${wrong.length?`<button class="btn" id="againW">Ещё раз ошибки · ${wrong.length}</button>`:''}<button class="btn ghost" id="again">Ещё раз все</button>`:s.mode==='weak'?`${wrong.length?`<button class="btn" id="againW">Ещё раз ошибки · ${wrong.length}</button>`:''}<a class="btn pri" href="#weak">К слабым местам</a>`:`${wrong.length?`<button class="btn" id="againW">Ещё раз ошибки · ${wrong.length}</button>`:''}${s.mode==='mist'&&mxIds().length?`<button class="btn" id="mistMore">Ещё ошибки · ${mxIds().length}</button>`:''}${s.mode==='med'?'<button class="btn" data-med="1">Ещё 12 медицинских карточек</button>':''}<a class="btn pri" href="#home">На главную</a>`}</div>
-    ${u&&nextU&&acc>=80?`<p class="small" style="margin-top:12px">Тема держится — можно идти дальше: <a href="${unitHash(nextU)}">${esc(unitLabel(nextU))} · ${esc(nextU.t)}</a></p>`:''}</div>${list}</div>`;
+    ${u&&nextU&&acc>=80?`<p class="small" style="margin-top:12px">Тема держится — можно идти дальше: <a href="${unitHash(nextU)}">${esc(unitLabel(nextU))} · ${esc(nextU.t)}</a></p>`:''}</div>${sr}${list}</div>`;bindSayR(box,s);
   const tq=$('#toQuiz',box);if(tq)tq.addEventListener('click',()=>{VIEW.tab='quiz';QZ=null;delete UNIT_QZ[u.id];vUnit($('#app'));window.scrollTo(0,0);});
   const ag=$('#again',box);if(ag)ag.addEventListener('click',()=>{SESS=UNIT_SESS[u.id]=newSess('unit',unitQueue(u),{uid:u.id});renderSession(box);});
   const mm=$('#mistMore',box);if(mm)mm.addEventListener('click',()=>{SESS=newSess('mist',shuffle(mxIds()).slice(0,30));renderSession(box);});
