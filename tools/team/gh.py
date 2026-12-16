@@ -123,8 +123,8 @@ def var(name, default):
 
 def diary(text):
     """Append to the pinned «Дневник команды» issue (created on first use)."""
-    found = api(f'search/issues?q=repo:{REPO}+in:title+%22Дневник+команды%22+is:issue', check=False) or {}
-    items = [i for i in found.get('items', []) if i['title'].startswith('📓 Дневник команды')]
+    items = [i for i in open_issues() if i['title'].startswith('📓 Дневник команды')]
+    items.sort(key=lambda i: i['number'])
     if items:
         num = items[0]['number']
     else:

@@ -62,9 +62,10 @@ jobs:
         uses: google-github-actions/run-gemini-cli@v0
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          gemini_model: ${{ vars.GEMINI_FALLBACK_MODEL || 'gemini-flash-latest' }}
           prompt: ${{ steps.ctx.outputs.gemini_prompt }}
-      - name: Claude review (PRs made by the owner or by Gemini in Antigravity)
-        if: steps.meta.outputs.ai != 'true'
+      - name: Claude review (PRs made by the owner or by Gemini in Antigravity, or when Gemini is unavailable)
+        if: steps.meta.outputs.ai != 'true' || (steps.gemini_pro.outcome != 'success' && steps.gemini_fallback.outcome != 'success')
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:

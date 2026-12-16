@@ -49,6 +49,7 @@ jobs:
         uses: google-github-actions/run-gemini-cli@v0
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          gemini_model: ${{ vars.GEMINI_FALLBACK_MODEL || 'gemini-flash-latest' }}
           prompt: ${{ steps.ctx.outputs.gemini_prompt }}
       - id: gemini_apply
         env:
