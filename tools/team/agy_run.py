@@ -39,4 +39,5 @@ text = re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]|\x1b\][^\x07]*\x07|\r', '', text)
 open(out_path, 'w', encoding='utf-8').write(text)
 print(f'agy exit {proc.returncode}, {len(text)} chars')
 if proc.returncode or not text.strip():
+    print('--- agy output (tail) ---'); print(text[-3000:])
     sys.exit(1)
