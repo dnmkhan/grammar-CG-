@@ -1,0 +1,63 @@
+# Карта времён. ## строка столбец | название | формула | смысл | юниты | схема | сигнальные слова
+# строка: 0 прошедшее, 1 настоящее, 2 будущее; столбец: 0 Simple, 1 Continuous, 2 Perfect, 3 Perfect Continuous
+# E: пример = перевод     G: предложение для «Угадай время» (глагол выделить **…**)
+## 0 0 | Past Simple | V2 / did + V | Законченное действие в прошлом, время известно | 5,13,14 | past | yesterday, ago, last week, in 2022, when…?
+E: I **went** to the mountains last weekend. = В прошлые выходные я ездил в горы.
+G: We **visited** my grandparents last Sunday.
+G: She **didn't call** me yesterday.
+G: When **did** you **arrive**?
+## 0 1 | Past Continuous | was / were + V-ing | Процесс шёл в момент прошлого; фон для другого события | 6 | pastcont | at 8 pm yesterday, while, when
+E: I **was sitting** on the bus when you called. = Я сидел в автобусе, когда ты позвонил.
+G: At midnight I **was** still **studying**.
+G: They **were having** lunch when the boss came in.
+G: What **were** you **doing** at 6 o'clock?
+## 0 2 | Past Perfect | had + V3 | Случилось раньше другого момента в прошлом | 15 | pastperf | already, by the time, before, when
+E: When I got to the station, the train **had** already **left**. = Когда я пришёл на вокзал, поезд уже ушёл.
+G: By the time the doctor arrived, the pain **had stopped**.
+G: I **had** never **seen** snow before I moved here.
+G: She was upset because she **had lost** her passport.
+## 0 3 | Past Perfect Continuous | had been + V-ing | Процесс шёл какое-то время до момента в прошлом | 16 | pastperfc | for, since, all day (before…)
+E: She was tired because she **had been working** all day. = Она устала, потому что работала весь день.
+G: His eyes were red. He **had been crying**.
+G: We **had been waiting** for an hour when the bus finally came.
+G: I **had been studying** English for two years before I went to London.
+## 1 0 | Present Simple | V / V-s · do / does | Привычки, факты, расписания, «вообще» | 2,3,4 | habit | always, usually, often, every day
+E: My sister **works** in a hospital. = Моя сестра работает в больнице.
+G: I usually **get up** at seven.
+G: The sun **rises** in the east.
+G: **Does** he **speak** Kazakh?
+## 1 1 | Present Continuous | am / is / are + V-ing | Процесс прямо сейчас, временно; договорённость о будущем | 1,3,4,19 | now | now, at the moment, these days, Look!
+E: Sorry, I can't talk now — I**'m cooking** dinner. = Извини, не могу говорить — готовлю ужин.
+G: Look! It**'s snowing**.
+G: I**'m staying** with friends this week.
+G: What **are** you **reading**?
+## 1 2 | Present Perfect | have / has + V3 | Результат виден сейчас; опыт; период не закончился | 7,8,13,14 | ppresult | just, already, yet, ever, never, since, for
+E: I**'ve lost** my keys — I can't get into the flat. = Я потерял ключи — не могу попасть в квартиру.
+G: **Have** you ever **been** to Japan?
+G: I **haven't finished** my essay yet.
+G: She**'s** just **left** the office.
+## 1 3 | Present Perfect Continuous | have / has been + V-ing | Процесс начался в прошлом и идёт до сих пор (или только что закончился) | 9,10,11,12 | ppc | how long, for, since, all morning
+E: I**'ve been waiting** for an hour. = Я жду уже час.
+G: How long **have** you **been learning** English?
+G: It**'s been raining** since the morning.
+G: You look tired. **Have** you **been running**?
+## 2 0 | Future Simple | will + V | Решение в момент речи, обещание, прогноз | 21,22,23 | willnow | tomorrow, I think, probably, I'm sure
+E: Don't worry, I**'ll help** you with the report. = Не волнуйся, я помогу тебе с отчётом.
+G: I think it **will rain** tomorrow.
+G: I**'ll call** you back in five minutes.
+G: She **won't tell** anyone, I promise.
+## 2 1 | Future Continuous | will be + V-ing | Будет в процессе в момент будущего | 24 | futcf | at this time tomorrow, at 10 tomorrow
+E: At ten tomorrow I**'ll be taking** my exam. = Завтра в десять я буду сдавать экзамен.
+G: This time next week I**'ll be lying** on the beach.
+G: Don't call at eight — we**'ll be having** dinner.
+G: **Will** you **be using** the car tonight?
+## 2 2 | Future Perfect | will have + V3 | Будет уже сделано к моменту в будущем | 24 | futcf | by Friday, by the time, by 2030
+E: By Friday we**'ll have finished** the project. = К пятнице мы закончим проект.
+G: By the time you arrive, I**'ll have cooked** dinner.
+G: She **will have graduated** by next summer.
+G: By 2030 they **will have built** a new metro line.
+## 2 3 | Future Perfect Continuous | will have been + V-ing | Сколько процесс будет длиться к моменту в будущем | 24 | futcf | by … for …
+E: By June I**'ll have been studying** here for three years. = В июне будет три года, как я здесь учусь.
+G: Next month I**'ll have been working** here for a year.
+G: By 9 pm she **will have been driving** for ten hours.
+G: In May we **will have been living** together for five years.

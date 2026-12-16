@@ -1,0 +1,43 @@
+/* ===== command palette (⌘K, /) ===== */
+const CMD={i:0,list:[]};
+function cmdActions(){return [
+ ['План на сегодня','#plan','план'],['Повторение','#review','карточки fsrs'],['Слабые места','#weak','ошибки'],['Не путай! — похожие конструкции','#compare','дуэли сравнение vs'],['Карта времён','#tenses','tenses времена 12'],
+ ['Блиц 60 секунд','!blitz','быстро игра скорость'],['Смешанный тест','#test','тест'],['Диагностика уровня','#diag','уровень placement'],['Неправильные глаголы','#verbs','verbs глаголы'],['Мой словарь','#glossary','слова glossary'],
+ ['Прогресс','#stats','статистика'],['Настройки','#prefs','settings'],['Сменить тему (светлая / тёмная)','!theme','dark light тема']];}
+function cmdItems(q){q=q.trim().toLowerCase();const out=[];
+  {const n=q.replace(/^(unit|юнит)\s*/,'');const ex=U.find(u=>u.id.toLowerCase()===n);if(ex)out.push({t:unitLabel(ex)+' · '+ex.t,s:ex.r,h:unitHash(ex)});}
+  const acts=cmdActions().filter(([t,h,k])=>!q||(t+' '+k).toLowerCase().includes(q));acts.slice(0,q?6:13).forEach(([t,h])=>out.push({t,s:'',h}));
+  if(q){const n=q.replace(/^(unit|юнит)\s*/,'');
+    U.filter(u=>u.id.toLowerCase()!==n&&(u.t+' '+u.r).toLowerCase().includes(q)).slice(0,8).forEach(u=>out.push({t:unitLabel(u)+' · '+u.t,s:u.r,h:unitHash(u)}));
+    DUELS.filter(d=>(duelHeads(d).join(' ')+' '+d.q).toLowerCase().includes(q)).slice(0,4).forEach(d=>out.push({t:'Не путай: '+duelHeads(d).join(' · '),s:d.q,h:'#compare-'+d.id}));
+    TENSES.filter(t=>t.n.toLowerCase().includes(q)).slice(0,3).forEach(t=>out.push({t:'Карта времён: '+t.n,s:t.f,h:'!tn'+t.i}));
+    out.push({t:`Искать «${q}» во всех примерах`,s:'полнотекстовый поиск',h:'!search'});}
+  return out;}
+function cmdOpen(){let o=$('#cmdk');if(!o){o=document.createElement('div');o.id='cmdk';o.className='cmdk';o.innerHTML=`<div class="cmdk-in" role="dialog" aria-label="Быстрый переход"><input class="inp" id="cmdQ" placeholder="Юнит, тема или раздел… (например, 12 или used to)" autocomplete="off" spellcheck="false"><div class="cmdk-l" id="cmdL"></div><div class="cmdk-f small muted">↑↓ — выбрать · Enter — открыть · Esc — закрыть</div></div>`;document.body.appendChild(o);
+  o.addEventListener('click',e=>{if(e.target===o)cmdClose();});const q=$('#cmdQ',o);q.addEventListener('input',()=>{CMD.i=0;cmdRender();});
+  q.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();CMD.i=Math.min(CMD.list.length-1,CMD.i+1);cmdRender();}else if(e.key==='ArrowUp'){e.preventDefault();CMD.i=Math.max(0,CMD.i-1);cmdRender();}else if(e.key==='Enter'){e.preventDefault();cmdRun(CMD.i);}else if(e.key==='Escape'){cmdClose();}});}
+  o.hidden=false;const q=$('#cmdQ',o);q.value='';CMD.i=0;cmdRender();setTimeout(()=>q.focus(),10);}
+function cmdClose(){const o=$('#cmdk');if(o)o.hidden=true;}
+function cmdRender(){const q=$('#cmdQ').value;CMD.list=cmdItems(q);$('#cmdL').innerHTML=CMD.list.map((x,i)=>`<button class="cmdk-i ${i===CMD.i?'on':''}" data-ci="${i}"><span>${esc(x.t)}</span>${x.s?`<small>${esc(x.s)}</small>`:''}</button>`).join('')||'<div class="muted small" style="padding:10px">Ничего не нашлось</div>';
+  $$('[data-ci]',$('#cmdL')).forEach(b=>b.addEventListener('click',()=>cmdRun(+b.dataset.ci)));const on=$('.cmdk-i.on');if(on)on.scrollIntoView({block:'nearest'});}
+function cmdRun(i){const x=CMD.list[i];if(!x)return;const q=$('#cmdQ').value.trim();cmdClose();
+  if(x.h==='!theme'){themeCycle();return;}
+  if(x.h==='!blitz'){quickBlitz();return;}
+  if(x.h==='!search'){SQ=q;if(location.hash==='#search')go();else location.hash='#search';return;}
+  if(x.h.startsWith('!tn')){VIEW.tn=+x.h.slice(3);if(location.hash==='#tenses')render();else{location.hash='#tenses';setTimeout(()=>{VIEW.tn=+x.h.slice(3);render();},0);}return;}
+  if(location.hash===x.h)go();else location.hash=x.h;}
+function quickBlitz(){let us=U.filter(u=>P.us[u.id]&&P.us[u.id].on);if(us.length<2)us=U.filter(u=>u.lv==='A2'&&!/^A/.test(u.id));startBlitz(us,{title:us.length<20?'пройденные темы':'60 секунд',back:()=>{BZ=null;render();}});}
+function themeCycle(){const dark=P.m.theme?P.m.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;P.m.theme=dark?'light':'dark';touchMeta();applyTheme();themeBtn();toast(dark?'Светлая тема':'Тёмная тема',1200);}
+function themeBtn(){const b=$('#hbTheme');if(!b)return;const dark=P.m.theme?P.m.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;b.innerHTML=dark?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="currentColor"/></svg>';b.title=dark?'Светлая тема':'Тёмная тема';}
+function hdrInit(){const h=$('.hdr');if(!h||$('#hbSearch'))return;const w=document.createElement('span');w.className='hbtns';
+  w.innerHTML=`<button class="hb" id="hbSearch" type="button" aria-label="Быстрый переход" title="Быстрый переход (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="hb" id="hbTheme" type="button" aria-label="Сменить тему"></button>`;
+  h.appendChild(w);$('#hbSearch').addEventListener('click',cmdOpen);$('#hbTheme').addEventListener('click',themeCycle);themeBtn();}
+function helpKeys(){modal(`<h3 style="margin:0 0 8px">Горячие клавиши</h3><table class="keys"><tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd>, <kbd>/</kbd></td><td>быстрый переход</td></tr><tr><td><kbd>Enter</kbd>, <kbd>Пробел</kbd></td><td>главная кнопка: проверить, дальше</td></tr><tr><td><kbd>1</kbd>–<kbd>9</kbd></td><td>варианты ответа, плитки, оценки</td></tr><tr><td><kbd>Backspace</kbd></td><td>убрать последнюю плитку</td></tr><tr><td><kbd>Z</kbd></td><td>отменить последний ответ в карточках</td></tr><tr><td><kbd>?</kbd></td><td>эта подсказка</td></tr></table><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn pri" id="mOk">Понятно</button></div>`);$('#mOk').addEventListener('click',closeModal);}
+document.addEventListener('keydown',e=>{const t=e.target,inField=t&&/^(input|textarea|select)$/i.test(t.tagName);
+  if((e.metaKey||e.ctrlKey)&&(e.key==='k'||e.key==='K'||e.key==='л'||e.key==='Л')){e.preventDefault();const o=$('#cmdk');if(o&&!o.hidden)cmdClose();else cmdOpen();return;}
+  if(e.key==='Escape'){cmdClose();glClose();return;}
+  if(inField||e.metaKey||e.ctrlKey||e.altKey||document.querySelector('.modal:not([hidden])'))return;
+  if(e.key==='/'){e.preventDefault();cmdOpen();return;}
+  if(e.key==='?'){e.preventDefault();helpKeys();return;}
+  if((e.key==='z'||e.key==='я'||e.key==='Z'||e.key==='Я')&&SESS&&SESS.undo&&!SESS.flipped){const box=$('#sessBox')||$('#planBox')||$('#tab');if(box){e.preventDefault();sessUndo(box);}}
+});

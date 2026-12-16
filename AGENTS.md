@@ -1,0 +1,139 @@
+# AGENTS.md — rules for every AI working on this repo (Claude, Gemini / Antigravity, others)
+
+Read this file completely before changing anything. It is the single source of truth about how the
+project is built. `CLAUDE.md` and `GEMINI.md` only point here.
+
+## 1. What this is
+
+**Grammar in Use · тренажёр** — a personal English-grammar trainer built on the structure of
+*English Grammar in Use* (5th ed., R. Murphy): 145 units + 7 appendices, ~2 700 cards, recorded audio,
+spaced repetition (FSRS-6), a daily plan, lessons, tests, «Не путай!» (confusable pairs), tense map,
+glossary, AI feedback.
+
+The learner: Russian-speaking medical student in Almaty, English A2–B1, uses a MacBook (M1) and an iPhone.
+
+Two runtimes are built from the **same code**:
+
+| Runtime | Where | Detected by | Notes |
+|---|---|---|---|
+| Claude artifact | claude.ai (artifact slug `a41d60bc-a244-4796-9978-ec2bf1048a23`) | `window.claude` | capabilities: db (sync), tts, sample (AI), dictation, user, ui. **No file downloads**, no service worker. |
+| Website / PWA | Cloudflare Pages (or any static host) | `window.EGU_SITE===1` (injected by the build) | service worker + offline audio, user's own AI key (Anthropic / Gemini / OpenAI / OpenRouter, called directly from the browser), GitHub Gist sync, file backup. |
+
+Every change must keep **both** working. Code paths that only make sense on one side check `window.EGU_SITE`
+or the presence of `window.claude`.
+
+## 2. Non-negotiable content rules
+
+- **UI language is Russian**, addressing the learner with «ты». Short, friendly, concrete. No English UI text
+  except the grammar itself.
+- **All explanations and example sentences are original.** Never copy wording, examples or characters from
+  the Murphy book (or any book). Structure (unit numbers, topics, lettered sections) may follow the book.
+- Examples are natural modern English; some from student / medical / IT life, Almaty context welcome.
+- Highlight the target structure in examples with `**bold**` (rendered as a yellow highlighter).
+- Every new English sentence the app can speak should get a recording (see §7); until then it falls back to
+  Claude TTS / the system voice.
+- The user's API keys and tokens live **only** in `localStorage` (`egu5.apikey*`, `egu5.gist`) and must never
+  appear in the progress export, in sync documents or in logs.
+
+## 3. Repository map
+
+```
+AGENTS.md  README.md (for the human, Russian)  CHANGELOG.md  CLAUDE.md  GEMINI.md
+src/
+  index.html        page template: markup + placeholders <!-- @css X -->, <!-- @pre X -->, <!-- @main -->
+  css/*.css         styles, inlined in file order of the template (00-tokens = colours/theme variables)
+  js/pre/*.js       tiny independent scripts that run before the app (a11y, keyboard fit, reduced motion)
+  js/NN-*.js        the app, split into modules; ORDER.txt lists the load order (see §4)
+  js/29-extra-data.js   GENERATED from content/ by tools/extra_parse.py — do not edit by hand
+data/units.json     all units, lessons and cards (master copy — edit here)
+data/verbs.json     irregular verbs
+audio/*.mp3, audio/index.json   recorded phrases (Kokoro voice «Heart»), packed per unit
+content/duels.txt, content/tenses.txt   source text for «Не путай!» and the tense map
+static/             icons, favicon, service-worker template, _headers (site only)
+tools/build.py      builds dist/app and dist/site (stdlib only)
+tools/extra_parse.py  content/*.txt -> src/js/29-extra-data.js
+tools/audio/        audio pipeline (missing.py works anywhere; recording needs the Kokoro model)
+tests/              Playwright end-to-end tests; run_all.py runs them
+dist/               build output — never edit, never commit
+```
+
+## 4. How the JavaScript is organised (read before touching JS)
+
+- No framework, no npm, no bundler. Plain browser JavaScript (ES2020), one page.
+- `tools/build.py` concatenates the files listed in `src/js/ORDER.txt` into **one** `<script>{ … }</script>`
+  block. So all modules share **one scope**: anything declared at the top level of any module (function,
+  `const`, `let`) is visible in every other module. Function declarations are hoisted across modules.
+- Therefore: **no `import`/`export`**, and **top-level names must be unique across all modules**
+  (search the whole `src/js` folder before adding a name).
+- Order matters only for top-level code that runs immediately (`const X=…` computed from another const,
+  `document.addEventListener` registration order). `99-boot.js` must stay last: it loads data and calls `go()`.
+- A new module: create `src/js/NN-name.js`, add it to `ORDER.txt` before `99-boot.js`. The build refuses to
+  run if a file is not listed.
+- Module guide (where to look):
+  `01-helpers` ($, esc, md, plural, today, IC icons) · `02-storage-srs` (P state, persistence, sync, schedule) ·
+  `03-answer-check` (judge, typo/alt answers) · `04-speech` (recorded audio, say(), TTS, dictation) ·
+  `05-router` (parseHash, go, render, stopAll) · `06-home-units` · `07-diagrams` · `08-lesson` ·
+  `09-card-session` (renderSession, gradeCard, backHTML) · `10-generated-items` (cloze/tiles from examples) ·
+  `11-quiz` · `12-listen` (shadowing, dictation, oral) · `13-verbs` · `14-tiles-placement` (diagnostic) ·
+  `15-fsrs-explain-pretest` · `16-progress-page` · `17-understand-worked-self` · `18-review-test-search-prefs` ·
+  `19-site` (site-only: AI providers, gist, offline) · `20-audio-review` · `21-weak-spots` · `22-speak` ·
+  `23-mastery` · `24-plan` · `30-duels` · `31-tense-map` · `32-blitz` · `33-verb-groups` · `34-glossary` ·
+  `35-palette-header` · `36-undo-slow` · `37-streak-goal` · `38-rule-drawer` · `39-record-yourself` · `99-boot`.
+- Global state you will meet: `P` (all progress), `U` (units array), `UB` (units by id), `CARD` (cards by id),
+  `VIEW` (route), `SESS` (card session), `QZ` (quiz), `SH` (listening), `VT` (verbs drill), `BZ` (blitz),
+  `GD` (glossary drill), `PLC` (plan runner), `SMP` (AI access).
+- Progress model `P`: `c{cardId:[due,ivl,ease,reps,lapses,lastDay,S,D]}` (FSRS-6), `us{unitId:{on,kn,sd,e,…}}`,
+  `ut{unitId:ts}`, `vb{verb:[ok,miss,box,due]}`, `m{…settings, days{YYYY-MM-DD:{n,nw,q,a,w,l}}, plan, mx, du, gl, …}`.
+  Saved to `localStorage['egu5.progress.v1']`; in Claude also to the `db` capability as docs `meta`, `verbs`,
+  `u-<unitId>` (`buildDoc` stores every `P.c` entry whose card belongs to that unit).
+- Card types `c.y`: `q` question (self-graded), `g` gap fill, `c` choice, `t` translate, `e` find the error,
+  `b` build the sentence from tiles. Generated cards have `gen:1` (ids `x…`, `b…`), duel items `d:…`,
+  tense items `tn:…`. Never change existing card ids — progress is keyed by them.
+- Rendering: views build HTML strings and set `innerHTML`; always escape user/content text with `esc()` or
+  `md()` (md also escapes). Keyboard: Enter/Space = button with `data-primary`, digits = options.
+- Test hooks: `window.__eguCur()` (current card/quiz item), `window.__eguStats()`. Keep them.
+
+## 5. UI rules
+
+- Mobile first: check at **390 px** width, then desktop (sidebar layout ≥1024 px). Light **and** dark theme
+  (use the CSS variables from `00-tokens.css`, never hard-coded colours for text/backgrounds).
+- Touch targets ≥ 44 px on touch screens; everything usable by keyboard; `aria-label` on icon buttons.
+- Calm visual style: ink-blue + highlighter yellow, white cards; fonts Fira Sans Condensed (titles) and
+  Golos Text (body). Don't add UI libraries or new web fonts. No external scripts/CDNs.
+- Don't add features that bypass learning (e.g. showing the answer before trying). Pedagogy: retrieval
+  practice, spacing, interleaving, immediate specific feedback, production (typing/speaking) over recognition.
+
+## 6. Workflow (both AIs, every session)
+
+1. `git pull` — always start from the latest version. Only one AI works on the repo at a time.
+2. Read `AGENTS.md` and the top of `CHANGELOG.md`.
+3. Make focused changes in `src/`, `data/`, `content/` (never in `dist/`).
+4. `python3 tools/build.py --check` (bundle + JS syntax check).
+5. `python3 tests/run_all.py` — all tests must pass (first time: `pip install playwright && playwright install chromium`).
+   Add or update a test for any new behaviour. For visual changes, look at the page at 390 px, light and dark.
+6. If you added English sentences: `python3 tools/audio/missing.py` and mention the result in CHANGELOG.
+7. Add a dated entry at the top of `CHANGELOG.md` (what changed and why, in Russian, 2–6 lines).
+8. Commit with a clear message and push.
+
+Never: commit `dist/`, keys or tokens; rewrite large parts "for style"; rename card ids or `localStorage`
+keys; remove tests to make them pass; add a server component (the site is static by design — there is no
+backend and no proxy; AI providers are called directly from the browser with the user's key).
+
+## 7. Data and audio
+
+- Edit lessons/cards in `data/units.json` directly (it is the master copy). Keep the JSON shape; run the tests.
+- «Не путай!» and the tense map: edit `content/duels.txt` / `content/tenses.txt` (format in the files'
+  first entries), then `python3 tools/extra_parse.py`, then build.
+- Audio lookup: key = FNV-1a 32-bit hash of the spoken text (bold markers and `(not …)/(BrE …)/(AmE …)`
+  removed, whitespace collapsed) → `audio/index.json` `k[key]=[packIndex, byteOffset, byteLength, ms]`.
+  `tools/audio/missing.py` lists phrases without a recording. Recording requires the Kokoro ONNX model and a
+  Python 3.12 venv with misaki — this is done in Claude's workspace; Gemini should leave a note in CHANGELOG
+  ("N phrases need audio") instead.
+
+## 8. Publishing
+
+- **Website:** Cloudflare Pages connected to the GitHub repo. Build command `python3 tools/build.py`,
+  output directory `dist/site`. Every push to `main` deploys automatically.
+- **Claude artifact:** published only from a Claude session with the artifact tools: build, then publish the
+  changed files of `dist/app` to slug `a41d60bc-a244-4796-9978-ec2bf1048a23` (read the live version first and
+  keep changes made elsewhere).

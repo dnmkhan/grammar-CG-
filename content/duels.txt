@@ -1,0 +1,512 @@
+# «Не путай!» — пары похожих конструкций. После правки: python3 tools/extra_parse.py && python3 tools/build.py
+# ## id | уровень | юниты через запятую | код схемы (см. DIAGS в src/js/07-diagrams.js; aspects = без схемы)
+# Q: вопрос-различитель   T: ловушка для русскоговорящих
+# H: заголовок колонки | формула     P: пункт (несколько)     E: English example with **bold** = Русский перевод
+# I: sentence with ___ | вариант1 // вариант2 // … | номер верного (с 1) | объяснение   (минимум 6 заданий)
+## ps-pc | A2 | 1,2,3,4 | nowhabit
+Q: Это происходит регулярно или прямо сейчас, вокруг «сейчас»?
+T: В русском «я читаю» — и привычка, и процесс. В английском это два разных времени. А глаголы состояния (know, want, like, believe) не ставятся в Continuous, даже если речь о текущей секунде.
+H: Present Simple | V / V-s · do / does
+P: Привычки, расписания, факты, «вообще»
+P: Сигналы: always, usually, often, every day, on Mondays
+P: Глаголы состояния: know, like, want, need, understand
+E: She **works** in a hospital. = Она работает в больнице (это её работа).
+H: Present Continuous | am / is / are + V-ing
+P: Действие идёт прямо сейчас
+P: Временная ситуация: this week, these days
+P: Изменения и тренды: is getting better
+E: She **is working** nights this week. = На этой неделе она работает в ночную смену.
+I: Shh! The baby ___ . | sleeps // is sleeping | 2 | Shh! — значит, прямо сейчас → Present Continuous.
+I: Water ___ at 100 degrees Celsius. | is boiling // boils | 2 | Это научный факт, а не процесс сейчас → Present Simple.
+I: I ___ what you mean. | understand // am understanding | 1 | understand — глагол состояния, в Continuous не ставится.
+I: How often ___ to the gym? | are you going // do you go | 2 | How often — вопрос о привычке → do you go.
+I: My English ___ better and better. | gets // is getting | 2 | Изменение, которое идёт сейчас (better and better) → Continuous.
+I: The lecture ___ at 9 every Monday. | starts // is starting | 1 | Расписание → Present Simple.
+
+## past-pastc | A2 | 5,6 | pastcont
+Q: Законченное событие или длинный фон, который шёл в тот момент?
+T: Русское «я шёл домой, когда позвонили» и «я пришёл домой» — разный вид глагола. В английском длинный фон — was / were + V-ing, а короткое событие, которое его прервало, — Past Simple.
+H: Past Simple | V2 / did + V
+P: Законченное действие в прошлом
+P: Цепочка событий: one after another
+P: Короткое событие, которое прервало фон
+E: The phone **rang**, and I **answered** it. = Зазвонил телефон, и я ответил.
+H: Past Continuous | was / were + V-ing
+P: Действие шло в конкретный момент прошлого
+P: Длинный фон для другого события
+P: Два процесса одновременно (while)
+E: I **was walking** home when it started to rain. = Я шёл домой, когда начался дождь.
+I: At 8 o'clock last night I ___ dinner. | cooked // was cooking | 2 | В конкретный момент (at 8 o'clock) действие шло → Past Continuous.
+I: When the fire alarm rang, everybody stood up and ___ the building. | was leaving // left | 2 | Сначала сигнал, потом все встали и вышли — цепочка событий → Past Simple.
+I: She broke her arm while she ___ . | skied // was skiing | 2 | while + длинный фон → Past Continuous.
+I: I ___ my keys yesterday, but I found them later. | lost // was losing | 1 | Короткое законченное действие → Past Simple.
+I: While I was studying, my brother ___ video games. | played // was playing | 2 | Два процесса шли одновременно → оба в Continuous.
+I: We ___ the film when the lights went out. | watched // were watching | 2 | Фильм шёл (фон), и его прервало событие → were watching.
+
+## pp-past | A2 | 7,8,13,14 | ppvspast
+Q: Есть связь с «сейчас» или это закрытый момент в прошлом?
+T: По-русски всё это «потерял», «был», «сделал». В английском решает время: назвал момент в прошлом (yesterday, in 2022, ago, when…?) — только Past Simple. Нет момента, важен результат или опыт — Present Perfect.
+H: Present Perfect | have / has + V3
+P: Результат виден сейчас
+P: Опыт за жизнь: ever, never
+P: Период ещё не закончился: today, this week, yet, already, since, for
+E: I**'ve lost** my keys. = Я потерял ключи (и их у меня нет сейчас).
+H: Past Simple | V2 / did + V
+P: Названо время в прошлом: yesterday, ago, last year, in 2021
+P: Вопрос When…? / What time…?
+P: Период закончился: this morning (а сейчас вечер)
+E: I **lost** my keys yesterday. = Я потерял ключи вчера.
+I: I ___ to London three years ago. | have been // went | 2 | three years ago — названо время в прошлом → Past Simple.
+I: ___ sushi? — Yes, many times. | Did you ever eat // Have you ever eaten | 2 | Опыт за жизнь без даты → Present Perfect.
+I: Look! Someone ___ my bike. | stole // has stolen | 2 | Результат виден сейчас (велосипеда нет) → Present Perfect.
+I: When ___ your exam? | have you passed // did you pass | 2 | Вопрос When…? всегда с Past Simple.
+I: I ___ my homework yet. | didn't finish // haven't finished | 2 | yet в отрицании → Present Perfect.
+I: Shakespeare ___ many plays. | has written // wrote | 2 | Шекспир умер, его жизнь закончилась → Past Simple.
+
+## ppc-pp | B1 | 9,10,11,12 | ppcvs
+Q: Важен сам процесс и сколько он длится — или готовый результат и количество?
+T: «Я живу здесь пять лет» — это не I live here for five years. Действие началось в прошлом и идёт до сих пор → I've been living / I've lived here for five years.
+H: Perfect Continuous | have / has been + V-ing
+P: Фокус на процессе: How long…? all day
+P: Процесс только что закончился, видны следы
+P: Не с глаголами состояния
+E: I**'ve been fixing** my bike all morning. = Я всё утро чинил велосипед.
+H: Perfect Simple | have / has + V3
+P: Фокус на результате: готово
+P: Количество: How many? How much? three times
+P: С глаголами состояния: know, have, be
+E: I**'ve fixed** my bike. = Я починил велосипед (готово).
+I: Your eyes are red. ___ ? | Have you cried // Have you been crying | 2 | Видны следы недавнего процесса → Continuous.
+I: I ___ three chapters today. | have been reading // have read | 2 | Количество (three chapters) → Perfect Simple.
+I: How long ___ English? | have you learned // have you been learning | 2 | How long + процесс, который идёт → Continuous.
+I: We ___ each other since school. | have been knowing // have known | 2 | know — глагол состояния, только Perfect Simple.
+I: She ___ for this exam since January. | has prepared // has been preparing | 2 | since January + процесс, который ещё идёт → Continuous.
+I: I ___ the report. You can read it now. | have been writing // have written | 2 | Результат готов → Perfect Simple.
+
+## past-pastperf | B1 | 5,15,16 | pastperf
+Q: Действие в прошлом или ещё раньше другого прошлого действия?
+T: В русском одно прошедшее на всё. В английском, если ты рассказываешь о прошлом и нужно сказать «до этого уже…», нужен had + V3.
+H: Past Simple | V2 / did + V
+P: События по порядку, как они шли
+P: Основная линия рассказа
+E: I **got** to the station and **bought** a ticket. = Я приехал на вокзал и купил билет.
+H: Past Perfect | had + V3
+P: Случилось раньше другого момента в прошлом
+P: Сигналы: already, by the time, before, when
+P: Предпрошедшее: «к тому моменту уже»
+E: When I got to the station, the train **had** already **left**. = Когда я приехал, поезд уже ушёл.
+I: When we arrived at the cinema, the film ___ . | already started // had already started | 2 | Фильм начался раньше нашего прихода → Past Perfect.
+I: I wasn't hungry because I ___ lunch. | had // had had | 2 | Обед был раньше момента «не был голоден» → had had.
+I: She opened the door, ___ in and sat down. | came // had come | 1 | События по порядку → Past Simple.
+I: By the time the ambulance came, the man ___ consciousness. | lost // had lost | 2 | by the time → потерял сознание раньше → Past Perfect.
+I: I ___ him before, so I didn't recognise him. | never met // had never met | 2 | Опыт до того момента в прошлом → had never met.
+I: Yesterday I ___ up at 7 and went for a run. | woke // had woken | 1 | Обычная цепочка событий → Past Simple.
+
+## used-to | B1 | 18,61 | usedto
+Q: Делал раньше (а теперь нет) — или привык к чему-то?
+T: В be used to слово to — это предлог «к». После предлога идёт существительное или V-ing: I'm used to working nights. А used to + глагол — это «раньше делал».
+H: used to | used to + V
+P: Привычка или состояние в прошлом
+P: Сейчас уже не так
+P: Вопрос: Did you use to…?
+E: I **used to** smoke, but I gave up. = Раньше я курил, но бросил.
+H: be / get used to | be / get used to + сущ. / V-ing
+P: be used to — уже привык, это нормально
+P: get used to — привыкаю, становится нормальным
+P: Работает в любом времени
+E: I**'m used to** working at night. = Я привык работать по ночам.
+I: I ___ live in Astana, but now I live in Almaty. | used to // am used to | 1 | Раньше жил, сейчас нет → used to + V.
+I: After a month, she ___ to the noise of the city. | used // got used | 2 | Процесс привыкания → get used to.
+I: I'm not used to ___ so early. | get up // getting up | 2 | После be used to (to — предлог) → V-ing.
+I: ___ have long hair? | Did you use to // Were you used to | 1 | Вопрос о прошлой привычке → Did you use to…?
+I: Doctors ___ to long shifts. | are used // used | 1 | Сейчас это для них нормально → be used to.
+I: There ___ be a cinema here, but they closed it. | used to // was used to | 1 | Раньше был, а теперь нет → used to.
+
+## future | A2 | 19,20,21,22,23 | willgoing
+Q: Решил прямо сейчас, решил заранее или уже договорился о встрече?
+T: Русское «я завтра поеду» не показывает, когда принято решение. В английском это важно. И помни: после if / when / as soon as о будущем — без will.
+H: will | will + V
+P: Решение в момент речи
+P: Обещание, предложение помочь
+P: Мнение о будущем: I think, probably
+E: The phone's ringing — I**'ll get** it. = Телефон звонит — я возьму.
+H: be going to | am / is / are going to + V
+P: Решение принято заранее, намерение
+P: Видны признаки: Look at those clouds!
+E: I**'m going to apply** for this course. = Я собираюсь подать заявку на этот курс.
+H: Present Continuous | am / is / are + V-ing
+P: Личная договорённость, есть время и место
+P: Уже записано в календаре
+E: I**'m meeting** my supervisor at 3. = В три у меня встреча с руководителем.
+I: — We've got no milk. — Oh, I ___ some. | 'm going to buy // 'll buy | 2 | Решение прямо сейчас, в момент речи → will.
+I: I've decided. I ___ a new laptop next month. | will buy // am going to buy | 2 | Решение принято заранее → going to.
+I: Look at that car! It ___ crash! | will // is going to | 2 | Видны признаки прямо сейчас → going to.
+I: I ___ the dentist tomorrow at 10. | will see // am seeing | 2 | Договорённость с временем → Present Continuous.
+I: I'll call you as soon as I ___ home. | will get // get | 2 | После as soon as о будущем → Present Simple.
+I: I think it ___ rain later. | is raining // will rain | 2 | Мнение о будущем (I think) → will.
+
+## can-could | A2 | 26,27 | aspects
+Q: Умею вообще, смог в одном случае или «мог бы»?
+T: «Я смог сдать экзамен» — это не I could pass. Для одного конкретного успеха в прошлом нужно was able to / managed to. Could — общее умение в прошлом.
+H: can / could | can / could + V
+P: can — умею, могу сейчас
+P: could — умел вообще в прошлом
+P: could — «мог бы» (возможность, вежливая просьба)
+E: I **could** swim when I was five. = Я умел плавать в пять лет.
+H: be able to | am / was / will be able to + V
+P: Конкретный успех в прошлом: was able to = managed to
+P: Нужен в других временах: will be able to, have been able to
+E: The fire was big, but they **were able to** escape. = Пожар был сильный, но им удалось выбраться.
+I: I ___ speak three languages. | can // am able | 1 | Умение сейчас → can.
+I: The test was hard, but I ___ pass it. | could // was able to | 2 | Один конкретный успех в прошлом → was able to.
+I: When she was a child, she ___ run very fast. | could // was able to run | 1 | Общее умение в прошлом → could.
+I: I'm sorry, I ___ come to the party tomorrow. | won't be able to // can't to | 1 | can't to — ошибка; о будущем — won't be able to.
+I: I haven't ___ sleep well recently. | could // been able to | 2 | После have нужна форма be able to → been able to.
+I: ___ you help me with this, please? | Could // Are you able to | 1 | Вежливая просьба → Could you…?
+
+## deduce | B1 | 27,28,29,30 | aspects
+Q: Насколько ты уверен: точно да, точно нет или «может быть»? И о настоящем или о прошлом?
+T: «Должно быть, он забыл» — это не He must forget. О прошлом: modal + have + V3 → He must have forgotten. Противоположность must (уверен) — can't, а не mustn't.
+H: О настоящем | must / can't / may / might + V
+P: must — почти уверен, что да
+P: can't — уверен, что нет
+P: may / might / could — возможно
+E: She **must be** tired — she worked all night. = Она, должно быть, устала — работала всю ночь.
+H: О прошлом | must / can't / might + have V3
+P: must have done — наверняка сделал
+P: can't / couldn't have done — не мог сделать
+P: might have done — может быть, сделал
+E: He **must have forgotten** about the meeting. = Он, наверное, забыл о встрече.
+I: You've been travelling all day. You ___ be hungry. | must // mustn't | 1 | Почти уверен, что да → must.
+I: That ___ be Anna — she's in Paris this week. | mustn't // can't | 2 | Уверен, что нет → can't (не mustn't).
+I: I can't find my phone. I ___ have left it in the taxi. | might // should | 1 | Возможно, оставил → might have + V3.
+I: The window is broken. Someone ___ thrown a stone. | must have // must | 1 | Вывод о прошлом → must have + V3.
+I: She ___ have seen me — she was looking the other way. | can't // mustn't | 1 | Не могла видеть → can't have + V3.
+I: Take an umbrella. It ___ rain later. | may // must have | 1 | Возможно в будущем → may + V.
+
+## oblig | A2 | 31,32 | oblig
+Q: Нельзя или просто не обязательно?
+T: Самая опасная ошибка: «не нужно» ≠ mustn't. You mustn't — это запрет. «Не обязательно» — don't have to / needn't.
+H: must / mustn't | must / mustn't + V
+P: must — нужно, я сам так считаю, письменные правила
+P: mustn't — нельзя, запрещено
+P: В прошлом must → had to
+E: You **mustn't** smoke in the hospital. = В больнице курить нельзя.
+H: have to / don't have to | have to / don't have to + V
+P: have to — нужно из-за внешних правил
+P: don't have to = needn't — не обязательно
+P: Есть все времена: had to, will have to
+E: You **don't have to** come — it's optional. = Приходить не обязательно — это по желанию.
+I: It's a free lecture. You ___ pay. | mustn't // don't have to | 2 | Платить не обязательно → don't have to.
+I: You ___ tell anyone. It's a secret! | mustn't // don't have to | 1 | Запрет — нельзя никому говорить → mustn't.
+I: Yesterday I ___ work late. | must // had to | 2 | В прошлом must не бывает → had to.
+I: In many countries you ___ wear a seat belt. It's the law. | have to // don't have to | 1 | Внешнее правило (закон) → have to.
+I: We have plenty of time. We ___ hurry. | mustn't // needn't | 2 | Спешить не нужно → needn't.
+I: Patients ___ eat anything before this test. | mustn't // don't have to | 1 | Запрет перед анализом → mustn't.
+
+## advice | B1 | 33,34,35 | aspects
+Q: Совет, срочное предупреждение или «давно пора»?
+T: had better — это не «лучше» в смысле сравнения, а сильный совет с угрозой: иначе будет плохо. После него — глагол без to: You'd better go. А после it's time — Past Simple: It's time we went.
+H: should | should + V
+P: Обычный совет, мнение: так правильно
+P: should have done — надо было, но не сделал
+E: You **should** get more sleep. = Тебе стоит больше спать.
+H: had better / it's time | 'd better + V · it's time + Past
+P: had better — сделай, иначе будут проблемы
+P: it's time + Past Simple — давно пора
+P: it's time to + V — пора (просто)
+E: We**'d better** leave now, or we'll miss the bus. = Нам лучше выйти сейчас, иначе опоздаем на автобус.
+I: You ___ see a doctor about that cough. | should // should to | 1 | После should — глагол без to.
+I: It's late. It's time we ___ home. | go // went | 2 | It's time + подлежащее → Past Simple.
+I: You'd better ___ late again, or you'll lose your job. | not be // don't be | 1 | Отрицание: had better not + V.
+I: I failed the test. I ___ studied harder. | should // should have | 2 | Сожаление о прошлом → should have + V3.
+I: The roads are icy. You'd ___ drive carefully. | better // rather | 1 | Сильный совет с угрозой → had better.
+I: It's time ___ the meeting. Everyone is here. | to start // started | 1 | It's time to + V — просто «пора».
+
+## cond | B1 | 25,38,39,40,41 | cond12
+Q: Реальное будущее, воображаемое настоящее или прошлое, которое уже не изменить?
+T: Никогда не ставь will или would сразу после if: If I would know ✗ → If I knew ✓. То же после wish: I wish I knew.
+H: Реальное условие | if + Present → will + V
+P: Это вполне может случиться
+P: О будущем
+E: If it **rains**, we**'ll stay** at home. = Если пойдёт дождь, мы останемся дома.
+H: Нереальное сейчас | if + Past → would + V
+P: Воображаемая ситуация сейчас или вообще
+P: wish + Past — жаль, что сейчас не так
+E: If I **had** more time, I **would learn** to play the guitar. = Если бы у меня было больше времени, я бы научился играть на гитаре.
+H: Нереальное прошлое | if + had V3 → would have V3
+P: Прошлое уже не изменить
+P: wish + had V3 — жаль, что тогда так вышло
+E: If I **had known**, I **would have helped** you. = Если бы я знал, я бы тебе помог.
+I: If I ___ the lottery, I would travel the world. | win // won | 2 | Воображаемая ситуация → if + Past.
+I: If you heat ice, it ___ . | would melt // melts | 2 | Общий факт → Present в обеих частях.
+I: If she ___ harder, she would have passed. | studied // had studied | 2 | Прошлое не изменить → if + had V3.
+I: I wish I ___ how to fix this. | know // knew | 2 | wish о настоящем → Past.
+I: If I see Tom, I ___ him. | will tell // would tell | 1 | Реальная возможность → will.
+I: I wish I ___ that. I'm sorry. | didn't say // hadn't said | 2 | Сожаление о прошлом → wish + had V3.
+
+## passive | B1 | 42,43,44,46 | passive
+Q: Важно, кто делает, или что происходит с предметом? Делаешь сам или тебе делают?
+T: Русские «мне починили телефон», «здесь строят больницу» — без подлежащего. В английском это пассив (is being built) или have something done (I had my phone repaired).
+H: Active | подлежащее делает действие
+P: Важен исполнитель
+P: Сделал сам
+E: They **are building** a new clinic. = Строят новую клинику.
+H: Passive | be + V3
+P: Важен предмет, а не исполнитель
+P: Все времена: is done, was done, is being done, has been done
+E: A new clinic **is being built**. = Строится новая клиника.
+H: have something done | have + предмет + V3
+P: Тебе делает мастер или специалист
+P: Услуги: haircut, repair, check-up
+E: I **had** my eyes **tested** last week. = На прошлой неделе я проверил зрение (у врача).
+I: This bridge ___ in 1960. | built // was built | 2 | Мост не строил сам себя → пассив was built.
+I: The results ___ tomorrow. | will announce // will be announced | 2 | Результаты объявят (кто-то) → пассив.
+I: I ___ my hair cut yesterday. | had // did | 1 | Тебе подстригли → have something done.
+I: The patient ___ right now. | is examining // is being examined | 2 | Пациента осматривают сейчас → is being + V3.
+I: Somebody ___ my wallet! | has stolen // has been stolen | 1 | Есть исполнитель (somebody) → актив.
+I: Our flat ___ painted next week. | is going to be // is going to | 1 | Квартиру покрасят → пассив be + V3.
+
+## ger-inf | B1 | 53,54,55,60 | aspects
+Q: Глагол требует -ing или to + V?
+T: Это надо просто знать по глаголам. После suggest, avoid, enjoy, mind, finish, keep — только -ing. После decide, want, hope, plan, refuse, manage — to + V. А после любого предлога — всегда -ing.
+H: + V-ing | enjoy / avoid / suggest + V-ing
+P: enjoy, mind, avoid, suggest, finish, keep, give up
+P: После предлога: interested in learning
+P: It's worth / no point in + V-ing
+E: I **enjoy reading** before bed. = Я люблю читать перед сном.
+H: + to V | decide / want / hope + to V
+P: decide, want, hope, plan, offer, refuse, manage, afford
+P: want / ask / tell somebody to do
+P: Но make / let somebody do — без to
+E: She **decided to study** medicine. = Она решила изучать медицину.
+I: She suggested ___ a break. | to take // taking | 2 | suggest + V-ing.
+I: I can't afford ___ a new car. | to buy // buying | 1 | afford + to V.
+I: He's interested in ___ abroad. | to work // working | 2 | После предлога in → V-ing.
+I: Would you mind ___ the window? | to open // opening | 2 | mind + V-ing.
+I: The teacher told us ___ quiet. | be // to be | 2 | tell somebody + to V.
+I: My parents let me ___ late. | stay // to stay | 1 | let somebody + V без to.
+
+## ger-inf-shift | B1 | 56,57 | aspects
+Q: -ing смотрит назад (уже было), to + V — вперёд (ещё нужно сделать)?
+T: С remember, forget, regret, stop, try смысл меняется полностью. Stop smoking — бросить курить. Stop to smoke — остановиться, чтобы закурить.
+H: + V-ing | remember / stop / try + V-ing
+P: remember doing — помню, что делал
+P: stop doing — прекратить
+P: try doing — попробовать как вариант
+E: I **remember locking** the door. = Я помню, как запирал дверь.
+H: + to V | remember / stop / try + to V
+P: remember to do — не забыть сделать
+P: stop to do — остановиться, чтобы сделать
+P: try to do — стараться, прилагать усилия
+E: **Remember to lock** the door. = Не забудь запереть дверь.
+I: Please remember ___ the light when you leave. | turning off // to turn off | 2 | Не забудь сделать (в будущем) → to V.
+I: I remember ___ him at a conference years ago. | meeting // to meet | 1 | Помню событие из прошлого → V-ing.
+I: He stopped ___ because it was bad for his health. | smoking // to smoke | 1 | Бросил курить → stop + V-ing.
+I: On the way home, we stopped ___ some bread. | buying // to buy | 2 | Остановились, чтобы купить → stop + to V.
+I: I tried ___ the window, but it was stuck. | opening // to open | 2 | Старался, но не вышло → try + to V.
+I: If you can't sleep, try ___ warm milk. | drinking // to drink | 1 | Попробуй как способ → try + V-ing.
+
+## articles | A2 | 69,71,72,73,74,75 | article
+Q: Один из многих, тот самый или понятие вообще?
+T: В русском артиклей нет, поэтому две частые ошибки: пропустить a перед профессией (She is a doctor) и поставить лишний the перед словами «вообще» (Life is hard, Music helps me).
+H: a / an | a / an + исчисл. ед. ч.
+P: Один из многих, первое упоминание
+P: Профессия: She's a nurse
+P: Только с исчисляемыми в единственном числе
+E: I saw **a** good film yesterday. = Вчера я посмотрел хороший фильм.
+H: the | the + конкретный предмет
+P: Тот самый, уже понятно какой
+P: Единственный: the sun, the internet
+P: Превосходная степень: the best
+E: **The** film was about a doctor. = Фильм был о враче.
+H: Без артикля | — + мн. ч. / неисчисл. вообще
+P: Мн. число и неисчисляемые в общем смысле
+P: advice, information, news — без a
+P: go to school / bed / work, in hospital
+E: **Doctors** work hard. = Врачи много работают (врачи вообще).
+I: My brother is ___ engineer. | an // the // — | 1 | Профессия → a / an.
+I: Can you close ___ door, please? | a // the // — | 2 | Понятно, какая дверь (та, что здесь) → the.
+I: I love ___ music. | the // a // — | 3 | Музыка вообще → без артикля.
+I: She gave me some good ___ . | advices // advice // an advice | 2 | advice — неисчисляемое: без a и без -s.
+I: He's ___ tallest student in our group. | a // the // — | 2 | Превосходная степень → the.
+I: My grandmother is in ___ hospital. | the // a // — | 3 | Как пациент (функция места) → in hospital без артикля.
+
+## quant | A2 | 69,85,86,87 | quant
+Q: Исчисляемое или нет? «Немного есть» или «почти нет»?
+T: a few / a little — немного, но хватает. few / little без a — мало, почти нет (звучит негативно). И не путай: many / few — с исчисляемыми, much / little — с неисчисляемыми.
+H: Исчисляемые | many / a few / few
+P: many mistakes, a few friends
+P: a few — несколько (хорошо)
+P: few — мало (плохо)
+E: I have **a few** friends here. = У меня здесь есть несколько друзей.
+H: Неисчисляемые | much / a little / little
+P: much time, a little money
+P: a little — немного (хватает)
+P: little — мало (не хватает)
+E: There's **little** time left. = Времени почти не осталось.
+I: How ___ money do you need? | many // much | 2 | money — неисчисляемое → much.
+I: I've got ___ questions about the exam. | a few // a little | 1 | questions — исчисляемое → a few.
+I: Hurry up! We have very ___ time. | few // little | 2 | time — неисчисляемое, «мало» → little.
+I: He's lonely. He has ___ friends. | a few // few | 2 | «почти нет» (негативно) → few.
+I: I'd like ___ water, please. | some // any | 1 | Просьба, утверждение → some.
+I: There aren't ___ chairs left. | some // any | 2 | Отрицание → any.
+
+## relative | B1 | 92,93,94,95 | aspects
+Q: who, which, that или whose? И нужны ли запятые?
+T: that нельзя ставить после запятой: My sister, who lives in London, … (не that). А если who / which / that — дополнение (не подлежащее), его можно пропустить: the book (that) I bought.
+H: Определяющее | who / which / that без запятых
+P: Без него непонятно, о ком речь
+P: who — люди, which — вещи, that — и то и другое
+P: Можно пропустить, если это не подлежащее
+E: The doctor **who** treated me was very kind. = Врач, который меня лечил, был очень добрым.
+H: Дополнительное | , who / , which с запятыми
+P: Просто добавляет информацию
+P: that здесь нельзя
+P: whose — чей · where — где
+E: My father, **who** is 60, still works. = Мой отец, которому 60, всё ещё работает.
+I: The woman ___ lives next door is a nurse. | who // which | 1 | Человек → who.
+I: Almaty, ___ is my home city, is near the mountains. | that // which | 2 | После запятой that нельзя → which.
+I: That's the man ___ car was stolen. | who // whose | 2 | Чья машина → whose.
+I: The hotel ___ we stayed was very clean. | which // where | 2 | Место, где мы жили → where.
+I: The book ___ I'm reading is great. | — // what | 1 | Дополнение можно пропустить; what здесь нельзя.
+I: I met a girl ___ speaks five languages. | which // who | 2 | Человек → who.
+
+## adj-adv | A2 | 98,100,101 | inged
+Q: Описываешь предмет или действие? Что-то вызывает чувство или человек его испытывает?
+T: После be, look, feel, sound, taste идёт прилагательное: You look tired. Для описания действия — наречие: She speaks slowly. -ing — то, что вызывает чувство; -ed — сам человек: The lecture was boring, I was bored.
+H: Прилагательное · -ing | quick · interesting
+P: Описывает существительное
+P: После be, look, feel, seem
+P: -ing — вызывает чувство (boring film)
+E: The lecture was **boring**. = Лекция была скучной.
+H: Наречие · -ed | quickly · interested
+P: Описывает действие: how?
+P: well — наречие от good · hardly — «едва»
+P: -ed — что чувствует человек (bored student)
+E: I was **bored**, so I left early. = Мне было скучно, и я ушёл раньше.
+I: She speaks English very ___ . | good // well | 2 | Описываем действие (speaks) → наречие well.
+I: You look ___ . Are you OK? | tired // tiredly | 1 | После look → прилагательное.
+I: I'm ___ in medicine. | interesting // interested | 2 | Что я чувствую → -ed.
+I: The film was really ___ . | exciting // excited | 1 | Фильм вызывает чувство → -ing.
+I: Please drive ___ . | careful // carefully | 2 | Как вести машину → наречие.
+I: I can ___ hear you. Speak louder. | hard // hardly | 2 | hardly = едва.
+
+## so-such | B1 | 102,103 | aspects
+Q: so или such? too или enough — и где они стоят?
+T: so + прилагательное (so kind), such + (a) + прилагательное + существительное (such a kind person). enough стоит после прилагательного (old enough), но перед существительным (enough money).
+H: so / such | so + adj · such (a) + adj + noun
+P: so tired, so quickly, so much
+P: such a nice day, such nice people
+E: It was **such a** good party! = Это была такая хорошая вечеринка!
+H: too / enough | too + adj · adj + enough
+P: too — слишком (больше, чем нужно)
+P: enough — достаточно: big enough, enough time
+E: This bag is **too** heavy to carry. = Эта сумка слишком тяжёлая, чтобы нести.
+I: It was ___ a long day. | so // such | 2 | a + adj + noun → such.
+I: The exam was ___ difficult that nobody passed. | so // such | 1 | Только прилагательное → so.
+I: He isn't old ___ to drive. | too // enough | 2 | adj + enough.
+I: I don't have ___ to finish today. | time enough // enough time | 2 | enough перед существительным.
+I: This coffee is ___ hot to drink. | too // enough | 1 | Слишком (больше, чем нужно) → too.
+I: They are ___ nice people. | so // such | 2 | adj + noun (мн. ч.) → such.
+
+## compare | A2 | 105,106,107,108 | compare
+Q: Сравниваешь двоих или выбираешь лучшего из всех?
+T: Не говори more better или more easier — у коротких прилагательных уже есть -er. После сравнительной степени — than, после as … as — as: She's taller than me, as tall as me.
+H: Сравнительная | -er / more … than
+P: Сравниваем двоих: cheaper than, more expensive than
+P: much / a bit + сравнительная: much better
+P: as … as — такой же, как
+E: Almaty is **bigger than** Astana. = Алматы больше Астаны.
+H: Превосходная | the -est / the most
+P: Лучший из группы: the cheapest, the most useful
+P: the best, the worst, the furthest
+P: of all / in the group / I've ever …
+E: It's **the best** book I've ever read. = Это лучшая книга, что я читал.
+I: This exam was ___ than the last one. | more easy // easier | 2 | easy → easier.
+I: It's ___ city in the country. | the most big // the biggest | 2 | big — короткое → the biggest.
+I: My car isn't as fast ___ yours. | than // as | 2 | as … as.
+I: Today is much ___ than yesterday. | better // more better | 1 | better уже сравнительная.
+I: It's ___ film I've ever seen. | the worst // the baddest | 1 | bad → worse → the worst.
+I: He's ___ than his brother. | more tall // taller | 2 | tall → taller.
+
+## although | B1 | 113,114,115 | aspects
+Q: Перед целым предложением или перед существительным? «На случай» или «если не»?
+T: After despite / in spite of нельзя ставить подлежащее + глагол: Despite he was ill ✗. Правильно: Although he was ill / Despite his illness / Despite being ill. И in case ≠ if: in case — «на всякий случай».
+H: although / even though | although + S + V
+P: Перед целым предложением
+P: even though — ещё сильнее
+E: **Although** it was raining, we went out. = Хотя шёл дождь, мы вышли.
+H: despite / in spite of | despite + noun / V-ing
+P: Перед существительным или V-ing
+P: despite the fact that + S + V
+E: **Despite** the rain, we went out. = Несмотря на дождь, мы вышли.
+H: in case / unless | in case = на всякий случай · unless = если не
+P: in case — заранее, чтобы быть готовым
+P: unless = if … not
+E: Take an umbrella **in case** it rains. = Возьми зонт на случай дождя.
+I: ___ being tired, she finished the report. | Although // Despite | 2 | Перед V-ing → despite.
+I: ___ he studied hard, he failed. | Despite // Although | 2 | Перед S + V → although.
+I: I'll take my phone ___ you need to call me. | in case // if | 1 | На всякий случай → in case.
+I: You won't pass ___ you study. | if // unless | 2 | «если не» → unless.
+I: In spite ___ the traffic, we arrived on time. | of // — | 1 | in spite of — всегда с of.
+I: She went to work ___ she had a cold. | even though // despite | 1 | Перед S + V → even though.
+
+## time-preps | B1 | 12,119,120,122 | byuntil
+Q: Сколько длилось, когда началось, на фоне чего — или какой срок?
+T: «К пятнице» — by Friday (не позже), «до пятницы» — until Friday (длится до этой точки). during + существительное, while + подлежащее + глагол. for + отрезок времени, since + момент начала.
+H: for / since / during / while | длительность и фон
+P: for + отрезок: for two hours
+P: since + момент начала: since May
+P: during + сущ. · while + S + V
+E: I fell asleep **during** the film. = Я уснул во время фильма.
+H: by / until · on time / in time | сроки
+P: by — не позже (дедлайн)
+P: until — продолжается до момента
+P: on time — по расписанию · in time — успеть вовремя
+E: Please send it **by** Friday. = Пожалуйста, пришли это к пятнице.
+I: I've lived here ___ 2019. | for // since | 2 | Момент начала → since.
+I: She was ill ___ a week. | for // during | 1 | Отрезок времени → for.
+I: Don't use your phone ___ the exam. | while // during | 2 | Перед существительным → during.
+I: I'll wait for you ___ 6 o'clock. | by // until | 2 | Жду, пока не наступит 6 → until.
+I: The report must be ready ___ Monday. | by // until | 1 | Не позже понедельника → by.
+I: We got to the station just ___ to catch the train. | on time // in time | 2 | Успели вовремя → in time.
+
+## at-on-in | A2 | 121,123,124,125 | place
+Q: Точное время, день или период? Точка, поверхность или внутри?
+T: Русское «в» переводится по-разному: в 5 часов — at 5, в понедельник — on Monday, в мае — in May. Место: at the bus stop (точка), on the wall (поверхность), in the room (внутри).
+H: Время | at · on · in
+P: at + точное время: at 7, at night, at the weekend
+P: on + день и дата: on Monday, on 5 May
+P: in + месяц, год, часть дня: in June, in the morning
+E: The exam is **on** Friday **at** 9. = Экзамен в пятницу в 9.
+H: Место | at · on · in
+P: at — точка: at the door, at work, at a party
+P: on — поверхность: on the table, on the second floor
+P: in — внутри: in the box, in Almaty
+E: She's **at** work, not **at** home. = Она на работе, а не дома.
+I: The class starts ___ 8:30. | in // at | 2 | Точное время → at.
+I: My birthday is ___ March. | on // in | 2 | Месяц → in.
+I: See you ___ Monday! | on // in | 1 | День недели → on.
+I: There's a picture ___ the wall. | in // on | 2 | Поверхность → on.
+I: I'll meet you ___ the bus stop. | at // in | 1 | Точка встречи → at.
+I: He lives ___ Almaty. | at // in | 2 | Город → in.
+
+## like-as | B1 | 116,117,118 | aspects
+Q: Похож на кого-то или в роли кого-то? Перед существительным или перед предложением?
+T: She works as a doctor — она врач (в роли). She talks like a doctor — говорит, как врач (но не врач). Перед целым предложением в разговорной речи — like или as if: It looks as if it's going to rain.
+H: like | like + noun
+P: Похоже на: like a child, like his father
+P: Например: such as / like
+E: He sings **like** a professional. = Он поёт, как профессионал.
+H: as / as if | as + роль · as if + S + V
+P: as — в роли, по профессии: as a nurse
+P: as — как (перед S + V): as I said
+P: as if / as though — как будто
+E: She works **as** a nurse. = Она работает медсестрой.
+I: She works ___ a pharmacist. | like // as | 2 | Профессия, роль → as.
+I: He looks ___ his father. | like // as | 1 | Похож на → like.
+I: You look ___ you haven't slept. | like // as if | 2 | Перед целым предложением → as if.
+I: ___ I told you, the exam is on Friday. | Like // As | 2 | Как я говорил (S + V) → as.
+I: I used my bag ___ a pillow. | like // as | 2 | В роли подушки → as.
+I: It tastes ___ chicken. | like // as | 1 | Похоже на вкус курицы → like.

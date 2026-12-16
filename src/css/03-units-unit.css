@@ -1,0 +1,12 @@
+/* units list */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.ulist h3{font-size:20px;margin:24px 0 2px}
+.ulist .sr{color:var(--mute);font-size:14px;margin-bottom:8px}
+.urow{display:grid;grid-template-columns:48px minmax(0,1fr) 92px;gap:12px;align-items:center;padding:11px 10px;border-radius:12px;text-decoration:none;color:inherit;border:1px solid transparent}
+.urow:hover{background:var(--soft);border-color:var(--line)}
+.num{width:44px;height:44px;border-radius:12px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font:700 18px/1 "Fira Sans Condensed",sans-serif;color:var(--blue2)}
+.num.done{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.num.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.urow .tt{font-weight:600;line-height:1.3}
+.urow .rr{font-size:13.5px;color:var(--mute);line-height:1.3;margin-top:2px}
+.urow .side{display:flex;flex-direction:column;gap:6px;align-items:flex-end}

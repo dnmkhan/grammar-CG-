@@ -1,0 +1,15 @@
+/* rule drawer, record yourself */
+.rl-row{margin-top:10px}.rl-b{font-size:14px}
+.rdrawer{position:fixed;inset:0;z-index:68;background:rgba(10,16,30,.45);display:flex;justify-content:flex-end}
+.rdrawer[hidden]{display:none}
+.rd-in{background:var(--card);width:min(460px,100%);height:100%;overflow-y:auto;padding:18px 18px calc(24px + env(safe-area-inset-bottom));box-shadow:-8px 0 30px rgba(10,16,30,.2);overscroll-behavior:contain}
+.rd-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.rd-h h3{margin:4px 0 8px;font-size:21px}
+.rd-k{background:var(--soft);border-radius:12px;padding:10px 12px;margin:6px 0 10px;line-height:1.5}
+.rd-f{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.rd-f code{font:600 13px/1.3 ui-monospace,Menlo,monospace;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:4px 7px}
+.rd-p{padding-left:20px;margin:0;line-height:1.45}.rd-p li{margin:0 0 10px}
+.rd-ex{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:14.5px}.rd-ex span{flex:1}
+.rd-ms{border-top:1px dashed var(--line);padding-top:10px;margin-top:6px}.rd-m{margin:6px 0;font-size:14.5px}.rd-m del{color:var(--bad)}
+@media (max-width:640px){.rdrawer{align-items:flex-end}.rd-in{height:auto;max-height:86vh;width:100%;border-radius:18px 18px 0 0}}
+body.rd-open{overflow:hidden}
+.recbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 12px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;background:var(--soft)}
+.recbar .btn.rec{background:var(--bad);border-color:var(--bad);color:#fff}

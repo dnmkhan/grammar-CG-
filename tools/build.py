@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Build the trainer from src/ into dist/.
+
+  python3 tools/build.py          -> dist/app  (one-page bundle + data + audio: Claude artifact, local tests)
+                                     dist/site (installable PWA: + manifest, service worker, icons, headers)
+  python3 tools/build.py --check  -> also fail if a JS module has a syntax error (needs node)
+
+Only the Python standard library is used, so it runs anywhere (Mac, Cloudflare Pages, CI).
+How the bundle is made: src/index.html is a template. Every `<!-- @css NAME -->` becomes an inline <style>
+with src/css/NAME, every `<!-- @pre NAME -->` an inline <script> with src/js/pre/NAME, and `<!-- @main -->`
+becomes ONE <script> whose body is `{` + all files listed in src/js/ORDER.txt, in that order, + `}`.
+So all main modules share one scope (one block): a function or `let` declared in any module is visible in all
+others, and function declarations are hoisted across modules. Order only matters for top-level statements
+that run immediately (const values, event listeners); the boot module (99-boot.js) runs last.
+"""
+import hashlib, json, os, shutil, subprocess, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC, DIST = os.path.join(ROOT, 'src'), os.path.join(ROOT, 'dist')
+rd = lambda p: open(p, encoding='utf-8').read()
+
+
+def bundle():
+    tpl = rd(os.path.join(SRC, 'index.html')).split('\n')
+    order = [x.strip() for x in rd(os.path.join(SRC, 'js', 'ORDER.txt')).split('\n') if x.strip() and not x.startswith('#')]
+    have = sorted(f for f in os.listdir(os.path.join(SRC, 'js')) if f.endswith('.js'))
+    missing = [f for f in have if f not in order]
+    if missing:
+        sys.exit('src/js/ORDER.txt does not list: ' + ', '.join(missing))
+    out = []
+    for line in tpl:
+        s = line.strip()
+        if s.startswith('<!-- @css '):
+            out.append('<style>\n' + rd(os.path.join(SRC, 'css', s[10:-4].strip())) + '</style>')
+        elif s.startswith('<!-- @pre '):
+            body = rd(os.path.join(SRC, 'js', 'pre', s[10:-4].strip()))
+            out.append('<script>' + body[:-1] + '</script>')
+        elif s == '<!-- @main -->':
+            mods = ''.join(rd(os.path.join(SRC, 'js', f)) for f in order)
+            out.append('<script>\n{\n' + mods + '}\n</script>')
+        else:
+            out.append(line)
+    return '\n'.join(out), order
+
+
+def check_syntax(html):
+    try:
+        subprocess.run(['node', '--version'], capture_output=True, check=True)
+    except Exception:
+        print('node not found: syntax check skipped'); return
+    import re, tempfile
+    for i, m in enumerate(re.finditer(r'<script>([\s\S]*?)</script>', html)):
+        with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False) as f:
+            f.write('(function(){\n' + m.group(1) + '\n})');
+        r = subprocess.run(['node', '--check', f.name], capture_output=True, text=True); os.unlink(f.name)
+        if r.returncode:
+            sys.exit('Syntax error in script #%d:\n%s' % (i, r.stderr[-1500:]))
+    print('syntax ok')
+
+
+def copy_tree(dst):
+    for d in ('data', 'audio'):
+        shutil.copytree(os.path.join(ROOT, d), os.path.join(dst, d))
+
+
+def build_app(html):
+    dst = os.path.join(DIST, 'app'); shutil.rmtree(dst, ignore_errors=True); os.makedirs(dst)
+    open(os.path.join(dst, 'index.html'), 'w', encoding='utf-8').write(html)
+    copy_tree(dst)
+    return dst
+
+
+def build_site(html):
+    dst = os.path.join(DIST, 'site'); shutil.rmtree(dst, ignore_errors=True); os.makedirs(dst)
+    copy_tree(dst)
+    shutil.copytree(os.path.join(ROOT, 'static', 'icons'), os.path.join(dst, 'icons'))
+    shutil.copy(os.path.join(ROOT, 'static', 'favicon.png'), dst)
+    json.dump({"name": "Grammar in Use · тренажёр", "short_name": "Grammar",
+               "description": "Тренажёр английской грамматики: уроки, карточки, тесты, озвучка и интервальное повторение.",
+               "lang": "ru", "dir": "ltr", "start_url": "./#home", "scope": "./", "id": "./", "display": "standalone", "orientation": "any",
+               "background_color": "#ffffff", "theme_color": "#1d3d91", "categories": ["education"],
+               "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                         {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+                         {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]},
+              open(os.path.join(dst, 'manifest.webmanifest'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    head = """<meta name="description" content="Тренажёр английской грамматики: уроки, карточки, тесты, озвучка и интервальное повторение.">
+<meta name="theme-color" content="#1d3d91">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grammar">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>window.EGU_SITE=1;</script>
+"""
+    reg = """<script>
+if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>{const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').then(r=>{
+  r.addEventListener('updatefound',()=>{const w=r.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='activated'&&had&&window.toast)toast('Тренажёр обновлён — новая версия заработает после перезагрузки');});});
+}).catch(()=>{});});}
+</script>
+"""
+    s = html
+    i = s.index('<meta name="viewport"'); j = s.index('\n', i) + 1
+    s = s[:j] + head + s[j:]
+    k = s.rindex('</body>'); s = s[:k] + reg + s[k:]
+    open(os.path.join(dst, 'index.html'), 'w', encoding='utf-8').write(s)
+    h = hashlib.sha1(s.encode())
+    for f in ('data/units.json', 'data/verbs.json', 'audio/index.json'):
+        h.update(open(os.path.join(dst, f), 'rb').read())
+    ver = h.hexdigest()[:10]
+    shell = ['./', 'index.html', 'manifest.webmanifest', 'data/units.json', 'data/verbs.json', 'audio/index.json', 'favicon.png',
+             'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png']
+    sw = rd(os.path.join(ROOT, 'static', 'sw.template.js')).replace('__VER__', ver).replace('__SHELL__', json.dumps(shell))
+    open(os.path.join(dst, 'sw.js'), 'w').write(sw)
+    shutil.copy(os.path.join(ROOT, 'static', '_headers'), dst)
+    open(os.path.join(dst, 'robots.txt'), 'w').write('User-agent: *\nDisallow: /\n')
+    return dst, ver
+
+
+if __name__ == '__main__':
+    html, order = bundle()
+    if '--check' in sys.argv:
+        check_syntax(html)
+    a = build_app(html)
+    s, ver = build_site(html)
+    size = lambda d: sum(os.path.getsize(os.path.join(p, f)) for p, _, fs in os.walk(d) for f in fs) / 2**20
+    print(f'built {len(order)} modules -> dist/app ({size(a):.1f} MiB), dist/site ({size(s):.1f} MiB, version {ver})')

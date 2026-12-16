@@ -1,0 +1,93 @@
+/* ================= quiz v2 ================= */
+function quizItems(units,n,self=true,gen=true){
+  let pool=[];for(const u of units)for(const c of u.c){if(isSusp(c.id))continue;if(c.y==='c'||c.y==='g'||(self&&isWrite(c)))pool.push(c.id);}
+  pool=shuffle(pool);
+  const bpool=gen?shuffle(units.flatMap(u=>(u.xb||[]).map(c=>c.id))):[];
+  const nb=Math.min(bpool.length,Math.round(n*0.17));
+  const gpool=gen?shuffle(units.flatMap(u=>(u.xc||[]).map(c=>c.id))).concat(bpool.slice(nb)):[];
+  const ng=Math.min(gpool.length,Math.round(n*0.4)-nb);
+  const byType={c:[],g:[],e:[],t:[]};for(const id of pool)byType[CARD[id].y].push(id);
+  const out=bpool.slice(0,nb).concat(gpool.slice(0,Math.max(0,ng)));const order=['g','c','e','t','g','c'];let k=0;
+  while(out.length<n&&(byType.c.length||byType.g.length||byType.e.length||byType.t.length)){const t=order[k++%order.length];if(byType[t].length)out.push(byType[t].pop());}
+  let gi=Math.max(0,ng);while(out.length<n&&gi<gpool.length)out.push(gpool[gi++]);
+  return shuffle(out);
+}
+function startQuiz(box,items,meta){QZ=Object.assign({items,i:0,phase:'q',log:[]},meta);if(meta&&meta.uid)UNIT_QZ[meta.uid]=QZ;renderQuiz(box);}
+function quizCommit(q,c){
+  const r=q.cur;if(!r||r.logged)return;r.logged=1;const ok=!!(r.ok||r.ov);
+  if(q.diag){q.log.push({cid:c.id,ok,given:r.given});return;}
+  if(!ok)mxAdd(c.id);
+  qlog(q,{cid:c.id,ok,given:r.given});
+  if(!ok&&!c.gen){const st=P.c[c.id];if(st){P.c[c.id]=schedule(st,1);}}
+}
+function renderQuiz(box){
+  box=box||$('#quizBox')||$('#tab');const q=QZ;if(!q||!box)return;
+  box.dataset.pr='q';
+  if(!q.items.length){box.innerHTML='<div class="panel">Нет вопросов для теста.</div>';return;}
+  if(q.i>=q.items.length){const rv=quizDone(q,box);srFocus(box,'.acc|.done|h2|h3');return rv;}
+  const c=CARD[q.items[q.i]];if(!c){q.i++;return renderQuiz(box);}
+  const ans=q.phase==='a';
+  if(q.orderFor!==c.id){q.order=c.y==='c'?shuffle(c.o.map((_,i)=>i)):[];q.orderFor=c.id;q.ai=null;q.ex=null;q.said=false;}q.exFor=c.id;
+  const okN=q.log.filter(x=>x.ok).length;
+  let h=`<div class="sess"><div class="prog"><span>Вопрос ${q.i+1} / ${q.items.length}</span><div class="bar"><i class="m" style="width:${q.i/q.items.length*100}%"></i></div><span>${okN} ✓</span></div><div class="fc ${ans?'flipped':''} ${q.shown!==q.i?'enter':''}">`;q.shown=q.i;
+  h+=frontHTML(c,{showUnit:!q.uid&&!q.diag&&(ans||!q.blind),flipped:ans});
+  if(c.y==='c'){h+=optsHTML(c,q.order,ans?q.cur:null);if(!ans)h+=`<div class="act"><button class="lnk" id="qdk">Не знаю</button></div>`;}
+  else if(c.y==='b'&&!ans){if(!q.bt||q.bt.id!==c.id)q.bt={id:c.id,pool:btShuffle(c.w.length),ans:[]};const B=q.bt;
+    h+=`<div class="bt-ans ${B.ans.length?'':'empty'}">${B.ans.length?B.ans.map((i,k)=>`<button class="tile" data-ba="${k}">${esc(c.w[i])}</button>`).join(''):'<span class="muted small">Нажимай на слова по порядку</span>'}${B.ans.length===c.w.length&&c.end?`<span class="bt-end">${esc(c.end)}</span>`:''}</div><div class="bt-pool">${B.pool.map(i=>B.ans.includes(i)?`<span class="tile ghost">${esc(c.w[i])}</span>`:`<button class="tile" data-bp="${i}">${esc(c.w[i])}</button>`).join('')}</div><div class="act"><button class="btn pri big" id="btChk" data-primary ${B.ans.length===c.w.length?'':'disabled'}>Проверить <kbd>Enter</kbd></button><button class="lnk" id="btClr">сбросить</button><button class="btn ghost" id="qskip">Не знаю</button></div>`;}
+  else if(!ans)h+=inputHTML(c,'qin')+`<div class="miclive"></div><div class="act"><button class="btn pri big" id="qchk" data-primary>Ответить <kbd>Enter</kbd></button>${D.api&&isWrite(c)?`<button class="ico mic" id="qmic" aria-label="Сказать вслух">${IC.mic}</button>`:''}<button class="btn ghost" id="qskip">Не знаю</button></div>`;
+  if(ans){const r=q.cur;const ai=q.ai;
+    h+=backHTML(c,c.y==='c'?{ok:r.ok,pick:r.pick,given:r.given}:r,ai)+exHTML(q.ex)+(!(r.ok||r.ov)?leechHTML(c):'');
+    const aib=aiCan(c,r)&&!ai?`<button class="btn ghost" id="aiChk">Спросить Claude</button>`:exCan(c)&&!q.ex&&!ai?`<button class="btn ghost" id="exBtn">Почему?</button>`:'';
+    if(r.mid&&!r.ov&&!r.no&&!(ai&&!ai.busy&&!ai.err))h+=`<div class="ask"><div class="ask-q">${r.typo?'Это просто опечатка, а грамматика верная?':'Ответ отличается от эталона. Твой вариант тоже правильный?'}</div><div class="act"><button class="btn pri" id="selfOk" data-primary>Да, засчитать</button><button class="btn" id="selfNo">Нет, ошибся</button>${aib}</div></div>`;
+    else h+=`<div class="act"><button class="btn pri big" id="qnext" data-primary>${q.i+1<q.items.length?'Дальше':'Результат'} <kbd>Enter</kbd></button>${!r.ok&&!r.ov&&c.y!=='c'&&String(r.given||'').trim()&&!r.same?'<button class="lnk" id="selfOk2">мой ответ тоже верный</button>':''}${aib}</div>`;
+  }
+  h+='</div></div>';box.innerHTML=h;
+  const fin=r=>{q.cur=r;if(q.diag){quizCommit(q,c);q.i++;q.phase='q';q.cur=null;renderQuiz(box);return;}q.phase='a';renderQuiz(box);};
+  const dk=$('#qdk',box);if(dk)dk.addEventListener('click',()=>fin({ok:false,given:'',pick:-1}));
+  if(c.y==='b'&&!ans){const B=q.bt;$$('[data-bp]',box).forEach(t=>t.addEventListener('click',()=>{B.ans.push(+t.dataset.bp);renderQuiz(box);}));
+    $$('[data-ba]',box).forEach(t=>t.addEventListener('click',()=>{B.ans.splice(+t.dataset.ba,1);renderQuiz(box);}));
+    const cl=$('#btClr',box);if(cl)cl.addEventListener('click',()=>{B.ans=[];renderQuiz(box);});
+    const ck=$('#btChk',box);if(ck)ck.addEventListener('click',()=>{if(B.ans.length!==c.w.length)return;const given=B.ans.map(i=>c.w[i]).join(' ')+(c.end||'');fin(judge(c,given));});
+    const sk=$('#qskip',box);if(sk)sk.addEventListener('click',()=>fin({ok:false,given:'',best:c.full}));}
+  $$('.opt:not([disabled])',box).forEach(o=>o.addEventListener('click',()=>{const i=+o.dataset.o;fin({ok:i===c.k,given:c.o[i],pick:i});}));
+  const inp=$('#qin',box);
+  if(inp){focusInput(inp,c.y==='e');
+    const sub=()=>{const v=inp.value;if(!v.trim()&&!c.a.some(isEmptyAns)){fin({ok:false,given:'',best:c.a[0]});return;}fin(judge(c,v));};
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();sub();}});$('#qchk',box).addEventListener('click',sub);
+    $('#qskip',box).addEventListener('click',()=>fin({ok:false,given:'',best:c.a[0]}));
+    const m=$('#qmic',box);if(m)m.addEventListener('click',()=>micClick(m,inp));}
+  const ov=()=>{q.cur.ov=true;q.cur.mid=false;renderQuiz(box);};
+  const so=$('#selfOk',box);if(so)so.addEventListener('click',ov);
+  const so2=$('#selfOk2',box);if(so2)so2.addEventListener('click',ov);
+  const sn=$('#selfNo',box);if(sn)sn.addEventListener('click',()=>{q.cur.no=true;renderQuiz(box);});
+  const ab=$('#aiChk',box);if(ab)ab.addEventListener('click',async()=>{const cid=c.id;q.ai={busy:1};renderQuiz(box);
+    try{const j=await aiJudge(c,q.cur.given);if(QZ!==q||q.orderFor!==cid)return;q.ai=j;if(j.ok){q.cur.ov=true;q.cur.mid=false;}else q.cur.no=true;}catch(e){if(QZ!==q||q.orderFor!==cid)return;q.ai={err:smpErr(e)};}
+    renderQuiz(box);});
+  bindExplain(box,q,c,()=>renderQuiz(box));srFocus(box,ans?'.ai-box|.res|.ans':c.y==='b'&&q.bt&&q.bt.ans.length?'.bt-pool button.tile|#btChk':'.fr');
+  const nx=$('#qnext',box);if(nx)nx.addEventListener('click',()=>{quizCommit(q,c);q.i++;q.phase='q';q.cur=null;q.ai=null;renderQuiz(box);});
+  if(ans){const full=fullOf(c);if(full&&sayAns()&&!q.said&&(q.cur.ok||q.cur.ov)){q.said=true;say(full);}scrollIntoComfort($('[data-primary]',box)||$('.act',box));}
+  else scrollIntoComfort($('.fc',box),'top');
+}
+function quizDone(q,box){
+  if(q.diag)return diagDone(q,box);
+  let kcNote='';
+  if(q.kc&&q.units&&!q.kcDone){q.kcDone=1;for(const id of q.units){const lg=q.log.filter(x=>CARD[x.cid]&&CARD[x.cid].u===id);const ok=lg.filter(x=>x.ok).length;const s2=P.us[id]||(P.us[id]={});
+    if(lg.length&&ok>=lg.length-1){s2.kn=2;s2.kd=today();kcNote+=`<p class="ok-t"><b>✓ ${esc(unitLabel(UB[id]))} — юнит подтверждён как знакомый.</b></p>`;}else{s2.kn=0;kcNote+=`<p class="bad-t"><b>${esc(unitLabel(UB[id]))} вернулся в план</b> — есть ошибки, юнит стоит пройти.</p>`;}touchUnit(id);}}
+  const ok=q.log.filter(x=>x.ok).length,pct=Math.round(ok/q.items.length*100);
+  if(!q.dsv){q.dsv=1;duelDone(q,pct);}
+  if(q.uid){const us=P.us[q.uid]||{};us.q=Math.max(us.q||0,pct);P.us[q.uid]=us;touchUnit(q.uid);}
+  const wrong=q.log.filter(x=>!x.ok);
+  const byU={};wrong.forEach(x=>{const u=CARD[x.cid].u;byU[u]=(byU[u]||0)+1;});
+  const recs=Object.entries(byU).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([uid,n])=>`<a class="chip" href="${unitHash(UB[uid])}">${esc(unitLabel(UB[uid]))} · ${n}</a>`).join(' ');
+  box.innerHTML=`<div class="sess"><div class="done panel"><div class="acc ${pct>=90?'ok':pct>=70?'mid':'bad'}">${pct}%</div>${kcNote}<p class="muted">${ok} из ${q.items.length} верно${pct>=90?' — отлично!':pct>=70?' — хороший результат.':' — стоит повторить теорию и карточки.'}</p>${q.uid?msSessionNote(UB[q.uid]):''}${q.ms&&q.units?q.units.map(id=>UB[id]?msSessionNote(UB[id]):'').join(''):''}
+    ${recs&&!q.uid?`<p style="margin-top:14px"><b>Повторить:</b></p><div class="chips" style="justify-content:center">${recs}</div>`:''}
+    <div class="row" style="justify-content:center;margin-top:16px">${wrong.length?`<button class="btn pri" id="wrongCards">Отработать ошибки · ${wrong.length}</button>`:''}<button class="btn" id="qAgain">Новый тест</button></div>${q.uid?duelMixHTML(q.uid):''}</div>
+    ${wrong.length?`<div class="panel qlist" style="margin-top:16px"><h3 style="font-size:19px;margin:0 0 4px">Разбор ошибок</h3>${wrong.map(x=>{const c=CARD[x.cid];return `<div class="qi"><div class="small muted">${esc(unitLabel(UB[c.u]))} · ${typeLabel(c)}</div><div>${md(c.f)}</div>${c.ru?`<div class="small muted">${esc(c.ru)}</div>`:''}<div class="small"><span class="muted">Твой ответ:</span> ${x.given?`<del class="dl">${esc(x.given)}</del>`:'—'}</div><div class="small"><b>Верно:</b> ${esc(ansOf(c))}</div>${c.x?`<div class="small muted">${md(c.x)}</div>`:''}</div>`;}).join('')}</div>`:''}</div>`;
+  if(!q.dayLogged){q.dayLogged=1;logDay('q');}
+  $$('[data-mix]',box).forEach(b=>b.addEventListener('click',()=>{const [l,ids]=contrastOf(q.uid)[+b.dataset.mix];QZ=contrastQuiz(l,ids);renderQuiz(box);window.scrollTo(0,0);}));
+  const wc=$('#wrongCards',box);if(wc)wc.addEventListener('click',()=>{const t=today();wrong.forEach(x=>{const st=P.c[x.cid];P.c[x.cid]=!st?[t,0,250,0,0,t]:(st[0]<=t&&st[5]===t)?st:schedule(st,1);touchUnit(CARD[x.cid].u);});toast('Ошибки добавлены в повторение');startReview('review',shuffle(wrong.map(x=>x.cid)));});
+  const qa=$('#qAgain',box);if(qa)qa.addEventListener('click',()=>{if(q.uid){QZ=null;delete UNIT_QZ[q.uid];VIEW.tab='quiz';vUnit($('#app'));}else if(q.weak){QZ=null;vWeak($('#app'));}else if(q.duel){QZ=null;render();}else{QZ=null;vTest($('#app'));}window.scrollTo(0,0);});
+  if(q.plan){planDone(q.pi);const qa2=$('#qAgain',box);if(qa2)qa2.outerHTML=planNextBtn();bindPlanNext(box);}
+  updateBadge();
+}
+

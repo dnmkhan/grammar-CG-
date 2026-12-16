@@ -1,0 +1,9 @@
+dist/
+tests/shots/
+__pycache__/
+*.pyc
+.DS_Store
+tools/audio/audio_manifest.json
+tools/audio/missing.json
+node_modules/
+shots/

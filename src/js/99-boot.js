@@ -1,0 +1,18 @@
+/* ================= boot ================= */
+(async function bootApp(){
+  const gen=bootApp.g=(bootApp.g||0)+1;
+  loadLocal();applyTheme();
+  try{
+    const lo=$('#loading');
+    setTimeout(()=>{if(gen!==bootApp.g||U.length||!lo||!lo.isConnected||$('#bootSlow'))return;lo.insertAdjacentHTML('afterend','<div class="small muted" id="bootSlow" style="text-align:center;margin-top:-56px;padding:0 16px 40px">Загрузка идёт дольше обычного. Если число выше не растёт, попробуй ещё раз.<br><button class="btn" id="bootRe2" style="margin-top:10px">Загрузить заново</button></div>');$('#bootRe2').addEventListener('click',()=>{$('#app').innerHTML='<div class="load" id="loading">Загружаю материалы…</div>';bootApp();});},20000);
+    const [units,verbs]=await Promise.all([fetchJSON('data/units.json',n=>{if(lo)lo.textContent='Загружаю материалы… '+Math.round(n/1024)+' КБ';}),fetchJSON('data/verbs.json')]);
+    if(typeof gen!=='undefined'&&gen!==bootApp.g)return;U=units;VERBS=verbs;
+    U.forEach((u,i)=>{u.i=i;UB[u.id]=u;u.c.forEach(c=>{c.u=u.id;CARD[c.id]=c;});});buildExCards();regExtra();
+    for(const u of U){let s=SECS.find(x=>x.en===u.s);if(!s){s={en:u.s,ru:u.sr,units:[]};SECS.push(s);}s.units.push(u);}
+    window.__eguStats=()=>{const t=today();const ids=Object.keys(P.c).filter(id=>CARD[id]);return{day:t,cards:ids.length,due:ids.filter(id=>P.c[id][0]<=t).length,mature:ids.filter(id=>P.c[id][1]>=21).length,on:U.filter(u=>P.us[u.id]&&P.us[u.id].on).map(u=>u.id),ms:U.filter(u=>masteryOf(u).level===2).map(u=>u.id),ms1:U.filter(u=>masteryOf(u).level===1).map(u=>u.id),avgR:ids.length?+(ids.reduce((s,id)=>s+cardR(id),0)/ids.length).toFixed(3):0,leech:leechIds().length,ivls:ids.map(id=>P.c[id][1])};};
+    window.__eguJudge=(id,v)=>{const c=CARD[id];if(!c)return null;const r=judge(c,v);return{ok:r.ok,mid:!!r.mid,why:whyWrong(c,r)};};
+    window.__eguCur=()=>{const id=SESS&&SESS.queue&&SESS.pos<SESS.queue.length?SESS.queue[SESS.pos]:QZ&&QZ.items?QZ.items[QZ.i]:null;const c=id&&(SESS&&SESS.queue&&SESS.pos<SESS.queue.length?sessCard(SESS,CARD[id]):CARD[id]);return c?{y:c.y,k:c.k,a:c.a,f:c.f,w:c.w||null}:null;};
+    regAllMy();hdrInit();go();
+    audLoad();initTTS();initDict();initSync();initSample();
+  }catch(e){if(typeof gen!=='undefined'&&gen!==bootApp.g)return;const off=navigator.onLine===false;$('#app').innerHTML='<div class="load">'+(off?'Нет подключения к интернету — материалы не загрузились.':'Не удалось загрузить материалы.')+'<br><button class="btn pri" id="bootRe" style="margin:12px 0">Попробовать ещё раз</button><br><span class="small">'+esc(e.message||e)+'</span></div>';const rb=$('#bootRe');if(rb)rb.addEventListener('click',()=>{if(U.length||typeof bootApp!=='function'){location.reload();return;}$('#app').innerHTML='<div class="load" id="loading">Загружаю материалы…</div>';bootApp();});}
+})();
