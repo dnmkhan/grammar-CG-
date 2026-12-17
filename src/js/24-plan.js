@@ -34,7 +34,7 @@ function buildPlan(){
   {const sp=keep.find(x=>x.k==='speak');if(sp&&!keep.some(x=>x.k==='theory')){const r0=recent.find(id=>P.us[id]&&P.us[id].on);if(r0)sp.uid=r0;else keep=keep.filter(x=>x!==sp);}}
   const order=['rev','weak','theory','cards','listen','check','duel','speak'];
   keep.sort((a,b)=>order.indexOf(a.k)-order.indexOf(b.k));
-  P.m.plan={day:t,len,hold:hold?backlog:0,nonew:nu&&!hold&&!keep.some(x=>x.k==='theory')?(newDue?1:2):0,steps:keep.map(({pr,...s})=>Object.assign(s,{done:0}))};touchMeta();
+  P.m.plan={day:t,len,hold:hold?backlog:0,nonew:nu&&!hold&&P.m.nd!==t&&!keep.some(x=>x.k==='theory')?(P.m.nd===t-1?2:1):0,steps:keep.map(({pr,...s})=>Object.assign(s,{done:0}))};touchMeta();
   return P.m.plan;
 }
 function curPlan(){const p=P.m.plan;if(!p||p.day!==today()||!Array.isArray(p.steps))return buildPlan();return p;}
@@ -59,8 +59,8 @@ function planHomeHTML(){
      <div class="ph-steps">${p.steps.map(s=>`<span class="ph-s ${s.done?'d':s===nx?'c':''}" title="${esc(stepTitle(s)[0])}">${s.done?'✓':STEP_IC[s.k]}</span>`).join('')}</div>
      <div class="row" style="margin-top:12px"><a class="btn pri" href="#plan">${done?'Посмотреть план':g.d?'Продолжить план':'Начать план'}</a>${done?'':`<span class="small muted">Повторение, новое и проверка — в одном потоке</span>`}</div></div></section>`;
 }
-function planDone(i){const p=P.m.plan;if(!p||p.day!==today()||!Array.isArray(p.steps)||!p.steps[i]||p.steps[i].done)return;p.steps[i].done=1;
-  if(p.steps[i].k==='theory')P.m.nd=p.day;if(p.steps[i].k==='speak')P.m.sd=p.day;
+function planDone(i,skip){const p=P.m.plan;if(!p||p.day!==today()||!Array.isArray(p.steps)||!p.steps[i]||p.steps[i].done)return;p.steps[i].done=1;
+  if(!skip){if(p.steps[i].k==='cards')P.m.nd=p.day;if(p.steps[i].k==='speak')P.m.sd=p.day;} // a skipped step keeps its slot for tomorrow
   if(p.steps.every(s=>s.done)){const pd=P.m.pd||[];if(!pd.includes(p.day))pd.push(p.day);P.m.pd=pd.slice(-400);}
   touchMeta();}
 function vPlan(app){
@@ -68,12 +68,12 @@ function vPlan(app){
   if(PLC&&PLC.i!=null&&!p.steps[PLC.i])PLC=null;
   const head=`<div class="pl-h"><div><div class="kick">План на сегодня</div><h1>${g.d===g.n?'План выполнен 🎉':'≈ '+g.min+' мин осталось'}</h1></div>
    ${PLC&&PLC.i!=null?'':`<div class="seg pl-len">${[10,15,25].map(n=>`<button class="chip ${(p.len||15)===n?'on':''}" data-len="${n}">${n} мин</button>`).join('')}</div>`}</div>
-   <div class="bar pl-bar"><i class="m" style="width:${g.n?g.d/g.n*100:0}%"></i></div>${p.hold?`<div class="box small" style="margin-top:10px"><b>Сегодня без новой темы.</b> Накопилось повторений: ещё ${p.hold} сверх сегодняшней порции. Сначала закрепим пройденное — новая тема вернётся, как только догонишь. Можно выбрать «25 мин» или пройти больше в «Повторении».</div>`:p.nonew===2?`<div class="box small" style="margin-top:10px"><b>Сегодня без новой темы:</b> вчера была новая — сегодня закрепляем её. Новая тема будет завтра. ${(p.len||15)<25?'Хочешь сейчас — выбери «25 мин».':''}</div>`:p.nonew?`<div class="box small" style="margin-top:10px"><b>Сегодня без новой темы:</b> за ${p.len||15} мин важнее повторить пройденное. ${(p.len||15)<25?'Хочешь и новую тему — выбери «25 мин».':'Новая тема будет в следующем плане.'}</div>`:''}`;
+   <div class="bar pl-bar"><i class="m" style="width:${g.n?g.d/g.n*100:0}%"></i></div>${p.hold?`<div class="box small" style="margin-top:10px"><b>Сегодня без новой темы.</b> Накопилось повторений: ещё ${p.hold} сверх сегодняшней порции. Сначала закрепим пройденное — новая тема вернётся, как только догонишь. Можно выбрать «25 мин» или пройти больше в «Повторении».</div>`:p.nonew===2?`<div class="box small" style="margin-top:10px"><b>Сегодня без новой темы:</b> вчера была новая — сегодня закрепляем её. Новая тема будет завтра.${(p.len||15)<25?' Хочешь сейчас — выбери «25 мин».':''}</div>`:p.nonew?`<div class="box small" style="margin-top:10px"><b>Сегодня без новой темы:</b> за ${p.len||15} мин важнее повторить пройденное. ${(p.len||15)<25?'Хочешь и новую тему — выбери «25 мин».':'Новая тема будет в следующем плане.'}</div>`:''}`;
   if(PLC&&PLC.i!=null){
     const s=p.steps[PLC.i];const [ti]=stepTitle(s);
     app.innerHTML=`${head}<div class="row pl-run"><button class="btn ghost" id="plBack">← К плану</button><span class="small muted">Шаг ${PLC.i+1} из ${g.n} · ${esc(ti)}</span><button class="btn ghost" id="plSkip" style="margin-left:auto">Пропустить шаг</button></div><div id="planBox"></div>`;
     $('#plBack').addEventListener('click',()=>{stopAll();PLC=null;SESS=null;QZ=null;vPlan(app);});
-    $('#plSkip').addEventListener('click',()=>{stopAll();planDone(PLC.i);PLC=null;SESS=null;QZ=null;planNext(app);});
+    $('#plSkip').addEventListener('click',()=>{stopAll();planDone(PLC.i,1);PLC=null;SESS=null;QZ=null;planNext(app);});
     runStep(s,PLC.i,$('#planBox'));return;
   }
   const nx=p.steps.findIndex(s=>!s.done);
