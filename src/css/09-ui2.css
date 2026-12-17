@@ -70,3 +70,10 @@
   .urow .side .bar{width:54px!important}
   .urow .side .ms{font-size:11px}
 }
+/* header: streak always in sight; a slimmer bar on phones; the «local only» dot says nothing there */
+.hstreak{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+@media(max-width:640px){
+  .hdr{min-height:50px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:8px}
+  .hdr .sync[data-s=local]{display:none}
+  .hdr .brand b{font-size:18px}
+}
