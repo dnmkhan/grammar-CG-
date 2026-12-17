@@ -1,5 +1,11 @@
 /* ================= progress page ================= */
+/* a new learner sees what this page will show, not a wall of zeros */
+function statsEmptyHTML(){const it=[['🧠','Сила памяти','какая доля карточек вспомнится прямо сейчас'],['🎯','Точность','сколько ответов верно с первой попытки'],['🔥','Серия дней','сколько дней подряд ты занимаешься'],['🗺','Маршрут A2 → B2','какие темы освоены, начаты и впереди']];
+  return `<h1 style="font-size:34px;margin-bottom:6px">Прогресс</h1><section class="panel empty-st"><div class="es-ic" aria-hidden="true">📈</div><h2>Здесь появится твой прогресс</h2><p class="muted">Пройди первые карточки — и страница оживёт. Вот что ты будешь видеть:</p>
+   <div class="es-grid">${it.map(([i,h,d])=>`<div class="es-i"><span aria-hidden="true">${i}</span><div><b>${h}</b><div class="small muted">${d}</div></div></div>`).join('')}</div>
+   <div class="row" style="justify-content:center;margin-top:14px"><a class="btn pri" href="#plan">Начать план на сегодня</a><a class="btn ghost" href="#diag">Определить уровень</a></div></section>`;}
 function vStats(app){
+  if(!Object.keys(P.c).some(id=>CARD[id])&&!P.m.diag){app.innerHTML=statsEmptyHTML();return;}
   const t=today();const ids=Object.keys(P.c).filter(id=>CARD[id]);
   let nL=0,nY=0,nM=0,sumR=0;for(const id of ids){const iv=P.c[id][1];if(iv>=21)nM++;else if(iv>=7)nY++;else nL++;sumR+=cardR(id);}
   const totalCards=U.reduce((s,u)=>s+u.c.length,0);const newC=Math.max(0,totalCards-ids.filter(id=>!CARD[id].gen&&!CARD[id].my).length);

@@ -53,6 +53,7 @@ const UF={lv:'all',st:'all',sec:null};
 function vUnits(app){
   const f=(k,v,l)=>`<button class="chip ${UF[k]===v?'on':''}" data-k="${k}" data-v="${v}">${l}</button>`;
   let html=`<h1 style="font-size:34px;margin-bottom:6px">Юниты</h1><p class="muted" style="margin:0 0 10px">145 юнитов и 7 приложений. Уровень — ориентир, книга не обязывает идти по порядку.</p>
+  ${(()=>{const l=P.m.lastUnit&&UB[P.m.lastUnit],n=nextNewUnit();const g=l||n;return g?`<a class="u-cont" href="${unitHash(g)}"><span class="small muted">${l?'Продолжить':'Начать'}</span><b>${esc(unitLabel(g))} · ${esc(g.t)}</b><span aria-hidden="true">→</span></a>`:'';})()}
   <div class="filters">${f('lv','all','Все уровни')}${f('lv','A2','A2')}${f('lv','B1','B1')}${f('lv','B2','B2')}</div>
   <div class="filters" style="margin-top:-8px">${f('st','all','Все')}${f('st','new','Не начатые')}${f('st','on','В повторении')}${f('st','done','Освоенные')}</div><div class="ulist">`;
   for(const s of SECS){
