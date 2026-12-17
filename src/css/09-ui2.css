@@ -35,3 +35,45 @@
   .ls-bar .seg{display:flex;gap:6px}
   .ls-bar .chip{padding:6px 11px;min-height:34px;font-size:13.5px;white-space:nowrap}
 }
+/* ===== UI refresh 2: answer feedback, run counter, celebration ===== */
+.prog .bar i{transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.fc.fx-ok{animation:fxok .55s ease-out}
+.fc.fx-bad{animation:fxbad .36s ease-in-out}
+@keyframes fxok{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+@keyframes fxbad{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.combo{font-weight:700;font-size:13px;color:var(--ink);background:var(--warnbg);border:1px solid var(--warn);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.combo.up{animation:cup .35s ease-out}
+@keyframes cup{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.done.cele{position:relative;overflow:hidden}
+.confetti{position:absolute;inset:0;pointer-events:none}
+.confetti i{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;opacity:0;animation:cf 1.6s ease-in forwards}
+@keyframes cf{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(260px) rotate(var(--r))}}
+/* progress page: empty state for a new learner */
+.empty-st{text-align:center;padding:26px 18px}
+.empty-st .es-ic{font-size:42px;margin-bottom:6px}
+.empty-st h2{font-size:23px;margin:0 0 6px}
+.es-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;text-align:left}
+.es-i{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px}
+.es-i>span{font-size:22px;line-height:1}
+@media(max-width:480px){.es-grid{grid-template-columns:1fr}}
+/* units list: a «continue» shortcut, filters in two scrollable rows, a wider title column on phones */
+.u-cont{display:flex;align-items:center;gap:10px;padding:12px 14px;margin:0 0 14px;border-radius:14px;background:var(--soft);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.u-cont b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u-cont>span:last-child{font-weight:700;color:var(--blue2)}
+@media(max-width:600px){
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-2px;padding:0 2px}
+  .filters::-webkit-scrollbar{display:none}
+  .filters .chip{flex:none}
+  .urow{grid-template-columns:38px minmax(0,1fr) 58px;gap:10px;padding:10px 6px}
+  .urow .num{width:38px;height:38px;font-size:15px}
+  .urow .tt{font-size:15.5px}
+  .urow .side .bar{width:54px!important}
+  .urow .side .ms{font-size:11px}
+}
+/* header: streak always in sight; a slimmer bar on phones; the «local only» dot says nothing there */
+.hstreak{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+@media(max-width:640px){
+  .hdr{min-height:50px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:8px}
+  .hdr .sync[data-s=local]{display:none}
+  .hdr .brand b{font-size:18px}
+}

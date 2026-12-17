@@ -139,7 +139,7 @@ function renderSession(box){
   if(s.orderFor!==c.id){s.order=c.y==='c'?shuffle(c.o.map((_,i)=>i)):[];s.orderFor=c.id;s.ai=null;s.ex=null;s.said=false;s.hint=null;s.t0=performance.now();s.lat=null;s.hid=document.hidden;}s.exFor=c.id;if(s.flipped&&s.lat==null&&s.t0)s.lat=performance.now()-s.t0;
   const [tag,tagc]=sessTag(s,c);
   const total=s.queue.length,pct=Math.round(s.pos/total*100);
-  let h=`<div class="sess"><div class="prog"><span>${s.pos+1} / ${total}</span><div class="bar"><i class="m" style="width:${pct}%"></i></div>${s.undo&&!s.flipped?'<button class="lnk undo" id="sUndo" title="Отменить последний ответ (Z)">↶ отменить</button>':''}<span title="верно с первой попытки">${Object.values(s.first).filter(Boolean).length} ✓</span></div><div class="fc ${s.flipped?'flipped':''} ${s.shown!==s.pos+':'+c.id?'enter':''}">`;s.shown=s.pos+':'+c.id;
+  let h=`<div class="sess"><div class="prog"><span>${s.pos+1} / ${total}</span><div class="bar"><i class="m" style="width:${pct}%"></i></div>${s.undo&&!s.flipped?'<button class="lnk undo" id="sUndo" title="Отменить последний ответ (Z)">↶ отменить</button>':''}${s.combo>=3?`<span class="combo">🔥 ${s.combo} подряд</span>`:''}<span title="верно с первой попытки">${Object.values(s.first).filter(Boolean).length} ✓</span></div><div class="fc ${s.flipped?'flipped':''} ${s.shown!==s.pos+':'+c.id?'enter':''}">`;s.shown=s.pos+':'+c.id;
   h+=frontHTML(c,{tag,tagc,showUnit:(s.mode!=='unit'&&(s.flipped||P.m.blind===false))||(s.flipped&&!!s.uid&&c.u!==s.uid),flipped:s.flipped});
   if(!s.flipped){
     if(c.y==='c')h+=optsHTML(c,s.order,null)+`<div class="act"><button class="lnk" id="sdk">Не знаю</button></div>`;
@@ -175,6 +175,7 @@ function renderSession(box){
     try{const j=await aiJudge(c,s.res.given);if(SESS!==s||s.orderFor!==cid||s.pos!==pos||!s.res)return;s.ai=j;if(j.ok){s.res.ov=true;s.res.mid=false;}}catch(e){if(SESS!==s||s.orderFor!==cid||s.pos!==pos)return;s.ai={err:e&&e.code==='cancelled'?'Отменено':smpErr(e)};}
     renderSession(box);});
   bindExplain(box,s,c,()=>renderSession(box));srFocus(box,s.flipped?'.ai-box|.res|.ans':c.y==='b'&&s.bt&&s.bt.ans.length?'.bt-pool button.tile|#btChk':'.fr');
+  if(s.flipped&&s.res&&c.y!=='q'&&s.fxAt!==s.pos+':'+c.id){s.fxAt=s.pos+':'+c.id;sessFx(box,s,!!s.res.ok);}
   if(s.flipped){const full=fullOf(c);if(full&&sayAns()&&!s.said){s.said=true;say(full);}scrollIntoComfort($('[data-primary]',box)||$('.act',box));}
   else scrollIntoComfort($('.fc',box),'top');
 }
@@ -195,6 +196,12 @@ function gradeCard(g,box){
   else if(g===1){const at=Math.min(s.queue.length,s.pos+3+Math.floor(Math.random()*2));s.queue.splice(at,0,c.id);s.again++;}
   s.pos++;s.flipped=false;s.res=null;s.ai=null;s.orderFor=null;s.ex=null;renderSession(box);
 }
+/* answer feedback: a short glow or shake, a tick of vibration (Android), and a run counter for 3+ correct in a row */
+function celeHTML(){const C=['var(--ok)','var(--blue2)','#f5c542','#ef6f6c','#7c6cf0'];return `<div class="confetti" aria-hidden="true">${Array.from({length:18},(_,i)=>`<i style="left:${5+i*5}%;background:${C[i%5]};animation-delay:${(i%6)*0.06}s;--r:${(i*47)%360}deg"></i>`).join('')}</div>`;}
+function haptic(p){try{if(P.m.hap!==0&&navigator.vibrate)navigator.vibrate(p);}catch(e){}}
+function sessFx(box,s,ok){s.combo=ok?(s.combo||0)+1:0;const fc=$('.fc',box);if(fc){fc.classList.remove('fx-ok','fx-bad');void fc.offsetWidth;fc.classList.add(ok?'fx-ok':'fx-bad');}
+  haptic(ok?12:[28,40,28]);const pr=$('.prog',box);if(!pr)return;let cb=$('.combo',pr);
+  if(s.combo>=3){if(!cb){cb=document.createElement('span');cb.className='combo';pr.insertBefore(cb,pr.lastElementChild);}cb.textContent='🔥 '+s.combo+' подряд';cb.classList.remove('up');void cb.offsetWidth;cb.classList.add('up');}else if(cb)cb.remove();}
 function sessDone(s,box){
   const u=s.uid&&UB[s.uid];
   const ids=Object.keys(s.first),okN=ids.filter(id=>s.first[id]).length,acc=ids.length?Math.round(okN/ids.length*100):0;
@@ -202,9 +209,9 @@ function sessDone(s,box){
   const head=s.done?`<div class="acc ${acc>=90?'ok':acc>=70?'mid':'bad'}">${acc}%</div><p class="muted">С первой попытки верно: ${okN} из ${ids.length}${s.again?` · исправлено ошибок: ${wrong.length}`:''}</p>`:'<p class="muted">Карточек для этого режима нет.</p>';
   const list=wrong.length?`<div class="panel qlist" style="margin-top:16px;text-align:left"><h3 style="font-size:19px;margin:0 0 4px">Над чем поработать</h3><p class="small muted" style="margin:0 0 6px">Эти карточки вызвали ошибку. Они уже стоят в повторении на ближайшие дни.</p>${wrong.map(id=>{const c=CARD[id];return `<div class="qi"><div class="small muted">${esc(unitLabel(UB[c.u]))} · ${typeLabel(c)}</div><div>${md(c.f)}</div><div class="small"><b>Верно:</b> ${esc(ansOf(c))}</div>${c.x?`<div class="small muted">${md(c.x)}</div>`:''}</div>`;}).join('')}</div>`:'';
   sayRItems(s,wrong);const sr=sayRHTML(s);
-  if(s.mode==='plan'){planDone(s.pi);box.innerHTML=`<div class="sess"><div class="done panel"><h2>Шаг выполнен ✓</h2>${head}${u?msSessionNote(u):''}<div class="row" style="justify-content:center;margin-top:12px">${planNextBtn()}</div></div>${sr}${list}</div>`;bindPlanNext(box);bindSayR(box,s);updateBadge();return;}
+  if(s.mode==='plan'){planDone(s.pi);box.innerHTML=`<div class="sess"><div class="done panel ${s.done&&acc>=90?'cele':''}">${s.done&&acc>=90?celeHTML():''}<h2>Шаг выполнен ✓</h2>${head}${u?msSessionNote(u):''}<div class="row" style="justify-content:center;margin-top:12px">${planNextBtn()}</div></div>${sr}${list}</div>`;bindPlanNext(box);bindSayR(box,s);updateBadge();return;}
   const nextU=u&&U[u.i+1];
-  box.innerHTML=`<div class="sess"><div class="done panel"><h2>${s.done?(acc===100?'Без ошибок!':'Готово!'):'Здесь пока пусто'}</h2>${head}${u?msSessionNote(u):''}
+  box.innerHTML=`<div class="sess"><div class="done panel ${s.done&&acc>=90?'cele':''}">${s.done&&acc>=90?celeHTML():''}<h2>${s.done?(acc===100?'Без ошибок! 🎉':'Готово!'):'Здесь пока пусто'}</h2>${head}${u?msSessionNote(u):''}
     <div class="row" style="justify-content:center;margin-top:12px">${u?`<button class="btn pri" id="toQuiz">Тест по юниту</button>${wrong.length?`<button class="btn" id="againW">Ещё раз ошибки · ${wrong.length}</button>`:''}<button class="btn ghost" id="again">Ещё раз все</button>`:s.mode==='weak'?`${wrong.length?`<button class="btn" id="againW">Ещё раз ошибки · ${wrong.length}</button>`:''}<a class="btn pri" href="#weak">К слабым местам</a>`:`${wrong.length?`<button class="btn" id="againW">Ещё раз ошибки · ${wrong.length}</button>`:''}${s.mode==='mist'&&mxIds().length?`<button class="btn" id="mistMore">Ещё ошибки · ${mxIds().length}</button>`:''}${s.mode==='med'?'<button class="btn" data-med="1">Ещё 12 медицинских карточек</button>':''}<a class="btn pri" href="#home">На главную</a>`}</div>
     ${u&&nextU&&acc>=80?`<p class="small" style="margin-top:12px">Тема держится — можно идти дальше: <a href="${unitHash(nextU)}">${esc(unitLabel(nextU))} · ${esc(nextU.t)}</a></p>`:''}</div>${sr}${list}</div>`;bindSayR(box,s);
   const tq=$('#toQuiz',box);if(tq)tq.addEventListener('click',()=>{VIEW.tab='quiz';QZ=null;delete UNIT_QZ[u.id];vUnit($('#app'));window.scrollTo(0,0);});

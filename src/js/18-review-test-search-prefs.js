@@ -105,6 +105,7 @@ function vPrefs(app){
    ${!rec&&TTS.c&&P.m.voice!=='system'?`<div class="seg" style="margin-top:6px">${[['','по умолчанию'],['airy','airy'],['buttery','buttery'],['glassy','glassy'],['rounded','rounded']].map(([v,l])=>`<button class="chip ${(P.m.cvoice||'')===v?'on':''}" data-cv="${v}">${l}</button>`).join('')}</div>`:''}
    <div class="row"><button class="btn" id="test">${IC.spk} Проверить голос</button></div></div>
   <div class="field"><label><input type="checkbox" id="autoSay" ${sayAns()?'checked':''}> Автоматически озвучивать правильный ответ после проверки</label></div>
+  <div class="field"><label><input type="checkbox" id="hapT" ${P.m.hap!==0?'checked':''}> Лёгкая вибрация при ответе (на Android)</label></div>
   ${prefsV6HTML()}
   <div class="field"><label>Тема</label><div class="seg">${[['','как в системе'],['light','светлая'],['dark','тёмная']].map(([v,l])=>`<button class="chip ${(P.m.theme||'')===v?'on':''}" data-th="${v}">${l}</button>`).join('')}</div></div></div>
   ${window.EGU_SITE?sitePrefsHTML():''}<h2 class="t">Прогресс</h2><div class="panel"><p style="margin-top:0"><b>Где хранится:</b> ${syncTxt}</p>
@@ -121,6 +122,7 @@ function vPrefs(app){
   $$('[data-th]',app).forEach(b=>b.addEventListener('click',()=>{P.m.theme=b.dataset.th;touchMeta();applyTheme();vPrefs(app);}));prefsV6Bind(app);
   $('#test').addEventListener('click',()=>say("Hello! I've been learning English grammar for three weeks, and it's getting easier."));
   $('#autoSay').addEventListener('change',e=>{P.m.sayAns=e.target.checked;touchMeta();});
+  $('#hapT').addEventListener('change',e=>{P.m.hap=e.target.checked?1:0;touchMeta();});
   if(window.EGU_SITE)sitePrefsBind(app);
   $('#exp').addEventListener('click',()=>{const code=JSON.stringify({v:1,c:P.c,ut:P.ut,us:P.us,vb:P.vb,vts:P.vts,m:P.m});const io=$('#io');io.value=code;io.select();
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(()=>toast('Скопировано — вставь на другом устройстве'),()=>toast('Выдели текст в поле и скопируй вручную'));else toast('Выдели текст в поле и скопируй вручную');});
