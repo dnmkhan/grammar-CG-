@@ -55,7 +55,7 @@ async def run_day(pg,day,log):
     rec={'day':day,'steps':steps,'mins':mins,'answers':n_ans,'due_before':s0['due'],'due_after':s1['due'],'cards':s1['cards'],'mature':s1['mature'],'on':len(s1['on']),'ms':s1['ms'],'ms1':s1['ms1'],'avgR':s1['avgR'],'leech':s1['leech']}
     log.append(rec); print(json.dumps(rec,ensure_ascii=False),flush=True)
 async def main():
-    d0,d1=int(sys.argv[1]),int(sys.argv[2]); errs=[]; log=[]
+    d0,d1=(int(sys.argv[1]),int(sys.argv[2])) if len(sys.argv)>2 else (0,10); errs=[]; log=[]
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
         ctx=await b.new_context(viewport={'width':1280,'height':900},storage_state='/tmp/sim_state.json' if d0>0 else None)
@@ -71,4 +71,11 @@ async def main():
         await b.close()
     json.dump(log,open(f'/tmp/sim_{d0}_{d1}.json','w'),ensure_ascii=False)
     print('errors',errs[:10])
+    # Pace check: with the default 15-minute plan a learner must keep moving (a new topic about every other day)
+    # and must keep speaking (the «Скажи своё» step at least every third day).
+    if d0==0 and d1>=8 and log:
+        on=log[-1]['on']; sp=sum('Скажи своё' in r['steps'] for r in log)
+        print(f'pace: {on} units started in {d1} days, speaking on {sp} days')
+        if on<d1//2-1 or sp<d1//3: print('FAIL: the daily plan stalls'); sys.exit(1)
+    if errs: sys.exit(1)
 asyncio.run(main())

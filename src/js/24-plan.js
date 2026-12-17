@@ -19,11 +19,12 @@ function buildPlan(){
   if(half.length)cand.push({k:'check',units:half.map(u=>u.id),n:half.length*5,ms:1,pr:2});
   else if(recent.length>=2)cand.push({k:'check',units:recent,n:len>=25?12:8,pr:5});
   const hold=!!nu&&backlog>10;
-  if(nu&&!hold){cand.push({k:'theory',uid:nu.id,pr:3});cand.push({k:'cards',uid:nu.id,pr:3});}
+  const newDue=t-(P.m.nd||0)>=2,spDue=t-(P.m.sd||0)>=2; // cadence: a new topic at least every other day, speaking at least every other day
+  if(nu&&!hold){const np=newDue?1.5:3;cand.push({k:'theory',uid:nu.id,pr:np});cand.push({k:'cards',uid:nu.id,pr:np});}
   if(weak.length)cand.push({k:'weak',units:weak,pr:4});
   {const dq=planDuel();if(dq)cand.push({k:'duel',id:dq.id,n:12,pr:len>=15?3.5:5});}
   {const kq=u=>{const x=P.us[u.id];return !!x&&!x.on&&(x.kn===1||x.kn===2&&t-(x.kd||Math.floor((P.ut[u.id]||0)/DAY))>=60);};const ku=pathOrder().filter(kq).sort((a,b)=>(P.us[a.id].kn===2)-(P.us[b.id].kn===2)).slice(0,len>=25?2:1);if(ku.length)cand.push({k:'check',units:ku.map(u=>u.id),n:6*ku.length,kc:ku.every(u=>P.us[u.id].kn===2)?2:1,pr:3});}
-  if(SMP.ready?(!!SMP.api&&!SMP.denied):window.EGU_SITE?!!siteKey():!!(window.claude&&typeof window.claude.use==='function'))cand.push({k:'speak',uid:(nu||UB[recent[0]]||U[0]).id,pr:len>=15?4:6});
+  if(SMP.ready?(!!SMP.api&&!SMP.denied):window.EGU_SITE?!!siteKey():!!(window.claude&&typeof window.claude.use==='function'))cand.push({k:'speak',uid:(nu||UB[recent[0]]||U[0]).id,pr:spDue&&len>=15?2.2:len>=15?4:6});
   {const lu=nu&&!hold?nu:UB[recent[0]];if(lu&&speechOK())cand.push({k:'listen',uid:lu.id,n:len>=25?12:len>=15?8:5,pr:2.5});}
   let keep=cand.slice();const tot=()=>keep.reduce((s,x)=>s+(x.kc?0:stepMin(x)),0);
   while(tot()>len+3&&keep.length>1){const worst=keep.filter(x=>x.k!=='rev'&&!x.kc).sort((a,b)=>b.pr-a.pr)[0];if(!worst)break;
@@ -33,7 +34,7 @@ function buildPlan(){
   {const sp=keep.find(x=>x.k==='speak');if(sp&&!keep.some(x=>x.k==='theory')){const r0=recent.find(id=>P.us[id]&&P.us[id].on);if(r0)sp.uid=r0;else keep=keep.filter(x=>x!==sp);}}
   const order=['rev','weak','theory','cards','listen','check','duel','speak'];
   keep.sort((a,b)=>order.indexOf(a.k)-order.indexOf(b.k));
-  P.m.plan={day:t,len,hold:hold?backlog:0,nonew:nu&&!hold&&!keep.some(x=>x.k==='theory')?1:0,steps:keep.map(({pr,...s})=>Object.assign(s,{done:0}))};touchMeta();
+  P.m.plan={day:t,len,hold:hold?backlog:0,nonew:nu&&!hold&&!keep.some(x=>x.k==='theory')?(newDue?1:2):0,steps:keep.map(({pr,...s})=>Object.assign(s,{done:0}))};touchMeta();
   return P.m.plan;
 }
 function curPlan(){const p=P.m.plan;if(!p||p.day!==today()||!Array.isArray(p.steps))return buildPlan();return p;}
@@ -59,6 +60,7 @@ function planHomeHTML(){
      <div class="row" style="margin-top:12px"><a class="btn pri" href="#plan">${done?'Посмотреть план':g.d?'Продолжить план':'Начать план'}</a>${done?'':`<span class="small muted">Повторение, новое и проверка — в одном потоке</span>`}</div></div></section>`;
 }
 function planDone(i){const p=P.m.plan;if(!p||p.day!==today()||!Array.isArray(p.steps)||!p.steps[i]||p.steps[i].done)return;p.steps[i].done=1;
+  if(p.steps[i].k==='theory')P.m.nd=p.day;if(p.steps[i].k==='speak')P.m.sd=p.day;
   if(p.steps.every(s=>s.done)){const pd=P.m.pd||[];if(!pd.includes(p.day))pd.push(p.day);P.m.pd=pd.slice(-400);}
   touchMeta();}
 function vPlan(app){
@@ -66,7 +68,7 @@ function vPlan(app){
   if(PLC&&PLC.i!=null&&!p.steps[PLC.i])PLC=null;
   const head=`<div class="pl-h"><div><div class="kick">План на сегодня</div><h1>${g.d===g.n?'План выполнен 🎉':'≈ '+g.min+' мин осталось'}</h1></div>
    ${PLC&&PLC.i!=null?'':`<div class="seg pl-len">${[10,15,25].map(n=>`<button class="chip ${(p.len||15)===n?'on':''}" data-len="${n}">${n} мин</button>`).join('')}</div>`}</div>
-   <div class="bar pl-bar"><i class="m" style="width:${g.n?g.d/g.n*100:0}%"></i></div>${p.hold?`<div class="box small" style="margin-top:10px"><b>Сегодня без новой темы.</b> Накопилось повторений: ещё ${p.hold} сверх сегодняшней порции. Сначала закрепим пройденное — новая тема вернётся, как только догонишь. Можно выбрать «25 мин» или пройти больше в «Повторении».</div>`:p.nonew?`<div class="box small" style="margin-top:10px"><b>Сегодня без новой темы:</b> за ${p.len||15} мин важнее повторить пройденное. ${(p.len||15)<25?'Хочешь и новую тему — выбери «25 мин».':'Новая тема будет в следующем плане.'}</div>`:''}`;
+   <div class="bar pl-bar"><i class="m" style="width:${g.n?g.d/g.n*100:0}%"></i></div>${p.hold?`<div class="box small" style="margin-top:10px"><b>Сегодня без новой темы.</b> Накопилось повторений: ещё ${p.hold} сверх сегодняшней порции. Сначала закрепим пройденное — новая тема вернётся, как только догонишь. Можно выбрать «25 мин» или пройти больше в «Повторении».</div>`:p.nonew===2?`<div class="box small" style="margin-top:10px"><b>Сегодня без новой темы:</b> вчера была новая — сегодня закрепляем её. Новая тема будет завтра. ${(p.len||15)<25?'Хочешь сейчас — выбери «25 мин».':''}</div>`:p.nonew?`<div class="box small" style="margin-top:10px"><b>Сегодня без новой темы:</b> за ${p.len||15} мин важнее повторить пройденное. ${(p.len||15)<25?'Хочешь и новую тему — выбери «25 мин».':'Новая тема будет в следующем плане.'}</div>`:''}`;
   if(PLC&&PLC.i!=null){
     const s=p.steps[PLC.i];const [ti]=stepTitle(s);
     app.innerHTML=`${head}<div class="row pl-run"><button class="btn ghost" id="plBack">← К плану</button><span class="small muted">Шаг ${PLC.i+1} из ${g.n} · ${esc(ti)}</span><button class="btn ghost" id="plSkip" style="margin-left:auto">Пропустить шаг</button></div><div id="planBox"></div>`;
