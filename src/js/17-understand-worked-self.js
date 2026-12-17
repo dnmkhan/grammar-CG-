@@ -34,16 +34,22 @@ function workedAnsTokens(c){const raw=c.y==='c'?[c.o[c.k]]:(c.a||[]);const out=[
   for(const a of raw){const t=plain(a).trim().toLowerCase();if(!t||isEmptyAns(t))continue;out.push(t);
     const t2=t.replace(/^(?:i|you|he|she|it|we|they)\s+/,'');if(t2&&t2.length>=2&&t2!==t)out.push(t2);}
   return [...new Set(out)].sort((a,b)=>b.length-a.length);}
-function workedLeaks(t,toks){const low=plain(t).toLowerCase();
-  return toks.some(a=>a.length>=2&&new RegExp('(?<![a-z\'])'+a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z\'])','i').test(low));}
-function workedHint(c){const raw=plain(c.x||'').trim();if(!raw)return '';const toks=workedAnsTokens(c);
-  let h=raw;if(h.includes('→')){const kept=[];for(const p of h.split('→')){const t=p.trim();if(workedLeaks(t,toks))break;kept.push(t);}h=kept.join(' → ');}
-  h=h.replace(/\s*\([^()]*\)/g,m=>workedLeaks(m,toks)?'':m);
-  const tr=h.match(/[:—–]\s*([^:.;!?]+)[.!?]*$/);if(tr&&workedLeaks(tr[0],toks))h=h.slice(0,tr.index);
-  if(workedLeaks(h,toks))h=h.split(/(?<=[.!?])\s+|;\s*/).filter(s=>!workedLeaks(s,toks)).join(' ');
-  if(workedLeaks(h,toks)&&h.includes(':')){const i=h.indexOf(':');if(!workedLeaks(h.slice(0,i),toks))h=h.slice(0,i);}
+const WK_STOP=new Set(['to','a','an','the','of','in','on','at','for','by','and','or','not']);
+function workedWords(t){return(plain(t||'').toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g)||[]);}
+/* answer words = words of the full sentence and of every accepted answer that the task itself does not show */
+function workedAnsWords(c){const shown=new Set(workedWords(c.f));const src=[fullOf(c)||'',...(c.y==='c'?[c.o[c.k]]:(c.a||[]))].join(' ');
+  return [...new Set(workedWords(src).filter(w=>!shown.has(w)&&!WK_STOP.has(w)))];}
+function workedLeaks(t,toks,words){const low=plain(t).toLowerCase();
+  if(toks.some(a=>a.length>=2&&new RegExp('(?<![a-z\'])'+a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z\'])','i').test(low)))return true;
+  if(words&&words.length){const ws=new Set(workedWords(t));return words.some(w=>ws.has(w));}return false;}
+function workedHint(c){const raw=plain(c.x||'').trim();if(!raw)return '';const t0=workedAnsTokens(c),ws=workedAnsWords(c),L=t=>workedLeaks(t,t0,ws);
+  let h=raw;if(h.includes('→')){const kept=[];for(const p of h.split('→')){const t=p.trim();if(L(t)){const pre=t.split(':')[0].trim();if(pre&&pre!==t&&!L(pre))kept.push(pre);break;}kept.push(t);}h=kept.join(' → ');}
+  h=h.replace(/\s*\([^()]*\)/g,m=>L(m)?'':m);
+  const tr=h.match(/[:—–]\s*([^:.;!?]+)[.!?]*$/);if(tr&&L(tr[0]))h=h.slice(0,tr.index);
+  if(L(h))h=h.split(/(?<=[.!?])\s+|;\s*/).filter(s=>!L(s)).join(' ');
+  if(L(h)&&h.includes(':')){const i=h.indexOf(':');if(!L(h.slice(0,i)))h=h.slice(0,i);}
   h=h.replace(/\s{2,}/g,' ').replace(/^[\s.,;:\-—–→]+|[\s.,;:\-—–→]+$/g,'');
-  if(!h||workedLeaks(h,toks)||h.length<12)return '';
+  if(!h||L(h)||h.length<12)return '';
   return /[.!?»")]$/.test(h)?h:h+'.';}
 function workedCards(u,used){const uSet=used||new Set((PRE[u.id]||[]).map(c=>c.id));
   const pool=shuffle(u.c.filter(c=>(c.y==='c'||(c.y==='g'&&!c.a.some(isEmptyAns)))&&plain(c.x||'').length>=12&&!uSet.has(c.id)));
