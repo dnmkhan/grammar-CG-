@@ -62,25 +62,32 @@ Reply with only JSON: {"why":"2–4 short sentences","tip":"one short memory tip
   const j=await SMP.api.json(prompt,{modelTier:'quick',cache:false});
   if(!j||!j.why)throw{code:'invalid_json'};return{why:String(j.why).slice(0,700),tip:String(j.tip||'').slice(0,300)};
 }
+function aiName(){if(window.EGU_SITE&&typeof siteProv==='function'){const p=siteProv();return p==='gemini'?'Gemini':p==='openai'?'ChatGPT':p==='anthropic'?'Claude':'ИИ';}return 'Claude';}
 const exCan=c=>!!SMP.api&&!SMP.denied&&c.y!=='q';
-function exHTML(ex){if(!ex)return '';if(ex.busy)return `<div class="ai-box"><span class="spin"></span> Claude разбирает твой ответ…</div>`;if(ex.err)return `<div class="ai-box bad-t">${esc(ex.err)}</div>`;
+function exHTML(ex){if(!ex)return '';if(ex.busy)return `<div class="ai-box"><span class="spin"></span> ${esc(aiName())} разбирает твой ответ…</div>`;if(ex.err)return `<div class="ai-box bad-t">${esc(ex.err)}</div>`;
   return `<div class="ai-box ex"><b>Почему так</b><div>${esc(ex.why)}</div>${ex.tip?`<div class="small"><span class="muted">Запомни:</span> ${esc(ex.tip)}</div>`:''}</div>`;}
 function bindExplain(box,st,c,rerender){const b=$('#exBtn',box);if(!b)return;b.addEventListener('click',async()=>{const cid=c.id;st.ex={busy:1};rerender();
   try{const j=await aiExplain(c,st.res||st.cur);if(st.exFor!==cid)return;st.ex=j;}catch(e){if(st.exFor!==cid)return;st.ex={err:smpErr(e)};}rerender();});}
 /* pretest («разминка» before theory) */
-function pretestCards(u){const cs=u.c.filter(c=>c.y==='c'||(c.y==='g'&&!c.a.some(isEmptyAns)&&plain(c.a[0]).split(/\s+/).length<=3));return shuffle(cs.filter(c=>c.y==='c')).slice(0,2).concat(shuffle(cs.filter(c=>c.y==='g')).slice(0,1));}
-function pretestHTML(u){const st=P.us[u.id];if((st&&st.on)||unitStats(u).seen>0||(P.m.preDone||{})[u.id])return '';
-  const cs=pretestCards(u);if(cs.length<2)return '';PRE[u.id]=cs;
+function pretestCards(u,reserve){const res=reserve||new Set();
+  const cs=shuffle(u.c.filter(c=>c.y==='c'&&!res.has(c.id)));
+  const gs=shuffle(u.c.filter(c=>c.y==='g'&&!res.has(c.id)&&!c.a.some(isEmptyAns)&&plain(c.a[0]).split(/\s+/).length<=3));
+  const out=[];if(cs[0])out.push(cs[0]);if(cs.length>=3)out.push(cs[1]);else if(gs[1])out.push(gs[1]);if(gs[0])out.push(gs[0]);
+  return out.slice(0,3);}
+function pretestHTML(u,reserve){const st=P.us[u.id];if((st&&st.on)||unitStats(u).seen>0||(P.m.preDone||{})[u.id]){PRE[u.id]=[];return '';}
+  const cs=pretestCards(u,reserve);if(cs.length<2){PRE[u.id]=[];return '';}PRE[u.id]=cs;
   return `<section class="ls-sec ls-pre" id="ls-pre"><div class="ls-q-h">Разминка до теории · 1 минута</div><p class="small muted" style="margin:0 0 10px">Попробуй ответить, даже наугад. Ошибаться здесь нормально: вопрос заранее направляет внимание, и правило потом запоминается лучше. Ответы не влияют на статистику.</p>
-   ${cs.map((c,i)=>`<div class="pre-q" data-pre="${i}"><div class="ls-q-f">${md(c.f)}</div>${c.y==='c'?`<div class="pre-o">${c.o.map((o,k)=>`<button class="chip" data-po="${k}">${esc(o)}</button>`).join('')}</div>`:`<div class="ls-q-row"><input class="inp" placeholder="Твой вариант…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button class="btn" data-pg="1">Ответить</button></div>`}<div class="pre-fb small" hidden></div></div>`).join('')}
+   ${cs.map((c,i)=>`<div class="pre-q" data-pre="${i}"><div class="ls-q-f">${md(c.f)}</div>${c.y==='c'?`<div class="pre-o">${c.o.map((o,k)=>`<button class="chip" data-po="${k}">${esc(o)}</button>`).join('')}</div>`:`<div class="ls-q-row"><input class="inp" placeholder="Твой вариант…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button class="btn" data-pg="1">Ответить</button></div>`}<div class="pre-fb small" hidden></div></div>`).join('')}
+   <div class="pre-sum small" id="preSum" hidden></div>
    <div class="row" style="margin-top:6px"><button class="lnk" id="preSkip">пропустить разминку</button></div></section>`;}
 const PRE={};
-function pretestBind(u,tab){const box=$('.ls-pre',tab);if(!box)return;const cs=PRE[u.id]||[];let done=0;
-  const fin=(el,c,ok,given)=>{el.dataset.d=1;done++;const fb=$('.pre-fb',el);fb.hidden=false;srAt(fb);fb.innerHTML=`${ok?'<b class="ok-t">✓ Угадал!</b>':`<b class="warn-t">Правильно: ${esc(ansOf(c))}</b>`} <span class="muted">— ответ найдёшь в правиле ниже.</span>`;
-    if(done>=cs.length){const pd=P.m.preDone||(P.m.preDone={});pd[u.id]=1;persist();}};
+function pretestBind(u,tab){const box=$('.ls-pre',tab);if(!box)return;const cs=PRE[u.id]||[];let done=0,right=0;
+  const fin=(el,c,ok,typo)=>{el.dataset.d=1;done++;if(ok)right++;const fb=$('.pre-fb',el);fb.hidden=false;srAt(fb);const f=fullOf(c);
+    fb.innerHTML=`${ok?'<b class="ok-t">✓ Угадал!</b>':typo?`<b class="warn-t">Почти — проверь написание: ${esc(ansOf(c))}</b>`:`<b class="warn-t">Правильно: ${esc(ansOf(c))}</b>`} <span class="muted">— ответ найдёшь в правиле ниже.</span>${f?` ${spkBtn(f,'sm')}`:''}`;
+    if(done>=cs.length){const pd=P.m.preDone||(P.m.preDone={});pd[u.id]=1;persist();const sm=$('#preSum',box);if(sm){sm.hidden=false;sm.innerHTML=`<b>Разминка: ${right} из ${cs.length}.</b> Ниже в уроке разберём, почему именно так.`;}const sk=$('#preSkip',box);if(sk)sk.hidden=true;}};
   $$('.pre-q',box).forEach(el=>{const c=cs[+el.dataset.pre];
-    $$('[data-po]',el).forEach(b=>b.addEventListener('click',()=>{if(el.dataset.d)return;const k=+b.dataset.po;b.classList.add(k===c.k?'ok':'bad');$$('[data-po]',el).forEach(x=>{if(+x.dataset.po===c.k)x.classList.add('ok');x.disabled=true;});fin(el,c,k===c.k,c.o[k]);}));
-    const gb=$('[data-pg]',el);if(gb){const inp=$('input',el);const go=()=>{if(el.dataset.d)return;const r=judge(c,inp.value);inp.disabled=true;gb.disabled=true;fin(el,c,r.ok,inp.value);};gb.addEventListener('click',go);inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go();}});}});
+    $$('[data-po]',el).forEach(b=>b.addEventListener('click',()=>{if(el.dataset.d)return;const k=+b.dataset.po;b.classList.add(k===c.k?'ok':'bad');$$('[data-po]',el).forEach(x=>{if(+x.dataset.po===c.k)x.classList.add('ok');x.disabled=true;});fin(el,c,k===c.k,false);}));
+    const gb=$('[data-pg]',el);if(gb){const inp=$('input',el);const go=()=>{if(el.dataset.d)return;if(!inp.value.trim()){inp.focus();return;}const r=judge(c,inp.value);inp.disabled=true;gb.disabled=true;fin(el,c,r.ok,r.typo);};gb.addEventListener('click',go);inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();go();}});}});
   const sk=$('#preSkip',box);if(sk)sk.addEventListener('click',()=>{const pd=P.m.preDone||(P.m.preDone={});pd[u.id]=1;persist();box.remove();});}
 /* spoken answer check */
 function spkTarget(t){return plain(t).replace(/^[^A-Za-z:]*[А-Яа-яЁё][^A-Za-z:]*:\s*/,'').replace(/\s*\((?:[^()]*[А-Яа-яЁё][^()]*|\s*(?:not|AmE|BrE|=)[^()]*)\)/g,' ').replace(/\s[→=]\s/g,' ').replace(/\s+/g,' ').trim();}
