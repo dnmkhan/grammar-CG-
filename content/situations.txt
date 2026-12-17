@@ -1,0 +1,78 @@
+# «Ситуация дня» — короткие диалоги: собеседник говорит, ученик отвечает. После правки: python3 tools/extra_parse.py && python3 tools/build.py
+# ## id | название | юниты через запятую (1–3, диалог попадает в план, когда все они начаты) | сцена по-русски
+# L: реплика собеседника (English) = перевод
+# G: что сказать (по-русски, с опорой) | грамматика
+# A: образец ответа с **выделенной** конструкцией (2–3 образца на реплику)
+# Ровно 4 реплики в диалоге. Тексты оригинальные. Новые фразы: python3 tools/audio/missing.py
+## clinic | Приём у врача | 2,5,7 | Ты пришёл в студенческую поликлинику. Врач задаёт вопросы — отвечай.
+L: Hello, come in. How are you feeling today? = Здравствуй, проходи. Как ты сегодня себя чувствуешь?
+G: Скажи, что тебе плохо и у тебя болит голова. | Present Simple
+A: I **don't feel** well. I **have** a headache.
+A: Not very good. My head **hurts**.
+A: I **feel** bad, and I **have** a headache.
+L: When did it start? = Когда это началось?
+G: Скажи, что всё началось вчера вечером после занятий. | Past Simple
+A: It **started** yesterday evening after classes.
+A: It **began** last night after my classes.
+L: Have you taken any medicine? = Ты уже принимал какие-нибудь лекарства?
+G: Скажи, что да, ты уже выпил одну таблетку парацетамола (paracetamol). | Present Perfect
+A: Yes, I **have** already **taken** one paracetamol.
+A: Yes, I**'ve taken** one paracetamol tablet.
+L: Do you sleep well? = Ты хорошо спишь?
+G: Скажи, что не очень: обычно ты спишь только пять-шесть часов. | Present Simple
+A: Not really. I usually **sleep** only five or six hours.
+A: Not very well. I usually **sleep** five or six hours a night.
+
+## seminar | Перед семинаром | 1,2,5 | Перерыв перед семинаром. Одногруппница садится рядом и заводит разговор.
+L: Hi! What are you working on right now? = Привет! Над чем ты сейчас работаешь?
+G: Скажи, что прямо сейчас ты пишешь доклад о сердце. | Present Continuous
+A: I**'m writing** a report about the heart.
+A: Right now I**'m working** on a report about the heart.
+L: Did you go to the lecture yesterday? = Ты был вчера на лекции?
+G: Скажи, что нет: вчера ты остался дома, потому что заболел. | Past Simple
+A: No, I **didn't**. I **stayed** at home because I **was** ill.
+A: No, I **stayed** at home because I **felt** sick.
+L: How often do you meet your study group? = Как часто ты встречаешься со своей учебной группой?
+G: Скажи, что вы встречаетесь в библиотеке каждый вторник. | Present Simple
+A: We **meet** in the library every Tuesday.
+A: Every Tuesday we **meet** in the library.
+L: Why are you smiling? = Почему ты улыбаешься?
+G: Скажи, что теперь ты наконец понимаешь эту тему (understand — без -ing: это глагол состояния). | Present Simple
+A: Because I finally **understand** this topic!
+A: I **understand** this topic now.
+
+## pharmacy | В аптеке | 1,2,21 | Вечер, аптека у общежития. Фармацевт спрашивает, что тебе нужно.
+L: Good afternoon. How can I help you? = Добрый день. Чем могу помочь?
+G: Скажи, что ты ищешь что-нибудь от кашля. | Present Continuous
+A: I**'m looking** for something for a cough.
+A: Hello, I**'m looking** for cough medicine.
+L: Is it a dry cough? = Кашель сухой?
+G: Скажи, что да, и что ночью он всегда становится сильнее. | Present Simple
+A: Yes, it is. It always **gets** worse at night.
+A: Yes, and it always **gets** worse at night.
+L: This syrup is good, but it's a bit expensive. Or there are these tablets. = Этот сироп хороший, но немного дорогой. Или вот эти таблетки.
+G: Реши прямо сейчас: скажи, что возьмёшь сироп. | will — решение в момент речи
+A: I**'ll take** the syrup, please.
+A: OK, I**'ll have** the syrup.
+L: Take it three times a day after meals. Do you need anything else? = Принимай три раза в день после еды. Что-нибудь ещё?
+G: Скажи «нет, спасибо» и пообещай, что выпьешь первую дозу (dose) сегодня вечером. | will — обещание
+A: No, thank you. I**'ll take** the first dose tonight.
+A: No, thanks. I **will take** the first dose this evening.
+
+## cafe | Кафе в Алматы | 7,20,21 | Новое кафе недалеко от Арбата. Официант подходит к твоему столику.
+L: Hi! Have you been to our café before? = Привет! Ты уже бывал в нашем кафе?
+G: Скажи, что нет, никогда здесь раньше не был. | Present Perfect — never
+A: No, I**'ve never been** here before.
+A: No, this is my first time. I **haven't been** here before.
+L: Great! What would you like? = Отлично! Что будешь?
+G: Реши сейчас и закажи: возьмёшь чай с молоком и самсу (samsa). | will — решение в момент речи
+A: I**'ll have** tea with milk and a samsa, please.
+A: I**'ll take** a tea with milk and one samsa, please.
+L: Have you ever tried our baursaks? = Ты когда-нибудь пробовал наши баурсаки?
+G: Скажи, что да, уже пробовал, и они очень вкусные. | Present Perfect
+A: Yes, I**'ve** already **tried** them. They're delicious!
+A: Yes, I**'ve tried** them. They're really tasty.
+L: Any plans for the evening? = Есть планы на вечер?
+G: Расскажи о готовом плане: вечером вы с друзьями поедете на Кок-Тобе (Kok-Tobe). | be going to
+A: Yes, I**'m going to go** to Kok-Tobe with my friends.
+A: My friends and I **are going to visit** Kok-Tobe this evening.

@@ -58,6 +58,10 @@ for t in EXTRA['tenses']:         # tense map examples and «Угадай вре
     for g in t['g']: add(g, 'v6', 'tense')
 for u in units:
     if u.get('in'): add(u['in']['en'], 'intro', 'intro')
+for s in EXTRA.get('situations', []):   # «Ситуация дня»: the partner's lines and the sample answers (src/js/42-situation.js)
+    for tr in s['turns']:
+        add(tr['l'], 'v6', 'sit')
+        for a in tr['a']: add(a, 'v6', 'sit')
 
 out, seen = [], {}
 for t, it in items.items():

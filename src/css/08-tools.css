@@ -20,3 +20,15 @@ body.rd-open{overflow:hidden}
 /* «Скажи правильно» after a card session */
 .sayr-i{padding:10px 0;border-top:1px solid var(--line)}.sayr-i:first-of-type{border-top:0}
 .sayr-i .full{margin:0 0 6px;text-align:left}.sayr-in{width:100%;box-sizing:border-box;margin-top:6px}.sayr-i .res{margin:6px 0}.sayr-i .act{margin-top:6px}.sayr-n{margin-top:8px}
+/* «Ситуация дня»: a short dialogue */
+.sit-list{display:grid;gap:10px}@media(min-width:700px){.sit-list{grid-template-columns:1fr 1fr}}
+.sit-li{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);padding:14px 16px}.sit-li b{font-size:17px}.sit-u{color:var(--blue2)}
+.sit-h{margin-bottom:10px}.sit-n{margin:6px 0 4px}.sit .bar{margin-bottom:6px}
+.sit-t{padding:10px 0;border-top:1px solid var(--line)}.sit-t:first-of-type{border-top:0}
+.sit-bub{max-width:92%;border-radius:14px;padding:8px 12px;margin:6px 0}.sit-bub .full{margin:2px 0;padding:0;background:none}
+.sit-bub.them{background:var(--soft)}.sit-bub.me{margin-left:auto;background:var(--card);border:1.5px solid var(--blue2)}.sit-who{font-weight:600}.sit-ru{margin-top:2px}
+.sit-task{margin:10px 0 8px;padding:10px 12px;border-left:3px solid var(--blue2);background:var(--card)}.sit-task p{margin:2px 0 0;font-weight:600}
+.sit-in{width:100%;box-sizing:border-box;font-size:17px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);min-height:76px;resize:vertical}.sit-in:focus{border-color:var(--blue2);outline:none}
+.sit-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.sit-act .btn{min-height:44px}.sit-act .btn svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+.sit-samp{margin-top:8px}.sit-samp .full{margin:6px 0}.sit-t .res{margin:8px 0}
+.sit-fin{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.sit-fin h3{margin:0 0 6px}

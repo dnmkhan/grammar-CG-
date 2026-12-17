@@ -48,7 +48,7 @@ src/
 data/units.json     all units, lessons and cards (master copy — edit here)
 data/verbs.json     irregular verbs
 audio/*.mp3, audio/index.json   recorded phrases (Kokoro voice «Heart»), packed per unit
-content/duels.txt, content/tenses.txt   source text for «Не путай!» and the tense map
+content/duels.txt, content/tenses.txt, content/situations.txt   source text for «Не путай!», the tense map, «Ситуация дня»
 static/             icons, favicon, service-worker template, _headers (site only)
 tools/build.py      builds dist/app and dist/site (stdlib only)
 tools/extra_parse.py  content/*.txt -> src/js/29-extra-data.js
@@ -78,7 +78,8 @@ dist/               build output — never edit, never commit
   `15-fsrs-explain-pretest` · `16-progress-page` · `17-understand-worked-self` · `18-review-test-search-prefs` ·
   `19-site` (site-only: AI providers, gist, offline) · `20-audio-review` · `21-weak-spots` · `22-speak` ·
   `23-mastery` · `24-plan` · `30-duels` · `31-tense-map` · `32-blitz` · `33-verb-groups` · `34-glossary` ·
-  `35-palette-header` · `36-undo-slow` · `37-streak-goal` · `38-rule-drawer` · `39-record-yourself` · `99-boot`.
+  `35-palette-header` · `36-undo-slow` · `37-streak-goal` · `38-rule-drawer` · `39-record-yourself` · `40-say-right` · `41-separators` · `42-situation` («Ситуация дня», data in
+  `content/situations.txt`) · `99-boot`.
 - Global state you will meet: `P` (all progress), `U` (units array), `UB` (units by id), `CARD` (cards by id),
   `VIEW` (route), `SESS` (card session), `QZ` (quiz), `SH` (listening), `VT` (verbs drill), `BZ` (blitz),
   `GD` (glossary drill), `PLC` (plan runner), `SMP` (AI access).
