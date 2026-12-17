@@ -11,7 +11,7 @@ function glDel(w){P.m.gl=glList().filter(x=>glKey(x.w)!==glKey(w));touchMeta();}
 async function glTranslate(w,ctx){if(!SMP.api)throw{code:'no_key'};
   const j=await SMP.api.json(`Translate one English word or short phrase for a Russian-speaking learner (level A2–B1).\nWord: "${w}"\nSentence: "${ctx||''}"\nGive the Russian meaning that fits this sentence. Reply with only JSON: {"tr":"1–4 Russian words","note":"very short note in Russian about the form or usage (e.g. «прош. время от go»), or empty string"}`,{modelTier:'quick',cache:true});
   if(!j||typeof j.tr!=='string')throw{code:'invalid_json'};return {tr:j.tr.slice(0,60),note:String(j.note||'').slice(0,120)};}
-const GL_SEL='.ex .en, .full > span, .du-ex .en, .rt-en';
+const GL_SEL='.ex .en, .full > span, .du-ex .en, .rt-en, .ls-model .en, .mx-r .mx-t';
 function glWordAt(e){let node,off;
   if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(e.clientX,e.clientY);if(!p)return null;node=p.offsetNode;off=p.offset;}
   else if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(e.clientX,e.clientY);if(!r)return null;node=r.startContainer;off=r.startOffset;}else return null;
@@ -38,7 +38,7 @@ function glOpen(w,rect,ctx,uid){
   const save=()=>{glSave({w,tr:inp.value,ctx,u:uid});toast(`«${w}» — в словаре`,1600);glClose();};
   $('#gpX',p).addEventListener('click',glClose);$('#gpS',p).addEventListener('click',save);
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();save();}if(e.key==='Escape')glClose();});
-  const tb=$('#gpT',p);if(tb)tb.addEventListener('click',async()=>{tb.disabled=true;$('#gpN',p).textContent='Claude переводит…';try{const r=await glTranslate(w,ctx);inp.value=r.tr;$('#gpN',p).textContent=r.note||'';}catch(e){$('#gpN',p).textContent=smpErr(e);}tb.disabled=false;});
+  const tb=$('#gpT',p);if(tb)tb.addEventListener('click',async()=>{tb.disabled=true;$('#gpN',p).textContent=aiName()+' переводит…';try{const r=await glTranslate(w,ctx);inp.value=r.tr;$('#gpN',p).textContent=r.note||'';}catch(e){$('#gpN',p).textContent=smpErr(e);}tb.disabled=false;});
   const db=$('#gpD',p);if(db)db.addEventListener('click',()=>{glDel(w);toast(`«${w}» удалено`,1400);glClose();});
   const gg=$('#gpG',p);if(gg)gg.addEventListener('click',glClose);
   if(matchMedia('(hover:hover)').matches)setTimeout(()=>{try{inp.focus({preventScroll:true});}catch(e){}},30);
