@@ -63,10 +63,38 @@ def task(num):
     open(os.path.join(OUT, 'task.md'), 'w', encoding='utf-8').write('\n'.join(md))
 
 
+def units_diff(limit=30000):
+    """Readable diff of data/units.json: one «было → стало» block per changed text field (theory and cards)."""
+    import json, subprocess
+    base = subprocess.run(['git', 'merge-base', 'origin/main', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    old = subprocess.run(['git', 'show', f'{base}:data/units.json'], capture_output=True, text=True).stdout
+    try:
+        O = {u['id']: u for u in json.loads(old)}; N = json.load(open(os.path.join(ROOT, 'data', 'units.json'), encoding='utf-8'))
+    except Exception:
+        return ''
+    def flat(o, path=''):
+        if isinstance(o, str): yield path, o
+        elif isinstance(o, list):
+            for i, x in enumerate(o): yield from flat(x, f'{path}[{i}]')
+        elif isinstance(o, dict):
+            for k, v in o.items(): yield from flat(v, f'{path}.{k}')
+    out, n = [], 0
+    for u in N:
+        a = dict(flat(O.get(u['id'], {}))); b = dict(flat(u))
+        for k in sorted(set(a) | set(b)):
+            if a.get(k) != b.get(k):
+                n += 1; out.append(f"Unit {u['id']} {k}\n- {a.get(k, '(нет)')}\n+ {b.get(k, '(удалено)')}")
+    if not n: return ''
+    text = '\n\n'.join(out)
+    return f"\n\n## data/units.json — {n} changed fields\n" + (text if len(text) <= limit else text[:limit] + f'\n… (ещё {len(text) - limit} символов)')
+
+
 def review(pr, rnd):
     p = api(f'repos/{REPO}/pulls/{pr}')
     git('fetch', '--depth', '50', 'origin', 'main')
-    diff = git('diff', '--stat', 'origin/main...HEAD') + '\n' + git('diff', 'origin/main...HEAD', '--', '.', ':(exclude)audio/*.mp3', ':(exclude)audio/index.json')
+    diff = git('diff', '--stat', 'origin/main...HEAD') + '\n' + git('diff', 'origin/main...HEAD', '--', '.', ':(exclude)audio/*.mp3',
+                                                                    ':(exclude)audio/index.json', ':(exclude)data/units.json')
+    diff += units_diff()   # data/units.json is one 1.5 MB line: show changed fields readably instead of eating the whole limit
     tests = rd(os.path.join(OUT, 'tests.txt'))
     tests = tests[-6000:]
     prev = [c for c in (api(f'repos/{REPO}/issues/{pr}/comments?per_page=100') or []) if c['body'].startswith('🤖')][-4:]
