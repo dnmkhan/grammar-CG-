@@ -35,4 +35,5 @@
 38-rule-drawer.js
 39-record-yourself.js
 40-say-right.js
+41-separators.js
 99-boot.js

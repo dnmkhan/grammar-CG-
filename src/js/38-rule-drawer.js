@@ -10,7 +10,7 @@ function ruleOpen(uid){const u=UB[uid];if(!u)return;
   const mist=(u.m||[]).slice(0,3).map(([w,r,why])=>`<div class="rd-m"><div class="rd-mr"><div class="rd-mt"><del>${esc(plain(w))}</del> → <b>${esc(plain(r))}</b></div>${spkBtn(r,'sm')}</div>${why?`<div class="small muted">${esc(plain(why))}</div>`:''}</div>`).join('');
   d.innerHTML=`<div class="rd-in"><div class="rd-h"><div><div class="kick">${esc(unitLabel(u))} · ${esc(u.lv)}</div><h3>${esc(u.t)}</h3></div><button class="ico sm" data-rclose aria-label="Закрыть">${IC.x}</button></div>
    <div class="rd-k">${md(u.k)}</div>${dg?`<div class="rd-dg">${diagHTML(dg)}</div>`:''}
-   ${(u.f||[]).length?`<div class="rd-f fx-box">${u.f.map(fmlChips).join('')}</div>`:''}
+   ${(u.f||[]).length?`<div class="rd-f fx-box fx-c">${u.f.map(fmlChips).join('')}</div>`:''}
    ${(u.sw||[]).length?`<div class="rd-sw"><span class="small muted">Подсказки:</span> <span class="chips">${u.sw.map(w=>`<span>${esc(w)}</span>`).join('')}</span></div>`:''}
    ${(u.ru||[]).length?`<div class="rd-ru small"><b>По-русски:</b> ${md(u.ru[0])}</div>`:''}
    <ol class="rd-p">${pts}</ol>${mist?`<div class="rd-ms"><div class="small"><b>Частые ошибки</b></div>${mist}</div>`:''}
