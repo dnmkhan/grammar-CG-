@@ -71,9 +71,18 @@
   .urow .side .ms{font-size:11px}
 }
 /* header: streak always in sight; a slimmer bar on phones; the «local only» dot says nothing there */
+.hstreak[hidden]{display:none}
 .hstreak{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
 @media(max-width:640px){
   .hdr{min-height:50px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:8px}
   .hdr .sync[data-s=local]{display:none}
   .hdr .brand b{font-size:18px}
 }
+/* separators and compact formula chips */
+.sep{display:inline-block;width:1.5px;height:.85em;margin:0 .12em;border-radius:1px;background:currentColor;opacity:.3;vertical-align:-.08em}
+.fx-box.fx-c{gap:6px}
+.fx-c .fx-row{padding:8px 10px}
+.fx-c .fx b,.fx-c .fx-ex{font-size:14.5px;padding:3px 8px}
+.sum-m{display:flex;flex-direction:column;gap:6px}
+.sm-p{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+.sm-a{color:var(--mute)}

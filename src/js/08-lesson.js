@@ -86,10 +86,10 @@ function tabTheory(u,tab){
     h+=lessonRelHTML(u);
   }
   h+=`<section class="ls-sec ls-sum" id="ls-sum"><div class="ls-k"><i>${mode==='full'?num():'•'}</i>Шпаргалка</div><div class="sum-c"><div class="sum-h">${esc(unitLabel(u))} · ${esc(u.t)}</div>
-     ${u.f.length?`<div class="sum-f">${u.f.map(x=>`<div>${md(x)}</div>`).join('')}</div>`:''}
+     ${u.f.length?`<div class="sum-f fx-box fx-c">${u.f.map(fmlChips).join('')}</div>`:''}
      <ol class="sum-l">${u.p.map(p=>`<li><b>${md(p.h)}</b>${p.e[0]?`<div class="sum-e"><span>${md(p.e[0][0])}</span>${spkBtn(p.e[0][0])}</div>`:''}</li>`).join('')}</ol>
      ${u.sw.length?`<div class="sum-w"><span class="muted small">Подсказки:</span> ${u.sw.map(w=>`<span class="tag">${esc(w)}</span>`).join(' ')}</div>`:''}
-     ${u.m.length?`<div class="sum-m small"><b>Не путай:</b> ${u.m.slice(0,2).map(([w,r])=>`<span class="sm-w">${md(w)}</span> → <span class="sm-r">${md(r)}</span>`).join(' · ')}</div>`:''}</div>
+     ${u.m.length?`<div class="sum-m small"><b>Не путай</b>${u.m.slice(0,2).map(([w,r])=>`<div class="sm-p"><span class="sm-w">${md(w)}</span><span class="sm-a" aria-hidden="true">→</span><span class="sm-r">${md(r)}</span></div>`).join('')}</div>`:''}</div>
      <div class="row" style="margin-top:10px"><button class="btn" id="lsCopy">Скопировать шпаргалку</button>${mode==='sum'?'<button class="btn ghost" data-lm="full">Открыть полный урок</button>':''}</div></section>`;
   h+=`</div>`;
   root.innerHTML=h;
