@@ -48,7 +48,7 @@ src/
 data/units.json     all units, lessons and cards (master copy — edit here)
 data/verbs.json     irregular verbs
 audio/*.mp3, audio/index.json   recorded phrases (Kokoro voice «Heart»), packed per unit
-content/twins.txt   «twins» of cards -> data/twins.json by tools/twins_parse.py
+content/twins*.txt  «twins» of cards; the build turns them into data/twins.json (tools/twins_parse.py, not kept in git)
 content/duels.txt, content/tenses.txt, content/situations.txt   source text for «Не путай!», the tense map, «Ситуация дня»
 static/             icons, favicon, service-worker template, _headers (site only)
 tools/build.py      builds dist/app and dist/site (stdlib only)
@@ -135,7 +135,7 @@ backend and no proxy; AI providers are called directly from the browser with the
   first entries), then `python3 tools/extra_parse.py`, then build.
 - Twins (`content/twins.txt`): one line = another sentence for an existing card, SAME rule and card type, own explanation,
   no sentence used twice. Write them by hand, unit by unit (do not generate them from lesson examples: that was tried, the
-  same example fell on many cards). Then `python3 tools/twins_parse.py`, build, `tests/run_all.py twins_test`. In code use
+  same example fell on many cards). Then build (it checks the format), `tests/run_all.py twins_test`. In code use
   `sessCard(s,CARD[id])` / `twinOf(s,CARD[id])` for what the learner sees in a session, `CARD[id]` for scheduling.
 - Audio lookup: key = FNV-1a 32-bit hash of the spoken text (bold markers and `(not …)/(BrE …)/(AmE …)`
   removed, whitespace collapsed) → `audio/index.json` `k[key]=[packIndex, byteOffset, byteLength, ms]`.

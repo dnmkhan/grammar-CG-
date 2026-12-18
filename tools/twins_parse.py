@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""content/twins.txt -> data/twins.json: «twins» of cards (same rule, another sentence) shown at repetitions.
-Run after editing content/twins.txt, then tools/build.py and tests/run_all.py twins_test."""
+"""content/twins*.txt -> «twins» of cards (same rule, another sentence) shown at repetitions.
+tools/build.py calls write() and puts data/twins.json into both builds; the file itself is not kept in git.
+Run this script alone to check the text quickly."""
 import itertools, json, os, re, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARD = {c['id']: dict(c, u=u['id']) for u in json.load(open(os.path.join(R, 'data/units.json'), encoding='utf-8')) for c in u['c']}
@@ -22,7 +23,8 @@ def fill(f, a):
 
 def parse():
     out = {}; bad = []
-    for n, ln in enumerate(open(os.path.join(R, 'content/twins.txt'), encoding='utf-8'), 1):
+    src = sorted(f for f in os.listdir(os.path.join(R, 'content')) if re.fullmatch(r'twins.*\.txt', f))
+    for n, ln in ((f'{f}:{i}', ln) for f in src for i, ln in enumerate(open(os.path.join(R, 'content', f), encoding='utf-8'), 1)):
         ln = ln.rstrip('\n')
         if not ln.strip() or ln.startswith('#'): continue
         p = [x.strip() for x in re.split(r'(?<=\s)\|(?=\s)', ln)]
@@ -46,8 +48,12 @@ def parse():
     if bad: sys.exit('\n'.join(bad))
     return out
 
+def write(path):
+    o = parse()
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write('{\n' + ',\n'.join(json.dumps(k) + ':' + json.dumps(v, ensure_ascii=False, separators=(',', ':')) for k, v in o.items()) + '\n}\n')
+    return o
+
 if __name__ == '__main__':
     o = parse()
-    with open(os.path.join(R, 'data/twins.json'), 'w', encoding='utf-8') as f:
-        f.write('{\n' + ',\n'.join(json.dumps(k) + ':' + json.dumps(v, ensure_ascii=False, separators=(',', ':')) for k, v in o.items()) + '\n}\n')
     print(sum(map(len, o.values())), 'twins for', len(o), 'cards in', len({CARD[k]['u'] for k in o}), 'units')

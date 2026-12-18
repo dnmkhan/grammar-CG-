@@ -18,7 +18,7 @@ def account():
               'gl':[{'w':'ward','tr':'палата','b':1,'due':T+2,'ts':NOW-50*H},{'w':'nurse','tr':'медсестра','b':0,'due':T,'ts':NOW-50*H}]}},
             'u-1':{'k':'u-1','ts':NOW-24*H,'c':{i:st(T+3,T-1) for i in C1[:8]},'s':{'on':1,'e':{'ca':40,'cw':4},'r':'1101111111','sd':[[T-6,8,1],[T-1,12,0]]}}}
 MOCK=r"""(()=>{const K='__acc';if(!sessionStorage.getItem(K))sessionStorage.setItem(K,JSON.stringify(%s));const rd=()=>JSON.parse(sessionStorage.getItem(K));
-const col={get:async()=>{await new Promise(r=>setTimeout(r,%d));const R=rd();return{docs:Object.entries(R).map(([id,v])=>({id,data:()=>v})),metadata:{fromCache:false}}},
+const col={get:async()=>{await new Promise(r=>setTimeout(r,%d));const cf=window.__cacheFirst>0;if(cf)window.__cacheFirst--;const R=cf?{}:rd();return{docs:Object.entries(R).map(([id,v])=>({id,data:()=>v})),metadata:{fromCache:cf}}},
  doc:k=>({set:async v=>{const R=rd();R[k]=JSON.parse(JSON.stringify(v));sessionStorage.setItem(K,JSON.stringify(R));window.__writes=(window.__writes||0)+1;}})};
 window.claude={use:async n=>n==='db'?{collection:()=>col}:n==='user'?{id:async()=>'u1'}:null};})();"""
 def local(m=None,c=None,us=None,ut=None,sy=0):
@@ -79,6 +79,12 @@ async def main():
         await pg.reload(); await pg.wait_for_timeout(3500); A2,L2=await state(pg); ok('reset: stays empty after a restart',not L2['c'] and not A2['meta']['m']['days'],L2['c'])
         dev2=local({'days':account()['meta']['m']['days'],'ts':NOW-5*H},{i:st(T+3,T-1) for i in C1[:8]},{'1':{'on':1}},{'1':NOW-5*H},1)
         await ctx.close(); ctx,pg=await case(b,dev2,A,errs); A3,L3=await state(pg); ok('reset reaches the other device',not L3['c'] and not A3['u-1']['c'],[L3['c']]); await ctx.close()
+        # 5b) the browser's cache answers first, and it is empty; the learner already does something; then the server answers
+        ctx=await b.new_context(viewport={'width':390,'height':844}); await ctx.add_init_script(MOCK%(json.dumps(account()),200)); await ctx.add_init_script('window.__cacheFirst=1;')
+        pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e))); await pg.goto(APP+'#home'); await pg.wait_for_selector('.plan-home'); await pg.wait_for_timeout(1200)
+        await pg.evaluate("window.__eguTouch()"); await pg.wait_for_function("document.querySelector('#sync').dataset.s==='synced'",timeout=15000); await pg.wait_for_timeout(2600); A,L=await state(pg)
+        ok('empty cache first: history and settings survive',len(L['m']['days'])>=6 and L['m'].get('planLen')==25 and L['m'].get('theme')=='dark' and len(A['meta']['m']['days'])>=6 and A['meta']['m'].get('theme')=='dark',[L['m'],A['meta']['m']])
+        ok('empty cache first: the plan is built again',L['m']['plan']['len']==25 and len(L['c'])==8,L['m'].get('plan')); await ctx.close()
         # 6) website, GitHub Gist: «Отправить» from a phone with little progress must keep what the Mac has sent
         acc=account(); gist={'v':1,'c':acc['u-1']['c'],'us':{'1':acc['u-1']['s']},'ut':{'1':NOW-24*H},'vb':{},'vts':0,'m':acc['meta']['m'],'at':NOW-24*H}; sent=[]
         async def api(route):
@@ -95,7 +101,7 @@ async def main():
         L=await pg.evaluate("JSON.parse(localStorage.getItem('egu5.progress.v1'))"); ok('gist: loading with «Объединить» keeps the local card',C2[0] in L['c'] and len(L['c'])==9,len(L['c']))
         # 7) an outdated cached audio pack is replaced when the index needs more bytes than it has
         await pg.evaluate("navigator.serviceWorker.ready"); await pg.reload(); await pg.wait_for_timeout(800)
-        n=await pg.evaluate("(async()=>{const u=new URL('audio/u001.mp3',location.href).href;const c=await caches.open('egu-audio-v1');const b=await(await fetch(u)).arrayBuffer();await c.put(new Request(u),new Response(b.slice(0,1000),{headers:{'content-type':'audio/mpeg'}}));const r=await window.__eguPack('u001');return [r,b.byteLength,(await(await c.match(u)).arrayBuffer()).byteLength];})()")
+        n=await pg.evaluate("(async()=>{const u=new URL('audio/u001.mp3',location.href).href;const c=await caches.open('egu-audio-v1');const b=await(await fetch(u)).arrayBuffer();await c.put(new Request(u),new Response(b.slice(0,1000),{headers:{'content-type':'audio/mpeg'}}));const r=await window.__eguPack('u001');await new Promise(z=>setTimeout(z,700));return [r,b.byteLength,(await(await c.match(u)).arrayBuffer()).byteLength];})()")
         ok('outdated audio is fetched again and the cache is renewed',n[0]==n[1]==n[2],n); await ctx.close()
         await b.close()
     print('errors',errs[:10]); sys.exit(1 if fails or errs else 0)

@@ -1,6 +1,6 @@
 /* ================= «близнецы»: a repeated card comes back with another sentence for the same rule =================
    Why: the same sentence again trains the memory of that sentence; a new one makes the learner apply the rule.
-   Data: content/twins.txt -> data/twins.json {cardId:[twin,…]}, loaded after the start (until then, or offline
+   Data: content/twins*.txt -> data/twins.json (made by the build) {cardId:[twin,…]}, loaded after the start (until then, or offline
    without it, the original card is shown). A twin keeps the card id, so FSRS, statistics and mistakes stay with the card.
    First meeting and cards that are not yet recalled (reps 0) always use the original sentence; then the sentences rotate:
    original → twin 1 → … → original. P.us[unit].tw{cardId:n} = the sentence shown last (0 = original). */

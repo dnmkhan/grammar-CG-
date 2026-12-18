@@ -40,7 +40,7 @@ async function initSync(){
     const docs={};
     for(const ds of (snap&&snap.docs)||[]){let v=null;try{v=ds.data();}catch(e){}const k=(v&&v.k)||ds.id;if(k&&v)docs[k]=JSON.parse(JSON.stringify(v));}
     const fromCache=!!(snap&&snap.metadata&&snap.metadata.fromCache);
-    const push=applyRemote(docs);persist();
+    const push=applyRemote(docs,!fromCache);persist();
     // a cached snapshot may be incomplete: show it, but ask the server again before anything is written back
     if(fromCache&&!S.ready&&(S.cr=(S.cr||0)+1)<=3){softRender();setTimeout(initSync,5000);return;}
     S.ready=true;S.at=Date.now();setSync('synced');

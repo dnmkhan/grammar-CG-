@@ -58,7 +58,9 @@ function mergeUnit(N,O){
 function mergeVerbs(a,b){const o=Object.assign({},b);for(const [k,x] of Object.entries(a||{})){const y=o[k];if(!y||num(x[0])+num(x[1])>=num(y[0])+num(y[1]))o[k]=x;}return jcopy(o);}
 
 /* Join the documents of the account with the progress on this device. Returns the documents to write back. */
-function applyRemote(docs){
+/* final=false: an early snapshot from the browser's cache, which may be incomplete. It is joined and shown, but the device
+   still counts as «never synced», so that the server's answer is joined by the same careful rules. */
+function applyRemote(docs,final=true){
   const le=num(P.m.ep),epOf=(k,v)=>num(v.ep!=null?v.ep:k==='meta'&&v.m?v.m.ep:0);
   const re=Math.max(0,...Object.entries(docs).map(([k,v])=>epOf(k,v)));
   if(re>le){P=DEF();P.m.ep=re;} // the learner reset or replaced everything on another device
@@ -73,7 +75,7 @@ function applyRemote(docs){
     regMy(uid,v.s);const L=buildDoc(k),R={ts:v.ts,c:v.c||{},s:v.s||{}};const M=num(L.ts)>num(R.ts)?mergeUnit(L,R):mergeUnit(R,L);
     regMy(uid,M.s);for(const id in L.c)delete P.c[id];for(const [id,st] of Object.entries(M.c))if(CARD[id]&&Array.isArray(st))P.c[id]=st;P.us[uid]=M.s;P.ut[uid]=M.ts;}
   if(stale&&P.m.plan&&!P.m.plan.steps.some(s=>s.done)&&Object.keys(P.c).length)P.m.plan=null; // build it again from the real progress
-  repairDays();P.sy=1;
+  if(final){repairDays();P.sy=1;}
   const same=k=>{const r=jcopy(D[k]),l=jcopy(buildDoc(k));for(const x of [r,l]){if(!x)return false;delete x.ts;delete x.ep;if(x.m){delete x.m.ts;if(x.m.plan==null)delete x.m.plan;}if(x.c)for(const id in x.c)if(!CARD[id])delete x.c[id];}return sjson(r)===sjson(l);};
   if(D.meta?!same('meta'):P.m.ts||Object.keys(P.ut).length)push.add('meta');
   if(D.verbs?!same('verbs'):P.vts)push.add('verbs');

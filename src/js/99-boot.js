@@ -13,6 +13,7 @@
     window.__eguPlan=m=>{Object.assign(P.m,m||{});const p=buildPlan();return{nonew:p.nonew,hold:p.hold,steps:p.steps.map(s=>s.k)};};
     window.__eguTwins=()=>TWN;window.__eguJudgeCard=(c,v)=>{const r=judge(Object.assign({u:'1'},c),v);return{ok:r.ok,mid:!!r.mid};}; // test hooks
     window.__eguPack=async n=>{await audLoad();AUD.pk.clear();return(await audPack(AUD.packs.indexOf(n))).byteLength;};
+    window.__eguTouch=()=>touchMeta();
     window.__eguGlDel=w=>glDel(w); // test hook
     window.__eguSoft=()=>softRender(); // test hook: what a background sync (db / Gist) triggers
     window.__eguHint=id=>{const c=CARD[id];return c?{hint:workedHint(c),words:workedAnsWords(c),x:plain(c.x||'')}:null;};

@@ -45,7 +45,9 @@ for u in units:
         full = c.get('full') or (c['a'][0] if c['y'] in ('t', 'e') else None)
         if full:
             add(full, pk, 'card')
-TWINS = json.load(open(os.path.join(ROOT, 'data', 'twins.json'), encoding='utf-8'))   # «близнецы» of cards
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import twins_parse
+TWINS = twins_parse.parse()   # «близнецы» of cards
 UID = {c['id']: u['id'] for u in units for c in u['c']}
 for cid, L in TWINS.items():
     for t in L:

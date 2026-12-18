@@ -1,5 +1,5 @@
 """«Близнецы»: a repeated card comes back with another sentence for the same rule.
-1) data: data/twins.json is in step with content/twins.txt; every answer is accepted and the typical mistake is not
+1) data: the build carries every twin of content/twins*.txt; every answer is accepted and the typical mistake is not
    (by the real judge() of the app); 2) behaviour: first meeting = original, repetition = twin, then the original again;
    the schedule, statistics and mistakes stay with the card; undo, the switch in settings and the result list work."""
 import os, sys, json, datetime, asyncio
@@ -8,7 +8,7 @@ sys.path.insert(0,HERE); sys.path.insert(0,os.path.join(ROOT,'tools'))
 from common import CHROME, APP
 import twins_parse
 from playwright.async_api import async_playwright
-TW=json.load(open(os.path.join(ROOT,'data','twins.json'),encoding='utf-8'))
+TW=twins_parse.parse()
 U=json.load(open(os.path.join(ROOT,'data','units.json'),encoding='utf-8')); CARD={c['id']:c for u in U for c in u['c']}
 T=(datetime.date.today()-datetime.date(1970,1,1)).days
 fails=[]
@@ -41,7 +41,7 @@ P='JSON.parse(localStorage.getItem("egu5.progress.v1"))'
 cur=lambda pg: pg.evaluate('window.__eguCur().f')
 async def main():
     errs=[]
-    ok('data/twins.json is in step with content/twins.txt',twins_parse.parse()==TW,'run python3 tools/twins_parse.py')
+    ok('the build carries every twin',json.load(open(os.path.join(ROOT,'dist','app','data','twins.json'),encoding='utf-8'))==TW,'run python3 tools/build.py')
     ok('types match the cards',all(t['y']==CARD[i]['y'] for i,L in TW.items() for t in L))
     allf=[t['f'] for L in TW.values() for t in L]; ok('no sentence is used twice',len(allf)==len(set(allf)),[x for x in allf if allf.count(x)>1][:5])
     ids=['dd16003c','e614a0fb','f9959897','801e73a2']          # gap, choice, translation, find the error
