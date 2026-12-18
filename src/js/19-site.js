@@ -48,7 +48,7 @@ async function gistPush(){const g=gistCfg();const body=JSON.stringify({v:1,c:P.c
   g.last=Date.now();gistSet(g);}
 async function gistPull(){const g=gistCfg();if(!g.id)throw new Error('Сначала отправь прогресс с основного устройства или впиши ID gist');const j=await gistReq('/gists/'+encodeURIComponent(g.id));const f=j.files&&j.files[GIST_FILE];if(!f)throw new Error('В gist нет файла прогресса');
   let txt=f.content;if(f.truncated&&f.raw_url){const r=await fetch(f.raw_url);txt=await r.text();}return JSON.parse(txt);}
-function progApply(o){const now=Date.now();const d=DEF();P=Object.assign(d,{c:o.c||{},us:o.us||{},vb:o.vb||{},m:Object.assign(d.m,o.m||{})});P.ut={};U.forEach(u=>{if(u.c.some(c=>P.c[c.id])||P.us[u.id]){P.ut[u.id]=now;queueW('u-'+u.id);}});P.vts=now;P.m.ts=now;queueW('verbs');queueW('meta');persist();}
+function progApply(o){const now=Date.now();const d=DEF();P=Object.assign(d,{c:o.c||{},us:o.us||{},vb:o.vb||{},m:Object.assign(d.m,o.m||{})});P.ut={};const hasC=new Set(Object.keys(P.c).map(id=>CARD[id]&&CARD[id].u).filter(Boolean));U.forEach(u=>{if(hasC.has(u.id)||P.us[u.id]){P.ut[u.id]=now;queueW('u-'+u.id);}});P.vts=now;P.m.ts=now;queueW('verbs');queueW('meta');persist();}
 function gistHTML(){const g=gistCfg();return `<h2 class="t">Синхронизация между устройствами</h2><div class="panel">
   <p style="margin-top:0">Прогресс можно хранить в твоём приватном GitHub Gist: на Mac нажми «Отправить», на телефоне — «Загрузить». Токен хранится только в этом браузере.</p>
   ${g.t?`<p class="small"><b>Подключено.</b> ${g.id?'Gist: '+esc(g.id.slice(0,8))+'…':'Gist создастся при первой отправке.'}${g.last?' Последняя отправка: '+new Date(g.last).toLocaleString('ru-RU'):''}</p>
