@@ -9,7 +9,7 @@ L: Hello, come in. How are you feeling today? = Здравствуй, прохо
 G: Скажи, что тебе плохо и у тебя болит голова. | Present Simple
 A: I **don't feel** well. I **have** a headache.
 A: Not very good. My head **hurts**.
-A: I **feel** bad, and I **have** a headache.
+A: I **feel** awful, and I **have** a headache.
 L: When did it start? = Когда это началось?
 G: Скажи, что всё началось вчера вечером после занятий. | Past Simple
 A: It **started** yesterday evening after classes.
@@ -42,7 +42,7 @@ A: Because I finally **understand** this topic!
 A: I **understand** this topic now.
 
 ## pharmacy | В аптеке | 1,2,21 | Вечер, аптека у общежития. Фармацевт спрашивает, что тебе нужно.
-L: Good afternoon. How can I help you? = Добрый день. Чем могу помочь?
+L: Good evening. How can I help you? = Добрый вечер. Чем могу помочь?
 G: Скажи, что ты ищешь что-нибудь от кашля. | Present Continuous
 A: I**'m looking** for something for a cough.
 A: Hello, I**'m looking** for cough medicine.
@@ -74,5 +74,5 @@ A: Yes, I**'ve** already **tried** them. They're delicious!
 A: Yes, I**'ve tried** them. They're really tasty.
 L: Any plans for the evening? = Есть планы на вечер?
 G: Расскажи о готовом плане: вечером вы с друзьями поедете на Кок-Тобе (Kok-Tobe). | be going to
-A: Yes, I**'m going to go** to Kok-Tobe with my friends.
-A: My friends and I **are going to visit** Kok-Tobe this evening.
+A: Yes, we**'re going to visit** Kok-Tobe this evening.
+A: My friends and I **are going to go** to Kok-Tobe tonight.

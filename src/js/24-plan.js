@@ -24,8 +24,9 @@ function buildPlan(){
   if(weak.length)cand.push({k:'weak',units:weak,pr:4});
   {const dq=planDuel();if(dq)cand.push({k:'duel',id:dq.id,n:12,pr:len>=15?3.5:5});}
   {const kq=u=>{const x=P.us[u.id];return !!x&&!x.on&&(x.kn===1||x.kn===2&&t-(x.kd||Math.floor((P.ut[u.id]||0)/DAY))>=60);};const ku=pathOrder().filter(kq).sort((a,b)=>(P.us[a.id].kn===2)-(P.us[b.id].kn===2)).slice(0,len>=25?2:1);if(ku.length)cand.push({k:'check',units:ku.map(u=>u.id),n:6*ku.length,kc:ku.every(u=>P.us[u.id].kn===2)?2:1,pr:3});}
-  if(SMP.ready?(!!SMP.api&&!SMP.denied):window.EGU_SITE?!!siteKey():!!(window.claude&&typeof window.claude.use==='function'))cand.push({k:'speak',uid:(nu||UB[recent[0]]||U[0]).id,pr:spDue&&len>=15?2.2:len>=15?4:6});
-  if(len>=15){const sq=sitPick();if(sq){const stDue=t-(P.m.std||0)>=2;cand.push({k:'sit',id:sq.id,pr:stDue&&!aiOK()?2.4:stDue?3.8:5.5});}} // «Ситуация дня»: only when all its units are started; every other day
+  const hasAI=aiOK(); // one source of truth for «AI available» — speak and sit must agree
+  if(hasAI)cand.push({k:'speak',uid:(nu||UB[recent[0]]||U[0]).id,pr:spDue&&len>=15?2.2:len>=15?4:6});
+  if(len>=15&&t-(P.m.std||0)>=2){const sq=sitPick();if(sq)cand.push({k:'sit',id:sq.id,pr:hasAI?3.8:2.4});} // «Ситуация дня»: only when all its units are started; strictly every other day
   {const lu=nu&&!hold?nu:UB[recent[0]];if(lu&&speechOK())cand.push({k:'listen',uid:lu.id,n:len>=25?12:len>=15?8:5,pr:2.5});}
   let keep=cand.slice();const tot=()=>keep.reduce((s,x)=>s+(x.kc?0:stepMin(x)),0);
   while(tot()>len+3&&keep.length>1){const worst=keep.filter(x=>x.k!=='rev'&&!x.kc).sort((a,b)=>b.pr-a.pr)[0];if(!worst)break;
@@ -74,8 +75,8 @@ function vPlan(app){
   if(PLC&&PLC.i!=null){
     const s=p.steps[PLC.i];const [ti]=stepTitle(s);
     app.innerHTML=`${head}<div class="row pl-run"><button class="btn ghost" id="plBack">← К плану</button><span class="small muted">Шаг ${PLC.i+1} из ${g.n} · ${esc(ti)}</span><button class="btn ghost" id="plSkip" style="margin-left:auto">Пропустить шаг</button></div><div id="planBox"></div>`;
-    $('#plBack').addEventListener('click',()=>{stopAll();PLC=null;SESS=null;QZ=null;vPlan(app);});
-    $('#plSkip').addEventListener('click',()=>{stopAll();planDone(PLC.i,1);PLC=null;SESS=null;QZ=null;planNext(app);});
+    $('#plBack').addEventListener('click',()=>{stopAll();PLC=null;SESS=null;QZ=null;SITX=null;vPlan(app);});
+    $('#plSkip').addEventListener('click',()=>{stopAll();planDone(PLC.i,1);PLC=null;SESS=null;QZ=null;SITX=null;planNext(app);});
     runStep(s,PLC.i,$('#planBox'));return;
   }
   const nx=p.steps.findIndex(s=>!s.done);
@@ -88,7 +89,7 @@ function vPlan(app){
   $('#plRebuild').addEventListener('click',()=>{buildPlan();vPlan(app);});
   const mo=$('#plMore');if(mo)mo.addEventListener('click',()=>{buildPlan();vPlan(app);});
 }
-function planNext(app){app=app||$('#app');const p=curPlan();const nx=p.steps.findIndex(s=>!s.done);PLC=nx>=0?{i:nx}:null;SESS=null;QZ=null;vPlan(app);window.scrollTo(0,0);}
+function planNext(app){app=app||$('#app');const p=curPlan();const nx=p.steps.findIndex(s=>!s.done);PLC=nx>=0?{i:nx}:null;SESS=null;QZ=null;SITX=null;vPlan(app);window.scrollTo(0,0);}
 function planNextBtn(){return '<button class="btn pri" id="plNext">Следующий шаг →</button>';}
 function bindPlanNext(box){const b=$('#plNext',box||document);if(b)b.addEventListener('click',()=>planNext());}
 function runStep(s,i,box){
