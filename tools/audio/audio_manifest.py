@@ -45,13 +45,6 @@ for u in units:
         full = c.get('full') or (c['a'][0] if c['y'] in ('t', 'e') else None)
         if full:
             add(full, pk, 'card')
-sys.path.insert(0, os.path.join(ROOT, 'tools'))
-import twins_parse
-TWINS = twins_parse.parse()   # «близнецы» of cards
-UID = {c['id']: u['id'] for u in units for c in u['c']}
-for cid, L in TWINS.items():
-    for t in L:
-        add(t.get('full') or t['a'][0], 'u' + UID[cid].lower().zfill(3), 'twin')
 for v in verbs:
     add(v['v1'], 'verbs', 'verb')
     add(v['v1'] + ', ' + v['v2'].replace(' / ', ' or ') + ', ' +

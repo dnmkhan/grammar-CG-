@@ -24,9 +24,8 @@ function homeV6HTML(){
 function homeV6Bind(app){const b=$('#v6Bz',app);if(b)b.addEventListener('click',quickBlitz);}
 function prefsV6HTML(){const g=P.m.goal==null?40:P.m.goal;return `<div class="field"><label>Дневная цель</label><div class="seg">${GOALS.map(n=>`<button class="chip ${g===n?'on':''}" data-goal="${n}">${n?n+' ответов':'без цели'}</button>`).join('')}</div></div>
   <div class="field"><label><input type="checkbox" id="pBlind" ${P.m.blind!==false?'checked':''}> Скрывать тему карточки до ответа в повторении</label><span class="small muted">Когда тема видна, мозг заранее знает правило. Без подсказки учишься сам узнавать, какая конструкция нужна, — так запоминается прочнее.</span></div>
-  <div class="field"><label><input type="checkbox" id="pTw" ${P.m.tw!==false?'checked':''}> Новые предложения при повторении</label><span class="small muted">Карточка возвращается с другим примером на то же правило. Так запоминается правило, а не готовая фраза.</span></div>
   <div class="field"><label><input type="checkbox" id="pSlow" ${P.m.slow!==false?'checked':''}> Учитывать время ответа</label><span class="small muted">Верный, но долгий ответ отмечается как «было трудно» — карточка вернётся чуть раньше. Оценку всегда можно поменять.</span></div>
   <div class="field"><label><input type="checkbox" id="pGl" ${P.m.glTap!==false?'checked':''}> Нажатие на слово в примере — добавить в словарь</label></div>`;}
 function prefsV6Bind(app){$$('[data-goal]',app).forEach(b=>b.addEventListener('click',()=>{P.m.goal=+b.dataset.goal;touchMeta();vPrefs(app);}));
-  const ch=(id,k)=>{const el=$('#'+id,app);if(el)el.addEventListener('change',()=>{P.m[k]=el.checked;touchMeta();});};ch('pBlind','blind');ch('pSlow','slow');ch('pTw','tw');ch('pGl','glTap');}
+  const ch=(id,k)=>{const el=$('#'+id,app);if(el)el.addEventListener('change',()=>{P.m[k]=el.checked;touchMeta();});};ch('pBlind','blind');ch('pSlow','slow');ch('pGl','glTap');}
 
