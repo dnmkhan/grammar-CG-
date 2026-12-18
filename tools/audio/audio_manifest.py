@@ -7,6 +7,9 @@ B = os.path.join(ROOT, 'tools', 'audio')
 units = json.load(open(os.path.join(ROOT, 'data', 'units.json'), encoding='utf-8'))
 verbs = json.load(open(os.path.join(ROOT, 'data', 'verbs.json'), encoding='utf-8'))
 EXTRA = json.loads(open(os.path.join(ROOT, 'src', 'js', '29-extra-data.js'), encoding='utf-8').read().split('const EXTRA=', 1)[1].rstrip().rstrip(';').replace('<\\/', '</'))
+_SIT = os.path.join(ROOT, 'src', 'js', '29b-situations-data.js')   # «Ситуация дня» (generated separately by tools/extra_parse.py)
+if os.path.exists(_SIT):
+    EXTRA['situations'] = json.loads(open(_SIT, encoding='utf-8').read().split('EXTRA.situations=', 1)[1].rstrip().rstrip(';').replace('<\\/', '</'))
 PREFS_SAMPLE = "Hello! I've been learning English grammar for three weeks, and it's getting easier."
 
 RX_PAREN = re.compile(r'\s*\((?:not|BrE|AmE)[^)]*\)\s*')
@@ -58,6 +61,10 @@ for t in EXTRA['tenses']:         # tense map examples and «Угадай вре
     for g in t['g']: add(g, 'v6', 'tense')
 for u in units:
     if u.get('in'): add(u['in']['en'], 'intro', 'intro')
+for s in EXTRA.get('situations', []):   # «Ситуация дня»: the partner's lines and the sample answers (src/js/42-situation.js)
+    for tr in s['turns']:
+        add(tr['l'], 'v6', 'sit')
+        for a in tr['a']: add(a, 'v6', 'sit')
 
 out, seen = [], {}
 for t, it in items.items():
