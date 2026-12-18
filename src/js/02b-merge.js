@@ -50,6 +50,9 @@ function mergeUnit(N,O){
   if(a.e||b.e)s.e=maxCounts(a.e||{},b.e||{});
   if(a.r||b.r)s.r=String(a.r||'').length>=String(b.r||'').length?a.r:b.r;
   if(a.sd||b.sd){const m=new Map();for(const x of [...(b.sd||[]),...(a.sd||[])]){if(!Array.isArray(x))continue;const y=m.get(x[0]);m.set(x[0],y?[x[0],Math.max(x[1],y[1]),Math.max(x[2],y[2])]:x.slice());}s.sd=[...m.values()].sort((x,y)=>x[0]-y[0]).slice(-12);}
+  if(a.md||b.md){const m=new Map();for(const x of [...(b.md||[]),...(a.md||[])]){if(!Array.isArray(x))continue;const y=m.get(x[0]);m.set(x[0],!y||x[1]>=y[1]?x:y);}s.md=[...m.values()].sort((x,y)=>x[0]-y[0]).slice(-14);
+    if(a.mc&&!a.mc.c&&a.mc.l)s.md=s.md.filter(x=>x[0]>=a.mc.l);} // a failed check clears the evidence before it
+  if(a.mc&&b.mc)s.mc=num(b.mc.l)>num(a.mc.l)||(num(b.mc.l)===num(a.mc.l)&&b.mc.c&&!a.mc.c&&!a.md)?b.mc:a.mc;
   if(a.my||b.my)s.my=joinBy(a.my,b.my,x=>x&&x.id);
   if(Array.isArray(a.sp)&&Array.isArray(b.sp))s.sp=joinBy(a.sp,b.sp,sjson).sort((x,y)=>num(y&&y.ts)-num(x&&x.ts)).slice(0,6);
   if(a.th||b.th)s.th=Math.max(num(a.th),num(b.th));

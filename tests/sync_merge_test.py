@@ -16,7 +16,7 @@ def account():
     return {'meta':{'k':'meta','ts':NOW-24*H,'m':{'newPerDay':15,'planLen':25,'theme':'dark','rate':1,'days':{key(T-i):{'n':5,'nw':2,'q':3,'a':30,'w':2} for i in range(1,6)},
               'sk':[T-5,T-1],'pd':[T-2,T-1],'wj':[{'ts':NOW-30*H,'u':'1','w':'he go','r':'he goes','why':'-'}],'mx':[[C1[2],T-1]],'lastUnit':'1','ts':NOW-24*H,
               'gl':[{'w':'ward','tr':'палата','b':1,'due':T+2,'ts':NOW-50*H},{'w':'nurse','tr':'медсестра','b':0,'due':T,'ts':NOW-50*H}]}},
-            'u-1':{'k':'u-1','ts':NOW-24*H,'c':{i:st(T+3,T-1) for i in C1[:8]},'s':{'on':1,'e':{'ca':40,'cw':4},'r':'1101111111','sd':[[T-6,8,1],[T-1,12,0]]}}}
+            'u-1':{'k':'u-1','ts':NOW-24*H,'c':{i:st(T+3,T-1) for i in C1[:8]},'s':{'on':1,'e':{'ca':40,'cw':4},'r':'1101111111','sd':[[T-6,8,1],[T-1,12,2]]}}}
 MOCK=r"""(()=>{const K='__acc';if(!sessionStorage.getItem(K))sessionStorage.setItem(K,JSON.stringify(%s));const rd=()=>JSON.parse(sessionStorage.getItem(K));
 const col={get:async()=>{await new Promise(r=>setTimeout(r,%d));const cf=window.__cacheFirst>0;if(cf)window.__cacheFirst--;const R=cf?{}:rd();return{docs:Object.entries(R).map(([id,v])=>({id,data:()=>v})),metadata:{fromCache:cf}}},
  doc:k=>({set:async v=>{const R=rd();R[k]=JSON.parse(JSON.stringify(v));sessionStorage.setItem(K,JSON.stringify(R));window.__writes=(window.__writes||0)+1;}})};

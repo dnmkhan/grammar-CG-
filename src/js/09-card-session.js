@@ -187,7 +187,7 @@ function gradeCard(g,box){
   if(c.y!=='q'&&ok&&g===1)g=3;
   if(!po||g===1)P.c[c.id]=schedule(st,g);
   const us=P.us[c.u]||(P.us[c.u]={});if(!us.on&&!c.gen&&(s.mode==='unit'||(s.mode==='plan'&&s.uid===c.u))){us.on=1;}
-  if(!c.duel)statAdd(c.u,'c',ok?g:1);touchUnit(c.u);logDay(wasNew?'nw':'n');
+  if(!c.duel)statAdd(c.u,'c',ok?g:1,c.id in s.first?0:msWeight(c));touchUnit(c.u);logDay(wasNew?'nw':'n');
   if(!ok)mxAdd(c.id);else if(s.mode==='mist'&&(c.id in s.first))mxDel(c.id);else if(s.mode==='mist')mxDel(c.id);
   twinSeen(s,c);if(!(c.id in s.first))s.first[c.id]=ok;
   s.stats[g]++;s.done++;

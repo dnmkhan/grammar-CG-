@@ -10,14 +10,18 @@ function buildPlan(){
   const t=today(),len=P.m.planLen||15;const due=dueIds();
   const steps=[];
   const nu=nextNewUnit();
-  const half=U.filter(u=>{const m=masteryOf(u);return m.level===1&&m.lastDay<t;}).sort((a,b)=>masteryOf(a).lastDay-masteryOf(b).lastDay).slice(0,2);
+  const dueBy={};for(const id of due)dueBy[CARD[id].u]=(dueBy[CARD[id].u]||0)+1;
+  // delayed checks that are due; then units close to «закреплено» that today's review does not touch anyway
+  const chk=U.filter(u=>masteryOf(u).ready).sort((a,b)=>masteryOf(a).level-masteryOf(b).level||masteryOf(a).due-masteryOf(b).due).slice(0,len>=25?2:1);
+  const half=U.filter(u=>{const m=masteryOf(u);return m.near&&m.lastDay<t&&(dueBy[u.id]||0)<3;}).sort((a,b)=>masteryOf(a).lastDay-masteryOf(b).lastDay).slice(0,2);
   const weak=U.map(weakOf).filter(x=>x.enough&&(x.rate>=0.15||x.sw>0)&&!half.includes(x.u)).sort((a,b)=>b.score-a.score).slice(0,3).map(x=>x.u.id);
   const recent=Object.entries(P.ut).filter(([id,ts])=>UB[id]&&Date.now()-ts<10*864e5&&((P.us[id]&&P.us[id].on)||unitStats(UB[id]).seen>0)).sort((a,b)=>b[1]-a[1]).map(([id])=>id).filter(id=>!half.some(h=>h.id===id)).slice(0,6);
   const cand=[];
   const revCap=len>=25?70:len>=15?35:25;const revN=Math.min(due.length,revCap);const backlog=due.length-revN;
   if(due.length)cand.push({k:'rev',n:revN,pr:1});
-  if(half.length)cand.push({k:'check',units:half.map(u=>u.id),n:half.length*5,ms:1,pr:2});
-  else if(recent.length>=2)cand.push({k:'check',units:recent,n:len>=25?12:8,pr:5});
+  if(chk.length)cand.push({k:'check',units:chk.map(u=>u.id),n:chk.length*MS.N+3,mc:1,pr:1.8});
+  if(half.length)cand.push({k:'check',units:half.map(u=>u.id),n:half.length*5,ms:1,pr:2.4});
+  else if(!chk.length&&recent.length>=2)cand.push({k:'check',units:recent,n:len>=25?12:8,pr:5});
   const hold=!!nu&&backlog>10;
   const newDue=t-(P.m.nd||0)>=2,spDue=t-(P.m.sd||0)>=2; // cadence: a new topic at least every other day, speaking at least every other day
   if(nu&&!hold){const np=newDue?1.5:3;cand.push({k:'theory',uid:nu.id,pr:np});cand.push({k:'cards',uid:nu.id,pr:np});}
@@ -46,7 +50,7 @@ function stepTitle(s){const u=s.uid&&UB[s.uid];
    :s.k==='weak'?['Слабые места',`Карточки по темам с ошибками: ${s.units.map(id=>UB[id]?unitLabel(UB[id]):id).join(', ')}`]
    :s.k==='theory'?['Новая тема',`${unitLabel(u)} · ${u.t}`]
    :s.k==='cards'?['Карточки новой темы',`${unitLabel(u)} — отработай правило на карточках`]
-   :s.k==='listen'?['Повторяй за диктором',`${unitLabel(u)} — послушай ${plural(s.n,'фразу','фразы','фраз')} и повтори вслух`]:s.k==='check'?(s.kc?(s.units.length>1?['Проверка знакомых тем',`${s.units.map(id=>unitLabel(UB[id])).join(' и ')} — ${s.kc===2?'подтверждены давно, проверим, не забылись ли':'диагностика сочла их знакомыми'}. ${s.n} вопросов: подтверди или верни темы в план`]:['Проверка знакомой темы',`${unitLabel(UB[s.units[0]])} — ${s.kc===2?'подтверждена давно, проверим, не забылась ли':'диагностика сочла её знакомой'}. 6 вопросов: подтверди или верни тему в план`]):s.ms?['Проверка на «освоено»',`${s.units.map(id=>unitLabel(UB[id])).join(' и ')} — второе занятие без ошибок`]:['Смешанное закрепление',`${s.n} вопросов вперемешку из недавних юнитов`])
+   :s.k==='listen'?['Повторяй за диктором',`${unitLabel(u)} — послушай ${plural(s.n,'фразу','фразы','фраз')} и повтори вслух`]:s.k==='check'?(s.mc?['Проверка через время',`${s.n} заданий на других предложениях, тема скрыта. Проверим, что правило помнится спустя недели`]:s.kc?(s.units.length>1?['Проверка знакомых тем',`${s.units.map(id=>unitLabel(UB[id])).join(' и ')} — ${s.kc===2?'подтверждены давно, проверим, не забылись ли':'диагностика сочла их знакомыми'}. ${s.n} вопросов: подтверди или верни темы в план`]:['Проверка знакомой темы',`${unitLabel(UB[s.units[0]])} — ${s.kc===2?'подтверждена давно, проверим, не забылась ли':'диагностика сочла её знакомой'}. 6 вопросов: подтверди или верни тему в план`]):s.ms?['До «закреплено» чуть-чуть',`${s.units.map(id=>unitLabel(UB[id])).join(' и ')} — короткая практика в другой день`]:['Смешанное закрепление',`${s.n} вопросов вперемешку из недавних юнитов`])
    :['Скажи своё',`Своими словами по теме ${unitLabel(u)}`];}
 const STEP_IC={duel:'⇄',rev:'↻',weak:'◎',theory:'📖',cards:'▤',check:'✓',speak:'💬',listen:'🎧',sit:'🗣'};
 function planProgress(p){const n=p.steps.length,d=p.steps.filter(s=>s.done).length;return{n,d,min:p.steps.filter(s=>!s.done).reduce((a,s)=>a+stepMin(s),0),all:p.steps.reduce((a,s)=>a+stepMin(s),0)};}
@@ -85,7 +89,7 @@ function vPlan(app){
    ${g.d===g.n?`<div class="panel pl-fin"><h3>Отличная работа!</h3><p>Серия выполненных планов: <b>${plural(planStreak(),'день','дня','дней')}</b>. Завтра план соберётся заново.</p><div class="row"><a class="btn" href="#audio">Аудиоповторение</a><a class="btn" href="#weak">Слабые места</a><a class="btn" href="#units">Юниты</a><button class="btn ghost" id="plMore">Ещё один план</button></div></div>`:''}
    <div class="row" style="margin-top:14px"><button class="btn ghost small" id="plRebuild">Пересобрать план</button></div>`;
   $$('[data-run]',app).forEach(b=>b.addEventListener('click',()=>{PLC={i:+b.dataset.run};SESS=null;QZ=null;vPlan(app);window.scrollTo(0,0);}));
-  $$('[data-len]',app).forEach(b=>b.addEventListener('click',()=>{P.m.planLen=+b.dataset.len;const old=P.m.plan;buildPlan();if(old&&old.day===today()){for(const s of P.m.plan.steps){const o=old.steps.find(x=>x.k===s.k&&x.uid===s.uid&&(s.k!=='sit'||x.id===s.id)&&!!x.kc===!!s.kc&&(!(s.kc||s.ms)||String(x.units)===String(s.units))&&!!x.ms===!!s.ms&&x.done);if(o)s.done=1;}}touchMeta();vPlan(app);}));
+  $$('[data-len]',app).forEach(b=>b.addEventListener('click',()=>{P.m.planLen=+b.dataset.len;const old=P.m.plan;buildPlan();if(old&&old.day===today()){for(const s of P.m.plan.steps){const o=old.steps.find(x=>x.k===s.k&&x.uid===s.uid&&(s.k!=='sit'||x.id===s.id)&&!!x.kc===!!s.kc&&(!(s.kc||s.ms)||String(x.units)===String(s.units))&&!!x.ms===!!s.ms&&!!x.mc===!!s.mc&&x.done);if(o)s.done=1;}}touchMeta();vPlan(app);}));
   $('#plRebuild').addEventListener('click',()=>{buildPlan();vPlan(app);});
   const mo=$('#plMore');if(mo)mo.addEventListener('click',()=>{buildPlan();vPlan(app);});
 }
@@ -108,6 +112,7 @@ function runStep(s,i,box){
     if(!QZ||!QZ.plan||QZ.pi!==i)startQuiz(box,duelItems(d),{plan:1,pi:i,duel:d.id,blind:1,title:'Не путай: '+duelHeads(d).join(' · ')});else renderQuiz(box);return;}
   if(s.k==='check'){
     if(!QZ||!QZ.plan||QZ.pi!==i){let items;const units=s.units.map(id=>UB[id]).filter(Boolean);
+      if(s.mc){const q=msCheckQuiz(s.units);startQuiz(box,q.items,Object.assign({plan:1,pi:i},q.meta));return;}
       if(s.ms||s.kc)items=shuffle(units.flatMap(x=>quizItems([x],s.kc?6:5)));else items=quizItems(units,s.n);
       startQuiz(box,items,{plan:1,pi:i,ms:s.ms,kc:s.kc,units:s.units,title:stepTitle(s)[0]});}else renderQuiz(box);return;}
   if(s.k==='listen'){box.innerHTML=`<div class="pl-th"><div class="kick">${esc(unitLabel(u))}</div><h2>${esc(u.t)}</h2></div><div id="plLsBox"></div><div class="box pr-cta"><div><b>Послушал и повторил вслух?</b><div class="small muted">Хватит ${plural(s.n,'фразы','фраз','фраз')} — весь список проходить не нужно.</div></div><button class="btn pri" id="plLsOk">Готово, дальше →</button></div>`;

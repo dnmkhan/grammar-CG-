@@ -78,19 +78,19 @@ dist/               build output — never edit, never commit
   `11-quiz` · `12-listen` (shadowing, dictation, oral) · `13-verbs` · `14-tiles-placement` (diagnostic) ·
   `15-fsrs-explain-pretest` · `16-progress-page` · `17-understand-worked-self` · `18-review-test-search-prefs` ·
   `19-site` (site-only: AI providers, gist, offline) · `20-audio-review` · `21-weak-spots` · `22-speak` ·
-  `23-mastery` · `24-plan` · `30-duels` · `31-tense-map` · `32-blitz` · `33-verb-groups` · `34-glossary` ·
+  `23-mastery` (учу → закреплено → освоено, delayed checks; rules in its header) · `24-plan` · `30-duels` · `31-tense-map` · `32-blitz` · `33-verb-groups` · `34-glossary` ·
   `35-palette-header` · `36-undo-slow` · `37-streak-goal` · `38-rule-drawer` · `39-record-yourself` · `40-say-right` · `41-separators` · `42-situation` («Ситуация дня», data in
   `content/situations.txt`) · `43-twins` («близнецы»: a repeated card shows another sentence, data in `content/twins.txt`) · `99-boot`.
 - Global state you will meet: `P` (all progress), `U` (units array), `UB` (units by id), `CARD` (cards by id),
   `VIEW` (route), `SESS` (card session), `QZ` (quiz), `SH` (listening), `VT` (verbs drill), `BZ` (blitz),
   `GD` (glossary drill), `PLC` (plan runner), `SMP` (AI access).
 - Progress model `P`: `c{cardId:[due,ivl,ease,reps,lapses,lastDay,S,D]}` (FSRS-6), `us{unitId:{on,kn,sd,e,…}}`,
-  `ut{unitId:ts}`, `vb{verb:[ok,miss,box,due]}`, `m{…settings, days{YYYY-MM-DD:{n,nw,q,a,w,l}}, plan, mx, du, gl, …}`.
+  (`md` evidence log and `mc` delayed check: see `23-mastery.js`), `ut{unitId:ts}`, `vb{verb:[ok,miss,box,due]}`, `m{…settings, days{YYYY-MM-DD:{n,nw,q,a,w,l}}, plan, mx, du, gl, …}`.
   Saved to `localStorage['egu5.progress.v1']`; in Claude also to the `db` capability as docs `meta`, `verbs`,
   `u-<unitId>` (`buildDoc` stores every `P.c` entry whose card belongs to that unit).
 - Card types `c.y`: `q` question (self-graded), `g` gap fill, `c` choice, `t` translate, `e` find the error,
   `b` build the sentence from tiles. Generated cards have `gen:1` (ids `x…`, `b…`), duel items `d:…`,
-  tense items `tn:…`. Never change existing card ids — progress is keyed by them.
+  tense items `tn:…`, twins as tasks of a check `w:<card>:<n>` (never scheduled: use `parentOf(id)`). Never change existing card ids — progress is keyed by them.
 - Rendering: views build HTML strings and set `innerHTML`; always escape user/content text with `esc()` or
   `md()` (md also escapes). Keyboard: Enter/Space = button with `data-primary`, digits = options.
 - Test hooks: `window.__eguCur()` (current card/quiz item), `window.__eguStats()`. Keep them.

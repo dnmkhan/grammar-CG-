@@ -18,7 +18,8 @@ function quizCommit(q,c){
   if(q.diag){q.log.push({cid:c.id,ok,given:r.given});return;}
   if(!ok)mxAdd(c.id);
   qlog(q,{cid:c.id,ok,given:r.given});
-  if(!ok&&!c.gen){const st=P.c[c.id];if(st){P.c[c.id]=schedule(st,1);}}
+  const pid=parentOf(c.id);if(pid!==c.id){const us=P.us[c.u]||(P.us[c.u]={});(us.tw||(us.tw={}))[pid]=+c.id.split(':')[2]+1;}
+  if(!ok&&!c.gen){const st=P.c[pid];if(st){P.c[pid]=schedule(st,1);}}
 }
 function renderQuiz(box){
   box=box||$('#quizBox')||$('#tab');const q=QZ;if(!q||!box)return;
@@ -71,6 +72,7 @@ function renderQuiz(box){
 function quizDone(q,box){
   if(q.diag)return diagDone(q,box);
   let kcNote='';
+  if(q.mc){if(!q.mcN)q.mcN=msCheckDone(q);kcNote=q.mcN;}
   if(q.kc&&q.units&&!q.kcDone){q.kcDone=1;for(const id of q.units){const lg=q.log.filter(x=>CARD[x.cid]&&CARD[x.cid].u===id);const ok=lg.filter(x=>x.ok).length;const s2=P.us[id]||(P.us[id]={});
     if(lg.length&&ok>=lg.length-1){s2.kn=2;s2.kd=today();kcNote+=`<p class="ok-t"><b>✓ ${esc(unitLabel(UB[id]))} — юнит подтверждён как знакомый.</b></p>`;}else{s2.kn=0;kcNote+=`<p class="bad-t"><b>${esc(unitLabel(UB[id]))} вернулся в план</b> — есть ошибки, юнит стоит пройти.</p>`;}touchUnit(id);}}
   const ok=q.log.filter(x=>x.ok).length,pct=Math.round(ok/q.items.length*100);
@@ -85,7 +87,7 @@ function quizDone(q,box){
     ${wrong.length?`<div class="panel qlist" style="margin-top:16px"><h3 style="font-size:19px;margin:0 0 4px">Разбор ошибок</h3>${wrong.map(x=>{const c=CARD[x.cid];return `<div class="qi"><div class="small muted">${esc(unitLabel(UB[c.u]))} · ${typeLabel(c)}</div><div>${md(c.f)}</div>${c.ru?`<div class="small muted">${esc(c.ru)}</div>`:''}<div class="small"><span class="muted">Твой ответ:</span> ${x.given?`<del class="dl">${esc(x.given)}</del>`:'—'}</div><div class="small"><b>Верно:</b> ${esc(ansOf(c))}</div>${c.x?`<div class="small muted">${md(c.x)}</div>`:''}</div>`;}).join('')}</div>`:''}</div>`;
   if(!q.dayLogged){q.dayLogged=1;logDay('q');}
   $$('[data-mix]',box).forEach(b=>b.addEventListener('click',()=>{const [l,ids]=contrastOf(q.uid)[+b.dataset.mix];QZ=contrastQuiz(l,ids);renderQuiz(box);window.scrollTo(0,0);}));
-  const wc=$('#wrongCards',box);if(wc)wc.addEventListener('click',()=>{const t=today();wrong.forEach(x=>{const st=P.c[x.cid];P.c[x.cid]=!st?[t,0,250,0,0,t]:(st[0]<=t&&st[5]===t)?st:schedule(st,1);touchUnit(CARD[x.cid].u);});toast('Ошибки добавлены в повторение');startReview('review',shuffle(wrong.map(x=>x.cid)));});
+  const wc=$('#wrongCards',box);if(wc)wc.addEventListener('click',()=>{const t=today();const wid=[...new Set(wrong.map(x=>parentOf(x.cid)))];wid.forEach(id=>{const st=P.c[id];P.c[id]=!st?[t,0,250,0,0,t]:(st[0]<=t&&st[5]===t)?st:schedule(st,1);touchUnit(CARD[id].u);});toast('Ошибки добавлены в повторение');startReview('review',shuffle(wid));});
   const qa=$('#qAgain',box);if(qa)qa.addEventListener('click',()=>{if(q.uid){QZ=null;delete UNIT_QZ[q.uid];VIEW.tab='quiz';vUnit($('#app'));}else if(q.weak){QZ=null;vWeak($('#app'));}else if(q.duel){QZ=null;render();}else{QZ=null;vTest($('#app'));}window.scrollTo(0,0);});
   if(q.plan){planDone(q.pi);const qa2=$('#qAgain',box);if(qa2)qa2.outerHTML=planNextBtn();bindPlanNext(box);}
   updateBadge();
