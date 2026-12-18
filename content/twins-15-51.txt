@@ -1,0 +1,247 @@
+# «Близнецы» карточек, юниты 15–51. Формат — в content/twins.txt.
+
+## 33
+4d22d20e | You look tired. You ___ (not / work) so late. | shouldn't work // should not work // shouldn't have worked | Совет уставшему человеку → shouldn't + V.
+8bf3cdab | I'm freezing! I ___ (wear) a warmer coat. | should have worn // ought to have worn | Уже вышел без тёплого пальто — сожаление → should have + V3: worn.
+ad520105 | She left an hour ago, so she ___ (be) home by now. | should be // ought to be | Логично ожидаем, что она уже дома → should + be.
+6bc0500c | You've got a fever. You ___ stay in bed. | should // should to // ought | Совет → should + V без to (ought требует to).
+c248dfd3 | My stomach hurts. I ___ so many sweets. | shouldn't have eaten // shouldn't eat // mustn't have eaten | Уже съел — сожаление о прошлом → shouldn't have + V3.
+1e6a1b82 | Тебе следует больше читать. | You should read more{| books}. // You ought to read more{| books}. | Совет → should + V.
+a2644acd | Мне не надо было покупать этот телефон. | I shouldn't have bought {this|that} phone. // I should not have bought {this|that} phone. | Сожаление о сделанном → shouldn't have + V3.
+facd89cd | Как думаешь, нам стоит взять такси? | Do you think we should {take|get} a taxi? // Do you think we ought to {take|get} a taxi? // Do you think we should take a cab? | После Do you think — прямой порядок: we should.
+f1bada6d | He should called the doctor yesterday. | He should have called the doctor yesterday. // He should've called the doctor yesterday. | О прошлом (yesterday) → should have + V3.
+107ab08a | She doesn't should drive at night. | She shouldn't drive at night. // She should not drive at night. | should — модальный глагол, отрицание без does.
+742a4a59 | The food is cold because we came late. We ___ earlier. | should have left // should leave // should to leave | Прошлое уже не изменить → should have + V3.
+c74b97ca | You're always ill. You ___ (not / go) out without a hat. | shouldn't go // should not go | Совет на будущее → shouldn't + V.
+55c13578 | You should to see a dentist. | You should see a dentist. // You ought to see a dentist. | После should — глагол без to.
+ddc1deb0 | Now everyone knows my secret. I ___ (not / tell) Arman. | shouldn't have told // should not have told | Уже рассказал — сожаление → shouldn't have + V3.
+6f60674b | Вам следует пить больше воды. | You should drink more water. // You ought to drink more water. | Совет → should + V.
+
+## 37
+055ae3e1 | ___ you like to see the photos from my trip? | Would | Предложение → Would you like to + V?
+1b7b7efc | Would you mind ___ I turned the music down? | if | Просьба о разрешении: Would you mind if I + Past?
+783a165d | ___ I borrow your pen for a second, please? | Could // Can // May | Просим вещь на время → Could / Can / May I…?
+389f43f1 | Do you think you ___ help me with this form? | could // may // will | Вежливая просьба: Do you think you could…?
+0f7d6bf5 | "___ a coffee?" — "No, thanks. I've just had one." | Would you like // Do you like // Will you like | Предлагаем напиток сейчас → Would you like.
+3b944047 | Не могли бы вы закрыть дверь? | {Could|Would|Can} you close the door{|, please}? // {Could|Would|Can} you please close the door? // {Could|Would|Can} you shut the door{|, please}? // {Could|Would} you please shut the door? // Would you mind closing the door{|, please}? | Вежливая просьба → Could you + V?
+d1f8d1ef | Можно мне меню, пожалуйста? | {Could|Can|May} I {have|see|get} {the|a} menu, please? // {Could|Can} we {have|see|get} {the|a} menu, please? | Просим вещь в кафе → Could / Can I have…, please?
+2ddf4f6a | Вы не против, если я открою окно? | Do you mind if I open {the|a} window? // Would you mind if I opened {the|a} window? // Is it {OK|okay|all right|alright} if I open {the|a} window? | Do you mind if I + V? (или Would you mind if I + Past).
+72770119 | Do you like to dance with me? | Would you like to dance with me? | Приглашение → Would you like to…?
+9500ab32 | Could you to repeat that, please? | Could you repeat that, please? // Can you repeat that, please? // Would you repeat that, please? | После could — глагол без to.
+5b4bbf30 | ___ I leave my bag here while I'm in the lab? | Can // Would // Do | Просим разрешения → Can / Could / May I + V?
+6e5cc2db | "Would you mind if I sat here?" — "___, of course not." | No | mind = «быть против»: разрешаем → No, of course not.
+ca41a011 | Хотите кофе? | Would you like {some|a|a cup of} coffee? // Would you like coffee? // Do you want {some|a|a cup of} coffee? | Предлагаем → Would you like…?
+edbbafd1 | Would you mind ___ (wait) outside for a moment, please? | waiting | Would you mind + V-ing.
+2a280a65 | Можно мне измерить ваше давление? | {Could|Can|May} I {take|check|measure} your blood pressure{|, please}? | Просим разрешения → Could / Can / May I + V?
+
+## 42
+c46a9c5d | This novel ___ (write) in 1942. | was written | Прошлое (1942), роман написал кто-то → was + V3: written.
+faf4402b | Paper ___ (make) from wood. | is made // 's made | Общий факт → Present passive: is + V3.
+eeaddd64 | Three windows ___ (break) during the storm. | were broken | Прошлое, windows = they → were + V3: broken.
+ad0e748e | "When ___ your grandfather ___ (born)?" — "In 1948." | was ... born | «Родиться» → was / were born; в вопросе was перед подлежащим.
+c9c207fd | These phones ___ in Korea. | are made // are make // make | Телефоны делают, а не они делают → are + V3.
+98c7ed72 | My wallet ___ on the metro last week. | was stolen // stole // is stolen | Кошелёк украли (last week) → was + V3: stolen.
+7ef3bfed | Его уволили. | He was fired. // He's been fired. // He has been fired. // They fired him. // He was sacked. // He's been sacked. // He was dismissed. // They've fired him. | Кто уволил — неважно → was fired.
+7ec71426 | Когда был построен этот музей? | When was {this|that|the} museum built? // When did they build {this|the} museum? | Past passive в вопросе: When + was + подлежащее + V3?
+8e92cf1d | Здесь продают билеты. | Tickets are sold here. // They sell tickets here. // The tickets are sold here. | «Продают» без указания, кто → Tickets are sold.
+25d04b1d | The cake ate by my little brother. | The cake was eaten by my little brother. | Торт съели → was + V3: eaten by…
+9b6a8a93 | Lunch is serve from 12 to 2. | Lunch is served from 12 to 2. | Пассив = be + V3: is served.
+6a5d6af6 | These rooms ___ every morning. | are cleaned // clean // is cleaned | Комнаты убирают регулярно; rooms = they → are + V3.
+9b6006e2 | The new patients ___ (examine) by Dr Kim this morning. | were examined | Прошлое, patients = they → were + V3.
+e6508de3 | Эту картину написали в 1890 году. | {This|The|That} {picture|painting} was painted in 1890. // They painted {this|the} {picture|painting} in 1890. | «Написали» без указания, кто → was painted.
+01998d55 | The telephone ___ in the 19th century. | was invented // invented // is invented | Телефон изобрели, прошлое → was invented.
+49787b77 | Это лекарство принимают после еды. | This {medicine|drug|medication} is taken after {meals|food|eating|a meal}. // They take this medicine after {meals|food}. // You take this medicine after {meals|food}. // People take this medicine after {meals|food}. | Кто принимает — неважно → is taken.
+
+## 49
+4a56b519 | ___ your brother pass his driving test last week? | Did | last week → вопрос в Past simple: Did + подлежащее + V.
+b4fa8e3e | What ___ (make) that noise last night? | made | what — подлежащее (что-то издало звук) → без did: made.
+b122883c | "What ___ you ___ (look) at?" — "That bird over there." | are ... looking | Сейчас → are + you + V-ing; предлог at в конце.
+ec955b15 | How many students ___ the exam last term? | failed // did fail // fail | how many students — подлежащее, прошлое → failed без did.
+6513dc54 | How old ___? | are your parents // your parents are // do your parents | be в вопросе стоит перед подлежащим.
+653142c7 | ___ we order a pizza? I'm hungry. | Why don't // Why we don't // Why not do | Предложение → Why don't we + V?
+04d04325 | Когда она приехала? | When did she {arrive|come|get here}? | Вопрос в Past simple: When + did + she + V?
+aede6989 | Кто дал тебе мой номер? | Who gave you my {number|phone number}? // Who gave my {number|phone number} to you? | who — подлежащее → без did: Who gave.
+8379e338 | Кого ты ждёшь? | Who are you waiting for? // Whom are you waiting for? | Сейчас → are you waiting; предлог for в конце.
+ba1ca13d | Where your keys are? | Where are your keys? | be в вопросе стоит перед подлежащим.
+35291e79 | What did cause the accident? | What caused the accident? | what — подлежащее → без did: caused.
+2a791d4f | Who ___ the results to the patient? | gave // did give // did gave | who — подлежащее → без did: gave.
+41baa683 | How often ___ this lift ___ (stop) working? | does ... stop | Present simple, lift = it → does + … + V без -s.
+ee9ba733 | О чём вы говорили? | What were you {talking|speaking} about? // What did you {talk|speak} about? // What were you {talking|speaking} of? | Предлог about остаётся в конце вопроса.
+176cac1e | What time does he starts work? | What time does he start work? | После does — глагол без -s: start.
+d1002f22 | Кто выписал вам это лекарство? | Who prescribed you this {medicine|medication|drug}? // Who prescribed this {medicine|medication|drug} {to|for} you? // Who gave you this {medicine|medication|drug}? | who — подлежащее → без did: Who prescribed.
+
+## 51
+2f17e91c | "I'm a student." — "So ___ my sister." | is | Согласие: So + вспомогательный + подлежащее; be, my sister → is.
+777e9f80 | "I didn't sleep well." — "Neither ___ my husband." | did | didn't → Neither did + подлежащее.
+2355e103 | "Can your brother swim?" — "Yes, he ___." | can | Краткий ответ повторяет вспомогательный: can → Yes, he can.
+77edab1f | "Are we late?" — "I hope ___." | not // no // don't | «Надеюсь, нет» → I hope not.
+06118bc2 | "I was at the lecture." — "So ___ Dana." | was // did // is | was → So was + подлежащее.
+009821c2 | "I can speak five languages." — "Oh, ___? That's great!" | can you // do you // are you | Переспрашиваем тем же вспомогательным: can → can you?
+aeae4226 | — Я хочу спать. — Я тоже. | — {I'm|I am} {sleepy|tired}. — {So am I|Me too|I am too|I'm sleepy too}. // — I want to sleep. — {So do I|Me too|I do too}. // — I want to go to {sleep|bed}. — {So do I|Me too|I do too}. // {So am I|So do I|Me too}. | Согласие: So + вспомогательный + I (am → So am I, want → So do I).
+cb8fb749 | — Я не умею готовить. — Я тоже. | — I can't cook. — {Neither can I|Nor can I|Me neither|I can't either}. // — I don't know how to cook. — {Neither do I|Nor do I|Me neither|I don't either}. // {Neither can I|Neither do I|Nor can I|Me neither}. | Согласие с отрицанием: Neither / Nor + вспомогательный + I.
+3d86713b | — Она дома? — Думаю, да. | — Is she at home? — I think so. // — Is she home? — I think so. // I think so. | «Думаю, да» → I think so.
+b2c783bd | — I can't drive. — So can I. (тоже не умею) | — I can't drive. — Neither can I. // — I can't drive. — Nor can I. // — I can't drive. — I can't either. // — I can't drive. — Me neither. // Neither can I. // Nor can I. | Согласие с отрицанием → Neither can I, а не So.
+c77008c5 | — Is the shop closed? — I don't hope so. | — Is the shop closed? — I hope not. // I hope not. | «Надеюсь, нет» → I hope not (don't hope so не говорят).
+16740316 | "I've finished the report." — "So ___ I." | have // did // am | I've = have → So have I.
+8a747282 | "Is there any coffee left?" — "I'm afraid ___." | not | «Боюсь, что нет» → I'm afraid not.
+b509a6e8 | — Я не был на вечеринке. — Я тоже. | — I wasn't at the party. — {Neither was I|Nor was I|Me neither|I wasn't either}. // — I didn't go to the party. — {Neither did I|Nor did I|Me neither|I didn't either}. // {Neither was I|Neither did I|Nor was I|Me neither}. | Согласие с отрицанием: wasn't → Neither was I.
+9c2628a7 | "Did you take the medicine?" — "No, I ___." | didn't // don't // haven't | Вопрос с Did → краткий ответ: No, I didn't.
+2f471ae2 | — Я не понял лекцию. — Я тоже. | — I didn't understand the lecture. — {Neither did I|Nor did I|Me neither|I didn't either}. // {Neither did I|Nor did I|Me neither}. | didn't → Neither did I.
+
+## 15
+47f8dac2 | When I got to the station, the train ___ (already / leave). | had already left // 'd already left | Поезд ушёл раньше, чем я пришёл → had + already + V3.
+3d7be660 | She couldn't call us because she ___ (lose) her phone. | had lost // 'd lost | Потеряла раньше, чем не смогла позвонить → had + V3.
+53171eda | She was excited. She ___ never ___ (see) the sea before. | had ... seen | Опыт до момента в прошлом → had never + V3.
+1d938965 | I didn't want to go to the museum because I ___ there before. | had been // have been // was being | «Бывал» раньше того момента в прошлом → had been.
+d0dd8879 | When we came out of the cinema, the rain ___. | had stopped // has stopped // stops | Дождь кончился раньше, чем мы вышли → had stopped.
+fa974034 | The street was white. It ___ during the night. | had snowed // has snowed // snows | Снег прошёл раньше того утра → had snowed.
+be5e5846 | Когда мы приехали, фильм уже закончился. | When we {arrived|came|got there}, the {film|movie} had already {finished|ended}. // The {film|movie} had already {finished|ended} when we {arrived|came|got there}. // When we {arrived|came|got there}, the {film|movie} had finished already. | Закончился раньше, чем мы приехали → had already + V3.
+3c14c93b | Я не смог заплатить — я забыл кошелёк дома. | I couldn't pay — {I had|I'd} {left|forgotten} my wallet at home. // I couldn't pay because {I had|I'd} {left|forgotten} my wallet at home. // I wasn't able to pay — {I had|I'd} {left|forgotten} my wallet at home. | Забыл раньше, чем пришлось платить → had left / forgotten.
+fff6fde4 | Я никогда раньше не летал, пока не поехал в Турцию. | {I had|I'd} never {flown|flown before|been on a plane} {until|before} I went to Turkey. // {I had|I'd} never flown {until|before} I travelled to Turkey. | Опыт до момента в прошлом → had never + V3.
+68ac4d12 | When we got home, the children already went to bed. | When we got home, the children had already gone to bed. // When we got home, the children'd already gone to bed. | Легли раньше, чем мы пришли → had already gone.
+a58694d9 | He was hungry because he hasn't eaten anything since morning. | He was hungry because he hadn't eaten anything since morning. // He was hungry because he had not eaten anything since morning. // He was hungry because he'd not eaten anything since morning. | Причина раньше момента в прошлом (was) → hadn't eaten.
+70fa4ea3 | When the teacher arrived, the students ___ the room. | had already left // have already left // already leave | Ушли раньше, чем пришёл учитель → had already left.
+a2a0beaa | He knew the city well because he ___ (live) there as a student. | had lived // 'd lived // lived | Жил раньше того момента → had lived (возможно и lived: as a student ясно показывает порядок).
+fcfce6bb | By the time I called, the shop already closed. | By the time I called, the shop had already closed. // By the time I called, the shop had closed already. | By the time + прошлое → действие до него: had already closed.
+c145bce4 | Когда я позвонил, она уже уснула. | When I {called|phoned|rang}, she had already fallen asleep. // When I {called|phoned|rang}, she'd already fallen asleep. // She had already fallen asleep when I {called|phoned|rang}. // She'd already fallen asleep when I {called|phoned|rang}. | Уснула раньше звонка → had already fallen asleep.
+1a00791d | She couldn't find the notes she ___ the day before. | had made // has made // makes | Сделала раньше, чем искала → had made.
+
+## 16
+c12bad09 | Her eyes hurt because she ___ (read) all night. | had been reading // 'd been reading | Длительное действие до момента в прошлом → had been + V-ing.
+a0dcff77 | They ___ (drive) for an hour when the car broke down. | had been driving // 'd been driving | Процесс длился час до поломки → had been driving.
+95d7d18c | When he finally sold the house, he ___ (own) it for thirty years. | had owned // 'd owned | own — состояние, без continuous → had owned.
+2837a5ac | When the bus finally came, we ___ for forty minutes. | had been waiting // have been waiting // were waiting | Ждали сорок минут до прихода автобуса → had been waiting.
+517db907 | The fridge was empty. Somebody ___ everything. | had eaten // had been eating // has eaten | Действие закончено, важен результат → had eaten.
+0056a993 | Он вспотел — он бегал. (в прошлом) | He was {sweaty|sweating} — {he had|he'd} been running. // He was {sweaty|sweating} because {he had|he'd} been running. // {He had|He'd} been running, so he was {sweaty|sweating}. | Видны следы недавнего процесса в прошлом → had been running.
+2a4080f1 | Она работала медсестрой десять лет, прежде чем стала врачом. | {She had|She'd} {been working|worked|been} as a nurse for {ten|10} years before she became a doctor. // {She had|She'd} been a nurse for {ten|10} years before she became a doctor. // She worked as a nurse for {ten|10} years before she became a doctor. | Длилось до момента в прошлом → had been working + for.
+3e540210 | She was out of breath because she has been running. | She was out of breath because she had been running. // She was out of breath because she'd been running. | was → отсчёт из прошлого: had been running.
+eef48147 | We had been being friends for years when we started the company. | We had been friends for years when we started the company. // We'd been friends for years when we started the company. | be — состояние, без continuous → had been.
+e532b7ee | The garden was beautiful. My aunt ___ in it all spring. | had been working // has been working // works | Процесс до момента в прошлом (was) → had been working.
+acd599b8 | Arman ___ (look) for a job for months when he finally got an offer. | had been looking // 'd been looking | Искал месяцами до предложения → had been looking.
+d69ccc41 | Мы ждали час, прежде чем пришёл врач. | {We had|We'd} {been waiting|waited} for {an|one} hour {before|when} the doctor {came|arrived}. // We waited for an hour before the doctor {came|arrived}. // {We had|We'd} {been waiting|waited} an hour {before|when} the doctor {came|arrived}. | Процесс до момента в прошлом → had been waiting.
+56a03724 | When he went to the dentist, his tooth ___ (hurt) for three days. | had been hurting // had hurt | Болел до визита к врачу → had been hurting.
+8c0e905b | They had been drove all day when they stopped for the night. | They had been driving all day when they stopped for the night. // They'd been driving all day when they stopped for the night. // They had driven all day when they stopped for the night. | had been + V-ing, а не V2 → had been driving.
+
+## 17
+c602c9a4 | ___ your flat got a balcony? | Has | В вопросе есть got → Has … got; flat = it → Has.
+f2c3f54d | We ___ (not / have) the internet when I was a child. | didn't have // did not have | Прошлое → didn't have (got в прошлом не используют).
+d49af5a7 | Where's Dana? — She ___ (have) a shower. | is having // 's having | have a shower — действие, идёт сейчас → is having.
+ab3fffe1 | ___ breakfast this morning? | Did you have // Had you // Have you got | have breakfast — действие, прошлое → Did you have.
+e17d9132 | My brother ___ a driving test tomorrow, so he's nervous. | has got // is got // has get | Есть, предстоит → has got (= has).
+609c392a | We always ___ a big dinner on Sundays. | have // have got // having | have dinner — действие, а не «обладать» → have без got.
+e6dd8d23 | У неё есть собака. | {She's got|She has got|She has} a dog. | Обладание → has got / has.
+aac5e14d | Давай пообедаем вместе. | Let's have lunch together. // Let's eat lunch together. // Let's have dinner together. | have lunch — действие; Let's + V.
+63abc7d4 | У него есть аллергия на что-нибудь? | {Does he have|Has he got} {an allergy|any allergies|allergies} to anything? // Is he allergic to anything? | Вопрос: Does he have…? / Has he got…?
+d81b34c7 | She's having a younger brother. | She has a younger brother. // She's got a younger brother. // She has got a younger brother. | Обладание — состояние → has / has got, без continuous.
+f8485945 | Have you got lunch at home or at work? | Do you have lunch at home or at work? | have lunch — действие по привычке → Do you have.
+7944d8fe | Can I call you back? We ___ a meeting right now. | are having // have got // having | have a meeting — действие, right now → are having.
+dd4e1bf7 | My room ___ (not / have) a window, so it's always dark. | doesn't have // does not have // hasn't got // has not got | Обладание, room = it → doesn't have / hasn't got.
+4918d449 | У меня болит голова. | {I've got|I have got|I have} a headache. // My head hurts. // My head aches. // I have a {bad |terrible }headache. | Симптом: have / have got a headache.
+c11c6e4c | ___ your sister have a car? | Does // Has // Is | В вопросе есть have без got → Does she have…?
+0e65d94e | This flat is having two bedrooms. | This flat has two bedrooms. // This flat has got two bedrooms. // This flat's got two bedrooms. | «В квартире есть» — состояние → has, без continuous.
+
+## 18
+a788a20a | When she was little, she ___ (use to / have) long hair. | used to have | Раньше было, сейчас нет → used to + V.
+c90abe93 | ___ your dad ___ (use to / play) the guitar? | Did ... use to play | В вопросе did забирает -d: Did he use to…?
+7b16a7cd | I ___ (not / use to / drink) coffee, but now I can't start the day without it. | didn't use to drink // did not use to drink // used not to drink | Отрицание: didn't use to + V.
+63002bd4 | This building ___ a school. Now it's a hospital. | used to be // use to be // was used to be | Раньше было, теперь нет → used to be.
+0ddb1552 | We ___ swimming in this lake every summer. | used to go // use to go // were used to go | Привычка в прошлом → used to + V.
+ffba5c5f | Раньше она носила очки. | She used to wear glasses. // She wore glasses before. | Раньше — да, сейчас нет → used to + V.
+3a406b75 | Ты раньше работал в банке? | Did you use to work {in|at|for} a bank? // Did you work {in|at} a bank before? | В вопросе: Did you use to + V?
+5af9e077 | Раньше здесь было озеро. | There used to be a lake here. // There was a lake here before. | «Раньше здесь был…» → There used to be.
+bef38b7a | She didn't used to like fish. | She didn't use to like fish. // She did not use to like fish. // She used not to like fish. | После didn't — use без -d.
+ed57366d | We use to live next door to each other. | We used to live next door to each other. | Прошлое → used to, с -d.
+3a33f67d | I ___ bite my nails, but I stopped last year. | used to // am used to // use to | Прошлая привычка → used to + V (am used to = «привык»).
+1ebfb926 | My sister ___ (not / use to / eat) meat, but now she does. | didn't use to eat // did not use to eat // used not to eat | Отрицание: didn't use to + V.
+317f925c | There use to be more trees in this street. | There used to be more trees in this street. | Прошлое → used to be, с -d.
+65266398 | Раньше я жил в Шымкенте, но переехал два года назад. | I used to live in Shymkent, but {I |}moved {two|2} years ago. // I used to live in Shymkent but {I |}moved away {two|2} years ago. // I lived in Shymkent before, but {I |}moved {two|2} years ago. | Прежнее состояние → used to live; событие с датой → Past simple: moved.
+26c0775f | Before he got a car, my dad ___ (use to / walk) to work. | used to walk | Привычка в прошлом → used to + V.
+
+## 19
+18a76951 | "Can you come tomorrow?" — "Sorry, I ___ (take) my cat to the vet." | am taking // 'm taking // am going to take // 'm going to take | Личная договорённость на будущее → Present continuous.
+2852c8af | The last train ___ (leave) at 11.40 tonight. | leaves // will leave | Расписание → Present simple.
+aa235604 | What time ___ the film ___ (finish)? I have to catch a bus. | does ... finish // will ... finish | Расписание сеансов → Present simple: does … finish.
+6578eb71 | My parents ___ (come) to see me this weekend. | are coming // 're coming // are going to come | Договорились заранее → are coming.
+c9ee8949 | "Are you ready? The taxi's here, we ___ now!" | 're leaving // left // 've left | Уже собрались, сейчас поедем → are leaving.
+623973aa | The exhibition ___ next Friday. | opens // opening // will be open on | Официальное расписание → Present simple: opens.
+a3ab779b | Куда вы едете в выходные? | Where are you going {at|on} the weekend? // Where are you going this weekend? // Where are you going {at|on} weekends? // Where are you going to go {this weekend|at the weekend|on the weekend}? | Планы людей → Present continuous: are you going.
+e1def9ca | Лекция начинается в 10:15. | The lecture {starts|begins} at 10:15. | Расписание → Present simple: starts.
+cfce6efe | Я иду в магазин. Тебе что-нибудь нужно? | I'm going to the {shop|store|supermarket}. Do you {need|want} anything? // I am going to the {shop|store|supermarket}. Do you {need|want} anything? | Уже собрался идти → I'm going to the shop.
+b5cb8b67 | She flies to Paris next week — she has already bought the ticket and packed. | She's flying to Paris next week — she has already bought the ticket and packed. // She is flying to Paris next week — she has already bought the ticket and packed. // She's going to fly to Paris next week — she has already bought the ticket and packed. | Личный план, всё готово → Present continuous: is flying.
+85971117 | We have dinner with my aunt tonight — she has invited us. | We're having dinner with my aunt tonight — she has invited us. // We are having dinner with my aunt tonight — she has invited us. // We're going to have dinner with my aunt tonight — she has invited us. | Личная договорённость → Present continuous: are having.
+c2bf55c1 | We can't go out tonight — our friends ___ to dinner. | are coming // come // came | Договорились на сегодня → are coming.
+210d5dd8 | The exam ___ (start) at 9 a.m. on Monday, so don't be late. | starts // will start | Расписание → Present simple: starts.
+e7fa97f4 | Завтра я встречаюсь с Айдаром. | I'm meeting {|with |up with }Aidar tomorrow. // I am meeting Aidar tomorrow. // Tomorrow I'm meeting Aidar. // I'm seeing Aidar tomorrow. // I'm going to meet Aidar tomorrow. | Договорённость → Present continuous: I'm meeting.
+213c310b | I can't go to the gym tonight — I ___ my sister move house. | am helping // help // helped | Уже договорился → am helping.
+fd0ab4e4 | Во сколько завтра закрывается аптека? | What time does the {pharmacy|chemist's} close tomorrow? // When does the {pharmacy|chemist's} close tomorrow? | График работы → Present simple: does … close.
+
+## 20
+14b5f1a7 | I've made a decision: I ___ (learn) to drive this year. | am going to learn // 'm going to learn | Решение уже принято → be going to + V.
+cc85ddc8 | Watch out! That box ___ (fall) on your foot! | is going to fall // 's going to fall | Видно, что сейчас случится → is going to.
+2fba6fd8 | I ___ (call) you last night, but my battery died. | was going to call | Собирался, но не сделал → was going to + V.
+06212ceb | Listen to that engine! The car ___ break down. | is going to // will // is going | Признаки уже есть сейчас → is going to + V.
+66077b8b | "Why are you putting on your trainers?" — "I ___ for a run." | 'm going to go // 'll go // go | Решил заранее, уже собирается → am going to.
+a0f8d148 | Я собираюсь прочитать эту книгу на каникулах. | {I'm|I am} going to read this book {during|over|in|on} {the|my} {holidays|vacation}. // {I'm|I am} going to read this book on holiday. | Намерение → be going to + V.
+067e2931 | Осторожно! Ты сейчас обожжёшься! | {Careful|Be careful|Watch out|Look out}! {You're|You are} going to burn yourself! // {Careful|Be careful|Watch out|Look out}! {You're|You are} going to get burned! | Видно, что сейчас случится → going to.
+9afebbea | Мы собирались поехать в горы, но пошёл дождь. | We were going to go to the mountains, but it {started raining|started to rain|rained|began to rain}. // We were going to the mountains, but it {started raining|started to rain|rained}. | План сорвался → were going to + V.
+ce5c85b8 | We're go to have a baby! | We're going to have a baby! // We are going to have a baby! | be + going to + V.
+b3d7afaf | They going to get married in spring. | They're going to get married in spring. // They are going to get married in spring. | Нужен be: they are going to.
+de05a9de | The baby's face is red and he's holding his breath. He ___ sneeze! | is going to // going to // goes to | Признаки видны сейчас → is going to + V.
+7057506b | They ___ (get) married in June, but they changed the date. | were going to get | План изменился → were going to + V.
+70d0fa0c | I'm going watch a film tonight. | I'm going to watch a film tonight. // I am going to watch a film tonight. | После going нужен to + V.
+7dd1c8e8 | I've decided what to do with the money: I ___ (save) it. | am going to save // 'm going to save | Решение уже принято → am going to.
+d3e44954 | Я собирался купить молоко, но магазин был закрыт. | I was going to {buy|get} {|some }milk, but the {shop|store} was {closed|shut}. | План не получился → was going to + V.
+
+## 21
+81048104 | "I've dropped my pen." — "Don't worry, I ___ (pick) it up." | will pick // 'll pick | Решение в момент речи, предлагает помощь → will.
+bfdd3353 | "It's dark in here." — "___ I turn on the light?" | Shall // Should | Предлагаем сделать → Shall I…?
+9eee2678 | This door is stuck. It ___ (not / open). | won't open // will not open | «Никак не открывается» → won't + V.
+c41849dc | "These bags are so heavy." — "Give me one, I ___ it." | 'll carry // carry // carried | Решение в момент речи → I'll.
+35758242 | "Shall we meet on Saturday?" — "I can't, I ___ with my parents." | 'm having lunch // 'll have lunch // have lunch | Уже договорился раньше → Present continuous, не will.
+fac88de8 | What ___ we cook for dinner tonight? | shall // are // does | Спрашиваем, что решим вместе → shall we.
+0a1b375b | Я тебе позвоню вечером. | {I'll|I will} {call|phone|ring} you {tonight|in the evening|this evening}. // {I'll|I will} give you a {call|ring} {tonight|this evening|in the evening}. | Обещание → will.
+218612ca | Обещаю, я никому не скажу. | I promise {I won't|I will not} tell {anyone|anybody}. // {I won't|I will not} tell {anyone|anybody}, I promise. // I promise not to tell {anyone|anybody}. | Обещание → I promise I won't.
+eeb6268a | Пойдём погуляем? (предложи с shall) | Shall we go for a walk? // Shall we go out for a walk? // Shall we take a walk? | Предложение вместе → Shall we + V?
+2c1773fd | I think I have the soup, please. | I think I'll have the soup, please. // I think I will have the soup, please. | Решение в момент речи → I think I'll.
+b533a1ee | My little brother doesn't tell me what happened. (отказывается) | My little brother won't tell me what happened. // My little brother will not tell me what happened. | «Отказывается» → won't + V.
+62430c93 | "I don't understand this exercise." — "No problem, I ___ it to you." | will explain // explain // explained | Предлагаем помощь сейчас → will.
+79af436b | "Your phone's ringing." — "I'm busy. I ___ (call) them back later." | will call // 'll call | Решение в момент речи → will.
+a6726cd4 | Мне выключить телевизор? | {Shall|Should} I {turn|switch} off the {TV|television}? // {Shall|Should} I {turn|switch} the {TV|television} off? // Do you want me to turn off the TV? | Предлагаем / спрашиваем → Shall I + V?
+f7437c3f | ___ we begin, or do you want to wait for the others? | Shall // Will // Do | Предлагаем начать вместе → Shall we.
+885d8135 | "I'm cold." — "Wait, I get you a blanket." | "I'm cold." — "Wait, I'll get you a blanket." // "I'm cold." — "Wait, I will get you a blanket." | Решение в момент речи → I'll get.
+
+## 22
+6dc5895e | Don't worry, I'm sure they ___ (like) your present. | will like // 'll like | Предсказание после I'm sure → will.
+37ce6ba8 | I don't think there ___ (be) many people at the party. | will be // are going to be | Предсказание; отрицание в I don't think, глагол утвердительный → will be.
+f16e9cfb | It's 3 a.m. in London now. They ___ (be) asleep. | will be // 'll be // are | Уверенное предположение о настоящем → will be.
+ae945b3b | We ___ stay at home this weekend. | 'll probably // probably will to // will be probably | probably стоит между will и глаголом.
+d5ff3ff3 | I hope the weather ___ nice on your wedding day. | is // will to be // is being | После hope часто Present simple о будущем → is.
+c7b03109 | Who do you think ___ the match tonight? | will win // wins // winning | Предсказание с do you think → will.
+5850cc24 | Уверен, ты сдашь экзамен. | I'm sure {you'll|you will} pass {the|your} exam. // I am sure {you'll|you will} pass {the|your} exam. // I'm sure {you're|you are} going to pass {the|your} exam. | Предсказание после I'm sure → will.
+620e71a1 | Она, наверное, опоздает. | {She'll|She will} probably be late. // She's probably going to be late. | will + probably + be.
+8763e9bf | Интересно, кто победит. | I wonder who will win. // I wonder who'll win. // I wonder who is going to win. // I wonder who's going to win. | I wonder + прямой порядок слов: who will win.
+447727c5 | I don't think it rains tomorrow. | I don't think it'll rain tomorrow. // I don't think it will rain tomorrow. // I don't think it's going to rain tomorrow. // I don't think it is going to rain tomorrow. | Предсказание → will / going to.
+05b143ec | I will see the dentist at 4 tomorrow — it's in my diary. | I'm seeing the dentist at 4 tomorrow — it's in my diary. // I am seeing the dentist at 4 tomorrow — it's in my diary. // I'm going to see the dentist at 4 tomorrow — it's in my diary. | Уже назначено → Present continuous, а не will.
+6e8b0489 | Don't cry. Everything ___ all right. | will be // is being // be | Предсказание, успокаиваем → will be.
+620fc1ab | He ___ (probably / not / remember) me — we met only once. | probably won't remember // will probably not remember | probably стоит ПЕРЕД won't: probably won't.
+edf4d7fa | Не думаю, что мы опоздаем. | I don't think {we'll|we will} be late. // I don't think {we're|we are} going to be late. | Отрицание в I don't think, дальше will без not.
+171c12e1 | Take a map. I don't think you ___ (find) the place without it. | will find // 'll find // are going to find | Предсказание после I don't think → will.
+0db5118f | Завтра, наверное, будет холодно. | It will probably be cold tomorrow. // It'll probably be cold tomorrow. // Tomorrow it will probably be cold. // It's probably going to be cold tomorrow. | will + probably + be.
+
+## 23
+070840bb | "I've left my umbrella at home." — "No problem, I ___ (lend) you mine." | will lend // 'll lend | Решение в момент речи → will.
+7061e85e | "Why have you got flowers?" — "I ___ (visit) my grandmother." | am going to visit // 'm going to visit // am visiting // 'm visiting | Решил заранее → going to.
+53413567 | Look! Those two cars ___ (crash)! | are going to crash | Видно сейчас, что случится → are going to.
+f4cf5308 | "Arman is in hospital." — "Really? I didn't know. I ___ him this evening." | 'll visit // 'm going to visit // visit | Узнал только что и решил сейчас → will.
+8875ad89 | "Have you chosen a present for Mum?" — "Yes, I ___ her a scarf." | 'm going to buy // 'll buy // buy | Решение принято раньше → going to.
+2daf133b | There isn't enough food. Some people ___ hungry. | are going to be // are being // be | Видно по ситуации сейчас → are going to.
+2788d9a5 | — Я хочу пить. — Я принесу тебе воды. | — {I'm thirsty|I am thirsty}. — {I'll|I will} {bring|get} you {some|a glass of} water. // {I'm thirsty|I am thirsty}. {I'll|I will} {bring|get} you {some|a glass of} water. // {I'll|I will} {bring|get} you {some|a glass of} water. | Решение в момент речи → I'll.
+adc0678c | Я уже решил: я буду учить немецкий. | {I've|I have} {already decided|decided}: {I'm|I am} going to {learn|study} German. // {I've|I have} {already decided|decided} — {I'm|I am} going to {learn|study} German. | Решение принято раньше → going to.
+e23fa761 | Посмотри на часы! Мы опоздаем. | Look at the {time|clock}! {We're|We are} going to be late. | Видно сейчас → going to.
+210b0fe6 | — I've forgotten my password. — I'm going to help you. (решил сейчас) | — I've forgotten my password. — I'll help you. // — I've forgotten my password. — I will help you. // I'll help you. | Решение в момент речи → I'll.
+ed0703b1 | We've chosen the colour. We'll paint the kitchen green. (решено заранее) | We've chosen the colour. We're going to paint the kitchen green. // We've chosen the colour. We are going to paint the kitchen green. // We've chosen the colour. We're painting the kitchen green. | Решено заранее → going to.
+7c23318c | "The car is dirty." — "I know. I ___ it this afternoon — I've already got the water ready." | am going to wash // will wash // wash | I know + всё готово: решено раньше → going to.
+6cd611a6 | "I can't reach the top shelf." — "Wait, I ___ (get) the box for you." | will get // 'll get | Предложение помощи в момент речи → will.
+310e63f9 | Мы уже решили: мы поженимся в мае. | {We've|We have} {already decided|decided}: {we're|we are} going to get married in May. // {We've|We have} {already decided|decided} — {we're|we are} going to get married in May. // {We've|We have} {already decided|decided}: {we're|we are} getting married in May. | Решение принято раньше → going to.
+2d89a102 | "There's no paper in the printer." — "I know. I ___ some in after this call." | am going to put // will put // put | I know — уже собирался → going to.
+900a6096 | I've got my tickets. I'll fly to Istanbul on Tuesday. (решено заранее) | I've got my tickets. I'm going to fly to Istanbul on Tuesday. // I've got my tickets. I'm flying to Istanbul on Tuesday. // I've got my tickets. I am flying to Istanbul on Tuesday. | Билеты уже есть → going to или Present continuous.
