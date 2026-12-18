@@ -6,15 +6,18 @@ function loadLocal(){try{const s=localStorage.getItem(LS);if(s){const o=JSON.par
 let lsT=0;function persist(){clearTimeout(lsT);lsT=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify(P));}catch(e){}},250);}
 function touchUnit(uid){P.ut[uid]=Date.now();persist();queueW('u-'+uid);}
 function touchMeta(){P.m.ts=Date.now();persist();queueW('meta');}
+/* an automatic change (today's plan): it must not look like the learner's own newer progress before the account copy has arrived */
+function touchAuto(){if(S.ready)touchMeta();else persist();}
 function touchVerbs(){P.vts=Date.now();persist();queueW('verbs');}
 function logDay(kind){const k=dayKey(today());const d=P.m.days[k]||(P.m.days[k]={n:0,nw:0,q:0});d[kind]=(d[kind]||0)+1;if(kind==='nw')d.n=(d.n||0)+1;
   {const t=today(),sk=P.m.sk;if(Array.isArray(sk)&&sk[1]>=t-1&&sk[1]<=t)sk[1]=t;else P.m.sk=[t-streak()+1,t];}
   const keys=Object.keys(P.m.days).sort();while(keys.length>90)delete P.m.days[keys.shift()];touchMeta();}
 function buildDoc(k){
-  if(k==='meta')return{k,ts:P.m.ts||0,m:P.m};
-  if(k==='verbs')return{k,ts:P.vts||0,vb:P.vb};
+  const ep=P.m.ep||0; // see 02b-merge.js
+  if(k==='meta')return{k,ep,ts:P.m.ts||0,m:P.m};
+  if(k==='verbs')return{k,ep,ts:P.vts||0,vb:P.vb};
   const uid=k.slice(2),u=UB[uid],c={};if(u)for(const id in P.c){const x=CARD[id];if(x&&x.u===uid&&!x.my)c[id]=P.c[id];}((P.us[uid]&&P.us[uid].my)||[]).forEach(m=>{if(P.c[m.id])c[m.id]=P.c[m.id];});
-  return{k,ts:P.ut[uid]||0,c,s:P.us[uid]||{}};
+  return{k,ep,ts:P.ut[uid]||0,c,s:P.us[uid]||{}};
 }
 const S={ready:false,col:null};
 const W={pend:new Set(),busy:{},again:{},t:0};
@@ -25,19 +28,6 @@ async function writeDoc(k){if(W.busy[k]){W.again[k]=1;return;}W.busy[k]=1;
   try{await S.col.doc(k).set(buildDoc(k));setSync('synced');}catch(e){setSync('error');W.pend.add(k);}
   W.busy[k]=0;if(W.again[k]){W.again[k]=0;writeDoc(k);}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){try{localStorage.setItem(LS,JSON.stringify(P));}catch(e){}flushW();}});
-function applyRemote(docs){
-  const push=[];const d=DEF();
-  for(const [k,v] of Object.entries(docs)){
-    if(k==='meta'){if((v.ts||0)>(P.m.ts||0)&&v.m)P.m=Object.assign(d.m,v.m);else if((P.m.ts||0)>(v.ts||0))push.push(k);}
-    else if(k==='verbs'){if((v.ts||0)>(P.vts||0)){P.vb=v.vb||{};P.vts=v.ts;}else if((P.vts||0)>(v.ts||0))push.push(k);}
-    else if(k.startsWith('u-')){const uid=k.slice(2),u=UB[uid];if(!u)continue;const lt=P.ut[uid]||0;
-      if((v.ts||0)>lt){for(const cid in buildDoc(k).c)delete P.c[cid];regMy(uid,v.s);for(const [cid,st] of Object.entries(v.c||{}))if(CARD[cid]&&Array.isArray(st))P.c[cid]=st.slice();P.us[uid]=v.s||{};P.ut[uid]=v.ts;}
-      else if(lt>(v.ts||0))push.push(k);}
-  }
-  for(const uid of Object.keys(P.ut))if(!docs['u-'+uid]&&P.ut[uid])push.push('u-'+uid);
-  if(!docs.meta&&P.m.ts)push.push('meta');if(!docs.verbs&&P.vts)push.push('verbs');
-  return [...new Set(push)];
-}
 async function initSync(){
   const cl=window.claude;if(!cl||typeof cl.use!=='function'){setSync('local');return;}
   setSync('connecting');let db=null,user=null;
@@ -50,12 +40,17 @@ async function initSync(){
     const docs={};
     for(const ds of (snap&&snap.docs)||[]){let v=null;try{v=ds.data();}catch(e){}const k=(v&&v.k)||ds.id;if(k&&v)docs[k]=JSON.parse(JSON.stringify(v));}
     const fromCache=!!(snap&&snap.metadata&&snap.metadata.fromCache);
-    const push=applyRemote(docs);persist();S.ready=true;setSync('synced');
+    const push=applyRemote(docs);persist();
+    // a cached snapshot may be incomplete: show it, but ask the server again before anything is written back
+    if(fromCache&&!S.ready&&(S.cr=(S.cr||0)+1)<=3){softRender();setTimeout(initSync,5000);return;}
+    S.ready=true;S.at=Date.now();setSync('synced');
     if(!fromCache)push.forEach(k=>W.pend.add(k));
     flushW();softRender();
   }catch(e){setSync('error');S.retry=(S.retry||0)+1;if(S.retry<=4)setTimeout(initSync,15000*S.retry);}
 }
 
+/* the page was in the background for a while: another device may have written meanwhile, so join again before going on */
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.ready&&S.col&&Date.now()-(S.at||0)>60000&&!SESS&&!QZ&&!PLC&&!W.pend.size)initSync();});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){softRender.d=today();return;}if(softRender.d==null||softRender.d===today()||!U.length)return;softRender.d=null;if(VIEW.r==='home'||VIEW.r==='review'||(VIEW.r==='plan'&&!PLC))softRender();else updateBadge();});
 /* ================= SRS ================= */
 // state: [due, interval, ease*100, reps, lapses, lastDay]

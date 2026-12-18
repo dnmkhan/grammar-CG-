@@ -45,6 +45,11 @@ for u in units:
         full = c.get('full') or (c['a'][0] if c['y'] in ('t', 'e') else None)
         if full:
             add(full, pk, 'card')
+TWINS = json.load(open(os.path.join(ROOT, 'data', 'twins.json'), encoding='utf-8'))   # «близнецы» of cards
+UID = {c['id']: u['id'] for u in units for c in u['c']}
+for cid, L in TWINS.items():
+    for t in L:
+        add(t.get('full') or t['a'][0], 'u' + UID[cid].lower().zfill(3), 'twin')
 for v in verbs:
     add(v['v1'], 'verbs', 'verb')
     add(v['v1'] + ', ' + v['v2'].replace(' / ', ' or ') + ', ' +

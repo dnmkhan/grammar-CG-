@@ -48,6 +48,7 @@ src/
 data/units.json     all units, lessons and cards (master copy — edit here)
 data/verbs.json     irregular verbs
 audio/*.mp3, audio/index.json   recorded phrases (Kokoro voice «Heart»), packed per unit
+content/twins.txt   «twins» of cards -> data/twins.json by tools/twins_parse.py
 content/duels.txt, content/tenses.txt, content/situations.txt   source text for «Не путай!», the tense map, «Ситуация дня»
 static/             icons, favicon, service-worker template, _headers (site only)
 tools/build.py      builds dist/app and dist/site (stdlib only)
@@ -70,7 +71,7 @@ dist/               build output — never edit, never commit
 - A new module: create `src/js/NN-name.js`, add it to `ORDER.txt` before `99-boot.js`. The build refuses to
   run if a file is not listed.
 - Module guide (where to look):
-  `01-helpers` ($, esc, md, plural, today, IC icons) · `02-storage-srs` (P state, persistence, sync, schedule) ·
+  `01-helpers` ($, esc, md, plural, today, IC icons) · `02-storage-srs` (P state, persistence, sync, schedule) · `02b-merge` (joining progress of two devices — read its header before touching sync) ·
   `03-answer-check` (judge, typo/alt answers) · `04-speech` (recorded audio, say(), TTS, dictation) ·
   `05-router` (parseHash, go, render, stopAll) · `06-home-units` · `07-diagrams` · `08-lesson` ·
   `09-card-session` (renderSession, gradeCard, backHTML) · `10-generated-items` (cloze/tiles from examples) ·
@@ -79,7 +80,7 @@ dist/               build output — never edit, never commit
   `19-site` (site-only: AI providers, gist, offline) · `20-audio-review` · `21-weak-spots` · `22-speak` ·
   `23-mastery` · `24-plan` · `30-duels` · `31-tense-map` · `32-blitz` · `33-verb-groups` · `34-glossary` ·
   `35-palette-header` · `36-undo-slow` · `37-streak-goal` · `38-rule-drawer` · `39-record-yourself` · `40-say-right` · `41-separators` · `42-situation` («Ситуация дня», data in
-  `content/situations.txt`) · `99-boot`.
+  `content/situations.txt`) · `43-twins` («близнецы»: a repeated card shows another sentence, data in `content/twins.txt`) · `99-boot`.
 - Global state you will meet: `P` (all progress), `U` (units array), `UB` (units by id), `CARD` (cards by id),
   `VIEW` (route), `SESS` (card session), `QZ` (quiz), `SH` (listening), `VT` (verbs drill), `BZ` (blitz),
   `GD` (glossary drill), `PLC` (plan runner), `SMP` (AI access).
@@ -93,6 +94,10 @@ dist/               build output — never edit, never commit
 - Rendering: views build HTML strings and set `innerHTML`; always escape user/content text with `esc()` or
   `md()` (md also escapes). Keyboard: Enter/Space = button with `data-primary`, digits = options.
 - Test hooks: `window.__eguCur()` (current card/quiz item), `window.__eguStats()`. Keep them.
+
+- **Progress must never be lost.** Sync joins both sides (`applyRemote` in `02b-merge.js`), it never replaces a whole
+  document. Automatic changes (building the plan) use `touchAuto()`, not `touchMeta()`. A new field in `P.m` that is a list,
+  a counter or a record needs a rule in `mergeMeta`. Guarded by `tests/sync_merge_test.py`.
 
 ## 5. UI rules
 
@@ -128,6 +133,10 @@ backend and no proxy; AI providers are called directly from the browser with the
 - Edit lessons/cards in `data/units.json` directly (it is the master copy). Keep the JSON shape; run the tests.
 - «Не путай!» and the tense map: edit `content/duels.txt` / `content/tenses.txt` (format in the files'
   first entries), then `python3 tools/extra_parse.py`, then build.
+- Twins (`content/twins.txt`): one line = another sentence for an existing card, SAME rule and card type, own explanation,
+  no sentence used twice. Write them by hand, unit by unit (do not generate them from lesson examples: that was tried, the
+  same example fell on many cards). Then `python3 tools/twins_parse.py`, build, `tests/run_all.py twins_test`. In code use
+  `sessCard(s,CARD[id])` / `twinOf(s,CARD[id])` for what the learner sees in a session, `CARD[id]` for scheduling.
 - Audio lookup: key = FNV-1a 32-bit hash of the spoken text (bold markers and `(not …)/(BrE …)/(AmE …)`
   removed, whitespace collapsed) → `audio/index.json` `k[key]=[packIndex, byteOffset, byteLength, ms]`.
   `tools/audio/missing.py` lists phrases without a recording. Recording requires the Kokoro ONNX model and a

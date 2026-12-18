@@ -106,10 +106,10 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventLis
     k = s.rindex('</body>'); s = s[:k] + reg + s[k:]
     open(os.path.join(dst, 'index.html'), 'w', encoding='utf-8').write(s)
     h = hashlib.sha1(s.encode())
-    for f in ('data/units.json', 'data/verbs.json', 'audio/index.json'):
+    for f in ('data/units.json', 'data/verbs.json', 'data/twins.json', 'audio/index.json'):
         h.update(open(os.path.join(dst, f), 'rb').read())
     ver = h.hexdigest()[:10]
-    shell = ['./', 'index.html', 'manifest.webmanifest', 'data/units.json', 'data/verbs.json', 'audio/index.json', 'favicon.png',
+    shell = ['./', 'index.html', 'manifest.webmanifest', 'data/units.json', 'data/verbs.json', 'data/twins.json', 'audio/index.json', 'favicon.png',
              'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png']
     sw = rd(os.path.join(ROOT, 'static', 'sw.template.js')).replace('__VER__', ver).replace('__SHELL__', json.dumps(shell))
     open(os.path.join(dst, 'sw.js'), 'w').write(sw)

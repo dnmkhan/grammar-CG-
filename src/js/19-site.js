@@ -41,14 +41,16 @@ function gistCfg(){try{return JSON.parse(ls(GIST_LS)||'{}');}catch(e){return {};
 function gistSet(o){ls(GIST_LS,o&&o.t?JSON.stringify(o):'');}
 async function gistReq(path,opt={}){const g=gistCfg();if(!g.t)throw new Error('Нет токена');const r=await fetch('https://api.github.com'+path,Object.assign({},opt,{headers:{authorization:'Bearer '+g.t,accept:'application/vnd.github+json','content-type':'application/json'}}));
   if(r.status===401)throw new Error('Токен не подошёл');if(r.status===404)throw new Error('Gist не найден');if(!r.ok)throw new Error('GitHub ответил '+r.status);return r.json();}
-async function gistPush(){const g=gistCfg();const body=JSON.stringify({v:1,c:P.c,ut:P.ut,us:P.us,vb:P.vb,vts:P.vts,m:P.m,at:Date.now()});
+async function gistPush(){const g=gistCfg();
+  if(g.id){let o=null;try{o=await gistPull();}catch(e){if(!/файла прогресса|JSON/i.test(String(e.message||'')))throw e;}if(o&&typeof o.c==='object')progMerge(o);} // first join what the other device has sent, then send
+  const body=JSON.stringify({v:1,c:P.c,ut:P.ut,us:P.us,vb:P.vb,vts:P.vts,m:P.m,at:Date.now()});
   const files={[GIST_FILE]:{content:body}};
   if(g.id){await gistReq('/gists/'+encodeURIComponent(g.id),{method:'PATCH',body:JSON.stringify({files})});}
   else{const j=await gistReq('/gists',{method:'POST',body:JSON.stringify({description:'Grammar in Use trainer — progress',public:false,files})});g.id=j.id;gistSet(g);}
   g.last=Date.now();gistSet(g);}
 async function gistPull(){const g=gistCfg();if(!g.id)throw new Error('Сначала отправь прогресс с основного устройства или впиши ID gist');const j=await gistReq('/gists/'+encodeURIComponent(g.id));const f=j.files&&j.files[GIST_FILE];if(!f)throw new Error('В gist нет файла прогресса');
   let txt=f.content;if(f.truncated&&f.raw_url){const r=await fetch(f.raw_url);txt=await r.text();}return JSON.parse(txt);}
-function progApply(o){const now=Date.now();const d=DEF();P=Object.assign(d,{c:o.c||{},us:o.us||{},vb:o.vb||{},m:Object.assign(d.m,o.m||{})});P.ut={};U.forEach(u=>{if(u.c.some(c=>P.c[c.id])||P.us[u.id]){P.ut[u.id]=now;queueW('u-'+u.id);}});P.vts=now;P.m.ts=now;queueW('verbs');queueW('meta');persist();}
+function progApply(o){const now=Date.now();const d=DEF();P=Object.assign(d,{c:o.c||{},us:o.us||{},vb:o.vb||{},m:Object.assign(d.m,o.m||{})});P.ut={};U.forEach(u=>{if(u.c.some(c=>P.c[c.id])||P.us[u.id]){P.ut[u.id]=now;queueW('u-'+u.id);}});P.vts=now;P.m.ts=P.m.ep=now;queueW('verbs');queueW('meta');persist();}
 function gistHTML(){const g=gistCfg();return `<h2 class="t">Синхронизация между устройствами</h2><div class="panel">
   <p style="margin-top:0">Прогресс можно хранить в твоём приватном GitHub Gist: на Mac нажми «Отправить», на телефоне — «Загрузить». Токен хранится только в этом браузере.</p>
   ${g.t?`<p class="small"><b>Подключено.</b> ${g.id?'Gist: '+esc(g.id.slice(0,8))+'…':'Gist создастся при первой отправке.'}${g.last?' Последняя отправка: '+new Date(g.last).toLocaleString('ru-RU'):''}</p>
@@ -61,8 +63,8 @@ function gistBind(app){const st=$('#gsSt',app);const busy=async(f,ok)=>{st.textC
   const off=$('#gsOff',app);if(off)off.addEventListener('click',()=>{gistSet(null);vPrefs(app);});
   const pu=$('#gsPush',app);if(pu)pu.addEventListener('click',()=>busy(gistPush,'✓ Прогресс отправлен. ID gist: '+esc(gistCfg().id||'')).then(()=>{const g=gistCfg();st.innerHTML='<span style="color:var(--ok)">✓ Прогресс отправлен.</span> ID для второго устройства: <code>'+esc(g.id||'')+'</code>';}));
   const pl=$('#gsPull',app);if(pl)pl.addEventListener('click',async()=>{st.textContent='Загружаю…';try{const o=await gistPull();if(!o||typeof o.c!=='object')throw new Error('Файл повреждён');
-    modal(`<h3 style="font-size:22px;margin-bottom:8px">Заменить прогресс?</h3><p>Прогресс на этом устройстве заменится версией из GitHub${o.at?' от '+esc(new Date(o.at).toLocaleString('ru-RU')):''}.</p><div class="row" style="justify-content:flex-end"><button class="btn" id="mNo">Отмена</button><button class="btn pri" id="mYes">Заменить</button></div>`);
-    $('#mNo').addEventListener('click',closeModal);$('#mYes').addEventListener('click',()=>{progApply(o);closeModal();toast('Прогресс загружен');render();});st.textContent='';}catch(e){st.innerHTML='<span class="bad-t">'+esc(e.message||'Ошибка сети')+'</span>';}});}
+    modal(`<h3 style="font-size:22px;margin-bottom:8px">Загрузить прогресс?</h3><p>В GitHub лежит версия${o.at?' от '+esc(new Date(o.at).toLocaleString('ru-RU')):''}. Лучше объединить: останется всё, что ты сделал на обоих устройствах.</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mNo">Отмена</button><button class="btn" id="mYes">Заменить</button><button class="btn pri" id="mMrg">Объединить</button></div>`);
+    $('#mNo').addEventListener('click',closeModal);$('#mMrg').addEventListener('click',()=>{progMerge(o);closeModal();toast('Прогресс объединён');applyTheme();render();});$('#mYes').addEventListener('click',()=>{progApply(o);closeModal();toast('Прогресс загружен');render();});st.textContent='';}catch(e){st.innerHTML='<span class="bad-t">'+esc(e.message||'Ошибка сети')+'</span>';}});}
 function siteDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
   const h={};let rec=null;
   return {onPartial:f=>{h.p=f;},onFinal:f=>{h.f=f;},onState:f=>{h.s=f;},
@@ -86,7 +88,7 @@ async function siteOffline(onP){
     const c=await caches.open(SITE_AC);const urls=AUD.packs.map(p=>'audio/'+p+'.mp3');let done=0,fail=0;const q=urls.slice();
     const work=async()=>{while(q.length){const u=q.shift();try{if(!(await c.match(u))){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw 0;await c.put(u,r);}}catch(e){fail++;}done++;onP&&onP(done,urls.length);}};
     await Promise.all([work(),work(),work()]);
-    try{for(const u of ['./','index.html','data/units.json','data/verbs.json','audio/index.json']){const r=await fetch(u,{cache:'no-store'});if(r.ok)await (await caches.open('egu-shell-rt')).put(u,r);}}catch(e){}
+    try{for(const u of ['./','index.html','data/units.json','data/verbs.json','data/twins.json','audio/index.json']){const r=await fetch(u,{cache:'no-store'});if(r.ok)await (await caches.open('egu-shell-rt')).put(u,r);}}catch(e){}
     return {done,fail,total:urls.length};
   })();
   try{return await SITE_DL;}finally{SITE_DL=null;}
@@ -144,4 +146,4 @@ function sitePrefsBind(app){
     catch(e){toast('Не получилось скачать — проверь интернет');}
     btn.disabled=false;siteOfflineCount().then(show);});
 }
-function sitePlanReset(){const p=P.m.plan;if(p&&Array.isArray(p.steps)&&!p.steps.some(x=>x.done)){P.m.plan=null;touchMeta();}}
+function sitePlanReset(){const p=P.m.plan;if(p&&Array.isArray(p.steps)&&!p.steps.some(x=>x.done)){P.m.plan=null;touchAuto();}}

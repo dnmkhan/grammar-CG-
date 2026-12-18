@@ -1,5 +1,6 @@
 01-helpers.js
 02-storage-srs.js
+02b-merge.js
 03-answer-check.js
 04-speech.js
 05-router.js
@@ -38,4 +39,5 @@
 40-say-right.js
 41-separators.js
 42-situation.js
+43-twins.js
 99-boot.js

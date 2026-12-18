@@ -7,7 +7,7 @@ const glDue=()=>{const t=today();return glList().filter(x=>(x.due||0)<=t);};
 function glSave(o){const w=String(o.w||'').trim();if(!w)return null;const ex=glFind(w);const t=today();
   if(ex){Object.assign(ex,{tr:o.tr!=null?String(o.tr).trim():ex.tr,ctx:o.ctx||ex.ctx,u:o.u||ex.u});}else glList().unshift({w,tr:String(o.tr||'').trim(),ctx:String(o.ctx||'').slice(0,240),u:o.u||'',b:0,due:t,ts:Date.now()});
   if(glList().length>1500)glList().length=1500;touchMeta();return glFind(w);}
-function glDel(w){P.m.gl=glList().filter(x=>glKey(x.w)!==glKey(w));touchMeta();}
+function glDel(w){(P.m.gx||(P.m.gx={}))[glKey(w)]=Date.now();P.m.gl=glList().filter(x=>glKey(x.w)!==glKey(w));touchMeta();}
 async function glTranslate(w,ctx){if(!SMP.api)throw{code:'no_key'};
   const j=await SMP.api.json(`Translate one English word or short phrase for a Russian-speaking learner (level A2–B1).\nWord: "${w}"\nSentence: "${ctx||''}"\nGive the Russian meaning that fits this sentence. Reply with only JSON: {"tr":"1–4 Russian words","note":"very short note in Russian about the form or usage (e.g. «прош. время от go»), or empty string"}`,{modelTier:'quick',cache:true});
   if(!j||typeof j.tr!=='string')throw{code:'invalid_json'};return {tr:j.tr.slice(0,60),note:String(j.note||'').slice(0,120)};}
