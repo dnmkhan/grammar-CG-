@@ -105,6 +105,8 @@ async def main():
             await pg.click('#sitSelf'); await pg.click('#sitNext')
             if i<3: await pg.wait_for_selector('.sit-t.cur #sitSelf')
         await pg.wait_for_selector('.sit-fin #plNext')
+        await pg.evaluate("window.__eguSoft()"); await pg.wait_for_timeout(100)
+        check('background re-render keeps the final screen',bool(await pg.query_selector('.sit-fin #plNext')))
         await pg.wait_for_timeout(400)
         m=json.loads(await pg.evaluate("localStorage.getItem('egu5.progress.v1')"))['m']
         step=[s for s in m['plan']['steps'] if s['k']=='sit'][0]

@@ -44,7 +44,7 @@ src/
   css/*.css         styles, inlined in file order of the template (00-tokens = colours/theme variables)
   js/pre/*.js       tiny independent scripts that run before the app (a11y, keyboard fit, reduced motion)
   js/NN-*.js        the app, split into modules; ORDER.txt lists the load order (see §4)
-  js/29-extra-data.js   GENERATED from content/ by tools/extra_parse.py — do not edit by hand
+  js/29-extra-data.js, js/29b-situations-data.js   GENERATED from content/ by tools/extra_parse.py — do not edit by hand
 data/units.json     all units, lessons and cards (master copy — edit here)
 data/verbs.json     irregular verbs
 audio/*.mp3, audio/index.json   recorded phrases (Kokoro voice «Heart»), packed per unit

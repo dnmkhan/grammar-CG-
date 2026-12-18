@@ -68,7 +68,7 @@ L: Great! What would you like? = Отлично! Что будешь?
 G: Реши сейчас и закажи: возьмёшь чай с молоком и самсу (samsa). | will — решение в момент речи
 A: I**'ll have** tea with milk and a samsa, please.
 A: I**'ll take** a tea with milk and one samsa, please.
-L: Have you ever tried our baursaks? = Ты когда-нибудь пробовал наши баурсаки?
+L: Have you ever tried baursaks with honey? = Ты когда-нибудь пробовал баурсаки с мёдом?
 G: Скажи, что да, уже пробовал, и они очень вкусные. | Present Perfect
 A: Yes, I**'ve** already **tried** them. They're delicious!
 A: Yes, I**'ve tried** them. They're really tasty.

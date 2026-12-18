@@ -24,6 +24,7 @@
 24-plan.js
 25-global-clicks.js
 29-extra-data.js
+29b-situations-data.js
 30-duels.js
 31-tense-map.js
 32-blitz.js

@@ -7,6 +7,9 @@ B = os.path.join(ROOT, 'tools', 'audio')
 units = json.load(open(os.path.join(ROOT, 'data', 'units.json'), encoding='utf-8'))
 verbs = json.load(open(os.path.join(ROOT, 'data', 'verbs.json'), encoding='utf-8'))
 EXTRA = json.loads(open(os.path.join(ROOT, 'src', 'js', '29-extra-data.js'), encoding='utf-8').read().split('const EXTRA=', 1)[1].rstrip().rstrip(';').replace('<\\/', '</'))
+_SIT = os.path.join(ROOT, 'src', 'js', '29b-situations-data.js')   # «Ситуация дня» (generated separately by tools/extra_parse.py)
+if os.path.exists(_SIT):
+    EXTRA['situations'] = json.loads(open(_SIT, encoding='utf-8').read().split('EXTRA.situations=', 1)[1].rstrip().rstrip(';').replace('<\\/', '</'))
 PREFS_SAMPLE = "Hello! I've been learning English grammar for three weeks, and it's getting easier."
 
 RX_PAREN = re.compile(r'\s*\((?:not|BrE|AmE)[^)]*\)\s*')
