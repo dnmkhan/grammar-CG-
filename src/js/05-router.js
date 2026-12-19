@@ -11,7 +11,7 @@ function stopAll(){recStop();blStop();ruleClose();if(BZ){clearInterval(BZ.tm);BZ
 window.addEventListener('hashchange',go);
 document.addEventListener('click',e=>{const a=e.target&&e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash&&!e.defaultPrevented&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();go();}});
 /* the learner is in the middle of a training: do not redraw the page or swap the progress under it */
-function busyNow(){return !!(SESS||QZ||(SH&&SH.playing)||(AP&&VIEW.r==='audio')||VT||BZ||GD||SITX||(BLX&&!BLX.fin));}
+function busyNow(){return !!(SESS||QZ||(SH&&SH.playing)||(AP&&VIEW.r==='audio')||VT||BZ||GD||SITX||LSX||(BLX&&!BLX.fin));}
 function softRender(){updateBadge();if(busyNow())return;const ae=document.activeElement;if(ae&&(ae.tagName==='TEXTAREA'||(ae.tagName==='INPUT'&&ae.type!=='checkbox'))&&$('#app').contains(ae))return;render();}
 function render(){
   $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===VIEW.r||(VIEW.r==='unit'&&a.dataset.r==='units')||(VIEW.r==='plan'&&a.dataset.r==='home')));

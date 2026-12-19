@@ -59,7 +59,8 @@ async def main():
         await pg.click('#lsNx'); await pg.wait_for_selector('.fc'); ok('the lesson leads to the cards',not await pg.query_selector('#lsb'))
         # «Back» closes the task first, the second «Back» leaves the page
         await pg.go_back(); await pg.wait_for_timeout(300); ok('back from the cards stays in the topic','u-9' in pg.url and await pg.is_visible('.tabs') and await pg.is_visible('#nav'),pg.url)
-        await pg.click('#lsGo'); await pg.click('#lsNx'); await pg.go_back(); await pg.wait_for_timeout(300); ok('back from a lesson stays in the topic','u-9' in pg.url and not await pg.query_selector('#lsb'))
+        await pg.click('#lsGo'); await pg.click('#lsNx'); await pg.evaluate('window.__eguSoft()'); await pg.wait_for_timeout(150); ok('a background sync does not close the lesson',await pg.query_selector('#lsb') is not None)
+        await pg.go_back(); await pg.wait_for_timeout(300); ok('back from a lesson stays in the topic','u-9' in pg.url and not await pg.query_selector('#lsb'))
         await pg.go_back(); await pg.wait_for_timeout(300); ok('then back leaves the topic',pg.url.endswith('#home'),pg.url)
         # the tense trainer never gives the answer first; all 12 tenses open
         await pg.evaluate("location.hash='#tenses'"); await pg.wait_for_selector('#twS'); seen=set(); early=0

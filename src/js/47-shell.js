@@ -65,6 +65,7 @@ function weekHTML(){const si=streakInfo(),g=P.m.goal==null?40:P.m.goal,a=goalTod
    <div class="wk-b" role="img" aria-label="Ответы за неделю: ${v.map(x=>x[1]+' '+x[0]).join(', ')}">${g?`<hr style="bottom:calc(20px + (100% - 20px)*${(g/mx).toFixed(3)})">`:''}${v.map((x,i)=>`<span class="${i===6?'t':''} ${g&&x[0]>=g?'ok':''}"><i style="height:calc((100% - 20px)*${x[0]?Math.max(.06,x[0]/mx).toFixed(3):0})"></i><small>${x[1]}</small></span>`).join('')}</div>
    <p class="small muted">${si.n?`${plural(si.n,'день','дня','дней')} подряд`:'Серия начнётся сегодня'}${si.fz?`, в запасе ${plural(si.fz,'заморозка','заморозки','заморозок')}`:''}${si.saved?'. Вчера серию спасла заморозка':''}</p></section>`;}
 function vHome(app){
+  planBlocks();
   const due=dueCount(),nw=newIds(newLeft()).length,started=U.some(u=>P.us[u.id]&&P.us[u.id].on),first=!started&&!P.m.diag;
   let last=P.m.lastUnit&&UB[P.m.lastUnit];if(last&&unitStats(last).seen>=unitStats(last).total)last=U.find(u=>P.us[u.id]&&P.us[u.id].on&&unitStats(u).seen<unitStats(u).total)||last;const next=nextNewUnit(),cu=last||next,st=cu&&unitStats(cu),d=DUELS[today()%DUELS.length],bd=BLK?blDue().length:0,bn=BLK?blFresh(blNewLeft()).length:0;
   app.innerHTML=`<div class="hm">${planHomeHTML()}

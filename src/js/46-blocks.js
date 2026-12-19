@@ -7,7 +7,7 @@
    P.m.bln [day,n] new blocks today · P.m.blq quiet mode · P.m.bld day of the last finished training. */
 let BLK=null,BLX=null,BLV=null;const BLB={};
 const BL_GAP=[1,2,4,8,16,35,70],BL_NEW=3,BL_MS=3000;
-function blkLoad(){fetchJSON('data/blocks.json').then(j=>{BLK=j;for(const g of j.jobs)for(const b of g.b){b.j=g.id;BLB[b.id]=b;}planBlocks();if(VIEW.r==='blocks'||VIEW.r==='home')softRender();}).catch(()=>{});}
+function blkLoad(){fetchJSON('data/blocks.json').then(j=>{BLK=j;for(const g of j.jobs)for(const b of g.b){b.j=g.id;BLB[b.id]=b;}planBlocks();if(['blocks','home','speak'].includes(VIEW.r)||(VIEW.r==='plan'&&!PLC))softRender();}).catch(()=>{});}
 const blS=id=>(P.m.bl||{})[id];
 const blMine=id=>{const s=blS(id);return !!s&&(s.u||[]).length>=3;};
 const blLevel=id=>{const s=blS(id);return !s?0:blMine(id)?3:s.x>=3?2:1;};
@@ -119,7 +119,7 @@ function blFast(c,s,b,box){const x=BLX;
     return;}
   if(x.st==='say'){
     c.innerHTML=`${blTag(b)}<div class="bl-sit"><p>${esc(b.s[i][0])}</p></div>${blMic()?blMicHTML(x):'<p class="bl-say">Скажи весь ответ вслух</p>'}<div class="act"><button class="btn pri" id="blN" data-primary>Готово</button></div>`;
-    const fin=()=>{const t=x.txt||'';blStop();const hit=t&&blHit(t,b);s.r={ms:s.ms,txt:t,g:hit?(s.ms<=BL_MS?2:1):null};x.st='res';if(hit)blDoneFast(s,b,s.r);blRender(box);if(!blQuiet()&&sayAns())say(b.s[i][1]);};
+    const fin=()=>{const t=x.txt=($('#blT',c)||{}).value||x.txt||'';blStop(); /* the timer copies the text only 4 times a second */const hit=t&&blHit(t,b);s.r={ms:s.ms,txt:t,g:hit?(s.ms<=BL_MS?2:1):null};x.st='res';if(hit)blDoneFast(s,b,s.r);blRender(box);if(!blQuiet()&&sayAns())say(b.s[i][1]);};
     blMicBind(c,[b],true);$('#blN',c).addEventListener('click',fin);return;}
   const read=Math.min(5000,700+b.s[i][0].length*45);s.t0=Date.now()+read;
   c.innerHTML=`${blTag(b)}<div class="bl-sit big"><p>${esc(b.s[i][0])}</p></div><div class="bl-tm" aria-hidden="true"><i style="animation-delay:${read}ms"></i></div><p class="small muted bl-hint">Прочитай. Когда полоска побежит, у тебя 3 секунды, чтобы начать ответ.</p>
