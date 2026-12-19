@@ -44,11 +44,11 @@ src/
   css/*.css         styles, inlined in file order of the template (00-tokens = colours/theme variables)
   js/pre/*.js       tiny independent scripts that run before the app (a11y, keyboard fit, reduced motion)
   js/NN-*.js        the app, split into modules; ORDER.txt lists the load order (see §4)
-  js/29-extra-data.js, js/29b-situations-data.js   GENERATED from content/ by tools/extra_parse.py — do not edit by hand
+  js/29-extra-data.js, js/29b-situations-data.js, js/29c-med-data.js   GENERATED from content/ by tools/extra_parse.py — do not edit by hand
 data/units.json     all units, lessons and cards (master copy — edit here)
 data/verbs.json     irregular verbs
 audio/*.mp3, audio/index.json   recorded phrases (Kokoro voice «Heart»), packed per unit
-content/duels.txt, content/tenses.txt, content/situations.txt   source text for «Не путай!», the tense map, «Ситуация дня»
+content/duels.txt, content/tenses.txt, content/situations.txt, content/med.txt   source text for «Не путай!», the tense map, «Ситуация дня», medical scenarios
 static/             icons, favicon, service-worker template, _headers (site only)
 tools/build.py      builds dist/app and dist/site (stdlib only)
 tools/extra_parse.py  content/*.txt -> src/js/29-extra-data.js
@@ -79,7 +79,8 @@ dist/               build output — never edit, never commit
   `19-site` (site-only: AI providers, gist, offline) · `20-audio-review` · `21-weak-spots` · `22-speak` ·
   `23-mastery` · `24-plan` · `30-duels` · `31-tense-map` · `32-blitz` · `33-verb-groups` · `34-glossary` ·
   `35-palette-header` · `36-undo-slow` · `37-streak-goal` · `38-rule-drawer` · `39-record-yourself` · `40-say-right` · `41-separators` · `42-situation` («Ситуация дня», data in
-  `content/situations.txt`) · `99-boot`.
+  `content/situations.txt`) · `43-med` (`#med`, medical scenarios: cards `med:<scenario>:<N>` from `content/med.txt`,
+  `u` = the rule's unit, so they sync with that unit's doc but stay out of its lesson) · `99-boot`.
 - Global state you will meet: `P` (all progress), `U` (units array), `UB` (units by id), `CARD` (cards by id),
   `VIEW` (route), `SESS` (card session), `QZ` (quiz), `SH` (listening), `VT` (verbs drill), `BZ` (blitz),
   `GD` (glossary drill), `PLC` (plan runner), `SMP` (AI access).
@@ -89,7 +90,7 @@ dist/               build output — never edit, never commit
   `u-<unitId>` (`buildDoc` stores every `P.c` entry whose card belongs to that unit).
 - Card types `c.y`: `q` question (self-graded), `g` gap fill, `c` choice, `t` translate, `e` find the error,
   `b` build the sentence from tiles. Generated cards have `gen:1` (ids `x…`, `b…`), duel items `d:…`,
-  tense items `tn:…`. Never change existing card ids — progress is keyed by them.
+  tense items `tn:…`, medical scenario cards `med:…`. Never change existing card ids — progress is keyed by them.
 - Rendering: views build HTML strings and set `innerHTML`; always escape user/content text with `esc()` or
   `md()` (md also escapes). Keyboard: Enter/Space = button with `data-primary`, digits = options.
 - Test hooks: `window.__eguCur()` (current card/quiz item), `window.__eguStats()`. Keep them.
