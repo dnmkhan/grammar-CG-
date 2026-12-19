@@ -7,6 +7,19 @@ const isWrite=c=>c.y==='t'||c.y==='e';
 function typeLabel(c){return c.lbl?c.lbl:c.rt?'Теперь без вариантов — впиши ответ сам':c.y==='b'?'Собери фразу по-английски':c.gen?'Вставь пропуск · пример из урока':c.my?'Моя ошибка — исправь':TYPE[c.y];}
 function gapWords(c){if(c.y!=='g')return 0;const a=c.a.find(x=>!isEmptyAns(x));return a?plain(a).trim().split(/\s+/).filter(w=>w&&!/^(\.\.\.|…|\/)$/.test(w)).length:0;}
 function chLev(a,b){if(Math.abs(a.length-b.length)>3)return 9;return lev(a.split(''),b.split(''));}
+/* Is a one-letter difference a wrong FORM and not a typo? rise / rises, begin / began, a / an, in / on, a lost article.
+   Such an answer is exactly the mistake the card is about, so it is never offered as «just a typo». */
+const FORM_W=new Set('a an the i he she it we they you me him her us them my his its our your their this that these those who whose which what is are am was were be been do does did has have had will would can could may might must shall should in on at of to for from by with as than then so too not no any some one much many more most less least'.split(' '));
+const FORM_END=/^(s|es|d|ed|ing|n|en|r|er|st|est|ly)$/;
+let formVerbs=null;
+function formPair(a,b){if(a===b)return false;if(FORM_W.has(a)&&FORM_W.has(b))return true;
+  const [s,l]=a.length<b.length?[a,b]:[b,a];
+  if(s.length>=2&&(l.startsWith(s)&&FORM_END.test(l.slice(s.length))||s.endsWith('y')&&l===s.slice(0,-1)+'ies'||s.endsWith('y')&&l===s.slice(0,-1)+'ied'))return true;
+  if(!formVerbs&&VERBS.length)formVerbs=new Set(VERBS.flatMap(v=>[v.v1,v.v2,v.v3].join(' / ').toLowerCase().split(/\s*\/\s*/)));
+  return !!formVerbs&&formVerbs.has(a)&&formVerbs.has(b);}
+function formSlip(given,ans){const A=given.split(' ').filter(Boolean),B=ans.split(' ').filter(Boolean);
+  if(A.length!==B.length)return A.join('')!==B.join(''); // a word is missing or extra
+  return A.some((w,i)=>formPair(w,B[i]));}
 /* answer checking with typo / near-miss detection */
 function judge(c,val){
   const given=String(val||'');
@@ -14,13 +27,14 @@ function judge(c,val){
   let r=check(given,c.a,c.full,c.y==='g'?c.f:null);if(!r.ok)r=spellRetry(c,given)||frontRetry(c,given)||r;
   if(r.ok)return{ok:true,best:r.best,given,score:1};
   const ng=normBase(given),nb=normBase(r.best||'');
-  let typo=false;
-  if(ng&&nb&&!isEmptyAns(r.best||'')){const d=chLev(ng,nb);const L=Math.max(ng.length,nb.length);typo=d>0&&L>=4&&d<=Math.max(1,Math.floor(L/12));
-    if(!typo)for(const a of c.a){if(isEmptyAns(a))continue;const na=normBase(a);const d2=chLev(ng,na);if(d2>0&&na.length>=4&&d2<=Math.max(1,Math.floor(na.length/12))){typo=true;break;}}}
+  let typo=false,form=false;
+  if(ng&&nb&&!isEmptyAns(r.best||''))for(const na of new Set([nb,...c.a.filter(a=>!isEmptyAns(a)).map(normBase)])){const d=chLev(ng,na),L=Math.max(ng.length,na.length);
+    if(d>0&&L>=4&&d<=Math.max(1,Math.floor(L/12))){if(formSlip(ng,na))form=true;else typo=true;}}
+  if(form)typo=false;
   const knownW='get'.includes(c.y)&&Array.isArray(c.w)&&c.w.some(w=>Array.isArray(w)&&normBase(String(w[0]))===ng);
   if(knownW)typo=false;
   const mid=!knownW&&(typo||(isWrite(c)&&r.score>=0.6));
-  return{ok:false,mid,typo,best:r.best,given,score:r.score};
+  return{ok:false,mid,typo,form,best:r.best,given,score:r.score};
 }
 function inputHTML(c,id){
   if(isWrite(c)){const pf=c.y==='e'?plain(c.f):'';
@@ -51,6 +65,7 @@ function verdictHTML(c,r){
 function whyWrong(c,r){
   if(!r||r.ok||r.ov)return null;
   if(c.y==='c'){const i=r.pick;if(i==null||i<0||!c.ow||!c.ow[i])return null;return{lab:'Почему не «'+c.o[i]+'»',t:c.ow[i]};}
+  if(r.form&&!(Array.isArray(c.w)&&c.w.length))return{lab:'Проверь форму',t:'Это не опечатка: правило решают окончание слова, форма глагола или маленькое слово вроде a, the, in.'};
   if(!'get'.includes(c.y)||!Array.isArray(c.w)||!c.w.length||!Array.isArray(c.w[0])||!String(r.given||'').trim())return null;
   const ng=normBase(r.given);let best=null,bd=9;
   for(const [wa,why] of c.w){const vs=variants(wa);if(vs.includes(ng))return{lab:'Типичная ошибка',t:why};const d=chLev(ng,normBase(wa));const L=Math.max(ng.length,4);if(d<bd&&d<=Math.max(1,Math.floor(L/14))){bd=d;best=why;}}

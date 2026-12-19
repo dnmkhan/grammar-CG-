@@ -34,7 +34,7 @@ def parse():
         y = c['y']; t = {'y': y, 'f': f, 'x': x}; gaps = f.count('___')
         if y == 'c':
             t['o'] = [a.strip() for a in ans.split('//')]; t['k'] = 0; t['full'] = fill(f, t['o'][0])
-            if len(set(t['o'])) < 2 or gaps != 1: bad.append(f'line {n}: choice needs one gap and 2+ different options')
+            if len(t['o']) < 2 or len(set(t['o'])) != len(t['o']) or gaps != 1: bad.append(f'line {n}: choice needs one gap and 2+ options, all different')
         else:
             t['a'] = list(dict.fromkeys(v for a in ans.split('//') for v in expand(a.strip())))
             if y == 'g':

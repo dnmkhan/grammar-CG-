@@ -11,7 +11,7 @@ b6720e4c | Almaty ___ (grow) fast — there are new districts every year. | is g
 4631b49e | "Can you help me?" — "Not now, I ___ (cook) dinner." | am cooking // 'm cooking | Not now — человек занят в этот момент → am cooking.
 e614a0fb | "Can I speak to Arman?" — "Sorry, he ___ a shower." | is having // has // have | Он не может подойти, потому что занят прямо сейчас → is having.
 ab2b30c8 | My sister ___ three extra courses this semester. | is taking // taking // take | this semester — временный период вокруг «сейчас» → is taking.
-f9959897 | Сейчас идёт снег. | It's snowing{| now| right now| at the moment}. // It is snowing{| now| right now| at the moment}. // {Now|Right now|At the moment} it's snowing. | Погода в данный момент → It's snowing. Подлежащее it обязательно.
+f9959897 | Сейчас идёт снег. | It's snowing{| now| right now| at the moment}. // It is snowing{| now| right now| at the moment}. // {Now|Right now|At the moment} {it's|it is} snowing. | Погода в данный момент → It's snowing. Подлежащее it обязательно.
 22d76d3d | Куда ты идёшь? | Where are you going{| now| right now}? | Вопрос о том, что происходит сейчас: Where + are + you + V-ing.
 fe09b955 | На этой неделе я читаю интересную книгу. | I'm reading {an interesting|a good} book this week. // This week I'm reading {an interesting|a good} book. | this week — период вокруг «сейчас», книга ещё не дочитана → I'm reading.
 801e73a2 | Look! Those children cross the road alone. | Look! Those children are crossing the road alone. | Look! — действие идёт прямо сейчас → are crossing (are + V-ing).
@@ -23,15 +23,15 @@ fe09b955 | На этой неделе я читаю интересную кни�
 2c3c20e5 | Врач сейчас разговаривает с пациентом. | The doctor is {talking|speaking} {to|with} {a|the} patient{| now| right now| at the moment}. // {Now|Right now|At the moment} the doctor is {talking|speaking} {to|with} {a|the} patient. | Действие идёт в момент речи → is talking.
 
 ## 2
-ee8f845c | The sun ___ (rise) in the east. | rises | Общеизвестный факт → Present simple; the sun = it → rises.
+ee8f845c | Our hospital ___ (open) at 8 every morning. | opens | Постоянное расписание → Present simple; our hospital = it → opens.
 b55e69a5 | My roommate ___ (not / speak) Kazakh. | doesn't speak // does not speak | Постоянный факт, my roommate = he / she → doesn't + V без -s.
 76350644 | How often ___ your parents ___ (call) you? | do ... call | Вопрос о привычке; your parents = they → do + V.
 05e4423f | I ___ (agree) with you — let's start now. | agree | «Согласен» — само слово и есть действие → Present simple: I agree.
 385bb9c8 | "Where ___ your mother work?" — "At a pharmacy." | does // do // is | Вопрос о постоянной работе; your mother = she → does + V.
 07cc22b2 | The last bus ___ the station at midnight every day. | leaves // is leaving // leave | every day — регулярно, по расписанию; the bus = it → leaves.
 7e9c36f3 | Я не помню его имя. | I don't remember his name. // I do not remember his name. // I can't remember his name. | Отрицание в Present simple: I + don't + V.
-fa05564a | Что ты изучаешь? (вообще, в университете) | What do you study? | Вопрос о постоянном занятии: What + do + you + V?
-dbe1c124 | Он обычно ложится спать в 11. | He usually goes to bed at {11|eleven|11 p.m.|eleven o'clock|11 o'clock}. // Usually he goes to bed at {11|eleven}. | Привычка, he → goes; usually стоит перед глаголом.
+fa05564a | Что ты обычно ешь на завтрак? | What do you usually {have|eat} for breakfast? // What do you {have|eat} for breakfast usually? | Вопрос о привычке: What + do + you + usually + V?
+dbe1c124 | Он обычно ложится спать в 11. | He usually goes to bed at {11|eleven|11 p.m.|eleven o'clock|11 o'clock}. // Usually he goes to bed at {11|eleven|11 p.m.|eleven o'clock|11 o'clock}. | Привычка, he → goes; usually стоит перед глаголом.
 2d348940 | My brother don't eat fish. | My brother doesn't eat fish. // My brother does not eat fish. | My brother = he → doesn't.
 cbc4e1ca | Where your sister works? | Where does your sister work? | В вопросе нужен does, а глагол остаётся без -s: does she work.
 3f492b12 | My dad ___ TV — he reads in the evenings. | doesn't watch // don't watch // isn't watch | Привычка, my dad = he → doesn't + V.
