@@ -5,7 +5,7 @@ function nextNewUnit(){
   if(last){const st=unitStats(last);if(st.seen>0&&st.seen<st.total)return last;}
   return pathOrder().find(u=>!(P.us[u.id]&&(P.us[u.id].on||P.us[u.id].kn))&&unitStats(u).seen===0)||pathOrder().find(u=>!(P.us[u.id]&&P.us[u.id].on)&&unitStats(u).seen===0)||null;
 }
-function stepMin(s){return s.k==='duel'?5:s.k==='rev'?Math.max(1,Math.round(s.n*0.32)):s.k==='weak'?3:s.k==='theory'?5:s.k==='cards'?Math.max(2,Math.round(UB[s.uid].c.length*0.3)):s.k==='check'?Math.max(2,Math.round((s.n||8)*0.4)):s.k==='speak'||s.k==='sit'?4:s.k==='listen'?Math.max(1,Math.round(s.n*0.25)):2;}
+function stepMin(s){return s.k==='duel'?5:s.k==='rev'?Math.max(1,Math.round(s.n*0.32)):s.k==='weak'?3:s.k==='theory'?5:s.k==='cards'?Math.max(2,Math.round(UB[s.uid].c.length*0.3)):s.k==='check'?Math.max(2,Math.round((s.n||8)*0.4)):s.k==='speak'||s.k==='sit'?4:s.k==='blk'?5:s.k==='listen'?Math.max(1,Math.round(s.n*0.25)):2;}
 function buildPlan(){
   const t=today(),len=P.m.planLen||15;const due=dueIds();
   const steps=[];
@@ -31,6 +31,7 @@ function buildPlan(){
   const hasAI=aiOK(); // one source of truth for «AI available» — speak and sit must agree
   if(hasAI)cand.push({k:'speak',uid:(nu||UB[recent[0]]||U[0]).id,pr:spDue&&len>=15?2.2:len>=15?4:6});
   if(len>=15&&t-(P.m.std||0)>=2){const sq=sitPick();if(sq)cand.push({k:'sit',id:sq.id,pr:hasAI?3.8:2.4});} // «Ситуация дня»: only when all its units are started; strictly every other day
+  if(BLK&&P.m.bl&&len>=15&&P.m.bld!==t&&(blDue().length||blNewLeft()))cand.push({k:'blk',pr:2.1}); // «Блоки речи»: every day once the learner has begun them
   {const lu=nu&&!hold?nu:UB[recent[0]];if(lu&&speechOK())cand.push({k:'listen',uid:lu.id,n:len>=25?12:len>=15?8:5,pr:2.5});}
   let keep=cand.slice();const tot=()=>keep.reduce((s,x)=>s+(x.kc?0:stepMin(x)),0);
   while(tot()>len+3&&keep.length>1){const worst=keep.filter(x=>x.k!=='rev'&&!x.kc).sort((a,b)=>b.pr-a.pr)[0];if(!worst)break;
@@ -38,13 +39,14 @@ function buildPlan(){
   if(!keep.length)keep=[{k:'check',units:U.slice(0,3).map(u=>u.id),n:8}];
   {const ls=keep.find(x=>x.k==='listen');if(ls&&nu&&ls.uid===nu.id&&!keep.some(x=>x.k==='theory')){if(recent[0])ls.uid=recent[0];else keep=keep.filter(x=>x!==ls);}}
   {const sp=keep.find(x=>x.k==='speak');if(sp&&!keep.some(x=>x.k==='theory')){const r0=recent.find(id=>P.us[id]&&P.us[id].on);if(r0)sp.uid=r0;else keep=keep.filter(x=>x!==sp);}}
-  const order=['rev','weak','theory','cards','listen','check','duel','sit','speak'];
+  const order=['rev','weak','theory','cards','listen','check','duel','blk','sit','speak'];
   keep.sort((a,b)=>order.indexOf(a.k)-order.indexOf(b.k));
   P.m.plan={day:t,len,hold:hold?backlog:0,nonew:nu&&!hold&&P.m.nd!==t&&!keep.some(x=>x.k==='theory')?(P.m.nd===t-1?2:1):0,steps:keep.map(({pr,...s})=>Object.assign(s,{done:0}))};touchAuto();
   return P.m.plan;
 }
 function curPlan(){const p=P.m.plan;if(!p||p.day!==today()||!Array.isArray(p.steps))return buildPlan();return p;}
 function stepTitle(s){const u=s.uid&&UB[s.uid];
+  if(s.k==='blk')return['Блоки речи','Быстрый повтор, новые фразы и минута речи'];
   if(s.k==='sit'){const q=SITB[s.id];return['Ситуация дня',`${q?q.t:''} — 4 реплики: отвечай голосом или текстом, потом сравни с образцом`];}
   return s.k==='duel'?['Не путай!',`${DUB[s.id]?duelHeads(DUB[s.id]).join(' · '):''} — 12 заданий вперемешку, тема скрыта`]:s.k==='rev'?['Повторение',`${plural(s.n,'карточка','карточки','карточек')} из разных юнитов — интервальное повторение`]
    :s.k==='weak'?['Слабые места',`Карточки по темам с ошибками: ${s.units.map(id=>UB[id]?unitLabel(UB[id]):id).join(', ')}`]
@@ -52,7 +54,7 @@ function stepTitle(s){const u=s.uid&&UB[s.uid];
    :s.k==='cards'?['Карточки новой темы',`${unitLabel(u)} — отработай правило на карточках`]
    :s.k==='listen'?['Повторяй за диктором',`${unitLabel(u)} — послушай ${plural(s.n,'фразу','фразы','фраз')} и повтори вслух`]:s.k==='check'?(s.mc?['Проверка через время',`${s.n} заданий${s.units.every(id=>msNew(UB[id]))?' на других предложениях':' вперемешку'}, тема скрыта. Проверим, что правило помнится спустя недели`]:s.kc?(s.units.length>1?['Проверка знакомых тем',`${s.units.map(id=>unitLabel(UB[id])).join(' и ')} — ${s.kc===2?'подтверждены давно, проверим, не забылись ли':'диагностика сочла их знакомыми'}. ${s.n} вопросов: подтверди или верни темы в план`]:['Проверка знакомой темы',`${unitLabel(UB[s.units[0]])} — ${s.kc===2?'подтверждена давно, проверим, не забылась ли':'диагностика сочла её знакомой'}. 6 вопросов: подтверди или верни тему в план`]):s.ms?['До «закреплено» чуть-чуть',`${s.units.map(id=>unitLabel(UB[id])).join(' и ')} — короткая практика в другой день`]:['Смешанное закрепление',`${s.n} вопросов вперемешку из недавних юнитов`])
    :['Скажи своё',`Своими словами по теме ${unitLabel(u)}`];}
-const STEP_IC={duel:'⇄',rev:'↻',weak:'◎',theory:'📖',cards:'▤',check:'✓',speak:'💬',listen:'🎧',sit:'🗣'};
+const STEP_IC={duel:'⇄',rev:'↻',weak:'◎',theory:'📖',cards:'▤',check:'✓',speak:'💬',listen:'🎧',sit:'🗣',blk:'🧱'};
 function planProgress(p){const n=p.steps.length,d=p.steps.filter(s=>s.done).length;return{n,d,min:p.steps.filter(s=>!s.done).reduce((a,s)=>a+stepMin(s),0),all:p.steps.reduce((a,s)=>a+stepMin(s),0)};}
 function planStreak(){const set=new Set(P.m.pd||[]);let t=today(),n=0;if(!set.has(t))t--;while(set.has(t)){n++;t--;}return n;}
 function planHomeHTML(){
@@ -79,21 +81,21 @@ function vPlan(app){
   if(PLC&&PLC.i!=null){
     const s=p.steps[PLC.i];const [ti]=stepTitle(s);
     app.innerHTML=`${head}<div class="row pl-run"><button class="btn ghost" id="plBack">← К плану</button><span class="small muted">Шаг ${PLC.i+1} из ${g.n} · ${esc(ti)}</span><button class="btn ghost" id="plSkip" style="margin-left:auto">Пропустить шаг</button></div><div id="planBox"></div>`;
-    $('#plBack').addEventListener('click',()=>{stopAll();PLC=null;SESS=null;QZ=null;SITX=null;vPlan(app);});
-    $('#plSkip').addEventListener('click',()=>{stopAll();planDone(PLC.i,1);PLC=null;SESS=null;QZ=null;SITX=null;planNext(app);});
+    $('#plBack').addEventListener('click',()=>{stopAll();PLC=null;SESS=null;QZ=null;SITX=null;BLX=null;vPlan(app);});
+    $('#plSkip').addEventListener('click',()=>{stopAll();planDone(PLC.i,1);PLC=null;SESS=null;QZ=null;SITX=null;BLX=null;planNext(app);});
     runStep(s,PLC.i,$('#planBox'));return;
   }
   const nx=p.steps.findIndex(s=>!s.done);
   app.innerHTML=`${head}<p class="muted" style="margin:10px 0 14px">План собирается заново каждый день: сначала то, что вот-вот забудется, затем слабые места, новая тема и проверка вперемешку — так грамматика запоминается надёжнее всего.</p>
    <div class="pl-list">${p.steps.map((s,i)=>{const [t,d]=stepTitle(s);return `<div class="pl-s ${s.done?'d':i===nx?'c':''}"><span class="pl-i">${s.done?'✓':STEP_IC[s.k]}</span><div class="pl-b"><b>${esc(t)}</b><div class="small muted">${esc(d)}</div></div><span class="small muted pl-m">${s.done?'готово':'≈ '+stepMin(s)+' мин'}</span>${!s.done?`<button class="btn ${i===nx?'pri':'ghost'}" data-run="${i}">${i===nx?'Начать':'Открыть'}</button>`:''}</div>`;}).join('')}</div>
-   ${g.d===g.n?`<div class="panel pl-fin"><h3>Отличная работа!</h3><p>Серия выполненных планов: <b>${plural(planStreak(),'день','дня','дней')}</b>. Завтра план соберётся заново.</p><div class="row"><a class="btn pri" href="#talk">Поговорить с Claude вслух</a><a class="btn" href="#audio">Аудиоповторение</a><a class="btn" href="#weak">Слабые места</a><a class="btn" href="#units">Юниты</a><button class="btn ghost" id="plMore">Ещё один план</button></div></div>`:''}
+   ${g.d===g.n?`<div class="panel pl-fin"><h3>Отличная работа!</h3><p>Серия выполненных планов: <b>${plural(planStreak(),'день','дня','дней')}</b>. Завтра план соберётся заново.</p><div class="row"><a class="btn pri" href="#talk">Поговорить с Claude вслух</a><a class="btn" href="#blocks">Блоки речи</a><a class="btn" href="#audio">Аудиоповторение</a><a class="btn" href="#weak">Слабые места</a><a class="btn" href="#units">Юниты</a><button class="btn ghost" id="plMore">Ещё один план</button></div></div>`:''}
    <div class="row" style="margin-top:14px"><button class="btn ghost small" id="plRebuild">Пересобрать план</button></div>`;
   $$('[data-run]',app).forEach(b=>b.addEventListener('click',()=>{PLC={i:+b.dataset.run};SESS=null;QZ=null;vPlan(app);window.scrollTo(0,0);}));
   $$('[data-len]',app).forEach(b=>b.addEventListener('click',()=>{P.m.planLen=+b.dataset.len;const old=P.m.plan;buildPlan();if(old&&old.day===today()){for(const s of P.m.plan.steps){const o=old.steps.find(x=>x.k===s.k&&x.uid===s.uid&&(s.k!=='sit'||x.id===s.id)&&!!x.kc===!!s.kc&&(!(s.kc||s.ms||s.mc)||String(x.units)===String(s.units))&&!!x.ms===!!s.ms&&!!x.mc===!!s.mc&&x.done);if(o)s.done=1;}}touchMeta();vPlan(app);}));
   $('#plRebuild').addEventListener('click',()=>{buildPlan();vPlan(app);});
   const mo=$('#plMore');if(mo)mo.addEventListener('click',()=>{buildPlan();vPlan(app);});
 }
-function planNext(app){app=app||$('#app');const p=curPlan();const nx=p.steps.findIndex(s=>!s.done);PLC=nx>=0?{i:nx}:null;SESS=null;QZ=null;SITX=null;vPlan(app);window.scrollTo(0,0);}
+function planNext(app){app=app||$('#app');const p=curPlan();const nx=p.steps.findIndex(s=>!s.done);PLC=nx>=0?{i:nx}:null;SESS=null;QZ=null;SITX=null;BLX=null;vPlan(app);window.scrollTo(0,0);}
 function planNextBtn(){return '<button class="btn pri" id="plNext">Следующий шаг →</button>';}
 function bindPlanNext(box){const b=$('#plNext',box||document);if(b)b.addEventListener('click',()=>planNext());}
 function runStep(s,i,box){
@@ -118,6 +120,7 @@ function runStep(s,i,box){
   if(s.k==='listen'){box.innerHTML=`<div class="pl-th"><div class="kick">${esc(unitLabel(u))}</div><h2>${esc(u.t)}</h2></div><div id="plLsBox"></div><div class="box pr-cta"><div><b>Послушал и повторил вслух?</b><div class="small muted">Хватит ${plural(s.n,'фразы','фраз','фраз')} — весь список проходить не нужно.</div></div><button class="btn pri" id="plLsOk">Готово, дальше →</button></div>`;
     tabListen(u,$('#plLsBox',box));$('#plLsOk',box).addEventListener('click',()=>{stopAll();planDone(i);planNext();});return;}
   if(s.k==='speak'){PLC.uid=u.id;tabSpeak(u,box);return;}
+  if(s.k==='blk'){if(!BLK){planDone(i,1);planNext();return;}if(!BLX||!BLX.plan||BLX.plan.pi!==i)blStart({plan:{pi:i}});blRender(box);return;}
   if(s.k==='sit'){if(!SITB[s.id]){planDone(i);planNext();return;}if(!SITX||!SITX.plan||SITX.plan.pi!==i||SITX.id!==s.id)sitStart(s.id,{pi:i});sitRender(box);return;}
 }
 
