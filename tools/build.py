@@ -77,6 +77,7 @@ def build_site(html):
     dst = os.path.join(DIST, 'site'); shutil.rmtree(dst, ignore_errors=True); os.makedirs(dst)
     copy_tree(dst)
     shutil.copytree(os.path.join(ROOT, 'static', 'icons'), os.path.join(dst, 'icons'))
+    shutil.copytree(os.path.join(ROOT, 'static', 'struna'), os.path.join(dst, 'struna'))  # draft branch only
     shutil.copy(os.path.join(ROOT, 'static', 'favicon.png'), dst)
     json.dump({"name": "Grammar in Use · тренажёр", "short_name": "Grammar",
                "description": "Тренажёр английской грамматики: уроки, карточки, тесты, озвучка и интервальное повторение.",
