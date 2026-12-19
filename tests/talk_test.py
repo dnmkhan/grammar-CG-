@@ -95,6 +95,9 @@ async def main():
         ok(len(r['err'])==1 and r['err'][0]['fixed']=='She goes home.' and r['err'][0]['unit']=='2','one-line report')
         r=await pg.evaluate("t=>window.__eguTalk.parse(t)","REPORT\nGOOD: Отлично!\nEND"); ok(r['ok'] and not r['err'],'a talk without mistakes')
         r=await pg.evaluate("t=>window.__eguTalk.parse(t)",'REPORT\nERROR: <img src=x onerror=alert(1)> go\nRIGHT: <b>goes</b>\nEND'); ok(len(r['err'])==1,'markup is only text')
+        r=await pg.evaluate("t=>window.__eguTalk.parse(t)",'REPORT\nGOOD: ок\nERROR: He go home\nCORRECT: He goes home\nEND'); ok(not r['ok'] and r['lost']==1,'mistakes without RIGHT are not called a clean talk')
+        r=await pg.evaluate("t=>window.__eguTalk.parse(t)",'REPORT\nGOOD: ок\nERROR: none\nEND'); ok(r['ok'] and not r['lost'],'«ERROR: none» is a clean talk')
+        r=await pg.evaluate("t=>window.__eguTalk.parse(t)",'REPORT\nUSED: 5=good|partly|no; 7=partly\nEND'); ok(r['used']=={'7':'partly'},'a copied form is not praise')
         # review: mend first, after a success — from Russian
         mid=[m['id'] for u,m in my if u=='5'][0]
         async def card(reps):
