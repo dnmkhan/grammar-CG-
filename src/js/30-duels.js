@@ -31,7 +31,7 @@ function vCompare(app){
   const list=DUELS.filter(x=>DF.lv==='all'||(DF.lv==='mine'?duelStarted(x)>0:x.lv===DF.lv));
   const rec=DUELS.filter(x=>duelStarted(x)>0).map(x=>({x,r:duelRec(x.id)})).filter(o=>!o.r||o.r.l<80||o.r.d<t-13).sort((a,b)=>(a.r?a.r.l:-1)-(b.r?b.r.l:-1)).slice(0,3);
   const chip=(v,l)=>`<button class="chip ${DF.lv===v?'on':''}" data-df="${v}">${l}</button>`;
-  app.innerHTML=`<h1 style="font-size:34px;margin-bottom:6px">Не путай!</h1>
+  app.innerHTML=`<h1>Не путай!</h1>
   <p class="muted" style="margin:0 0 14px">${DUELS.length} пар конструкций, которые русскоговорящие путают чаще всего. В каждой — короткое сравнение, ловушка и задания вперемешку. Тема задания скрыта до ответа: учишься не применять правило, а <b>выбирать</b> нужное.</p>
   ${rec.length?`<div class="panel du-rec"><div class="kick">Рекомендуем сейчас</div><div class="du-rl">${rec.map(o=>`<a class="du-ri" href="#compare-${esc(o.x.id)}"><b>${esc(duelHeads(o.x).join(' · '))}</b><span class="small muted">${o.r?'последний результат '+o.r.l+'%':'ещё не пробовал — темы уже начаты'}</span></a>`).join('')}</div></div>`:''}
   <div class="filters">${chip('all','Все')}${chip('A2','A2')}${chip('B1','B1')}${chip('mine','Мои темы')}</div>
@@ -47,7 +47,7 @@ function duelPage(app,d){
   <div class="du-cols n${d.cols.length}">${d.cols.map((c,i)=>`<div class="du-col p${i}"><h3>${esc(c.h)}</h3><div class="du-f">${esc(c.f)}</div><ul>${c.p.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="du-ex">${exRow(c.e[0],c.e[1])}</div></div>`).join('')}</div>
   ${dg?`<div class="panel du-dg">${dg}</div>`:''}
   <div class="panel du-act"><div><b>Проверь себя</b><div class="small muted">12 заданий вперемешку: 6 на выбор между формами и 6 из карточек этих юнитов. ${r?`Лучший результат: <b>${r.b}%</b>, последний: ${r.l}%.`:''}</div></div>
-   <div class="row"><button class="btn pri" id="duGo">Начать · 12 заданий</button><button class="btn" id="duBz">⚡ Блиц 60 секунд</button></div></div>
+   <div class="row"><button class="btn pri" id="duGo">Начать · 12 заданий</button><button class="btn" id="duBz">Блиц 60 секунд</button></div></div>
   <div class="row" style="margin-top:12px;flex-wrap:wrap;gap:6px"><span class="small muted">Юниты:</span>${us.map(u=>`<a class="chip" href="${unitHash(u)}">${esc(unitLabel(u))} · ${esc(u.t.replace(/\s*\(.*$/,''))}</a>`).join('')}</div>`;
   $('#duGo').addEventListener('click',()=>{QZ={items:duelItems(d),i:0,phase:'q',log:[],duel:d.id,blind:1,title:'Не путай: '+duelHeads(d).join(' · ')};vCompare(app);window.scrollTo(0,0);});
   $('#duBz').addEventListener('click',()=>startBlitz(us,{from:'duel',extra:d.cards.map(c=>c.id),title:duelHeads(d).join(' · '),back:()=>{BZ=null;vCompare($('#app'));}}));

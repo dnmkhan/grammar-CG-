@@ -44,7 +44,7 @@ async def main():
         await pg.goto(BASE+'#home')
         await pg.wait_for_selector('.plan-home')
         await pg.screenshot(path=HERE+'/shots/50_home_plan.png')
-        await pg.click('.plan-home a.btn'); await pg.wait_for_selector('.pl-list')
+        await pg.goto(BASE+'#plan'); await pg.wait_for_selector('.pl-list')
         steps=await pg.eval_on_selector_all('.pl-s b','e=>e.map(x=>x.textContent)'); print('steps:',steps)
         print('details:',await pg.eval_on_selector_all('.pl-s .pl-b .small','e=>e.map(x=>x.textContent)'))
         await pg.screenshot(path=HERE+'/shots/51_plan.png',full_page=True)
@@ -53,7 +53,9 @@ async def main():
             await pg.wait_for_timeout(200)
             title=await pg.inner_text('.pl-run .small'); print('running:',title)
             if 'Новая тема' in title:
-                await pg.screenshot(path=HERE+'/shots/52_theory.png'); await pg.click('#plTh'); continue
+                await pg.screenshot(path=HERE+'/shots/52_theory.png')
+                while await pg.inner_text('#lsNx')=='Дальше': await pg.click('#lsNx')
+                await pg.click('#lsNx'); continue
             if 'Скажи своё' in title:
                 await pg.wait_for_selector('#prTask:not([disabled])'); await pg.click('#prTask'); await pg.wait_for_selector('.pr-q')
                 await pg.fill('#prIn',"I have lived in Almaty for 2019. I like the city Almaty. I study hard.")
@@ -84,7 +86,7 @@ async def main():
         print('final view:',(await pg.inner_text('#app'))[:250].replace('\n',' | '))
         await pg.screenshot(path=HERE+'/shots/54_plan_done.png',full_page=True)
         await pg.goto(BASE+'#home'); await pg.wait_for_selector('.plan-home'); print('home plan:',(await pg.inner_text('.plan-home')).replace('\n',' | ')[:200])
-        print('stats:',(await pg.inner_text('.panel.st')).replace('\n',' | ')[:200])
+        print('stats:',(await pg.inner_text('.hm-l')).replace('\n',' | ')[:200])
         await pg.goto(BASE+'#u-3'); await pg.wait_for_selector('#msBtn'); print('unit3 pill:',await pg.inner_text('#msBtn'))
         await pg.click('#msBtn'); await pg.wait_for_selector('#msOk'); await pg.screenshot(path=HERE+'/shots/55_ms_modal.png'); await pg.click('#msOk')
         await pg.goto(BASE+'#units'); await pg.wait_for_selector('.urow'); await pg.click('.chip[data-v="done"]'); await pg.wait_for_timeout(200)

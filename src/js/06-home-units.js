@@ -1,69 +1,20 @@
 /* ================= views: home ================= */
 function pathOrder(){const lv=['A2','B1','B2'];const out=[];for(const l of lv)for(const u of U)if(u.lv===l&&!/^A/.test(u.id))out.push(u);for(const u of U)if(/^A/.test(u.id))out.push(u);return out;}
-function homeHelloHTML(firstRun){const h=new Date().getHours();const hi=h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер';
-  const sk=streak(),g=P.m.goal==null?40:P.m.goal,a=goalToday();
-  const sub=firstRun?'Начнём? План на сегодня уже собран.':sk?`🔥 ${plural(sk,'день','дня','дней')} подряд — не прерывай серию`:'Позанимайся сегодня — начнётся серия дней';
-  return `<div class="hello"><div class="hello-t"><b>${hi}!</b><span>${sub}</span></div>${g&&!firstRun?`<div class="hello-g" title="Дневная цель: ${g} ответов"><i style="width:${Math.min(100,Math.round(a/g*100))}%"></i><span>${Math.min(a,g)}/${g}</span></div>`:''}</div>`;}
-function vHome(app){
-  const due=dueCount(),nw=newIds(newLeft()).length,tot=due+nw;
-  const startedUnits=U.filter(u=>P.us[u.id]&&P.us[u.id].on).length;
-  let seen=0,mature=0;for(const id in P.c){if(!CARD[id])continue;seen++;if(P.c[id][1]>=21)mature++;}
-  const next=nextNewUnit();
-  const last=P.m.lastUnit&&UB[P.m.lastUnit];
-  const t=today();const days=[];for(let i=13;i>=0;i--){const x=P.m.days[dayKey(t-i)];days.push(x?(x.n||0)+(x.q||0):0);}const mx=Math.max(10,...days);
-  let secHTML='';
-  for(const s of SECS){let tot2=0,se=0,ma=0;for(const u of s.units){const st=unitStats(u);tot2+=st.total;se+=st.seen;ma+=st.mature;}
-    secHTML+=`<a class="sec" href="#units" data-sec="${esc(s.en)}"><div><div class="n">${esc(s.ru)}</div><div class="r">${esc(s.en)} · ${s.units.length} ${s.units.length===1?'юнит':s.units.length<5?'юнита':'юнитов'}</div></div><div class="bar" title="выучено / в изучении"><i class="m" style="width:${ma/tot2*100}%"></i><i class="l" style="width:${(se-ma)/tot2*100}%"></i></div><div class="p">${Math.round(se/tot2*100)}%</div></a>`;}
-  const firstRun=!startedUnits&&!P.m.diag;if(firstRun&&!P.m.news)P.m.news='2612f';
-  app.innerHTML=`${homeHelloHTML(firstRun)}${planHomeHTML()}${firstRun?'':talkHomeHTML()}${firstRun?`<section class="panel dg-cta"><div class="dg-ic">🎯</div><div><h2>Уже знаешь часть тем?</h2><p>Короткая диагностика (10–12 минут) отметит знакомые темы — план не будет тратить на них время.</p><div class="row"><a class="btn pri" href="#diag">Определить уровень</a><a class="btn ghost" href="${unitHash(U[0])}">Начать с Unit 1</a></div></div></section>`:''}
-  ${!firstRun&&P.m.news!=='2612f'?`<section class="panel news"><div><b>Что нового</b><p class="small" style="margin:4px 0 0">Новый раздел <b>«Не путай!»</b> — 25 пар похожих конструкций со сравнением и заданиями вперемешку (раз в неделю он сам появляется в плане). <b>Карта времён</b> с игрой «Угадай время», <b>блиц 60 секунд</b>, <b>мой словарь</b> — нажми на любое слово в примере. В карточках можно <b>отменить ответ</b> (Z), тема скрыта до ответа, а серия дней не сгорит из-за одного пропуска — за каждые 7 дней даётся заморозка. Быстрый переход — кнопка поиска вверху или Ctrl+K.</p></div><button class="lnk" id="newsOk">Понятно</button></section>`:''}
-  ${firstRun?'':`<section class="hero hero2">
-    <div>
-      <div class="kick">Отдельно от плана</div><h2>${tot?'Сегодня — '+plural(tot,'карточка','карточки','карточек'):'Готов учиться?'}</h2>
-      <p>${tot?`${due?plural(due,'повторение','повторения','повторений')+(nw?' и ':''):''}${nw?plural(nw,'новая','новые','новых'):''}. Около ${Math.max(1,Math.round(tot*0.35))} мин.`:startedUnits?'Все карточки на сегодня пройдены. Можно взять следующий юнит или пройти тест.':'Начни с новой темы: прочитай теорию, послушай примеры и пройди карточки — они сами попадут в повторение.'}</p>
-      <div class="row">
-        ${tot?'<a class="btn" href="#review">Только повторение</a>':''}
-        ${next?`<a class="btn" href="${unitHash(next)}">${startedUnits?'Следующий':'Начать с'}: ${esc(unitLabel(next))}</a>`:''}
-        ${last&&last!==next?`<a class="btn ghost" href="${unitHash(last)}">Продолжить ${esc(unitLabel(last))}</a>`:''}
-        <a class="btn ghost" href="#med">🩺 Медицинский английский</a>
-      </div>
-    </div>
-    <div class="stack" aria-hidden="true"><div class="ic"></div><div class="ic"></div><div class="ic top"><div class="lbl">Стопка на сегодня</div><div class="big">${tot}</div><div class="sub">${streak()?'Серия: '+plural(streak(),'день','дня','дней')+' подряд':'Начни серию сегодня'}</div></div></div>
-  </section>`}
-  ${homeV6HTML()}
-  <div class="grid2">
-    <div class="panel st"><div class="row" style="justify-content:space-between"><div class="stat"><b>${mature}</b><span class="muted small">выучено карточек</span></div><div class="stat"><b>${seen}</b><span class="muted small">в изучении</span></div><div class="stat"><b>${startedUnits}</b><span class="muted small">начато юнитов</span></div><div class="stat"><b>${U.filter(u=>masteryOf(u).level===1).length} / ${U.filter(u=>masteryOf(u).level===2).length}</b><span class="muted small">закреплено / освоено</span></div></div>
-      <div class="days" title="Активность за 14 дней">${days.map(v=>`<i class="${v?'':'z'}" style="height:${Math.max(6,v/mx*100)}%"></i>`).join('')}</div><div class="muted small" style="margin-top:6px">Активность за 2 недели · <a href="#stats">весь прогресс →</a></div></div>
-    <div class="panel"><h3 style="font-size:19px;margin-bottom:10px">Как заниматься</h3><ol class="how">
-      <li><span>Каждый день — <b>План на сегодня</b> (10, 15 или 25 мин). Он сам собирает повторение, новую тему и проверки.</span></li>
-      <li><span>Новая тема: <b>разминка → урок</b> с вопросами внутри → <b>карточки</b> → <b>тест</b>. Отвечай вслух, когда можно.</span></li>
-      <li><span>Не угадывай — жми <b>«Не знаю»</b>. ${aiOK()?'Ошибся — нажми <b>«Почему?»</b>, карточка сама вернётся.':'Ошибся — прочитай объяснение, карточка сама вернётся.'}</span></li>
-      <li><span>В дороге — <a href="#audio"><b>Аудиоповторение</b></a>: слушай фразы из своих тем и повторяй вслух.</span></li>
-      <li><span>Путаешь похожие формы — открой <b>«Не путай!»</b>. Раз в неделю — <b>«Мои ошибки»</b> в «Повторении».</span></li></ol></div>
-  </div>
-  <h2 class="t">Разделы книги</h2>
-  <div class="panel">${secHTML}</div>
-  <p class="muted small" style="margin-top:18px">Маршрут для уровня A2–B1: сначала юниты A2, затем B1, затем B2 — кнопка «Следующий» ведёт по этому порядку.</p>`;
-  $$('.sec',app).forEach(a=>a.addEventListener('click',()=>{UF.sec=a.dataset.sec;}));homeV6Bind(app);
-  const nk=$('#newsOk',app);if(nk)nk.addEventListener('click',()=>{P.m.news='2612f';touchMeta();const n=$('.news',app);if(n)n.remove();});
-}
-
 /* ================= views: units ================= */
 const UF={lv:'all',st:'all',sec:null};
 function vUnits(app){
   const f=(k,v,l)=>`<button class="chip ${UF[k]===v?'on':''}" data-k="${k}" data-v="${v}">${l}</button>`;
-  let html=`<h1 style="font-size:34px;margin-bottom:6px">Юниты</h1><p class="muted" style="margin:0 0 10px">145 юнитов и 7 приложений. Уровень — ориентир, книга не обязывает идти по порядку.</p>
+  let html=`<h1>Темы</h1>
   ${(()=>{const l=P.m.lastUnit&&UB[P.m.lastUnit],n=nextNewUnit();const g=l||n;return g?`<a class="u-cont" href="${unitHash(g)}"><span class="small muted">${l?'Продолжить':'Начать'}</span><b>${esc(unitLabel(g))} · ${esc(g.t)}</b><span aria-hidden="true">→</span></a>`:'';})()}
-  <div class="filters">${f('lv','all','Все уровни')}${f('lv','A2','A2')}${f('lv','B1','B1')}${f('lv','B2','B2')}</div>
-  <div class="filters" style="margin-top:-8px">${f('st','all','Все')}${f('st','new','Не начатые')}${f('st','on','В повторении')}${f('st','cons','Закреплённые')}${f('st','done','Освоенные')}</div><div class="ulist">`;
+  <div class="filters">${f('lv','all','Все уровни')}${f('lv','A2','A2')}${f('lv','B1','B1')}${f('lv','B2','B2')}<span class="f-s"></span>${f('st','all','Все')}${f('st','new','Не начатые')}${f('st','on','В повторении')}${f('st','cons','Закреплённые')}${f('st','done','Освоенные')}</div><div class="ulist">`;
   for(const s of SECS){
     const us=s.units.filter(u=>{const st=unitStats(u),on=P.us[u.id]&&P.us[u.id].on,done=masteryOf(u).level===2;
       if(UF.lv!=='all'&&u.lv!==UF.lv)return false;if(UF.st==='new'&&(on||st.seen))return false;if(UF.st==='on'&&!on)return false;if(UF.st==='done'&&!done)return false;if(UF.st==='cons'&&masteryOf(u).level!==1)return false;return true;});
     if(!us.length)continue;
-    html+=`<h3 id="sec-${esc(s.en.replace(/[^a-z]/gi,''))}">${esc(s.ru)}</h3><div class="sr">${esc(s.en)}</div>`;
+    {let tt=0,se=0,ma=0;for(const u of s.units){const x=unitStats(u);tt+=x.total;se+=x.seen;ma+=x.mature;}const cu=UB[P.m.lastUnit]||nextNewUnit(),op=UF.lv!=='all'||UF.st!=='all'||UF.sec===s.en||(!UF.sec&&cu&&s.units.includes(cu));html+=`<details class="us" id="sec-${esc(s.en.replace(/[^a-z]/gi,''))}" ${op?'open':''}><summary><span class="us-t"><b>${esc(s.ru)}</b><span>${plural(s.units.length,'тема','темы','тем')}${se?`, ${Math.round(se/tt*100)}% карточек начато`:''}</span></span><span class="bar" aria-hidden="true"><i class="m" style="width:${ma/tt*100}%"></i><i class="l" style="width:${(se-ma)/tt*100}%"></i></span>${icn('go')}</summary>`;}
     for(const u of us){const st=unitStats(u),on=P.us[u.id]&&P.us[u.id].on,done=masteryOf(u).level===2;const q=P.us[u.id]&&P.us[u.id].q;
       html+=`<a class="urow" href="${unitHash(u)}"><span class="num ${done?'ms2':on?'on':''}">${esc(u.id)}</span><span><div class="tt">${esc(u.t)}</div><div class="rr">${esc(u.r)}</div></span><span class="side"><span class="tag ${esc(u.lv)}">${esc(u.lv)}</span>${(()=>{const m=masteryOf(u);return m.level===2?'<span class="ms ms2">освоено</span>':m.level===1?`<span class="ms ms1">${m.ready?'пора проверить':'закреплено'}</span>`:(P.us[u.id]&&P.us[u.id].kn&&!(P.us[u.id].on))?'<span class="ms msk" title="по диагностике">знаю</span>':'';})()}<span class="bar" style="width:84px"><i class="m" style="width:${st.mature/st.total*100}%"></i><i class="l" style="width:${st.learn/st.total*100}%"></i></span>${q!=null?`<span class="small muted">тест ${q}%</span>`:''}</span></a>`;}
-  }
+    html+='</details>';}
   if(!html.includes('class="urow"'))html+=`<p class="muted">${UF.st==='done'?'Освоенных юнитов пока нет. Сначала юнит закрепляется (90% верных в разные дни), а через 2 недели ты подтверждаешь его проверкой.':UF.st==='cons'?'Здесь появятся юниты, где у тебя 90% верных ответов в два разных дня.':'Под этот фильтр пока ничего не подходит.'}</p>`;html+='</div>';app.innerHTML=html;
   $$('.chip',app).forEach(b=>b.addEventListener('click',()=>{UF[b.dataset.k]=b.dataset.v;vUnits(app);}));
   if(UF.sec){const el=document.getElementById('sec-'+UF.sec.replace(/[^a-z]/gi,''));UF.sec=null;if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),30);}

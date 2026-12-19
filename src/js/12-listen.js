@@ -7,19 +7,20 @@ function tabListen(u,tab){
   const s=SH;
   if(!speechOK()){tab.innerHTML='<div class="box">В этом браузере недоступна озвучка. Попробуй открыть страницу в Chrome или Safari.</div>';return;}
   const modes=[['shadow','Повторяй за диктором'],['dict','Диктант'],['oral','Скажи по-английски']];
-  const intro={shadow:'Слушай фразу и повторяй вслух в паузе — тренируются произношение, ритм и грамматика одновременно. Как лучше: сначала просто послушай, потом повторяй, глядя в текст, а когда станет легко — сними галочку «текст» и повторяй только на слух. Если не успеваешь, включи «медленно».',dict:'Слушай фразу и записывай её. Так тренируется восприятие на слух и правописание — особенно мелких слов, которые легко не услышать (have, been, the, to).',oral:'Видишь фразу по-русски — скажи её вслух по-английски, потом сверься с диктором. Самый близкий к живой речи режим.'}[s.mode];
+  const intro={shadow:'Слушай фразу и повторяй вслух в паузе. Когда станет легко, убери текст в настройках и повторяй только на слух.',dict:'Слушай фразу и записывай её. Так тренируется восприятие на слух и правописание — особенно мелких слов, которые легко не услышать (have, been, the, to).',oral:'Видишь фразу по-русски — скажи её вслух по-английски, потом сверься с диктором. Самый близкий к живой речи режим.'}[s.mode];
   tab.innerHTML=`<div class="seg lmode" role="group" aria-label="Режим">${modes.map(([k,l])=>`<button class="chip ${s.mode===k?'on':''}" data-lm="${k}">${l}</button>`).join('')}</div><p class="muted small" style="margin:10px 0 12px">${intro}</p><div id="lsBody"></div>`;
   $$('[data-lm]',tab).forEach(b=>b.addEventListener('click',()=>{stopAll();s.playing=false;s.mode=b.dataset.lm;P.m.lsMode=s.mode;touchMeta();tabListen(u,tab);}));
   const body=$('#lsBody',tab);
   if(s.mode==='dict')return dictRender(u,body);
   if(s.mode==='oral')return oralRender(u,body);
   body.innerHTML=`<div class="shbar"><button class="ico on" id="shPlay" aria-label="${s.playing?'Пауза':'Играть'}">${s.playing?IC.pause:IC.play}</button><button class="ico" id="shPrev" aria-label="Назад">${IC.prev}</button><button class="ico" id="shNext" aria-label="Вперёд">${IC.next}</button>
-   <button class="chip ${(P.m.rate||1)<=0.8?'on':''}" id="shSlow" aria-pressed="${(P.m.rate||1)<=0.8}">🐢 медленно</button>
-   <span class="small muted">Повтор:</span>${[1,2].map(n=>`<button class="chip ${s.rep===n?'on':''}" data-rep="${n}">${n}×</button>`).join('')}
+   <button class="chip ${(P.m.rate||1)<=0.8?'on':''}" id="shSlow" aria-pressed="${(P.m.rate||1)<=0.8}">медленно</button><button class="ico" id="shCfg" type="button" aria-label="Настройки" title="Настройки" aria-expanded="${!!s.cfg}">${icn('prefs')}</button></div>
+   <div class="shcfg" ${s.cfg?'':'hidden'}><span class="small muted">Повтор:</span>${[1,2].map(n=>`<button class="chip ${s.rep===n?'on':''}" data-rep="${n}">${n}×</button>`).join('')}
    <span class="small muted">Пауза:</span>${[[0.7,'короткая'],[1,'обычная'],[1.6,'длинная']].map(([v,l])=>`<button class="chip ${s.pause===v?'on':''}" data-pz="${v}">${l}</button>`).join('')}
    <label class="small shru"><input type="checkbox" id="shEn" ${P.m.shHideEn?'':'checked'}> текст</label><label class="small shru" style="margin-left:8px"><input type="checkbox" id="shRu" ${P.m.shHideRu?'':'checked'}> перевод</label></div>
   ${shRecHTML(s)}
   <div class="sh ${P.m.shHideRu?'noru':''} ${P.m.shHideEn?'noen':''}">${s.list.map((it,i)=>`<div class="shi ${i===s.i?'cur':''}" data-i="${i}"><span class="n">${i+1}</span><span><div class="she">${md(it.en)}</div><div class="rt small">${esc(it.ru)}</div></span>${spkBtn(it.en)}</div>`).join('')}</div>`;
+  $('#shCfg',body).addEventListener('click',e=>{s.cfg=!s.cfg;$('.shcfg',body).hidden=!s.cfg;e.currentTarget.setAttribute('aria-expanded',s.cfg);});
   $('#shPlay',body).addEventListener('click',()=>{if(s.playing){s.playing=false;stopSpeech();tabListen(u,tab);}else shRun(u,tab);});
   $('#shPrev',body).addEventListener('click',()=>{s.i=Math.max(0,s.i-1);shMark(tab);if(s.playing){stopSpeech();}});
   $('#shNext',body).addEventListener('click',()=>{s.i=Math.min(s.list.length-1,s.i+1);shMark(tab);if(s.playing){stopSpeech();}});
@@ -49,7 +50,7 @@ function dictRender(u,body){
   const it=s.dl[s.di],r=s.dres;
   body.innerHTML=`<div class="sess"><div class="prog"><span>${s.di+1} / ${s.dl.length}</span><div class="bar"><i class="m" style="width:${s.di/s.dl.length*100}%"></i></div><span>${s.dok} ✓</span></div><div class="fc ${r?'flipped':''}">
    <div class="ty"><span>Диктант · запиши, что слышишь</span></div>
-   <div class="dctl"><button class="btn" id="dPlay">${IC.spk} Слушать</button><button class="btn ghost" id="dSlow">🐢 Медленно</button>${r?'':`<button class="lnk" id="dHint">подсказка: перевод</button>`}</div>
+   <div class="dctl"><button class="btn" id="dPlay">${IC.spk} Слушать</button><button class="btn ghost" id="dSlow">Медленно</button>${r?'':`<button class="lnk" id="dHint">подсказка: перевод</button>`}</div>
    <div class="ruh" id="dRu" ${r||s.dhint?'':'hidden'}>${esc(it.ru)}</div>
    ${r?`<div class="res ${r.ok?'ok':r.mid?'mid':'bad'}">${r.ok?IC.ok+'Без ошибок!':r.mid?IC.mid+'Почти — '+plural(r.err,'ошибка','ошибки','ошибок'):r.given?IC.x+plural(r.err,'ошибка','ошибки','ошибок'):'Правильный текст'}</div>${!r.ok&&r.given?`<div class="diff"><span class="muted small">Твоя запись → правильно:</span><br>${diffHTML(r.given,it.en)}</div>`:''}<div class="full"><span>${esc(it.en)}</span>${spkBtn(it.en)}</div><div class="act"><button class="btn pri big" id="dNext" data-primary>Дальше <kbd>Enter</kbd></button></div>`
    :`<textarea id="dIn" class="pin" rows="2" placeholder="Напиши, что услышал…" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done"></textarea><div class="act"><button class="btn pri big" id="dChk" data-primary>Проверить <kbd>Enter</kbd></button><button class="btn ghost" id="dShow">Не разобрал</button></div>`}

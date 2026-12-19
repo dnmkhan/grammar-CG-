@@ -88,7 +88,7 @@ async function siteOffline(onP){
     const c=await caches.open(SITE_AC);const urls=AUD.packs.map(p=>'audio/'+p+'.mp3');let done=0,fail=0;const q=urls.slice();
     const work=async()=>{while(q.length){const u=q.shift();try{if(!(await c.match(u))){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw 0;await c.put(u,r);}}catch(e){fail++;}done++;onP&&onP(done,urls.length);}};
     await Promise.all([work(),work(),work()]);
-    try{for(const u of ['./','index.html','data/units.json','data/verbs.json','data/twins.json','audio/index.json']){const r=await fetch(u,{cache:'no-store'});if(r.ok)await (await caches.open('egu-shell-rt')).put(u,r);}}catch(e){}
+    try{for(const u of ['./','index.html','data/units.json','data/verbs.json','data/twins.json','data/blocks.json','audio/index.json']){const r=await fetch(u,{cache:'no-store'});if(r.ok)await (await caches.open('egu-shell-rt')).put(u,r);}}catch(e){}
     return {done,fail,total:urls.length};
   })();
   try{return await SITE_DL;}finally{SITE_DL=null;}

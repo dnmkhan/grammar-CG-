@@ -18,7 +18,7 @@ async def main():
         await pg.click('.ccq[data-q="0"] button[data-o="1"]'); print('ccq feedback:',await pg.inner_text('.ccq[data-q="0"] .ccq-f'))
         await pg.click('.ls-mb'); print('more shown:',await pg.eval_on_selector('.ls-more','e=>!e.hidden'))
         opts=await pg.query_selector_all('.lc[data-c="0"] .opt'); await opts[0].click(); print('quick check:',(await pg.inner_text('.lc[data-c="0"] .lc-f'))[:80])
-        await pg.click('.ls-toc a[data-go="ls-mist"]'); await pg.wait_for_timeout(800); print('active toc:',await pg.eval_on_selector('.ls-toc a.on','a=>a.textContent'))
+        vp=pg.viewport_size; await pg.set_viewport_size({'width':1280,'height':900}); await pg.click('.ls-toc a[data-go="ls-mist"]'); await pg.wait_for_timeout(800); print('active toc:',await pg.eval_on_selector('.ls-toc a.on','a=>a.textContent')); await pg.set_viewport_size(vp)
         await pg.click('[data-lm="sum"]'); await pg.wait_for_timeout(200); await pg.screenshot(path=HERE+'/shots/61_cheat.png',full_page=True)
         await pg.click('[data-lm="full"]')
         # all units render without error + diagram count

@@ -10,6 +10,9 @@ INIT=r"""(()=>{const fake=async()=>({text:'ok'});fake.json=async function(p){awa
  if(String(p).includes('You check one answer'))return {ok:false,why:'Нужен have lived.',fixed:'I have lived here'};return {};};
  let fin=null,part=null;const dict={onPartial:f=>{part=f},onFinal:f=>{fin=f},onState:()=>{},start:async()=>{setTimeout(()=>fin&&fin({text:window.__say||'hello'}),100)},stop:async()=>{}};
  window.claude={use:async n=>n==='sample'?fake:n==='dictation'?dict:null};})();"""
+async def tab(pg,sel):
+    if await pg.query_selector('body.focus'): await pg.click('[data-fxx]')   # the practice screen hides the tabs: leave it first
+    await pg.click(sel)
 async def main():
     errs=[]
     async with async_playwright() as p:
@@ -21,7 +24,7 @@ async def main():
         await pg.click('.pre-q [data-po] >> nth=0'); await pg.wait_for_timeout(100); print('pre fb:',await pg.inner_text('.pre-fb >> nth=0'))
         await pg.screenshot(path=HERE+'/shots/j/v4_pre.png')
         # cards with explain + scheduling
-        await pg.click('.tabs button[data-t="cards"]'); await pg.wait_for_selector('.fc')
+        await tab(pg,'.tabs button[data-t="cards"]'); await pg.wait_for_selector('.fc')
         for i in range(6):
             c=await pg.evaluate('window.__eguCur()')
             if c['y']=='c': await pg.click('#sdk')
@@ -36,7 +39,7 @@ async def main():
         await pg.wait_for_timeout(500); st=await pg.evaluate("Object.values(JSON.parse(localStorage.getItem('egu5.progress.v1')).c).slice(0,3)")
         print('card states:',st)
         # oral speak check
-        await pg.click('.tabs button[data-t="listen"]'); await pg.wait_for_selector('.lmode'); await pg.click('[data-lm="oral"]'); await pg.wait_for_selector('#oMic')
+        await tab(pg,'.tabs button[data-t="listen"]'); await pg.wait_for_selector('.lmode'); await pg.click('[data-lm="oral"]'); await pg.wait_for_selector('#oMic')
         await pg.evaluate("window.__say='I have lived here since 2019'"); await pg.click('#oMic'); await pg.wait_for_timeout(500)
         print('recognised:',await pg.input_value('#oIn')); await pg.click('#oChk'); await pg.wait_for_selector('#oNext'); print('oral verdict:',await pg.text_content('.res'))
         await pg.screenshot(path=HERE+'/shots/j/v4_oral.png')
