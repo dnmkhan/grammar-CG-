@@ -84,6 +84,13 @@ async def main():
         i=await pg.evaluate("()=>[...document.querySelectorAll('.pl-s')].findIndex(x=>x.textContent.includes('Блоки речи'))"); await pg.click(f'[data-run="{i}"]'); await pg.wait_for_selector('#blC'); await run(pg,False); ok(await pg.query_selector('#plNext') is not None,'and leads to the next step')
         pr=await pg.evaluate("()=>window.__eguTalk.prompt('day',['1'],5)"); ok('BLOCKS' in pr and any(B[i]['t'] in pr for i in ids if i not in [x['id'] for x in D['jobs'][5]['b']]),'the phrases go into the talk with Claude')
         r=await pg.evaluate("t=>window.__eguTalk.parse(t)",'REPORT\nGOOD: ок\nBLOCKS: '+B[ids[0]]['t']+'; I think\nEND'); ok(r['bl']==[ids[0]],'and come back in the report',r)
+        await ctx.close()
+        # a new day: the phrases load after the first screen, the plan must still get the step, finished steps stay finished
+        ctx,pg=await page({'bl':st,'planLen':25,'blq':True},mic=False,route='#home'); await pg.wait_for_timeout(700)
+        pl=(await prog(pg))['plan']; ok('blk' in [x['k'] for x in pl['steps']],'the phrases come into the plan of a new day',pl); ok('Блоки речи' in await pg.inner_text('.ph-st'),'and the home page shows them')
+        old=[dict(x) for x in pl['steps'] if x['k']!='blk']; old[0]['done']=1; await ctx.close()
+        ctx,pg=await page({'bl':st,'planLen':25,'blq':True,'plan':dict(pl,steps=old,nb=1)},mic=False,route='#home'); await pg.wait_for_timeout(700)
+        p2=(await prog(pg))['plan']['steps']; ok('blk' in [x['k'] for x in p2] and [x['k'] for x in p2 if x['done']]==[old[0]['k']],'a finished step stays finished',p2)
         await ctx.close(); await b.close()
     print('errors',errs[:5]); sys.exit(1 if fails or errs else 0)
 asyncio.run(main())

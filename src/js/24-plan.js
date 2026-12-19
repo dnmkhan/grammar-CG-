@@ -41,7 +41,7 @@ function buildPlan(){
   {const sp=keep.find(x=>x.k==='speak');if(sp&&!keep.some(x=>x.k==='theory')){const r0=recent.find(id=>P.us[id]&&P.us[id].on);if(r0)sp.uid=r0;else keep=keep.filter(x=>x!==sp);}}
   const order=['rev','weak','theory','cards','listen','check','duel','blk','sit','speak'];
   keep.sort((a,b)=>order.indexOf(a.k)-order.indexOf(b.k));
-  P.m.plan={day:t,len,hold:hold?backlog:0,nonew:nu&&!hold&&P.m.nd!==t&&!keep.some(x=>x.k==='theory')?(P.m.nd===t-1?2:1):0,steps:keep.map(({pr,...s})=>Object.assign(s,{done:0}))};touchAuto();
+  P.m.plan={day:t,len,hold:hold?backlog:0,nonew:nu&&!hold&&P.m.nd!==t&&!keep.some(x=>x.k==='theory')?(P.m.nd===t-1?2:1):0,steps:keep.map(({pr,...s})=>Object.assign(s,{done:0}))};if(!BLK&&P.m.bl)P.m.plan.nb=1; /* built before blocks.json came: planBlocks() adds the step */touchAuto();
   return P.m.plan;
 }
 function curPlan(){const p=P.m.plan;if(!p||p.day!==today()||!Array.isArray(p.steps))return buildPlan();return p;}
@@ -57,7 +57,11 @@ function stepTitle(s){const u=s.uid&&UB[s.uid];
 const STEP_IC={duel:'⇄',rev:'↻',weak:'◎',theory:'📖',cards:'▤',check:'✓',speak:'💬',listen:'🎧',sit:'🗣',blk:'🧱'};
 function planProgress(p){const n=p.steps.length,d=p.steps.filter(s=>s.done).length;return{n,d,min:p.steps.filter(s=>!s.done).reduce((a,s)=>a+stepMin(s),0),all:p.steps.reduce((a,s)=>a+stepMin(s),0)};}
 function planStreak(){const set=new Set(P.m.pd||[]);let t=today(),n=0;if(!set.has(t))t--;while(set.has(t)){n++;t--;}return n;}
-function planSetLen(n){P.m.planLen=n;const old=P.m.plan;buildPlan();if(old&&old.day===today()){for(const s of P.m.plan.steps){const o=old.steps.find(x=>x.k===s.k&&x.uid===s.uid&&(s.k!=='sit'||x.id===s.id)&&!!x.kc===!!s.kc&&(!(s.kc||s.ms||s.mc)||String(x.units)===String(s.units))&&!!x.ms===!!s.ms&&!!x.mc===!!s.mc&&x.done);if(o)s.done=1;}}touchMeta();}
+function planSetLen(n){P.m.planLen=n;planRe();touchMeta();}
+/* build the plan of the day again, finished steps stay finished */
+function planRe(){const old=P.m.plan;buildPlan();if(old&&old.day===today()){for(const s of P.m.plan.steps){const o=old.steps.find(x=>x.k===s.k&&x.uid===s.uid&&(s.k!=='sit'||x.id===s.id)&&!!x.kc===!!s.kc&&(!(s.kc||s.ms||s.mc)||String(x.units)===String(s.units))&&!!x.ms===!!s.ms&&!!x.mc===!!s.mc&&x.done);if(o)s.done=1;}}}
+/* the phrases load after the first screen: rebuild the plan of the day once, finished steps stay finished */
+function planBlocks(){const p=P.m.plan;if(!BLK||!p||!p.nb||p.day!==today()||PLC)return;if(Array.isArray(p.steps)&&p.steps.every(s=>s.done)){delete p.nb;persist();return;}planRe();touchAuto();}
 function planDone(i,skip){const p=P.m.plan;if(!p||p.day!==today()||!Array.isArray(p.steps)||!p.steps[i]||p.steps[i].done)return;p.steps[i].done=1;
   if(!skip){if(p.steps[i].k==='cards')P.m.nd=p.day;if(p.steps[i].k==='speak')P.m.sd=p.day;if(p.steps[i].k==='sit')P.m.std=p.day;} // a skipped step keeps its slot for tomorrow
   if(p.steps.every(s=>s.done)){const pd=P.m.pd||[];if(!pd.includes(p.day))pd.push(p.day);P.m.pd=pd.slice(-400);}

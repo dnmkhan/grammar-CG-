@@ -101,7 +101,7 @@ def build_site(html):
     reg = """<script>
 if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>{const had=!!navigator.serviceWorker.controller;let upd=false,seen=Date.now();
   /* a new version comes in by itself, but only on the home page: a lesson or a card is never interrupted */
-  const apply=()=>{if(upd&&/^#?(home)?$/.test(location.hash)&&!document.body.matches('.focus,.quiet,.lsm')&&!document.querySelector('.modal:not([hidden])')){upd=false;location.reload();}};
+  const apply=()=>{if(upd&&/^#?(home)?$/.test(location.hash)&&!document.body.matches('.focus,.quiet,.lsm')&&!document.querySelector('.modal:not([hidden])')){upd=false;if(window.__eguFlush)window.__eguFlush();location.reload();}};
   window.addEventListener('hashchange',()=>setTimeout(apply,0));
   navigator.serviceWorker.register('sw.js').then(r=>{
     r.addEventListener('updatefound',()=>{const w=r.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='activated'&&had)caches.has('egu-shell-'+window.EGU_VER).then(cur=>{if(!cur){upd=true;apply();}}); /* the page itself may already be the new one */});});

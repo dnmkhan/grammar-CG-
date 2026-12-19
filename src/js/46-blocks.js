@@ -7,7 +7,7 @@
    P.m.bln [day,n] new blocks today · P.m.blq quiet mode · P.m.bld day of the last finished training. */
 let BLK=null,BLX=null,BLV=null;const BLB={};
 const BL_GAP=[1,2,4,8,16,35,70],BL_NEW=3,BL_MS=3000;
-function blkLoad(){fetchJSON('data/blocks.json').then(j=>{BLK=j;for(const g of j.jobs)for(const b of g.b){b.j=g.id;BLB[b.id]=b;}if(VIEW.r==='blocks'||VIEW.r==='home')softRender();}).catch(()=>{});}
+function blkLoad(){fetchJSON('data/blocks.json').then(j=>{BLK=j;for(const g of j.jobs)for(const b of g.b){b.j=g.id;BLB[b.id]=b;}planBlocks();if(VIEW.r==='blocks'||VIEW.r==='home')softRender();}).catch(()=>{});}
 const blS=id=>(P.m.bl||{})[id];
 const blMine=id=>{const s=blS(id);return !!s&&(s.u||[]).length>=3;};
 const blLevel=id=>{const s=blS(id);return !s?0:blMine(id)?3:s.x>=3?2:1;};

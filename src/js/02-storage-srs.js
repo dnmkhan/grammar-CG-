@@ -4,6 +4,8 @@ const DEF=()=>({c:{},ut:{},us:{},vb:{},vts:0,m:{newPerDay:15,rate:1,rec:true,voi
 let P=DEF();
 function loadLocal(){try{const s=localStorage.getItem(LS);if(s){const o=JSON.parse(s);const d=DEF(),dm=d.m;P=Object.assign(d,o);P.m=Object.assign(dm,o.m||{});}}catch(e){}}
 let lsT=0;function persist(){clearTimeout(lsT);lsT=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify(P));}catch(e){}},250);}
+/* write at once: the site calls it before it reloads into a new version */
+window.__eguFlush=()=>{clearTimeout(lsT);try{localStorage.setItem(LS,JSON.stringify(P));}catch(e){}};
 function touchUnit(uid){P.ut[uid]=Date.now();persist();queueW('u-'+uid);}
 function touchMeta(){P.m.ts=Date.now();persist();queueW('meta');}
 /* an automatic change (today's plan): it must not look like the learner's own newer progress before the account copy has arrived */
