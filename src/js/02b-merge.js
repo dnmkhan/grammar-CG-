@@ -78,6 +78,7 @@ function applyRemote(docs,final=true){
     regMy(uid,v.s);const L=buildDoc(k),R={ts:v.ts,c:v.c||{},s:v.s||{}};const M=num(L.ts)>num(R.ts)?mergeUnit(L,R):mergeUnit(R,L);
     regMy(uid,M.s);for(const id in L.c)delete P.c[id];for(const [id,st] of Object.entries(M.c))if(CARD[id]&&Array.isArray(st))P.c[id]=st;P.us[uid]=M.s;P.ut[uid]=M.ts;}
   if(stale&&P.m.plan&&!P.m.plan.steps.some(s=>s.done)&&Object.keys(P.c).length)P.m.plan=null; // build it again from the real progress
+  if(GD){const m=new Map((P.m.gl||[]).map(x=>[glKey(x.w),x]));GD.q=GD.q.map(x=>m.get(glKey(x.w))||x);} // a running word training holds the word objects themselves
   if(final){repairDays();P.sy=1;}
   const same=k=>{const r=jcopy(D[k]),l=jcopy(buildDoc(k));for(const x of [r,l]){if(!x)return false;delete x.ts;delete x.ep;if(x.m){delete x.m.ts;if(x.m.plan==null)delete x.m.plan;}if(x.c)for(const id in x.c)if(!CARD[id])delete x.c[id];}return sjson(r)===sjson(l);};
   if(D.meta?!same('meta'):P.m.ts||Object.keys(P.ut).length)push.add('meta');

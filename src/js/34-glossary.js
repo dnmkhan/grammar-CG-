@@ -90,7 +90,7 @@ function renderGD(app){
   else{const r=d.cur;h+=`<div class="res ${r.ok?'ok':'bad'}">${r.ok?IC.ok+'Верно!':IC.x+'Запомни'}</div><div class="ans">${esc(x.w)}</div>${!r.ok&&r.given?`<div class="small muted">Ты написал: <del class="dl">${esc(r.given)}</del></div>`:''}${x.ctx?`<div class="full"><span>${esc(x.ctx)}</span>${spkBtn(x.ctx)}</div>`:''}<div class="act"><button class="btn pri big" id="gdN" data-primary>Дальше <kbd>Enter</kbd></button></div>`;}
   h+='</div></div>';app.innerHTML=h;
   $('#gdB').addEventListener('click',()=>{GD=null;vGlossary(app);});
-  if(d.ph==='q'){const i=$('#gdI');focusInput(i);const sub=skip=>{const g=skip?'':i.value.trim();const ok=!!g&&glKey(g)===glKey(x.w);
+  if(d.ph==='q'){const i=$('#gdI');focusInput(i);const sub=skip=>{const x=d.q[d.i];/* a sync may have replaced the object since the page was drawn */const g=skip?'':i.value.trim();const ok=!!g&&glKey(g)===glKey(x.w);
       if(!(x.w in d.seen)){d.seen[x.w]=ok;const t=today();if(ok){x.b=Math.min(6,(x.b||0)+1);x.due=t+GL_GAP[x.b];d.ok++;}else{x.b=0;x.due=t+1;d.miss.push(x);}touchMeta();}
       if(!ok)d.q.push(x);d.cur={ok,given:g};d.ph='a';renderGD(app);say(x.ctx||x.w);};
     i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sub();}});$('#gdC').addEventListener('click',()=>sub());$('#gdS').addEventListener('click',()=>sub(true));}

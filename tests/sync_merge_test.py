@@ -37,6 +37,9 @@ async def case(b,loc,acc,errs,delay=300,hash_='#home'):
 async def state(pg):
     await pg.wait_for_timeout(400)
     return await pg.evaluate("[JSON.parse(sessionStorage.getItem('__acc')),JSON.parse(localStorage.getItem('egu5.progress.v1'))]")
+async def answer_word(pg):
+    w={'палата':'ward','медсестра':'nurse'}; t=await pg.inner_text('#app'); a=next(v for k,v in w.items() if k in t)
+    await pg.fill('#app input',a); await pg.press('#app input','Enter')
 async def main():
     errs=[]
     async with async_playwright() as p:
@@ -86,6 +89,12 @@ async def main():
         await pg.evaluate("window.__eguTouch()"); await pg.wait_for_function("document.querySelector('#sync').dataset.s==='synced'",timeout=15000); await pg.wait_for_timeout(2600); A,L=await state(pg)
         ok('empty cache first: history and settings survive',len(L['m']['days'])>=6 and L['m'].get('planLen')==25 and L['m'].get('theme')=='dark' and len(A['meta']['m']['days'])>=6 and A['meta']['m'].get('theme')=='dark',[L['m'],A['meta']['m']])
         ok('empty cache first: the plan is built again',L['m']['plan']['len']==25 and len(L['c'])==8,L['m'].get('plan')); await ctx.close()
+        # 5c) a word training is running when the account copy arrives, and later when the page comes back to the front
+        acc=account(); loc=local({'gl':acc['meta']['m']['gl'],'ts':NOW-5000}); ctx=await b.new_context(viewport={'width':390,'height':844}); await ctx.add_init_script(MOCK%(json.dumps(acc),2500)); await ctx.add_init_script("if(!sessionStorage.getItem('__s')){sessionStorage.setItem('__s','1');localStorage.setItem('egu5.progress.v1',"+json.dumps(json.dumps(loc))+");}window.__gets=0;")
+        pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e))); await pg.goto(APP+'#glossary'); await pg.click('#glGo'); await pg.wait_for_function("document.querySelector('#sync').dataset.s==='synced'",timeout=15000); await pg.wait_for_timeout(300)
+        await pg.evaluate('window.__eguBack()'); await pg.wait_for_timeout(300)
+        before={x['w']:x['b'] for x in acc['meta']['m']['gl']}; await answer_word(pg); await pg.wait_for_timeout(1800); A,L=await state(pg)
+        ok('word training keeps its answers after a join',any(x['b']>before[x['w']] for x in L['m']['gl']) and any(x['b']>before[x['w']] for x in A['meta']['m']['gl']),[before,L['m']['gl'],A['meta']['m']['gl']]); await ctx.close()
         # 6) website, GitHub Gist: «Отправить» from a phone with little progress must keep what the Mac has sent
         acc=account(); gist={'v':1,'c':acc['u-1']['c'],'us':{'1':acc['u-1']['s']},'ut':{'1':NOW-24*H},'vb':{},'vts':0,'m':acc['meta']['m'],'at':NOW-24*H}; sent=[]
         async def api(route):
@@ -100,6 +109,12 @@ async def main():
         o=sent[0] if sent else {'c':{},'m':{'days':{}}}; ok('gist: sending joins both devices',len(o['c'])==9 and len(o['m']['days'])>=6 and o['m'].get('planLen')==25,o['m'])
         await pg.click('#gsPull'); await pg.wait_for_selector('#mMrg'); await pg.click('#mMrg'); await pg.wait_for_timeout(600)
         L=await pg.evaluate("JSON.parse(localStorage.getItem('egu5.progress.v1'))"); ok('gist: loading with «Объединить» keeps the local card',C2[0] in L['c'] and len(L['c'])==9,len(L['c']))
+        # 6b) phone: «Загрузить → Заменить»; then the Mac works on and sends; then the phone sends: the Mac's new work stays
+        await pg.click('#gsPull'); await pg.wait_for_selector('#mYes'); await pg.click('#mYes'); await pg.wait_for_timeout(500)
+        gist['c'][C1[10]]=st(T+2,T,1); gist['ut']['1']=NOW+1; sent.clear(); await pg.goto(SITE+'#home'); await pg.goto(SITE+'#prefs'); await pg.click('#gsPush'); await pg.wait_for_function("document.querySelector('#gsSt').innerText.includes('отправлен')")
+        ok('gist: after «Заменить» later work of the other device is kept',sent and C1[10] in sent[0]['c'] and len(sent[0]['c'])==9,sent and list(sent[0]['c']))
+        await ctx.unroute('https://api.github.com/**'); await ctx.route('https://api.github.com/**',lambda r:r.abort()); await pg.click('#gsPush'); await pg.wait_for_selector('#gsSt .bad-t'); await pg.wait_for_timeout(300)
+        ok('gist: a failed sending is not reported as sent','отправлен' not in await pg.inner_text('#gsSt'),await pg.inner_text('#gsSt'))
         # 7) an outdated cached audio pack is replaced when the index needs more bytes than it has
         await pg.evaluate("navigator.serviceWorker.ready"); await pg.reload(); await pg.wait_for_timeout(800)
         n=await pg.evaluate("(async()=>{const u=new URL('audio/u001.mp3',location.href).href;const c=await caches.open('egu-audio-v1');const b=await(await fetch(u)).arrayBuffer();await c.put(new Request(u),new Response(b.slice(0,1000),{headers:{'content-type':'audio/mpeg'}}));const r=await window.__eguPack('u001');await new Promise(z=>setTimeout(z,700));return [r,b.byteLength,(await(await c.match(u)).arrayBuffer()).byteLength];})()")

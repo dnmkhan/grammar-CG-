@@ -30,7 +30,7 @@ async function writeDoc(k){if(W.busy[k]){W.again[k]=1;return;}W.busy[k]=1;
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){try{localStorage.setItem(LS,JSON.stringify(P));}catch(e){}flushW();}});
 async function initSync(){
   const cl=window.claude;if(!cl||typeof cl.use!=='function'){setSync('local');return;}
-  setSync('connecting');let db=null,user=null;
+  if(!S.ready)setSync('connecting');let db=null,user=null;
   try{db=await cl.use('db');user=db?await cl.use('user'):null;}catch(e){}
   if(!db||!user){setSync('local');return;}
   try{
@@ -50,7 +50,7 @@ async function initSync(){
 }
 
 /* the page was in the background for a while: another device may have written meanwhile, so join again before going on */
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.ready&&S.col&&Date.now()-(S.at||0)>60000&&!SESS&&!QZ&&!PLC&&!W.pend.size)initSync();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.ready&&S.col&&Date.now()-(S.at||0)>60000&&!busyNow()&&!PLC&&!W.pend.size)initSync();});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){softRender.d=today();return;}if(softRender.d==null||softRender.d===today()||!U.length)return;softRender.d=null;if(VIEW.r==='home'||VIEW.r==='review'||(VIEW.r==='plan'&&!PLC))softRender();else updateBadge();});
 /* ================= SRS ================= */
 // state: [due, interval, ease*100, reps, lapses, lastDay]

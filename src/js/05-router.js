@@ -11,7 +11,9 @@ function stopAll(){recStop();ruleClose();if(BZ){clearInterval(BZ.tm);BZ=null;}gl
 window.addEventListener('hashchange',go);
 {const nm=document.getElementById('navMore'),ms=document.getElementById('msheet');if(nm&&ms){nm.addEventListener('click',()=>{ms.hidden=!ms.hidden;nm.setAttribute('aria-expanded',String(!ms.hidden));if(!ms.hidden){const a=ms.querySelector('a');if(a)a.focus();}});ms.addEventListener('click',e=>{if(e.target===ms||e.target.closest('a')){ms.hidden=true;nm.setAttribute('aria-expanded','false');if(e.target===ms)nm.focus();}});}}
 document.addEventListener('click',e=>{const a=e.target&&e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash&&!e.defaultPrevented&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();go();}});
-function softRender(){updateBadge();if(SESS||QZ||(SH&&SH.playing)||(AP&&VIEW.r==='audio')||VT||BZ||GD||SITX)return;const ae=document.activeElement;if(ae&&(ae.tagName==='TEXTAREA'||(ae.tagName==='INPUT'&&ae.type!=='checkbox'))&&$('#app').contains(ae))return;render();}
+/* the learner is in the middle of a training: do not redraw the page or swap the progress under it */
+function busyNow(){return !!(SESS||QZ||(SH&&SH.playing)||(AP&&VIEW.r==='audio')||VT||BZ||GD||SITX);}
+function softRender(){updateBadge();if(busyNow())return;const ae=document.activeElement;if(ae&&(ae.tagName==='TEXTAREA'||(ae.tagName==='INPUT'&&ae.type!=='checkbox'))&&$('#app').contains(ae))return;render();}
 function render(){
   $$('#nav a, #msheet a').forEach(a=>a.classList.toggle('on',a.dataset.r===VIEW.r||(VIEW.r==='unit'&&a.dataset.r==='units')||(VIEW.r==='plan'&&a.dataset.r==='home'&&a.closest('#nav'))));
   $$('#nav a, #msheet a').forEach(a=>{if(a.classList.contains('on'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
