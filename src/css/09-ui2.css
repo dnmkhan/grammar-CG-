@@ -11,7 +11,7 @@
 /* unit page: less chrome above the lesson on phones */
 @media(max-width:700px){
   .uh{margin-bottom:8px}
-  .uh .kick{font-size:12px;margin-bottom:3px;letter-spacing:.02em}
+  .uh .kick{font-size:13px;margin-bottom:3px;letter-spacing:.02em}
   .uh h1{font-size:25px;line-height:1.15;margin-bottom:3px}
   .uh .ru{font-size:15px;margin-bottom:8px}
   .uh .row{gap:6px;flex-wrap:nowrap}

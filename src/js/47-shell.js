@@ -11,7 +11,7 @@ const PLACES=[
  ['Я',[['stats','Прогресс'],['glossary','Мой словарь'],['prefs','Настройки']]]];
 const placeOf=r=>r==='unit'?1:r==='plan'||r==='diag'?0:PLACES.findIndex(p=>p[1].some(x=>x[0]===r));
 $('#nav').innerHTML=PLACES.map(([n,xs])=>`<div class="ng" role="group" aria-label="${n}">${xs.map(([r,l],i)=>`<a href="#${r}" data-r="${r}" class="${i?'mx':'m'}">${icn(r)}<span>${l}</span>${r==='review'?'<span class="badge" id="dueBadge"></span>':''}</a>`).join('')}</div>`).join('');
-function shellSync(){lsStop();const g=placeOf(VIEW.r),s=$('#strip');
+function shellSync(){lsStop();sameHash=location.hash;const g=placeOf(VIEW.r),s=$('#strip');
   $$('#nav .ng').forEach((e,i)=>e.classList.toggle('on',i===g));
   if(!s)return;const ps=g>=0?PLACES[g][1]:[];
   s.hidden=!ps.length||['home','plan','unit','diag'].includes(VIEW.r);
@@ -20,7 +20,14 @@ function shellSync(){lsStop();const g=placeOf(VIEW.r),s=$('#strip');
 
 /* ---------- practice screen ---------- */
 const FXX=`<button class="fx-x" type="button" data-fxx aria-label="Закончить занятие" title="Закончить">${icn('x')}</button>`;
-function focusSync(){const on=!!$('#app .sess .fx-x')||!!LSX;if(document.body.classList.contains('focus')!==on){document.body.classList.toggle('focus',on);if(on)window.scrollTo(0,0);}}
+function focusSync(){const on=!!$('#app .sess .fx-x')||!!LSX;if(document.body.classList.contains('focus')!==on){document.body.classList.toggle('focus',on);if(on){window.scrollTo(0,0);fxPush();}}
+  document.body.classList.toggle('quiet',!on&&!!$('#bzStop,#blX,#plBack'));}
+/* «Back» closes the task first and leaves the page only after that: one extra step of the history for the practice screen */
+let fxAt=false;
+function fxPush(){try{if(!(history.state&&history.state.fx))history.pushState({fx:1},'');fxAt=true;}catch(e){}}
+window.addEventListener('popstate',()=>{const was=fxAt;fxAt=!!(history.state&&history.state.fx);if(!was||fxAt)return;
+  if(LSX){const c=LSX.S[LSX.i].s;lsStop();c.scrollIntoView({block:'start'});}else if(document.body.classList.contains('focus'))focusExit();else if(sameHash===location.hash)history.back();});
+let sameHash='';window.addEventListener('hashchange',()=>{fxAt=false;});
 new MutationObserver(focusSync).observe($('#app'),{childList:true,subtree:true});
 /* with the keyboard open the buttons stand right under the field. They go back with a delay: a tap on the button takes the focus away first, and a button that jumps at once would miss that tap */
 const isPin=e=>!!(e&&e.classList&&e.classList.contains('pin'));
@@ -47,9 +54,9 @@ function planRun(i){PLC=null;SESS=null;QZ=null;planRun.i=i;if(location.hash==='#
 function planHomeHTML(){const p=curPlan(),g=planProgress(p),done=g.d===g.n,nx=p.steps.findIndex(s=>!s.done);
   const min=done?0:Math.max(1,g.min),d=new Intl.DateTimeFormat('ru',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
   return `<section class="plan-home ${done?'done-all':''}"><div class="ph-a"><div class="ph-d">${d[0].toUpperCase()+d.slice(1)}</div>
-   <h1>${done?'План выполнен':`<b>${min}</b> ${plural(min,'минута','минуты','минут').replace(/^\d+ /,'')} на сегодня`}</h1>
-   ${done?'':planSay(p)}<p>${done?`Планов подряд: ${planStreak()}. Завтра соберётся новый.`:g.d?'Продолжаем с того же места.':''}</p>
-   <div class="ph-go">${done?'<a class="btn pri" href="#speak">Поговорить по-английски</a>':`<button class="btn pri" data-prun="${nx}" data-primary>${g.d?'Продолжить':'Начать'}</button>`}${lenHTML(p)}</div></div>
+   <h1>${done?'План выполнен':`<b>${min}</b> ${plural(min,'минута','минуты','минут').replace(/^\d+ /,'')} ${!g.d?'на сегодня':min%10===1&&min%100!==11?'осталась':'осталось'}`}</h1>
+   ${done?'':planSay(p)}<p>${done?`Планов подряд: ${planStreak()}. Завтра соберётся новый.`:''}</p>
+   <div class="ph-go">${done?'<a class="btn pri" href="#speak">Поговорить по-английски</a>':`<button class="btn pri" data-prun="${nx}" data-primary>${g.d?'Продолжить':'Начать'}</button>${lenHTML(p)}`}</div></div>
    <div class="ph-b"><div class="ph-line" aria-hidden="true">${p.steps.map((s,i)=>`<i class="${s.done?'d':i===nx?'c':''}" style="flex:${Math.max(1.4,stepMin(s))}"></i>`).join('')}</div>
    <div class="ph-st">${p.steps.map((s,i)=>{const [t,x]=stepTitle(s);return `<button type="button" class="${s.done?'d':i===nx?'c':''}" ${s.done?'disabled':`data-prun="${i}"`}><span class="ph-i">${s.done?icn('check'):STEP_IC[s.k]}</span><span class="ph-t"><b>${esc(t)}</b><span>${esc(x)}</span></span><span class="ph-m">${s.done?'готово':stepMin(s)+' мин'}</span></button>`;}).join('')}</div></div></section>`;}
 function weekHTML(){const si=streakInfo(),g=P.m.goal==null?40:P.m.goal,a=goalToday(),t=today(),W=['вс','пн','вт','ср','чт','пт','сб'];
@@ -59,7 +66,7 @@ function weekHTML(){const si=streakInfo(),g=P.m.goal==null?40:P.m.goal,a=goalTod
    <p class="small muted">${si.n?`${plural(si.n,'день','дня','дней')} подряд`:'Серия начнётся сегодня'}${si.fz?`, в запасе ${plural(si.fz,'заморозка','заморозки','заморозок')}`:''}${si.saved?'. Вчера серию спасла заморозка':''}</p></section>`;}
 function vHome(app){
   const due=dueCount(),nw=newIds(newLeft()).length,started=U.some(u=>P.us[u.id]&&P.us[u.id].on),first=!started&&!P.m.diag;
-  const last=P.m.lastUnit&&UB[P.m.lastUnit],next=nextNewUnit(),cu=last||next,st=cu&&unitStats(cu),d=DUELS[today()%DUELS.length],bd=BLK?blDue().length:0,bn=BLK?blFresh(blNewLeft()).length:0;
+  let last=P.m.lastUnit&&UB[P.m.lastUnit];if(last&&unitStats(last).seen>=unitStats(last).total)last=U.find(u=>P.us[u.id]&&P.us[u.id].on&&unitStats(u).seen<unitStats(u).total)||last;const next=nextNewUnit(),cu=last||next,st=cu&&unitStats(cu),d=DUELS[today()%DUELS.length],bd=BLK?blDue().length:0,bn=BLK?blFresh(blNewLeft()).length:0;
   app.innerHTML=`<div class="hm">${planHomeHTML()}
    ${first?`<section class="panel dg-cta"><div><h2>Уже знаешь часть тем?</h2><p>Диагностика на 10–12 минут отметит знакомые темы, и план не будет тратить на них время.</p><div class="row"><a class="btn pri" href="#diag">Определить уровень</a><a class="btn ghost" href="${unitHash(U[0])}">Начать с Unit 1</a></div></div></section>`:''}
    <div class="hm-2"><section class="hm-l"><h2>Отдельно от плана</h2><div class="rws">

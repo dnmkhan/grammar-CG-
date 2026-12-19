@@ -26,7 +26,8 @@ document.addEventListener('keydown',e=>{if(!LSX||e.target.closest&&e.target.clos
 
 /* ---------- the verdict stands in one sheet at the bottom, under the thumb; the question above does not move ---------- */
 function sheetWrap(box,c,r){const f=$('.sess .fc.flipped',box);if(!f||$('.sheet',f))return;const keep=['ty','fr','ruh','opts','ehint'];const rest=[...f.children].filter(e=>!keep.some(k=>e.classList.contains(k)));if(!rest.length)return;
-  const s=document.createElement('div');s.className='sheet '+(!r?'':r.ok||r.ov?'ok':r.mid?'mid':'no');f.appendChild(s);rest.forEach(e=>s.appendChild(e));}
+  const s=document.createElement('div');s.className='sheet '+(!r?'':r.ok||r.ov?'ok':r.mid?'mid':'no');f.appendChild(s);rest.forEach(e=>s.appendChild(e));
+  const a=$('.ans',s),u=$('.full>span',s);if(a&&u&&normBase(a.textContent)===normBase(u.textContent))a.classList.add('dup');}
 
 /* ---------- 145 topics at one look ---------- */
 const MAPL=[['m','освоено'],['y','закреплено'],['l','в работе'],['k','знакомо'],['n','впереди']];

@@ -37,7 +37,7 @@ function msTrack(uid,g,w,kind){
   y[1]=msR2(y[1]+w);y[2]=msR2(y[2]+(g===1?0:kind==='s'&&g===2?w/2:w));
   if(QZ&&QZ.mc&&!QZ.mcN&&(QZ.units||[]).includes(uid))return; // the check decides at its end
   const m=masteryOf(u),mc=us.mc;
-  if(m.level===1&&!(mc&&mc.c)){us.mc={c:1,n:0,d:t+MS.GAP[0],l:mc&&mc.l||0};setTimeout(()=>toast(`💪 ${unitLabel(u)} закреплён! Через 2 недели проверю, помнишь ли.`,4200),60);}
+  if(m.level===1&&!(mc&&mc.c)){us.mc={c:1,n:0,d:t+MS.GAP[0],l:mc&&mc.l||0};setTimeout(()=>toast(`${unitLabel(u)} закреплён! Через 2 недели проверю, помнишь ли.`,4200),60);}
   else if(m.level===2&&m.ev.w>=MS.W&&m.ev.acc<0.7)mc.d=Math.min(mc.d,t+1); // many fresh mistakes: check sooner
   else if(m.level===0&&mc&&mc.c)us.mc={c:0,n:0,l:mc.l||0};
 }
@@ -65,7 +65,7 @@ function msCheckDone(q){
   for(const id of q.units){const u=UB[id];const lg=q.log.filter(x=>CARD[x.cid]&&CARD[x.cid].u===id);if(!u||!lg.length)continue;
     const bad=lg.filter(x=>!x.ok).length,us=P.us[id]||(P.us[id]={}),n0=us.mc&&us.mc.n||0,L=esc(unitLabel(u)),res=`${lg.length-bad} из ${lg.length}`;
     if(bad<=(lg.length>=6?1:0)){const n=n0+1,g=MS.GAP[Math.min(n,MS.GAP.length-1)];us.mc={c:1,n,d:t+g,l:t};
-      h+=`<p class="ok-t ms-res" data-ms="pass"><b>${n0?'✓ '+L+' по-прежнему освоен':'🏆 '+L+' освоен!'}</b> — ${res}. ${n0?'Правило держится.':'Прошло время'+(msNew(u)?', предложения были новые':'')+' — значит, это уже навык.'} Следующая проверка через ${msSpan(g)}.</p>`;}
+      h+=`<p class="ok-t ms-res" data-ms="pass"><b>${n0?'✓ '+L+' по-прежнему освоен':''+L+' освоен!'}</b> — ${res}. ${n0?'Правило держится.':'Прошло время'+(msNew(u)?', предложения были новые':'')+' — значит, это уже навык.'} Следующая проверка через ${msSpan(g)}.</p>`;}
     else if(bad<=3){us.mc={c:1,n:0,d:t+MS.RETRY,l:t,r:1};h+=`<p class="warn-t ms-res" data-ms="almost"><b>${L}: почти</b> — ${res}. Ошибки вернулись в повторение, новая проверка через неделю.</p>`;}
     else{us.mc={c:0,n:0,l:t};us.md=[];h+=`<p class="bad-t ms-res" data-ms="back"><b>${L} пока забывается</b> — ${res}. Это нормально: теперь понятно, что повторить. <a href="${unitHash(u)}" data-lt="1">Перечитай правило</a>, потом закрепим заново.</p>`;}
     touchUnit(id);}
@@ -96,7 +96,7 @@ function msInfo(u){u=u&&u.id?u:UB[VIEW.uid];const m=u?masteryOf(u):{level:0,ev:{
   const b=$('#msOk');if(b)b.addEventListener('click',closeModal);const g=$('#msGo');if(g)g.addEventListener('click',()=>{closeModal();msStartCheck(u.id);});}
 function msSessionNote(u){const m=masteryOf(u),L=esc(unitLabel(u));
   if(m.level===2)return `<p class="ms-note ok-t">✓ ${L} освоен.</p>`;
-  if(m.level===1)return `<p class="ms-note ok-t">💪 ${L} закреплён. ${m.ready?'Можно проходить проверку.':'Проверка: '+msDate(m.due)+'.'}</p>`;
+  if(m.level===1)return `<p class="ms-note ok-t">${L} закреплён. ${m.ready?'Можно проходить проверку.':'Проверка: '+msDate(m.due)+'.'}</p>`;
   if(!m.ev.w)return '';
   return `<p class="ms-note muted small">${L}, до «закреплено»: ${esc(msMissing(m).join(', ')||'ещё немного')}.</p>`;
 }

@@ -29,8 +29,8 @@ async def main():
         ok('every page is in the menu or in a strip',set(allr)<=seen,set(allr)-seen); ok('nothing is wider than the phone',not wide,wide)
         # the plan starts right from the home page
         await pg.evaluate("location.hash='#home'"); await pg.wait_for_selector('[data-prun]'); await pg.click('.ph-go [data-prun]'); await pg.wait_for_selector('#planBox .fc')
-        ok('only the task on the screen',not await pg.is_visible('#nav') and not await pg.is_visible('.hdr') and await pg.is_visible('.fx-x'))
-        await pg.click('.fx-x'); await pg.wait_for_selector('.plan-home'); ok('the cross leads home',await pg.is_visible('#nav'))
+        ok('only the task on the screen',not await pg.is_visible('#nav') and not await pg.is_visible('.hdr') and await pg.is_visible('[data-fxx]'))
+        await pg.click('[data-fxx]'); await pg.wait_for_selector('.plan-home'); ok('the cross leads home',await pg.is_visible('#nav'))
         # cards: the gap shows the typed text, then the sentence completes itself; the main button does not move
         await pg.evaluate("location.hash='#u-1'"); await pg.wait_for_selector('.tabs'); await pg.click('.tabs button[data-t="cards"]'); ys=[]; typed=filled=False; sheet=True
         for i in range(14):
@@ -57,6 +57,10 @@ async def main():
             await pg.click('#lsNx')
         ok('a lesson shows one part at a time',not empty and k>5,(empty,k)); ok('no part of the lesson is lost',ids<=got,ids-got); print('     steps',k,'screens a step',tall)
         await pg.click('#lsNx'); await pg.wait_for_selector('.fc'); ok('the lesson leads to the cards',not await pg.query_selector('#lsb'))
+        # «Back» closes the task first, the second «Back» leaves the page
+        await pg.go_back(); await pg.wait_for_timeout(300); ok('back from the cards stays in the topic','u-9' in pg.url and await pg.is_visible('.tabs') and await pg.is_visible('#nav'),pg.url)
+        await pg.click('#lsGo'); await pg.click('#lsNx'); await pg.go_back(); await pg.wait_for_timeout(300); ok('back from a lesson stays in the topic','u-9' in pg.url and not await pg.query_selector('#lsb'))
+        await pg.go_back(); await pg.wait_for_timeout(300); ok('then back leaves the topic',pg.url.endswith('#home'),pg.url)
         # the tense trainer never gives the answer first; all 12 tenses open
         await pg.evaluate("location.hash='#tenses'"); await pg.wait_for_selector('#twS'); seen=set(); early=0
         for r in range(3):

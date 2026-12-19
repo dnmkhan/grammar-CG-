@@ -25,7 +25,7 @@ table.tb{width:100%;border-collapse:collapse;margin:8px 0 6px;font-size:15px}
 .tb th{text-align:left;font-size:13px;color:var(--mute);font-weight:700;padding:8px;border-bottom:2px solid var(--line)}
 .tb td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 .tb td .rt{font-size:13px}
-.tb td .spk{width:30px;height:30px;margin-left:6px;vertical-align:middle}
+.tb td .spk{width:36px;height:36px;margin-left:6px;vertical-align:middle}
 .tb td .spk svg{width:15px;height:15px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips span{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:14px}

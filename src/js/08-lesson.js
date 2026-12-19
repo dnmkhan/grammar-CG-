@@ -37,7 +37,7 @@ function lessonRelHTML(u){
   const ds=typeof duelsOf==='function'?duelsOf(u.id):[];
   const hasTense=typeof TENSES!=='undefined'&&TENSES.some(t=>t.units&&t.units.includes(String(u.id)));
   if(!ds.length&&!hasTense)return '';
-  return `<div class="box ls-rel"><div class="ls-rel-h"><b>Сравни с похожими темами</b><span class="small muted">Чтобы не путать формы в реальной речи</span></div><div class="chips" style="margin-top:8px">${ds.map(d=>`<a class="chip" href="#compare-${esc(d.id)}">⇄ ${esc(duelHeads(d).join(' vs '))}</a>`).join('')}${hasTense?'<a class="chip" href="#tenses">🗺 Карта 12 времён</a>':''}</div></div>`;
+  return `<div class="box ls-rel"><div class="ls-rel-h"><b>Сравни с похожими темами</b><span class="small muted">Чтобы не путать формы в реальной речи</span></div><div class="chips" style="margin-top:8px">${ds.map(d=>`<a class="chip" href="#compare-${esc(d.id)}">⇄ ${esc(duelHeads(d).join(' vs '))}</a>`).join('')}${hasTense?'<a class="chip" href="#tenses">Карта 12 времён</a>':''}</div></div>`;
 }
 const LSEC=[['sit','Ситуация'],['core','Суть'],['form','Форма'],['use','Употребление'],['mean','Смысл'],['work','Разбор'],['check','Проверь себя'],['mist','Ошибки'],['self','Объясни'],['sum','Шпаргалка']];
 function tabTheory(u,tab){
