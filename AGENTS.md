@@ -48,6 +48,7 @@ src/
 data/units.json     all units, lessons and cards (master copy — edit here)
 data/verbs.json     irregular verbs
 audio/*.mp3, audio/index.json   recorded phrases (Kokoro voice «Heart»), packed per unit
+content/twins*.txt  «twins» of cards; the build turns them into data/twins.json (tools/twins_parse.py, not kept in git)
 content/duels.txt, content/tenses.txt, content/situations.txt, content/med.txt   source text for «Не путай!», the tense map, «Ситуация дня», medical scenarios
 static/             icons, favicon, service-worker template, _headers (site only)
 tools/build.py      builds dist/app and dist/site (stdlib only)
@@ -80,7 +81,8 @@ dist/               build output — never edit, never commit
   `23-mastery` · `24-plan` · `30-duels` · `31-tense-map` · `32-blitz` · `33-verb-groups` · `34-glossary` ·
   `35-palette-header` · `36-undo-slow` · `37-streak-goal` · `38-rule-drawer` · `39-record-yourself` · `40-say-right` · `41-separators` · `42-situation` («Ситуация дня», data in
   `content/situations.txt`) · `43-med` (`#med`, medical scenarios: cards `med:<scenario>:<N>` from `content/med.txt`,
-  `u` = the rule's unit, so they sync with that unit's doc but stay out of its lesson) · `99-boot`.
+  `u` = the rule's unit, so they sync with that unit's doc but stay out of its lesson) ·
+  `44-twins` («близнецы»: a repeated card shows another sentence, data in `content/twins*.txt`) · `99-boot`.
 - Global state you will meet: `P` (all progress), `U` (units array), `UB` (units by id), `CARD` (cards by id),
   `VIEW` (route), `SESS` (card session), `QZ` (quiz), `SH` (listening), `VT` (verbs drill), `BZ` (blitz),
   `GD` (glossary drill), `PLC` (plan runner), `SMP` (AI access).
@@ -133,6 +135,10 @@ backend and no proxy; AI providers are called directly from the browser with the
 - Edit lessons/cards in `data/units.json` directly (it is the master copy). Keep the JSON shape; run the tests.
 - «Не путай!» and the tense map: edit `content/duels.txt` / `content/tenses.txt` (format in the files'
   first entries), then `python3 tools/extra_parse.py`, then build.
+- Twins (`content/twins.txt`): one line = another sentence for an existing card, SAME rule and card type, own explanation,
+  no sentence used twice. Write them by hand, unit by unit (do not generate them from lesson examples: that was tried, the
+  same example fell on many cards). Then build (it checks the format), `tests/run_all.py twins_test`. In code use
+  `sessCard(s,CARD[id])` / `twinOf(s,CARD[id])` for what the learner sees in a session, `CARD[id]` for scheduling.
 - Audio lookup: key = FNV-1a 32-bit hash of the spoken text (bold markers and `(not …)/(BrE …)/(AmE …)`
   removed, whitespace collapsed) → `audio/index.json` `k[key]=[packIndex, byteOffset, byteLength, ms]`.
   `tools/audio/missing.py` lists phrases without a recording. Recording requires the Kokoro ONNX model and a

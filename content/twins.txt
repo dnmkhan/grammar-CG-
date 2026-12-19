@@ -1,0 +1,41 @@
+# «Близнецы» карточек: то же правило — другое предложение. Показываются вместо исходной карточки при повторении.
+# Формат: id | задание | ответ | объяснение.  Тип (пропуск, выбор, перевод, ошибка) берётся у исходной карточки.
+#   Ответы разделяет « // ». В выборе первый вариант — верный. Верные варианты можно сворачивать: {a|the} film.
+#   Два пропуска: «___ you ___ (go)» и ответ «Have ... gone». Правило: близнец проверяет РОВНО то же, что карточка.
+# После правки: сборка (она проверит формат) и tests/twins_test.py. Юниты разложены по файлам twins*.txt.
+
+## 1
+db1dd3cd | Can you call me later? I ___ (drive) at the moment. | am driving // 'm driving | at the moment — действие идёт прямо сейчас → am driving.
+dd16003c | Look! That boy ___ (climb) onto the roof. Somebody stop him! | is climbing // 's climbing | Look! — всё происходит прямо сейчас → is climbing.
+b6720e4c | Almaty ___ (grow) fast — there are new districts every year. | is growing // 's growing | Изменение уже идёт (новые районы каждый год) → is growing.
+4631b49e | "Can you help me?" — "Not now, I ___ (cook) dinner." | am cooking // 'm cooking | Not now — человек занят в этот момент → am cooking.
+e614a0fb | "Can I speak to Arman?" — "Sorry, he ___ a shower." | is having // has // have | Он не может подойти, потому что занят прямо сейчас → is having.
+ab2b30c8 | My sister ___ three extra courses this semester. | is taking // taking // take | this semester — временный период вокруг «сейчас» → is taking.
+f9959897 | Сейчас идёт снег. | It's snowing{| now| right now| at the moment}. // It is snowing{| now| right now| at the moment}. // {Now|Right now|At the moment} {it's|it is} snowing. | Погода в данный момент → It's snowing. Подлежащее it обязательно.
+22d76d3d | Куда ты идёшь? | Where are you going{| now| right now}? | Вопрос о том, что происходит сейчас: Where + are + you + V-ing.
+fe09b955 | На этой неделе я читаю интересную книгу. | I'm reading {an interesting|a good} book this week. // This week I'm reading {an interesting|a good} book. | this week — период вокруг «сейчас», книга ещё не дочитана → I'm reading.
+801e73a2 | Look! Those children cross the road alone. | Look! Those children are crossing the road alone. | Look! — действие идёт прямо сейчас → are crossing (are + V-ing).
+76b4866d | The patient's condition improves at the moment. | The patient's condition is improving at the moment. // At the moment the patient's condition is improving. | at the moment + изменение, которое идёт сейчас → is improving.
+8d2cf3fd | Don't go in — the surgeons ___. | are operating // operate // operating | Не входи, потому что операция идёт прямо сейчас → are operating.
+312ebb6a | Listen! Your phone ___ (ring). | is ringing // 's ringing | Listen! — звук слышен прямо сейчас → is ringing.
+891b39e1 | Почему она плачет? | Why is she crying? // Why's she crying? | Вопрос о том, что происходит в момент речи → Why + is + she + V-ing.
+75cd5228 | Please wait — the nurse changes the bandage. | Please wait — the nurse is changing the bandage. // Please wait — the nurse's changing the bandage. | Просят подождать, потому что действие идёт сейчас → is changing.
+2c3c20e5 | Врач сейчас разговаривает с пациентом. | The doctor is {talking|speaking} {to|with} {a|the} patient{| now| right now| at the moment}. // {Now|Right now|At the moment} the doctor is {talking|speaking} {to|with} {a|the} patient. | Действие идёт в момент речи → is talking.
+
+## 2
+ee8f845c | Our hospital ___ (open) at 8 every morning. | opens | Постоянное расписание → Present simple; our hospital = it → opens.
+b55e69a5 | My roommate ___ (not / speak) Kazakh. | doesn't speak // does not speak | Постоянный факт, my roommate = he / she → doesn't + V без -s.
+76350644 | How often ___ your parents ___ (call) you? | do ... call | Вопрос о привычке; your parents = they → do + V.
+05e4423f | I ___ (agree) with you — let's start now. | agree | «Согласен» — само слово и есть действие → Present simple: I agree.
+385bb9c8 | "Where ___ your mother work?" — "At a pharmacy." | does // do // is | Вопрос о постоянной работе; your mother = she → does + V.
+07cc22b2 | The last bus ___ the station at midnight every day. | leaves // is leaving // leave | every day — регулярно, по расписанию; the bus = it → leaves.
+7e9c36f3 | Я не помню его имя. | I don't remember his name. // I do not remember his name. // I can't remember his name. | Отрицание в Present simple: I + don't + V.
+fa05564a | Что ты обычно ешь на завтрак? | What do you usually {have|eat} for breakfast? // What do you {have|eat} for breakfast usually? | Вопрос о привычке: What + do + you + usually + V?
+dbe1c124 | Он обычно ложится спать в 11. | He usually goes to bed at {11|eleven|11 p.m.|eleven o'clock|11 o'clock}. // Usually he goes to bed at {11|eleven|11 p.m.|eleven o'clock|11 o'clock}. | Привычка, he → goes; usually стоит перед глаголом.
+2d348940 | My brother don't eat fish. | My brother doesn't eat fish. // My brother does not eat fish. | My brother = he → doesn't.
+cbc4e1ca | Where your sister works? | Where does your sister work? | В вопросе нужен does, а глагол остаётся без -s: does she work.
+3f492b12 | My dad ___ TV — he reads in the evenings. | doesn't watch // don't watch // isn't watch | Привычка, my dad = he → doesn't + V.
+20df6294 | Our first class ___ (start) at nine and ___ (finish) at ten. | starts ... finishes | Расписание, class = it → starts, finishes (после sh — -es).
+e70672f1 | Как часто она навещает бабушку? | How often does she {visit|see} her {grandmother|grandma|granny}? | Вопрос о привычке, she → How often + does + she + V?
+521f21e7 | The lungs ___ (bring) oxygen into the blood. | bring | Общий факт; the lungs = they → глагол без -s.
+dc10e7d6 | ___ your medicine help you sleep? | Does // Do // Is | Вопрос в Present simple; your medicine = it → Does.

@@ -7,6 +7,25 @@ const isWrite=c=>c.y==='t'||c.y==='e';
 function typeLabel(c){return c.lbl?c.lbl:c.rt?'Теперь без вариантов — впиши ответ сам':c.y==='b'?'Собери фразу по-английски':c.gen?'Вставь пропуск · пример из урока':c.my?'Моя ошибка — исправь':TYPE[c.y];}
 function gapWords(c){if(c.y!=='g')return 0;const a=c.a.find(x=>!isEmptyAns(x));return a?plain(a).trim().split(/\s+/).filter(w=>w&&!/^(\.\.\.|…|\/)$/.test(w)).length:0;}
 function chLev(a,b){if(Math.abs(a.length-b.length)>3)return 9;return lev(a.split(''),b.split(''));}
+/* Is a one-letter difference a wrong FORM and not a typo? rise / rises, begin / began, a / an, in / on, a lost article.
+   Such an answer is exactly the mistake the card is about, so it is never offered as «just a typo». */
+const FORM_W=new Set('a an the i he she it we they you me him her us them my his its our your their this that these those who whose which what is are am was were be been do does did has have had will would can could may might must shall should in on at of to for from by with as than then so too not no any some one much many more most less least'.split(' '));
+/* the short word must be a real one: «frien», «neve», «ofte», «alway» are typos. So a bare -d counts only after «e» (live / lived),
+   -r / -st only for adjectives in «e» (nice / nicer), -n is left to the list of irregular verbs (take / taken). */
+const FORM_END=/^(s|es|ed|ing|er|est|ly)$/;
+const FORM_ADJ=new Set('nice large late safe wide close simple strange fine brave free wise rude pure rare huge gentle polite little'.split(' '));
+const FORM_NOT=new Set('always this perhaps besides sometimes across news unless less plus his hundred need indeed'.split(' '));
+function formTail(s,l){const t=l.slice(s.length);if(FORM_NOT.has(l))return false;
+  return FORM_END.test(t)||t==='d'&&/[^e]e$/.test(s)||(t==='r'||t==='st')&&FORM_ADJ.has(s);}
+let formVerbs=null;
+function formPair(a,b){if(a===b)return false;if(FORM_W.has(a)&&FORM_W.has(b))return true;
+  const [s,l]=a.length<b.length?[a,b]:[b,a];
+  if(s.length>=2&&(l.startsWith(s)&&formTail(s,l)||s.endsWith('y')&&l===s.slice(0,-1)+'ies'||s.endsWith('y')&&l===s.slice(0,-1)+'ied'))return true;
+  if(!formVerbs&&VERBS.length)formVerbs=new Set(VERBS.flatMap(v=>[v.v1,v.v2,v.v3].join(' / ').toLowerCase().split(/\s*\/\s*/)));
+  return !!formVerbs&&formVerbs.has(a)&&formVerbs.has(b);}
+function formSlip(given,ans){const A=given.split(' ').filter(Boolean),B=ans.split(' ').filter(Boolean);
+  if(A.length!==B.length)return A.join('')!==B.join(''); // a word is missing or extra
+  return A.some((w,i)=>formPair(w,B[i]));}
 /* answer checking with typo / near-miss detection */
 function judge(c,val){
   const given=String(val||'');
@@ -14,13 +33,14 @@ function judge(c,val){
   let r=check(given,c.a,c.full,c.y==='g'?c.f:null);if(!r.ok)r=spellRetry(c,given)||frontRetry(c,given)||r;
   if(r.ok)return{ok:true,best:r.best,given,score:1};
   const ng=normBase(given),nb=normBase(r.best||'');
-  let typo=false;
-  if(ng&&nb&&!isEmptyAns(r.best||'')){const d=chLev(ng,nb);const L=Math.max(ng.length,nb.length);typo=d>0&&L>=4&&d<=Math.max(1,Math.floor(L/12));
-    if(!typo)for(const a of c.a){if(isEmptyAns(a))continue;const na=normBase(a);const d2=chLev(ng,na);if(d2>0&&na.length>=4&&d2<=Math.max(1,Math.floor(na.length/12))){typo=true;break;}}}
+  let td=99,fd=99; // the nearest answer decides: a typo in one variant is not a wrong form of another one
+  if(ng&&nb&&!isEmptyAns(r.best||''))for(const na of new Set([nb,...c.a.filter(a=>!isEmptyAns(a)).map(normBase)])){const d=chLev(ng,na),L=Math.max(ng.length,na.length);
+    if(d>0&&L>=4&&d<=Math.max(1,Math.floor(L/12))){if(formSlip(ng,na))fd=Math.min(fd,d);else td=Math.min(td,d);}}
+  const form=fd<99&&fd<=td;let typo=td<fd;
   const knownW='get'.includes(c.y)&&Array.isArray(c.w)&&c.w.some(w=>Array.isArray(w)&&normBase(String(w[0]))===ng);
   if(knownW)typo=false;
   const mid=!knownW&&(typo||(isWrite(c)&&r.score>=0.6));
-  return{ok:false,mid,typo,best:r.best,given,score:r.score};
+  return{ok:false,mid,typo,form,best:r.best,given,score:r.score};
 }
 function inputHTML(c,id){
   if(isWrite(c)){const pf=c.y==='e'?plain(c.f):'';
@@ -51,10 +71,11 @@ function verdictHTML(c,r){
 function whyWrong(c,r){
   if(!r||r.ok||r.ov)return null;
   if(c.y==='c'){const i=r.pick;if(i==null||i<0||!c.ow||!c.ow[i])return null;return{lab:'Почему не «'+c.o[i]+'»',t:c.ow[i]};}
-  if(!'get'.includes(c.y)||!Array.isArray(c.w)||!c.w.length||!Array.isArray(c.w[0])||!String(r.given||'').trim())return null;
+  const fm=r.form?{lab:'Проверь форму',t:'Похоже, дело не в опечатке. Посмотри на окончание слова, форму глагола и маленькие слова вроде a, the, in.'}:null;
+  if(!'get'.includes(c.y)||!Array.isArray(c.w)||!c.w.length||!Array.isArray(c.w[0])||!String(r.given||'').trim())return fm;
   const ng=normBase(r.given);let best=null,bd=9;
   for(const [wa,why] of c.w){const vs=variants(wa);if(vs.includes(ng))return{lab:'Типичная ошибка',t:why};const d=chLev(ng,normBase(wa));const L=Math.max(ng.length,4);if(d<bd&&d<=Math.max(1,Math.floor(L/14))){bd=d;best=why;}}
-  return best?{lab:'Типичная ошибка',t:best}:null;
+  return best?{lab:'Типичная ошибка',t:best}:fm;
 }
 function whyHTML(c,r){const w=whyWrong(c,r);return w?`<div class="whyw"><b>${esc(w.lab)}:</b> ${md(w.t)}</div>`:'';}
 function backHTML(c,r,ai){
@@ -114,12 +135,12 @@ function mixIns(u,n){const ids=new Set();contrastOf(u.id).forEach(([,xs])=>xs.fo
   for(const c of cand)if(out.length<n&&!out.includes(c.id))out.push(c.id);return out;}
 function unitQueue(u){const q=tierOrder(u.c.filter(c=>!isSusp(c.id)).map(c=>c.id)),L=q.length,mx=mixIns(u,3);mx.forEach((id,i)=>q.splice(Math.floor(L*(0.4+0.5*(i+1)/(mx.length+1)))+i,0,id));return q;}
 /* a choice card answered wrong earlier in this session returns as a typed gap */
-function sessCard(s,c){if(!c||c.y!=='c'||!s||!s.first||!(c.id in s.first)||s.first[c.id])return c;const a=c.o[c.k];
+function sessCard(s,c){c=twinOf(s,c);if(!c||c.y!=='c'||!s||!s.first||!(c.id in s.first)||s.first[c.id])return c;const a=c.o[c.k];
   if((String(c.f).match(/___/g)||[]).length!==1||!a||isEmptyAns(a)||!/[A-Za-z]/.test(a)||/[\/…]|\.\.\./.test(a)||a.trim().split(/\s+/).length>3||c.o.some((o,i)=>i!==c.k&&o!=null&&check(String(o),[a],null,null).ok))return c;
   return Object.assign({},c,{y:'g',rt:1,a:[a],w:c.o.map((o,i)=>i!==c.k&&c.ow&&c.ow[i]?[o,c.ow[i]]:null).filter(Boolean)});}
 function maskAns(t,c){let s=String(t||'');for(const a of c.a||[]){const p=plain(a).trim();if(p.length<2||isEmptyAns(a))continue;s=s.replace(new RegExp('(^|[^A-Za-z\'’])'+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z])','gi'),'$1…');}return s;}
 function practiceOnly(c){const st=P.c[c.id];return !!(st&&st[0]>today());}
-function sessTag(s,c){if(c.id in s.first)return['ещё раз','again'];const st=P.c[c.id];if(!st)return['новая','new'];if(practiceOnly(c))return['тренировка','pr'];return['повторение','rev'];}
+function sessTag(s,c){if(c.id in s.first)return['ещё раз','again'];const st=P.c[c.id];if(!st)return['новая','new'];if(practiceOnly(c))return['тренировка','pr'];return c.tw?['новое предложение','rev']:['повторение','rev'];}
 function actHTML(c,s){
   const st=P.c[c.id],po=practiceOnly(c);const iv=g=>po&&g>1?'без изменений':g===1?'в этом занятии':fmtIvl(schedule(st,g)[1]);
   if(c.y==='q'&&!s.res)return `<div class="rate3">${[[1,'Не вспомнил'],[2,'С трудом'],[3,'Вспомнил'],[4,'Легко']].map(([g,l])=>`<button class="rb r${g} ${g===3?'pri':''}" data-g="${g}" ${g===3?'data-primary':''}><b>${l}</b><small>${iv(g)}</small></button>`).join('')}</div><div class="kbd">Клавиши 1–4 · Enter — «Вспомнил»</div>`;
@@ -135,7 +156,7 @@ function renderSession(box){
   box.dataset.pr='s';
   if(s.pos>=s.queue.length){const rv=sessDone(s,box);srFocus(box,'.acc|.done|h2|h3');return rv;}
   const c=sessCard(s,CARD[s.queue[s.pos]]);if(!c||isSusp(c.id)){s.pos++;return renderSession(box);}
-  audPrefetchCard(c);audPrefetchCard(CARD[s.queue[s.pos+1]]);
+  audPrefetchCard(c);audPrefetchCard(sessCard(s,CARD[s.queue[s.pos+1]]));
   if(s.orderFor!==c.id){s.order=c.y==='c'?shuffle(c.o.map((_,i)=>i)):[];s.orderFor=c.id;s.ai=null;s.ex=null;s.said=false;s.hint=null;s.t0=performance.now();s.lat=null;s.hid=document.hidden;}s.exFor=c.id;if(s.flipped&&s.lat==null&&s.t0)s.lat=performance.now()-s.t0;
   const [tag,tagc]=sessTag(s,c);
   const total=s.queue.length,pct=Math.round(s.pos/total*100);
@@ -189,7 +210,7 @@ function gradeCard(g,box){
   const us=P.us[c.u]||(P.us[c.u]={});if(!us.on&&!c.gen&&(s.mode==='unit'||(s.mode==='plan'&&s.uid===c.u))){us.on=1;}
   if(!c.duel)statAdd(c.u,'c',ok?g:1);touchUnit(c.u);logDay(wasNew?'nw':'n');
   if(!ok)mxAdd(c.id);else if(s.mode==='mist'&&(c.id in s.first))mxDel(c.id);else if(s.mode==='mist')mxDel(c.id);
-  if(!(c.id in s.first))s.first[c.id]=ok;
+  twinSeen(s,c);if(!(c.id in s.first))s.first[c.id]=ok;
   s.stats[g]++;s.done++;
   if(!ok){const wr=s.wr||(s.wr={});wr[c.id]=(wr[c.id]||0)+1;const wg=s.wg||(s.wg={});if(!(c.id in wg)&&s.res&&String(s.res.given||'').trim())wg[c.id]=String(s.res.given);}
   if(isSusp(c.id))s.queue=s.queue.filter((x,i)=>i<=s.pos||x!==c.id);
@@ -207,7 +228,7 @@ function sessDone(s,box){
   const ids=Object.keys(s.first),okN=ids.filter(id=>s.first[id]).length,acc=ids.length?Math.round(okN/ids.length*100):0;
   const wrong=ids.filter(id=>!s.first[id]&&CARD[id]&&!isSusp(id));
   const head=s.done?`<div class="acc ${acc>=90?'ok':acc>=70?'mid':'bad'}">${acc}%</div><p class="muted">С первой попытки верно: ${okN} из ${ids.length}${s.again?` · исправлено ошибок: ${wrong.length}`:''}</p>`:'<p class="muted">Карточек для этого режима нет.</p>';
-  const list=wrong.length?`<div class="panel qlist" style="margin-top:16px;text-align:left"><h3 style="font-size:19px;margin:0 0 4px">Над чем поработать</h3><p class="small muted" style="margin:0 0 6px">Эти карточки вызвали ошибку. Они уже стоят в повторении на ближайшие дни.</p>${wrong.map(id=>{const c=CARD[id];return `<div class="qi"><div class="small muted">${esc(unitLabel(UB[c.u]))} · ${typeLabel(c)}</div><div>${md(c.f)}</div><div class="small"><b>Верно:</b> ${esc(ansOf(c))}</div>${c.x?`<div class="small muted">${md(c.x)}</div>`:''}</div>`;}).join('')}</div>`:'';
+  const list=wrong.length?`<div class="panel qlist" style="margin-top:16px;text-align:left"><h3 style="font-size:19px;margin:0 0 4px">Над чем поработать</h3><p class="small muted" style="margin:0 0 6px">Эти карточки вызвали ошибку. Они уже стоят в повторении на ближайшие дни.</p>${wrong.map(id=>{const c=twinOf(s,CARD[id]);return `<div class="qi"><div class="small muted">${esc(unitLabel(UB[c.u]))} · ${typeLabel(c)}</div><div>${md(c.f)}</div><div class="small"><b>Верно:</b> ${esc(ansOf(c))}</div>${c.x?`<div class="small muted">${md(c.x)}</div>`:''}</div>`;}).join('')}</div>`:'';
   sayRItems(s,wrong);const sr=sayRHTML(s);
   if(s.mode==='plan'){planDone(s.pi);box.innerHTML=`<div class="sess"><div class="done panel ${s.done&&acc>=90?'cele':''}">${s.done&&acc>=90?celeHTML():''}<h2>Шаг выполнен ✓</h2>${head}${u?msSessionNote(u):''}<div class="row" style="justify-content:center;margin-top:12px">${planNextBtn()}</div></div>${sr}${list}</div>`;bindPlanNext(box);bindSayR(box,s);updateBadge();return;}
   if(s.mode==='msc')medScDone(s,acc);
