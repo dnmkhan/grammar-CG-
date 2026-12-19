@@ -4,7 +4,7 @@ const sayAns=()=>P.m.sayAns!==false;
 const fullOf=c=>c.full||(c.y==='t'||c.y==='e'?c.a[0]:null);
 const ansOf=c=>c.y==='b'?c.full:c.y==='c'?c.o[c.k]:c.y==='q'?plain(c.b):(isEmptyAns(c.a[0])?'— (ничего не нужно)':plain(c.a[0]));
 const isWrite=c=>c.y==='t'||c.y==='e';
-function typeLabel(c){return c.lbl?c.lbl:c.rt?'Теперь без вариантов — впиши ответ сам':c.y==='b'?'Собери фразу по-английски':c.gen?'Вставь пропуск · пример из урока':c.my?'Моя ошибка — исправь':TYPE[c.y];}
+function typeLabel(c){return c.lbl?c.lbl:c.rt?'Теперь без вариантов — впиши ответ сам':c.y==='b'?'Собери фразу по-английски':c.gen?'Вставь пропуск · пример из урока':c.my?(c.y==='t'?'Моя фраза — скажи по-английски':'Моя ошибка — исправь'):TYPE[c.y];}
 function gapWords(c){if(c.y!=='g')return 0;const a=c.a.find(x=>!isEmptyAns(x));return a?plain(a).trim().split(/\s+/).filter(w=>w&&!/^(\.\.\.|…|\/)$/.test(w)).length:0;}
 function chLev(a,b){if(Math.abs(a.length-b.length)>3)return 9;return lev(a.split(''),b.split(''));}
 /* Is a one-letter difference a wrong FORM and not a typo? rise / rises, begin / began, a / an, in / on, a lost article.

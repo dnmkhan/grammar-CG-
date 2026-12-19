@@ -20,7 +20,22 @@ function weakOf(u){
   return{u,a,w,rate,recent,hard,score,enough,trend,cw:(e.cw||0)+0.5*(e.ch||0),qw:e.qw||0,sw:e.sw||0};
 }
 function myCards(uid){return((P.us[uid]&&P.us[uid].my)||[]).map(m=>CARD[m.id]).filter(Boolean);}
-function regMy(uid,s){for(const m of((s&&s.my)||[])){if(!m||!m.id)continue;CARD[m.id]={id:m.id,u:uid,y:'e',f:m.f,a:Array.isArray(m.a)?m.a:[String(m.a||'')],x:m.x||'',my:1};}}
+function regMy(uid,s){for(const m of((s&&s.my)||[])){if(!m||!m.id)continue;CARD[m.id]={id:m.id,u:uid,y:'e',f:m.f,a:Array.isArray(m.a)?m.a:[String(m.a||'')],x:m.x||'',my:1};if(m.ru)CARD[m.id].ru=m.ru;}}
+/* one's own mistake {sentence,fixed,why,ru,unit} → a card. It first asks to mend the wrong sentence, later (if there is a Russian
+   translation) to say the right one from Russian, so the wrong version is not what stays in memory: see twinOf().
+   The card lives in its unit, but does not mark the unit as started: its lesson is still ahead. */
+const myId=e=>'my'+fnv32(e.sentence+'|'+e.fixed);
+const myOk=e=>!!(e&&e.sentence&&e.fixed&&UB[e.unit]&&normBase(e.sentence)!==normBase(e.fixed));
+const myHas=id=>!!(CARD[id]&&P.c[id]&&!isSusp(id));
+function myAdd(e,wait){if(!myOk(e))return false;const id=myId(e),uid=e.unit;
+  if(CARD[id]&&P.c[id]){if(isSusp(id)){setSusp(id,false);return true;}return false;}
+  const us=P.us[uid]||(P.us[uid]={});us.my=us.my||[];const m={id,f:e.sentence,a:[e.fixed],x:(e.why||'')+(e.wrong&&e.right?(e.why?' ':'')+'('+e.wrong+' → '+e.right+')':'')};if(e.ru)m.ru=e.ru;
+  us.my.push(m);if(us.my.length>60)us.my.shift();regMy(uid,{my:[m]});const t=today();P.c[id]=[t+(wait||0),0,230,0,0,t];touchUnit(uid);return true;}
+/* a mistake with its switch «в карточках» (in the result of «Скажи своё») */
+const myBtn=id=>{const on=myHas(id);return `<button class="btn ghost my-b${on?' on':''}" data-myb="${esc(id)}" aria-pressed="${on}">${on?IC.ok+'В карточках':'В карточки'}</button>`;};
+function myRowsBind(root,list,wait=1){$$('[data-myb]',root).forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.myb,e=list.find(x=>x.id===id);if(!e)return;
+  if(myHas(id))setSusp(id,true);else myAdd(e,wait);const on=myHas(id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));b.innerHTML=on?IC.ok+'В карточках':'В карточки';updateBadge();}));}
+function myAllIds(){const out=[];for(const uid in P.us)for(const c of myCards(uid))if(myHas(c.id))out.push(c.id);return out.sort((a,b)=>P.c[a][0]-P.c[b][0]);}
 function regAllMy(){for(const uid of Object.keys(P.us))if(UB[uid])regMy(uid,P.us[uid]);}
 function weakCardIds(list){
   const ids=[];
@@ -61,8 +76,10 @@ function vWeak(app){
   const secs=SECS.map(s=>{let a=0,w=0;for(const u of s.units){const x=all[u.i];a+=x.a;w+=x.w;}return{s,a,w};}).filter(x=>x.a>=3).sort((a,b)=>(b.w/b.a)-(a.w/a.a));
   if(secs.length)h+=`<div class="panel" style="margin-top:16px"><h3 style="font-size:20px;margin:0 0 10px">Разделы</h3>${secs.map(x=>{const acc=1-x.w/x.a;return `<div class="ws"><div class="ws-n">${esc(x.s.ru)}<span class="small muted"> · ${plural(Math.round(x.a),'ответ','ответа','ответов')}</span></div><div class="bar"><i style="width:${Math.round(acc*100)}%;background:${acc>=0.85?'var(--ok)':acc>=0.7?'var(--warn)':'var(--bad)'}"></i></div><b class="small">${pctTxt(acc)}</b></div>`;}).join('')}</div>`;
   if(strong.length)h+=`<div class="panel" style="margin-top:16px"><h3 style="font-size:20px;margin:0 0 8px">Сильные стороны</h3><div class="chips">${strong.map(x=>`<a class="chip" href="${unitHash(x.u)}">${esc(unitLabel(x.u))} · ${pctTxt(1-x.rate)}</a>`).join('')}</div></div>`;
+  const mine=myAllIds();if(mine.length)h+=`<div class="panel my-deck" style="margin-top:16px"><h3 style="font-size:20px;margin:0 0 4px">Мои фразы · ${mine.length}</h3><p class="muted small" style="margin:0 0 10px">Карточки из твоих ошибок в речи и письме. Сами приходят в повторение.</p><button class="btn" id="wMine">Повторить сейчас${mine.length>15?' · 15':''}</button></div>`;
   if(wj.length)h+=`<div class="panel" style="margin-top:16px"><h3 style="font-size:20px;margin:0 0 4px">Журнал ошибок из практики</h3><p class="muted small" style="margin:0 0 8px">Последние ошибки, которые Claude нашёл в твоих текстах.</p>${wj.map(j=>{const u=UB[j.u];return `<div class="wjr"><div class="diff"><del>${esc(j.w)}</del> → <ins>${esc(j.r)}</ins></div><div class="small muted">${esc(j.why||'')}</div><div class="small">${u?`<a href="${unitHash(u)}">${esc(unitLabel(u))} · ${esc(u.t)}</a> · `:''}<span class="muted">${new Date(j.ts).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}</span></div></div>`;}).join('')}</div>`;
   app.innerHTML=h;
+  const wm=$('#wMine');if(wm)wm.addEventListener('click',()=>startReview('weak',myAllIds().slice(0,15)));
   const tr=$('#wTrain');if(tr)tr.addEventListener('click',()=>startReview('weak',weakCardIds(weak.slice(0,5))));
   const qz=$('#wQuiz');if(qz)qz.addEventListener('click',()=>{const items=quizItems(weak.slice(0,6).map(x=>x.u),15);QZ=null;app.innerHTML='<div class="row" style="margin-bottom:10px"><button class="btn ghost" id="endQ">← К слабым местам</button></div><div id="quizBox"></div>';$('#endQ').addEventListener('click',()=>{QZ=null;vWeak(app);});startQuiz($('#quizBox'),items,{weak:1,title:'Слабые места'});window.scrollTo(0,0);});
   const sp=$('#wSpeak');if(sp)sp.addEventListener('click',()=>{VIEW.nextTab='speak';});

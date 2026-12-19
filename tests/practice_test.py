@@ -34,8 +34,7 @@ async def main():
         await pg.click('#prChk'); await pg.wait_for_selector('.pr-r',timeout=8000)
         await pg.screenshot(path=HERE+'/shots/42_speak_result.png',full_page=True)
         n_err=await pg.eval_on_selector_all('.pr-e','e=>e.length'); print('errors shown',n_err)
-        await pg.click('#prCards'); await pg.wait_for_timeout(300)
-        print('toast:',await pg.text_content('#toast'))
+        on=await pg.eval_on_selector_all('.my-b.on','e=>e.length'); print('mistakes kept as cards:',on); assert on==3
         st=await pg.evaluate("()=>{const p=JSON.parse(localStorage.getItem('egu5.progress.v1')||'{}');return {u12:p.us&&p.us['12'],u74:p.us&&p.us['74'],wj:(p.m&&p.m.wj||[]).length};}")
         await pg.wait_for_timeout(400)
         st=await pg.evaluate("()=>{const p=JSON.parse(localStorage.getItem('egu5.progress.v1')||'{}');return {u12:p.us&&p.us['12'],u74e:p.us&&p.us['74']&&p.us['74'].e,u74my:p.us&&p.us['74']&&p.us['74'].my,wj:(p.m&&p.m.wj||[]).length};}")
