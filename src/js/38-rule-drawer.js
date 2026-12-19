@@ -8,7 +8,7 @@ function ruleOpen(uid){const u=UB[uid];if(!u)return;
   const dg=diagOf(u);
   const pts=u.p.map(p=>{const d0=(p.d||[]).map(plain).join(' ');const ex=p.e&&p.e[0];return `<li><b>${md(p.h)}</b>${d0?`<div class="small">${esc(d0.length>220?d0.slice(0,217)+'…':d0)}</div>`:''}${ex?`<div class="rd-ex"><span>${md(ex[0])}</span>${spkBtn(ex[0],'sm')}</div>`:''}</li>`;}).join('');
   const mist=(u.m||[]).slice(0,3).map(([w,r,why])=>`<div class="rd-m"><div class="rd-mr"><div class="rd-mt"><del>${esc(plain(w))}</del> → <b>${esc(plain(r))}</b></div>${spkBtn(r,'sm')}</div>${why?`<div class="small muted">${esc(plain(why))}</div>`:''}</div>`).join('');
-  d.innerHTML=`<div class="rd-in"><div class="rd-h"><div><div class="kick">${esc(unitLabel(u))} · ${esc(u.lv)}</div><h3>${esc(u.t)}</h3></div><button class="ico sm" data-rclose aria-label="Закрыть">${IC.x}</button></div>
+  d.innerHTML=`<div class="rd-in"><div class="rd-grab" aria-hidden="true"></div><div class="rd-h"><div><div class="kick">${esc(unitLabel(u))} · ${esc(u.lv)}</div><h3>${esc(u.t)}</h3></div><button class="ico sm" data-rclose aria-label="Закрыть">${IC.x}</button></div>
    <div class="rd-k">${md(u.k)}</div>${dg?`<div class="rd-dg">${diagHTML(dg)}</div>`:''}
    ${(u.f||[]).length?`<div class="rd-f fx-box fx-c">${u.f.map(fmlChips).join('')}</div>`:''}
    ${(u.sw||[]).length?`<div class="rd-sw"><span class="small muted">Подсказки:</span> <span class="chips">${u.sw.map(w=>`<span>${esc(w)}</span>`).join('')}</span></div>`:''}

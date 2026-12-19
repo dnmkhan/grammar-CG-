@@ -15,6 +15,7 @@ document.addEventListener('click',e=>{const a=e.target&&e.target.closest&&e.targ
 function busyNow(){return !!(SESS||QZ||(SH&&SH.playing)||(AP&&VIEW.r==='audio')||VT||BZ||GD||SITX);}
 function softRender(){updateBadge();if(busyNow())return;const ae=document.activeElement;if(ae&&(ae.tagName==='TEXTAREA'||(ae.tagName==='INPUT'&&ae.type!=='checkbox'))&&$('#app').contains(ae))return;render();}
 function render(){
+  document.body.classList.remove('in-practice');
   $$('#nav a, #msheet a').forEach(a=>a.classList.toggle('on',a.dataset.r===VIEW.r||(VIEW.r==='unit'&&a.dataset.r==='units')||(VIEW.r==='plan'&&a.dataset.r==='home'&&a.closest('#nav'))));
   $$('#nav a, #msheet a').forEach(a=>{if(a.classList.contains('on'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   {const nm=$('#navMore');if(nm)nm.classList.toggle('on',['test','verbs','search','prefs','diag','stats','audio','compare','tenses','glossary','situation','med'].includes(VIEW.r));const ms=$('#msheet');if(ms){ms.hidden=true;if(nm)nm.setAttribute('aria-expanded','false');}}

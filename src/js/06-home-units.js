@@ -2,7 +2,7 @@
 function pathOrder(){const lv=['A2','B1','B2'];const out=[];for(const l of lv)for(const u of U)if(u.lv===l&&!/^A/.test(u.id))out.push(u);for(const u of U)if(/^A/.test(u.id))out.push(u);return out;}
 function homeHelloHTML(firstRun){const h=new Date().getHours();const hi=h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер';
   const sk=streak(),g=P.m.goal==null?40:P.m.goal,a=goalToday();
-  const sub=firstRun?'Начнём? План на сегодня уже собран.':sk?`🔥 ${plural(sk,'день','дня','дней')} подряд — не прерывай серию`:'Позанимайся сегодня — начнётся серия дней';
+  const sub=firstRun?'Начнём? План на сегодня уже собран.':sk?`${plural(sk,'день','дня','дней')} подряд — держи ритм`:'Сделай пару карточек — начнётся серия дней';
   return `<div class="hello"><div class="hello-t"><b>${hi}!</b><span>${sub}</span></div>${g&&!firstRun?`<div class="hello-g" title="Дневная цель: ${g} ответов"><i style="width:${Math.min(100,Math.round(a/g*100))}%"></i><span>${Math.min(a,g)}/${g}</span></div>`:''}</div>`;}
 function vHome(app){
   const due=dueCount(),nw=newIds(newLeft()).length,tot=due+nw;
@@ -17,29 +17,27 @@ function vHome(app){
   const firstRun=!startedUnits&&!P.m.diag;if(firstRun&&!P.m.news)P.m.news='2612f';
   app.innerHTML=`${homeHelloHTML(firstRun)}${planHomeHTML()}${firstRun?`<section class="panel dg-cta"><div class="dg-ic">🎯</div><div><h2>Уже знаешь часть тем?</h2><p>Короткая диагностика (10–12 минут) отметит знакомые темы — план не будет тратить на них время.</p><div class="row"><a class="btn pri" href="#diag">Определить уровень</a><a class="btn ghost" href="${unitHash(U[0])}">Начать с Unit 1</a></div></div></section>`:''}
   ${!firstRun&&P.m.news!=='2612f'?`<section class="panel news"><div><b>Что нового</b><p class="small" style="margin:4px 0 0">Новый раздел <b>«Не путай!»</b> — 25 пар похожих конструкций со сравнением и заданиями вперемешку (раз в неделю он сам появляется в плане). <b>Карта времён</b> с игрой «Угадай время», <b>блиц 60 секунд</b>, <b>мой словарь</b> — нажми на любое слово в примере. В карточках можно <b>отменить ответ</b> (Z), тема скрыта до ответа, а серия дней не сгорит из-за одного пропуска — за каждые 7 дней даётся заморозка. Быстрый переход — кнопка поиска вверху или Ctrl+K.</p></div><button class="lnk" id="newsOk">Понятно</button></section>`:''}
-  ${firstRun?'':`<section class="hero hero2">
-    <div>
-      <div class="kick">Отдельно от плана</div><h2>${tot?'Сегодня — '+plural(tot,'карточка','карточки','карточек'):'Готов учиться?'}</h2>
-      <p>${tot?`${due?plural(due,'повторение','повторения','повторений')+(nw?' и ':''):''}${nw?plural(nw,'новая','новые','новых'):''}. Около ${Math.max(1,Math.round(tot*0.35))} мин.`:startedUnits?'Все карточки на сегодня пройдены. Можно взять следующий юнит или пройти тест.':'Начни с новой темы: прочитай теорию, послушай примеры и пройди карточки — они сами попадут в повторение.'}</p>
-      <div class="row">
-        ${tot?'<a class="btn" href="#review">Только повторение</a>':''}
-        ${next?`<a class="btn" href="${unitHash(next)}">${startedUnits?'Следующий':'Начать с'}: ${esc(unitLabel(next))}</a>`:''}
-        ${last&&last!==next?`<a class="btn ghost" href="${unitHash(last)}">Продолжить ${esc(unitLabel(last))}</a>`:''}
-        <a class="btn ghost" href="#med">🩺 Медицинский английский</a>
-      </div>
-    </div>
-    <div class="stack" aria-hidden="true"><div class="ic"></div><div class="ic"></div><div class="ic top"><div class="lbl">Стопка на сегодня</div><div class="big">${tot}</div><div class="sub">${streak()?'Серия: '+plural(streak(),'день','дня','дней')+' подряд':'Начни серию сегодня'}</div></div></div>
-  </section>`}
+  ${firstRun?'':(()=>{const goU=last||next||U[0];const sitP=typeof sitPick==='function'?sitPick():null;
+    const icRev='<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>';
+    const icBook='<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13v4H6a2 2 0 0 1-2-2z"/></svg>';
+    const icMed='<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+    const icSit='<svg viewBox="0 0 24 24"><path d="M4 5h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>';
+    return `<section class="ql-sec"><div class="ql-head"><h2>Быстрый старт</h2><span class="small muted">Отдельно от плана</span></div><div class="ql-grid">
+      <a class="ql-c" href="#review"><span class="ql-ic" aria-hidden="true">${icRev}</span><b>${tot?plural(tot,'карточка','карточки','карточек'):'Повторение'}</b><span>${tot?`${due?due+' повтор':'новые'} · ≈${Math.max(1,Math.round(tot*0.35))} мин`:'Всё на сегодня пройдено'}</span></a>
+      <a class="ql-c c-ok" href="${unitHash(goU)}"><span class="ql-ic" aria-hidden="true">${icBook}</span><b>${last?'Продолжить':'Следующий'}: ${esc(unitLabel(goU))}</b><span>${esc(goU.r)}</span></a>
+      <a class="ql-c c-med" href="#med"><span class="ql-ic" aria-hidden="true">${icMed}</span><b>Медицина</b><span>Клинические диалоги и анамнез</span></a>
+      <a class="ql-c c-sit" href="${sitP?'#situation/'+esc(sitP.id):'#situation'}"><span class="ql-ic" aria-hidden="true">${icSit}</span><b>Ситуация дня</b><span>${sitP?esc(sitP.t):'Короткие живые диалоги'}</span></a>
+    </div></section>`;})()}
   ${homeV6HTML()}
   <div class="grid2">
     <div class="panel st"><div class="row" style="justify-content:space-between"><div class="stat"><b>${mature}</b><span class="muted small">выучено карточек</span></div><div class="stat"><b>${seen}</b><span class="muted small">в изучении</span></div><div class="stat"><b>${startedUnits}</b><span class="muted small">начато юнитов</span></div><div class="stat"><b>${U.filter(u=>masteryOf(u).level===2).length}</b><span class="muted small">освоено юнитов</span></div></div>
       <div class="days" title="Активность за 14 дней">${days.map(v=>`<i class="${v?'':'z'}" style="height:${Math.max(6,v/mx*100)}%"></i>`).join('')}</div><div class="muted small" style="margin-top:6px">Активность за 2 недели · <a href="#stats">весь прогресс →</a></div></div>
-    <div class="panel"><h3 style="font-size:19px;margin-bottom:10px">Как заниматься</h3><ol class="how">
+    <details class="panel how-det" ${firstRun?'open':''}><summary>Как заниматься эффективнее</summary><ol class="how">
       <li><span>Каждый день — <b>План на сегодня</b> (10, 15 или 25 мин). Он сам собирает повторение, новую тему и проверки.</span></li>
-      <li><span>Новая тема: <b>разминка → урок</b> с вопросами внутри → <b>карточки</b> → <b>тест</b>. Отвечай вслух, когда можно.</span></li>
+      <li><span>Новая тема: <b>разминка → урок</b> (можно по шагам) → <b>карточки</b> → <b>тест</b>. Отвечай вслух, когда можно.</span></li>
       <li><span>Не угадывай — жми <b>«Не знаю»</b>. ${aiOK()?'Ошибся — нажми <b>«Почему?»</b>, карточка сама вернётся.':'Ошибся — прочитай объяснение, карточка сама вернётся.'}</span></li>
       <li><span>В дороге — <a href="#audio"><b>Аудиоповторение</b></a>: слушай фразы из своих тем и повторяй вслух.</span></li>
-      <li><span>Путаешь похожие формы — открой <b>«Не путай!»</b>. Раз в неделю — <b>«Мои ошибки»</b> в «Повторении».</span></li></ol></div>
+      <li><span>Путаешь похожие формы — открой <b>«Не путай!»</b>. Раз в неделю — <b>«Мои ошибки»</b> в «Повторении».</span></li></ol></details>
   </div>
   <h2 class="t">Разделы книги</h2>
   <div class="panel">${secHTML}</div>
@@ -86,6 +84,7 @@ function vUnit(app){
   $('#addRev').addEventListener('click',()=>{const cur=P.us[u.id]||{};cur.on=cur.on?0:1;P.us[u.id]=cur;touchUnit(u.id);vUnit(app);toast(cur.on?'Карточки юнита добавлены в повторение':'Юнит убран из новых карточек (уже изученные остаются)');});
   $$('.tabs button',app).forEach(b=>b.addEventListener('click',()=>{stopAll();SESS=null;QZ=null;SH=null;VIEW.tab=b.dataset.t;vUnit(app);const nb=$('.tabs button[data-t="'+VIEW.tab+'"]',app);if(nb)nb.focus({preventScroll:true});}));
   const tab=$('#tab');
+  document.body.classList.toggle('in-practice',VIEW.tab==='cards'||VIEW.tab==='quiz');
   if(VIEW.tab==='theory'){tabTheory(u,tab);tab.insertAdjacentHTML('beforeend',`<div class="box pr-cta"><div><b>Теория прочитана — теперь закрепи</b><div class="small muted">Карточки → тест${aiOK()?' → «Скажи своё»':''}. Ошибки сами вернутся в повторение.</div></div><div class="row"><button class="btn pri" id="toCards">Карточки →</button>${aiOK()?'<button class="btn" id="toSpeak">Скажи своё</button>':''}<button class="btn ghost" id="toListen">Слушать примеры</button></div></div>`);const ts=$('#toSpeak',tab);if(ts)ts.addEventListener('click',()=>{stopAll();VIEW.tab='speak';vUnit(app);window.scrollTo(0,0);});const tc=$('#toCards',tab);if(tc)tc.addEventListener('click',()=>{stopAll();VIEW.tab='cards';vUnit(app);window.scrollTo(0,0);});const tl=$('#toListen',tab);if(tl)tl.addEventListener('click',()=>{stopAll();VIEW.tab='listen';vUnit(app);window.scrollTo(0,0);});}
   else if(VIEW.tab==='cards'){if(!SESS||SESS.uid!==u.id||SESS.mode!=='unit'){const k=UNIT_SESS[u.id];SESS=(k&&k.pos<k.queue.length)?k:(UNIT_SESS[u.id]=newSess('unit',unitQueue(u),{uid:u.id}));}renderSession(tab);}
   else if(VIEW.tab==='quiz'){if(!QZ||QZ.uid!==u.id){const k=UNIT_QZ[u.id];if(k&&k.i<k.items.length){QZ=k;renderQuiz(tab);}else startQuiz(tab,quizItems([u],12),{uid:u.id,title:unitLabel(u)});}else renderQuiz(tab);}
