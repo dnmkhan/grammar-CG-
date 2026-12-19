@@ -82,7 +82,8 @@ dist/               build output — never edit, never commit
   `35-palette-header` · `36-undo-slow` · `37-streak-goal` · `38-rule-drawer` · `39-record-yourself` · `40-say-right` · `41-separators` · `42-situation` («Ситуация дня», data in
   `content/situations.txt`) · `43-med` (`#med`, medical scenarios: cards `med:<scenario>:<N>` from `content/med.txt`,
   `u` = the rule's unit, so they sync with that unit's doc but stay out of its lesson) ·
-  `44-twins` («близнецы»: a repeated card shows another sentence, data in `content/twins*.txt`) · `99-boot`.
+  `44-twins` («близнецы»: a repeated card shows another sentence, data in `content/twins*.txt`) ·
+  `45-talk` (`#talk`: task for a voice talk in the Claude app, its report → cards from own mistakes, `myAdd` in 21) · `99-boot`.
 - Global state you will meet: `P` (all progress), `U` (units array), `UB` (units by id), `CARD` (cards by id),
   `VIEW` (route), `SESS` (card session), `QZ` (quiz), `SH` (listening), `VT` (verbs drill), `BZ` (blitz),
   `GD` (glossary drill), `PLC` (plan runner), `SMP` (AI access).

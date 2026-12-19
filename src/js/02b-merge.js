@@ -35,6 +35,7 @@ function mergeMeta(A,B,fresh){
   if(A.wj||B.wj)o.wj=joinBy(A.wj,B.wj,x=>sjson([x&&x.ts,x&&x.w,x&&x.r])).sort((x,y)=>num(y&&y.ts)-num(x&&x.ts)).slice(0,150);
   /* mistakes: a solved one leaves the list, so join only when one side has never synced */
   if(fresh&&(A.mx||B.mx)){const l=[...(A.mx||[]),...(B.mx||[])].sort((x,y)=>y[1]-x[1]);o.mx=joinBy(l,[],x=>x[0]).slice(0,80);}
+  if(A.tk||B.tk)o.tk=joinBy(A.tk,B.tk,x=>x&&x.h).sort((x,y)=>num(y&&y.ts)-num(x&&x.ts)).slice(0,40); // talks
   if(A.du||B.du){o.du={};for(const k of new Set([...Object.keys(A.du||{}),...Object.keys(B.du||{})])){const x=(A.du||{})[k],y=(B.du||{})[k];
     o.du[k]=!x||!y?x||y:Object.assign({},num(x.d)>=num(y.d)?x:y,{b:Math.max(num(x.b),num(y.b)),n:Math.max(num(x.n),num(y.n))});}}
   if(A.msc||B.msc){o.msc={};for(const k of new Set([...Object.keys(A.msc||{}),...Object.keys(B.msc||{})])){const x=(A.msc||{})[k],y=(B.msc||{})[k]; // medical scenarios
