@@ -57,7 +57,7 @@ function vGlossary(app){
   if(GD)return renderGD(app);
   const L=glList(),due=glDue().length,q=GQ.trim().toLowerCase();
   const f=L.filter(x=>!q||(x.w+' '+x.tr+' '+x.ctx).toLowerCase().includes(q));
-  app.innerHTML=`<h1 style="font-size:34px;margin-bottom:6px">Мой словарь</h1>
+  app.innerHTML=`<h1>Мой словарь</h1>
   <p class="muted" style="margin:0 0 14px">Нажми на любое английское слово в примерах урока, в «Не путай!» или в ответе карточки — оно попадёт сюда вместе с предложением. Слова возвращаются на повторение через 1, 3, 7, 14 и 30 дней.</p>
   <div class="row" style="margin-bottom:12px;flex-wrap:wrap"><button class="btn pri" id="glGo" ${L.length?'':'disabled'}>${due?'Повторить · '+due:'Повторить все'}</button><button class="btn" id="glAdd">+ Слово</button><button class="btn ghost" id="glCsv" ${L.length?'':'disabled'}>${window.EGU_SITE?'Экспорт для Anki (.csv)':'Для Anki (CSV)'}</button></div>
   <div id="glForm" class="panel" hidden><div class="grid2"><input class="inp" id="glW" placeholder="Слово (EN)" autocomplete="off"><input class="inp" id="glT" placeholder="Перевод" autocomplete="off"></div><input class="inp" id="glC" placeholder="Пример (необязательно)" style="margin-top:8px"><div class="row" style="margin-top:8px"><button class="btn pri" id="glSv">Сохранить</button></div></div>

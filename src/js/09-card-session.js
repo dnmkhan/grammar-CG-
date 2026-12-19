@@ -49,11 +49,11 @@ function inputHTML(c,id){
   return `<input type="text" id="${id}" class="pin" placeholder="${c.a.some(isEmptyAns)?'Ответ (если ничего не нужно — поставь «-»)':n>1?'Ответ: '+plural(n,'слово','слова','слов'):'Твой ответ…'}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">`;
 }
 function frontHTML(c,o){
-  const u=UB[c.u];
+  const u=UB[c.u],gf=o.flipped?gapFill(c,o.res):'';
   let h=`<div class="ty"><span>${typeLabel(c)}</span><span class="ty-r">${o.tag?`<span class="tg ${o.tagc||''}">${o.tag}</span>`:''}${o.showUnit&&u?`<a href="${unitHash(u)}">${esc(unitLabel(u))}</a>`:''}</span></div>`;
   if(c.y==='b'){h+=`<div class="fr">${esc(c.ru)}</div>`;return h;}
   if(c.y==='e')h+=`<div class="fr fr-e">${md(c.f)}</div>${o.flipped?'':'<div class="ehint">В предложении есть ошибка — исправь её прямо в поле.</div>'}`;
-  else h+=`<div class="fr">${md(c.f)}</div>`;
+  else h+=`<div class="fr ${/[А-Яа-яЁё]/.test(c.f)&&c.y==='t'?'fr-ru':''}">${gf?gf+spkBtn(fullOf(c)||plain(c.f).replace('___',ansOf(c))):md(c.f)}</div>`;
   if(c.ru)h+=`<div class="ruh">${esc(c.ru)}</div>`;
   return h;
 }
@@ -82,7 +82,7 @@ function backHTML(c,r,ai){
   let h=verdictHTML(c,r)+whyHTML(c,r);
   if(r&&!r.ok&&!r.ov&&r.given&&c.y!=='c'&&!r.same&&String(r.given).trim())h+=`<div class="diff"><span class="muted small">Твой ответ → правильный:</span><br>${diffHTML(r.given,plain(r.best||''))}</div>`;
   if(c.y==='q')h+=`<div class="ans">${md(c.b)}</div>`;
-  else if(c.y!=='c'&&c.y!=='b'){const [a0,...rest]=c.a;h+=`<div class="ans">${isEmptyAns(a0)?'— (ничего не нужно)':md(a0)}</div>${rest.length?`<div class="alt">Также верно: ${rest.map(x=>isEmptyAns(x)?'—':esc(plain(x))).join(' · ')}</div>`:''}`;}
+  else if(c.y!=='c'&&c.y!=='b'){const [a0,...rest]=c.a;h+=`<div class="ans">${isEmptyAns(a0)?'— (ничего не нужно)':md(a0)}</div>${rest.length?`<div class="alt">Также верно: ${rest.slice(0,3).map(x=>isEmptyAns(x)?'—':esc(plain(x))).join(' · ')}${rest.length>3?` и ещё ${plural(rest.length-3,'вариант','варианта','вариантов')}`:''}</div>`:''}`;}
   const full=fullOf(c);
   if(full)h+=`<div class="full"><span>${md(full)}</span>${spkBtn(full)}</div>`;
   if(c.x)h+=`<div class="xpl">${md(c.x)}</div>`;
@@ -111,6 +111,7 @@ Reply with only JSON: {"ok":true or false,"why":"1–2 short sentences in Russia
   return{ok:j.ok,why:String(j.why||'').slice(0,400),fixed:String(j.fixed||'').slice(0,300)};
 }
 function scrollIntoComfort(el,mode){if(!el)return;const r=el.getBoundingClientRect();const vh=window.innerHeight;const bottomPad=window.innerWidth<1024?100:24;const bh=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+  if(document.body.classList.contains('focus')){if(mode==='top'){window.scrollTo(0,0);return;}const v=$('.res',el.closest('.fc')||document);if(v){const q=v.getBoundingClientRect();if(q.bottom>vh-150)window.scrollTo({top:window.scrollY+q.top-90,behavior:bh});}return;}
   if(mode==='top'){if(r.top<64||r.top>vh*0.45)window.scrollTo({top:Math.max(0,window.scrollY+r.top-74),behavior:bh});return;}
   if(r.bottom>vh-bottomPad||r.top<0)window.scrollTo({top:Math.max(0,window.scrollY+r.bottom-(vh-bottomPad)+12),behavior:bh});}
 function srFocus(box,sels){if(!box)return;const pin=$('.pin',box),fr=$('.fr',box);if(pin&&fr){fr.id='a11yFr';const fh=$('.fixh',box);if(fh)fh.id='a11yFix';pin.setAttribute('aria-describedby',(fh?'a11yFix ':'')+'a11yFr');}
@@ -160,8 +161,8 @@ function renderSession(box){
   if(s.orderFor!==c.id){s.order=c.y==='c'?shuffle(c.o.map((_,i)=>i)):[];s.orderFor=c.id;s.ai=null;s.ex=null;s.said=false;s.hint=null;s.t0=performance.now();s.lat=null;s.hid=document.hidden;}s.exFor=c.id;if(s.flipped&&s.lat==null&&s.t0)s.lat=performance.now()-s.t0;
   const [tag,tagc]=sessTag(s,c);
   const total=s.queue.length,pct=Math.round(s.pos/total*100);
-  let h=`<div class="sess"><div class="prog"><span>${s.pos+1} / ${total}</span><div class="bar"><i class="m" style="width:${pct}%"></i></div>${s.undo&&!s.flipped?'<button class="lnk undo" id="sUndo" title="Отменить последний ответ (Z)">↶ отменить</button>':''}${s.combo>=3?`<span class="combo">🔥 ${s.combo} подряд</span>`:''}<span title="верно с первой попытки">${Object.values(s.first).filter(Boolean).length} ✓</span></div><div class="fc ${s.flipped?'flipped':''} ${s.shown!==s.pos+':'+c.id?'enter':''}">`;s.shown=s.pos+':'+c.id;
-  h+=frontHTML(c,{tag,tagc,showUnit:(s.mode!=='unit'&&(s.flipped||P.m.blind===false))||(s.flipped&&!!s.uid&&c.u!==s.uid),flipped:s.flipped});
+  let h=`<div class="sess"><div class="prog">${FXX}<span>${s.pos+1} / ${total}</span><div class="bar"><i class="m" style="width:${pct}%"></i></div>${s.undo&&!s.flipped?'<button class="lnk undo" id="sUndo" title="Отменить последний ответ (Z)">↶ отменить</button>':''}${s.combo>=3?`<span class="combo">${s.combo} подряд</span>`:''}<span title="верно с первой попытки">${Object.values(s.first).filter(Boolean).length} ✓</span></div><div class="fc ${s.flipped?'flipped '+gapCls(c,s.res):''} ${s.shown!==s.pos+':'+c.id?'enter':''}">`;s.shown=s.pos+':'+c.id;
+  h+=frontHTML(c,{tag,tagc,showUnit:(s.mode!=='unit'&&(s.flipped||P.m.blind===false))||(s.flipped&&!!s.uid&&c.u!==s.uid),flipped:s.flipped,res:s.res});
   if(!s.flipped){
     if(c.y==='c')h+=optsHTML(c,s.order,null)+`<div class="act"><button class="lnk" id="sdk">Не знаю</button></div>`;
     else if(c.y==='q')h+=`<div class="qhint">Ответь в уме или вслух, потом открой ответ и честно оцени себя.</div><div class="act"><button class="btn pri big" id="flip" data-primary>Показать ответ <kbd>Пробел</kbd></button></div>`;
@@ -222,7 +223,7 @@ function celeHTML(){const C=['var(--ok)','var(--blue2)','#f5c542','#ef6f6c','#7c
 function haptic(p){try{if(P.m.hap!==0&&navigator.vibrate)navigator.vibrate(p);}catch(e){}}
 function sessFx(box,s,ok){s.combo=ok?(s.combo||0)+1:0;const fc=$('.fc',box);if(fc){fc.classList.remove('fx-ok','fx-bad');void fc.offsetWidth;fc.classList.add(ok?'fx-ok':'fx-bad');}
   haptic(ok?12:[28,40,28]);const pr=$('.prog',box);if(!pr)return;let cb=$('.combo',pr);
-  if(s.combo>=3){if(!cb){cb=document.createElement('span');cb.className='combo';pr.insertBefore(cb,pr.lastElementChild);}cb.textContent='🔥 '+s.combo+' подряд';cb.classList.remove('up');void cb.offsetWidth;cb.classList.add('up');}else if(cb)cb.remove();}
+  if(s.combo>=3){if(!cb){cb=document.createElement('span');cb.className='combo';pr.insertBefore(cb,pr.lastElementChild);}cb.textContent=s.combo+' подряд';cb.classList.remove('up');void cb.offsetWidth;cb.classList.add('up');}else if(cb)cb.remove();}
 function sessDone(s,box){
   const u=s.uid&&UB[s.uid];
   const ids=Object.keys(s.first),okN=ids.filter(id=>s.first[id]).length,acc=ids.length?Math.round(okN/ids.length*100):0;
@@ -230,10 +231,10 @@ function sessDone(s,box){
   const head=s.done?`<div class="acc ${acc>=90?'ok':acc>=70?'mid':'bad'}">${acc}%</div><p class="muted">С первой попытки верно: ${okN} из ${ids.length}${s.again?` · исправлено ошибок: ${wrong.length}`:''}</p>`:'<p class="muted">Карточек для этого режима нет.</p>';
   const list=wrong.length?`<div class="panel qlist" style="margin-top:16px;text-align:left"><h3 style="font-size:19px;margin:0 0 4px">Над чем поработать</h3><p class="small muted" style="margin:0 0 6px">Эти карточки вызвали ошибку. Они уже стоят в повторении на ближайшие дни.</p>${wrong.map(id=>{const c=twinOf(s,CARD[id]);return `<div class="qi"><div class="small muted">${esc(unitLabel(UB[c.u]))} · ${typeLabel(c)}</div><div>${md(c.f)}</div><div class="small"><b>Верно:</b> ${esc(ansOf(c))}</div>${c.x?`<div class="small muted">${md(c.x)}</div>`:''}</div>`;}).join('')}</div>`:'';
   sayRItems(s,wrong);const sr=sayRHTML(s);
-  if(s.mode==='plan'){planDone(s.pi);box.innerHTML=`<div class="sess"><div class="done panel ${s.done&&acc>=90?'cele':''}">${s.done&&acc>=90?celeHTML():''}<h2>Шаг выполнен ✓</h2>${head}${u?msSessionNote(u):''}<div class="row" style="justify-content:center;margin-top:12px">${planNextBtn()}</div></div>${sr}${list}</div>`;bindPlanNext(box);bindSayR(box,s);updateBadge();return;}
+  const nt=s.done?nextTimes(s):'';if(s.mode==='plan'){planDone(s.pi);box.innerHTML=`<div class="sess"><div class="done panel ${s.done&&acc>=90?'cele':''}">${s.done&&acc>=90?celeHTML():''}<h2>Шаг выполнен</h2>${head}${u?msSessionNote(u):''}${nt}<div class="row" style="justify-content:center;margin-top:12px">${planNextBtn()}</div></div>${sr}${list}</div>`;bindPlanNext(box);bindSayR(box,s);updateBadge();return;}
   if(s.mode==='msc')medScDone(s,acc);
   const nextU=u&&U[u.i+1];
-  box.innerHTML=`<div class="sess"><div class="done panel ${s.done&&acc>=90?'cele':''}">${s.done&&acc>=90?celeHTML():''}<h2>${s.done?(acc===100?'Без ошибок! 🎉':'Готово!'):'Здесь пока пусто'}</h2>${head}${u?msSessionNote(u):''}
+  box.innerHTML=`<div class="sess"><div class="done panel ${s.done&&acc>=90?'cele':''}">${s.done&&acc>=90?celeHTML():''}<h2>${s.done?(acc===100?'Без ошибок!':'Готово!'):'Здесь пока пусто'}</h2>${head}${u?msSessionNote(u):''}${nt}
     <div class="row" style="justify-content:center;margin-top:12px">${u?`<button class="btn pri" id="toQuiz">Тест по юниту</button>${wrong.length?`<button class="btn" id="againW">Ещё раз ошибки · ${wrong.length}</button>`:''}<button class="btn ghost" id="again">Ещё раз все</button>`:s.mode==='weak'?`${wrong.length?`<button class="btn" id="againW">Ещё раз ошибки · ${wrong.length}</button>`:''}<a class="btn pri" href="#weak">К слабым местам</a>`:`${wrong.length?`<button class="btn" id="againW">Ещё раз ошибки · ${wrong.length}</button>`:''}${s.mode==='mist'&&mxIds().length?`<button class="btn" id="mistMore">Ещё ошибки · ${mxIds().length}</button>`:''}${s.mode==='med'?'<button class="btn" data-med="1">Ещё 12 медицинских карточек</button>':''}${s.mode==='msc'?'<a class="btn pri" href="#med">Все сценарии</a>':'<a class="btn pri" href="#home">На главную</a>'}`}</div>
     ${u&&nextU&&acc>=80?`<p class="small" style="margin-top:12px">Тема держится — можно идти дальше: <a href="${unitHash(nextU)}">${esc(unitLabel(nextU))} · ${esc(nextU.t)}</a></p>`:''}</div>${sr}${list}</div>`;bindSayR(box,s);
   const tq=$('#toQuiz',box);if(tq)tq.addEventListener('click',()=>{VIEW.tab='quiz';QZ=null;delete UNIT_QZ[u.id];vUnit($('#app'));window.scrollTo(0,0);});

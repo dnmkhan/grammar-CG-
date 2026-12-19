@@ -13,7 +13,7 @@ function vTenses(app){
      <div class="small"><b>Сигналы:</b> ${esc(sel.sw)}</div><div class="du-ex">${exRow(sel.e[0],sel.e[1])}</div>${dg}
      <div class="small" style="margin-top:10px"><b>Не путай с:</b></div><div class="chips">${nb.map(x=>`<button class="chip" data-tn="${x.i}">${esc(x.n)}</button>`).join('')}</div>
      <div class="row" style="margin-top:12px;flex-wrap:wrap">${us.map(u=>`<a class="btn ${u===us[0]?'pri':''}" href="${unitHash(u)}">${esc(unitLabel(u))}</a>`).join('')}</div></div>`;}
-  app.innerHTML=`<h1 style="font-size:34px;margin-bottom:6px">Карта времён</h1>
+  app.innerHTML=`<h1>Карта времён</h1>
   <p class="muted" style="margin:0 0 14px">Все 12 времён на одной карте. Строка — <b>когда</b> (прошлое, настоящее, будущее). Столбец — <b>как смотрим на действие</b>: просто факт, процесс, результат или длительность. Нажми на клетку.</p>
   <div class="tn-leg small muted"><span><i class="ms2"></i>освоено</span><span><i class="on"></i>в изучении</span></div>
   ${grid}${det||'<div class="box small muted" style="margin-top:12px">Выбери время на карте — появятся формула, сигналы, пример с озвучкой и похожие времена.</div>'}

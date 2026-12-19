@@ -31,7 +31,7 @@ function vCompare(app){
   const list=DUELS.filter(x=>DF.lv==='all'||(DF.lv==='mine'?duelStarted(x)>0:x.lv===DF.lv));
   const rec=DUELS.filter(x=>duelStarted(x)>0).map(x=>({x,r:duelRec(x.id)})).filter(o=>!o.r||o.r.l<80||o.r.d<t-13).sort((a,b)=>(a.r?a.r.l:-1)-(b.r?b.r.l:-1)).slice(0,3);
   const chip=(v,l)=>`<button class="chip ${DF.lv===v?'on':''}" data-df="${v}">${l}</button>`;
-  app.innerHTML=`<h1 style="font-size:34px;margin-bottom:6px">Не путай!</h1>
+  app.innerHTML=`<h1>Не путай!</h1>
   <p class="muted" style="margin:0 0 14px">${DUELS.length} пар конструкций, которые русскоговорящие путают чаще всего. В каждой — короткое сравнение, ловушка и задания вперемешку. Тема задания скрыта до ответа: учишься не применять правило, а <b>выбирать</b> нужное.</p>
   ${rec.length?`<div class="panel du-rec"><div class="kick">Рекомендуем сейчас</div><div class="du-rl">${rec.map(o=>`<a class="du-ri" href="#compare-${esc(o.x.id)}"><b>${esc(duelHeads(o.x).join(' · '))}</b><span class="small muted">${o.r?'последний результат '+o.r.l+'%':'ещё не пробовал — темы уже начаты'}</span></a>`).join('')}</div></div>`:''}
   <div class="filters">${chip('all','Все')}${chip('A2','A2')}${chip('B1','B1')}${chip('mine','Мои темы')}</div>

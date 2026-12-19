@@ -60,8 +60,8 @@ async def main():
         prog=lambda: pg.evaluate("()=>JSON.parse(localStorage.getItem('egu5.progress.v1'))")
         async def shot(n):
             if SHOT: await pg.wait_for_timeout(250); await pg.screenshot(path=f'{SHOT}/{n}.png',full_page=True)
-        await pg.goto(APP+'#home'); await pg.wait_for_selector('.tk-home'); await shot('home')
-        await pg.click('.tk-home[href="#talk"]'); await pg.wait_for_selector('#tkGo'); await shot('1')
+        await pg.goto(APP+'#speak'); await pg.wait_for_selector('.sp-way'); await shot('home')
+        await pg.click('.sp-way a[href="#talk"]'); await pg.wait_for_selector('#tkGo'); await shot('1')
         ok(await pg.eval_on_selector_all('.tk-u.on','e=>e.map(x=>x.dataset.tku).join()')=='7,5','current and weak unit are chosen')
         await pg.click('[data-tkt="pat"]')
         async with ctx.expect_page() as np: await pg.click('#tkGo')

@@ -49,7 +49,7 @@ function vDiag(app){
   const d=P.m.diag;const G=diagGroups();
   let last='';
   if(d&&d.r&&d.r.length===G.length){const [lv,txt]=diagLevel(d.r,G);last=`<div class="panel" style="margin-bottom:14px"><div class="small muted">Последняя диагностика · ${esc(dayLabel(d.d))}</div><div class="dg-lv">${esc(lv)}</div><p style="margin:0 0 10px">${esc(txt)}</p>${diagMapHTML(d.r,G)}</div>`;}
-  app.innerHTML=`<h1 style="font-size:34px;margin-bottom:6px">С чего начать?</h1>
+  app.innerHTML=`<h1>С чего начать?</h1>
    <p class="muted" style="margin:0 0 14px">Короткая диагностика по всей книге: ${G.length*2} вопросов, около 10–12 минут. Тренажёр отметит темы, которые ты уже знаешь, и план на день не будет тратить на них время. Их всегда можно открыть вручную.</p>
    ${last}
    <div class="panel"><ol class="how"><li><span>Вопросы идут от простых тем к сложным.</span></li><li><span><b>Не угадывай.</b> Если не знаешь — жми «Не знаю». Так результат будет точным.</span></li><li><span>В конце увидишь свой уровень, карту тем и юнит, с которого стоит начать.</span></li></ol>

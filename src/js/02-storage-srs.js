@@ -62,5 +62,5 @@ function unitStats(u){let seen=0,mature=0;for(const c of u.c){const s=P.c[c.id];
 function streak(){return streakInfo().n;}
 function dueCount(){const t=today();let n=0;for(const id in P.c){const st=P.c[id];if(CARD[id]&&st&&st[0]<=t&&!isSusp(id))n++;}return n;}
 function updateBadge(){const n=dueCount()+newIds(newLeft()).length;$('#dueBadge').textContent=n?String(n):'';
-  const hs=$('#hStreak');if(hs){let k=0;try{k=streak();}catch(e){}hs.hidden=!k;hs.textContent=k?'🔥 '+k:'';hs.setAttribute('aria-label',k?'Серия: '+plural(k,'день','дня','дней')+' подряд':'');}}
+  const hs=$('#hStreak');if(hs){let k=0;try{k=streak();}catch(e){}hs.hidden=!k;hs.textContent=k?plural(k,'день','дня','дней'):'';hs.setAttribute('aria-label',k?'Серия: '+plural(k,'день','дня','дней')+' подряд':'');}}
 

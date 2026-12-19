@@ -10,7 +10,7 @@ Needs: pip install playwright && playwright install chromium
 """
 import os, re, subprocess, sys, time, socket
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-QUICK = ['v6_test', 'tools_test', 'learn3_test', 'learn4_test', 'learn5_test', 'practice2_test', 'ai_judge_test', 'lesson_test', 'theory_quality_test', 'plan_test', 'v6_audio', 'site_test', 'cards_audit_test', 'say_right_test', 'plan_cadence_test', 'hint_leak_test', 'situation_test', 'med_test', 'sync_merge_test', 'twins_test', 'mastery_test', 'my_cards_test', 'talk_test', 'blocks_test']
+QUICK = ['v6_test', 'tools_test', 'learn3_test', 'learn4_test', 'learn5_test', 'practice2_test', 'ai_judge_test', 'lesson_test', 'theory_quality_test', 'plan_test', 'v6_audio', 'site_test', 'cards_audit_test', 'say_right_test', 'plan_cadence_test', 'hint_leak_test', 'situation_test', 'med_test', 'sync_merge_test', 'twins_test', 'mastery_test', 'my_cards_test', 'talk_test', 'blocks_test', 'shell_test']
 FULL = QUICK + ['audio_cov', ('sim_month', '0', '10')]
 
 def serve(port, d):

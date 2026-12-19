@@ -84,7 +84,8 @@ dist/               build output — never edit, never commit
   `u` = the rule's unit, so they sync with that unit's doc but stay out of its lesson) ·
   `44-twins` («близнецы»: a repeated card shows another sentence, data in `content/twins*.txt`) ·
   `45-talk` (`#talk`: task for a voice talk in the Claude app, its report → cards from own mistakes, `myAdd` in 21) ·
-  `46-blocks` (`#blocks`: speech blocks, data in `content/blocks.txt`, parser `tools/blocks_parse.py`; state `P.m.bl`) · `99-boot`.
+  `46-blocks` (`#blocks`: speech blocks, data in `content/blocks.txt`, parser `tools/blocks_parse.py`; state `P.m.bl`) ·
+  `47-shell` (menu, home page, «Говорить», practice screen, the gap that fills itself) · `99-boot`.
 - Global state you will meet: `P` (all progress), `U` (units array), `UB` (units by id), `CARD` (cards by id),
   `VIEW` (route), `SESS` (card session), `QZ` (quiz), `SH` (listening), `VT` (verbs drill), `BZ` (blitz),
   `GD` (glossary drill), `PLC` (plan runner), `SMP` (AI access).
@@ -108,8 +109,9 @@ dist/               build output — never edit, never commit
 - Mobile first: check at **390 px** width, then desktop (sidebar layout ≥1024 px). Light **and** dark theme
   (use the CSS variables from `00-tokens.css`, never hard-coded colours for text/backgrounds).
 - Touch targets ≥ 44 px on touch screens; everything usable by keyboard; `aria-label` on icon buttons.
-- Calm visual style: ink-blue + highlighter yellow, white cards; fonts Fira Sans Condensed (titles) and
-  Golos Text (body). Don't add UI libraries or new web fonts. No external scripts/CDNs.
+- Calm visual style: cobalt = action, highlighter yellow = the grammar itself, green and red = only the verdict; one strong
+  field a screen. English text is in Literata (`--fe`), Russian in Golos Text (`--fh`). Radii only `--r1 --r2 --r3`, no shadows.
+  Four places (`PLACES` in `47-shell.js`): a new page goes into one of them. While a card is on the screen (`body.focus`) only the task is shown. Don't add UI libraries or new web fonts. No external scripts/CDNs.
 - Don't add features that bypass learning (e.g. showing the answer before trying). Pedagogy: retrieval
   practice, spacing, interleaving, immediate specific feedback, production (typing/speaking) over recognition.
 

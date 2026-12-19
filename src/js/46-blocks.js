@@ -40,8 +40,6 @@ const blIcon=j=>`<span class="bl-ic" aria-hidden="true"><svg viewBox="0 0 24 24"
 const blJob=id=>BLK.jobs.find(g=>g.id===id);
 
 /* ----- the map ----- */
-function blHomeHTML(){if(!BLK)return'';const d=blDue().length,n=blFresh(blNewLeft()).length;
-  return `<a class="panel tk-home" href="#blocks"><span class="tk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 5h8v6H3zM13 5h8v6h-8zM3 13h12v6H3zM17 13h4v6h-4z"/></svg></span><span class="tk-hb"><b>Блоки речи</b><span class="small muted">${d||n?[d?d+' на повтор':'',n?plural(n,'новая фраза','новые фразы','новых фраз'):''].filter(Boolean).join(', '):'На сегодня всё. Можно повторить ещё'}</span></span><span class="tk-go" aria-hidden="true">→</span></a>`;}
 function vBlocks(app){
   if(!BLK){app.innerHTML='<div class="panel">Загружаю фразы…</div>';return;}
   if(BLX&&!BLX.plan){app.innerHTML='<div id="blBox"></div>';return blRender($('#blBox',app));}

@@ -55,7 +55,7 @@ function vWeak(app){
   const wk=sum(0,6),pw=sum(7,13);
   const accWk=wk.a?1-wk.w/wk.a:null,accPw=pw.a?1-pw.w/pw.a:null;
   const wj=(P.m.wj||[]).slice(0,15);
-  let h=`<h1 style="font-size:34px;margin-bottom:6px">Слабые места</h1><p class="muted" style="margin:0 0 16px">Здесь собраны твои ошибки из карточек, тестов и практики «Скажи своё». Тренажёр сам показывает, какие темы повторить в первую очередь.</p>`;
+  let h=`<h1>Слабые места</h1><p class="muted" style="margin:0 0 16px">Здесь собраны твои ошибки из карточек, тестов и практики «Скажи своё». Тренажёр сам показывает, какие темы повторить в первую очередь.</p>`;
   if(A<10&&!wj.length){
     h+=`<div class="panel"><h3 style="font-size:20px;margin-top:0">Пока мало данных</h3><p>Карта появится после первых ответов: пройди карточки или тест любого юнита${aiOK()?', или сделай задание во вкладке «Скажи своё»':''}. Чем больше ответов, тем точнее видно слабые темы.</p><p class="muted small">Сейчас учтено ответов: ${Math.round(A)}.</p><div class="row"><a class="btn pri" href="#units">К юнитам</a><a class="btn" href="#review">Повторение</a></div></div>`;
     app.innerHTML=h;return;}

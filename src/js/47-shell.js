@@ -1,0 +1,87 @@
+/* ================= shell: four places of the trainer, the home screen, the practice screen =================
+   Today = the plan itself. Topics, Speaking and «Я» are the other three. Each place shows its pages in one strip, nothing is hidden in «Ещё».
+   While a card is on the screen (body.focus) only the task is left: no header, no menu, the main button at the bottom. */
+const ICP={home:'M4 19V9l8-5 8 5v10M9 19v-5h6v5',units:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11',speak:'M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3',stats:'M5 19v-6M12 19V5M19 19v-9',review:'M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5',weak:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6',compare:'M7 8h11l-3-3M17 16H6l3 3',tenses:'M3 12h18M7 8v8M12 5v14M17 8v8',verbs:'M5 6h14M5 12h14M5 18h9',test:'M5 4h14v16H5zM8.500 12l2.500 2.500 4.500-5',talk:'M4 5h16v11h-9l-4 4v-4H4z',blocks:'M3 5h8v6H3zM13 5h8v6h-8zM3 13h12v6H3zM17 13h4v6h-4z',situation:'M3 5h12v8H8l-3 3v-3H3zM18 9h3v8h-2v3l-3-3h-5',med:'M12 5v14M5 12h14',audio:'M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H4zM17 14h3v6h-3z',glossary:'M4 18l4-12 4 12M5.500 14h5M20 11v7M20 14.500a3 3 0 1 0-6 0 3 3 0 0 0 6 0',prefs:'M4 7h9M17 7h3M15 5v4M4 17h3M11 17h9M9 15v4',search:'M11 4.500a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13M20 20l-4.200-4.200',theory:'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v13',cards:'M7 4h13v12H7zM4 8v12h13',check:'M5 12.500l4.500 4.500L19 7',blitz:'M13 3L6 13h5l-1 8 7-10h-5z',x:'M6 6l12 12M18 6L6 18',go:'M9 5l7 7-7 7'};
+const icn=k=>`<svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICP[k]||ICP.check}"/></svg>`;
+Object.assign(STEP_IC,{duel:icn('compare'),rev:icn('review'),weak:icn('weak'),theory:icn('theory'),cards:icn('cards'),check:icn('check'),speak:icn('talk'),listen:icn('audio'),sit:icn('situation'),blk:icn('blocks')});
+const PLACES=[
+ ['Сегодня',[['home','Сегодня'],['review','Повторение'],['weak','Слабые места'],['test','Тест']]],
+ ['Темы',[['units','Темы'],['tenses','Времена'],['compare','Не путай!'],['verbs','Глаголы']]],
+ ['Говорить',[['speak','Говорить'],['talk','Разговор'],['blocks','Блоки речи'],['situation','Ситуации'],['med','Медицина'],['audio','Аудио']]],
+ ['Я',[['stats','Прогресс'],['glossary','Мой словарь'],['prefs','Настройки']]]];
+const placeOf=r=>r==='unit'?1:r==='plan'||r==='diag'?0:PLACES.findIndex(p=>p[1].some(x=>x[0]===r));
+$('#nav').innerHTML=PLACES.map(([n,xs])=>`<div class="ng" role="group" aria-label="${n}">${xs.map(([r,l],i)=>`<a href="#${r}" data-r="${r}" class="${i?'mx':'m'}">${icn(r)}<span>${l}</span>${r==='review'?'<span class="badge" id="dueBadge"></span>':''}</a>`).join('')}</div>`).join('');
+function shellSync(){const g=placeOf(VIEW.r),s=$('#strip');
+  $$('#nav .ng').forEach((e,i)=>e.classList.toggle('on',i===g));
+  if(!s)return;const ps=g>=0?PLACES[g][1]:[];
+  s.hidden=!ps.length||['home','plan','unit','diag'].includes(VIEW.r);
+  s.innerHTML=s.hidden?'':ps.map(([r,l],i)=>`<a href="#${r}" class="${VIEW.r===r?'on':''}" ${VIEW.r===r?'aria-current="page"':''}>${i===0&&g===2?'Всё':g===0&&i===0?'План':l}</a>`).join('');
+  const on=$('.on',s);if(on&&!s.hidden)s.scrollLeft=Math.max(0,on.offsetLeft-s.clientWidth/2+on.offsetWidth/2);}
+
+/* ---------- practice screen ---------- */
+const FXX=`<button class="fx-x" type="button" data-fxx aria-label="Закончить занятие" title="Закончить">${icn('x')}</button>`;
+function focusSync(){const on=!!$('#app .sess .fx-x');if(document.body.classList.contains('focus')!==on){document.body.classList.toggle('focus',on);if(on)window.scrollTo(0,0);}}
+new MutationObserver(focusSync).observe($('#app'),{childList:true,subtree:true});
+/* with the keyboard open the buttons stand right under the field. They go back with a delay: a tap on the button takes the focus away first, and a button that jumps at once would miss that tap */
+const isPin=e=>!!(e&&e.classList&&e.classList.contains('pin'));
+document.addEventListener('focusin',e=>{if(isPin(e.target)){clearTimeout(isPin.t);document.body.classList.add('kb');}});
+document.addEventListener('focusout',e=>{if(isPin(e.target)){clearTimeout(isPin.t);isPin.t=setTimeout(()=>{if(!isPin(document.activeElement))document.body.classList.remove('kb');},350);}});
+function focusExit(){const b=$('#plBack')||$('#endS')||$('#endQ');if(b){b.click();return;}
+  stopAll();const unit=VIEW.r==='unit';SESS=null;QZ=null;if(unit)VIEW.tab='theory';render();window.scrollTo(0,0);}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-fxx]'))focusExit();});
+/* the gap of the sentence shows what is typed; after the check the sentence completes itself */
+document.addEventListener('input',e=>{const t=e.target;if(!t||!t.classList||!t.classList.contains('pin')||t.tagName!=='INPUT')return;const g=$$('.fr .gap',t.closest('.fc')||document);if(g.length!==1)return;g[0].textContent=t.value.trim()||'___';g[0].classList.toggle('tp',!!t.value.trim());});
+function gapFill(c,r){const n=(String(c.f).match(/___/g)||[]).length;if(!'gc'.includes(c.y)||!n)return'';
+  const ok=!!(r&&(r.ok||r.ov)),a=c.y==='c'?c.o[c.k]:ok&&r.best&&!isEmptyAns(r.best)?r.best:c.a[0];if(a==null||isEmptyAns(a))return'';
+  const pt=plain(a).split(/\s*(?:\.\.\.|…)\s*/).filter(Boolean);if(pt.length!==n||!pt.every(x=>/[A-Za-z]/.test(x)))return'';
+  const gv=r&&!ok&&n===1?String(r.given||'').trim():'';let i=0;
+  return md(c.f).replace(/<span class="gap">___<\/span>/g,()=>`<span class="gap fl ${ok?'ok':'no'}">${gv&&gv.length<32?`<del>${esc(gv)}</del> `:''}<b>${esc(pt[i++])}</b></span>`);}
+/* the sentence already says it all: the separate answer and comparison are not needed */
+const gapCls=(c,r)=>gapFill(c,r)?(r&&!(r.ok||r.ov)&&String(r.given||'').trim()&&(String(c.f).match(/___/g).length>1||String(r.given).trim().length>=32)?'filled long':'filled'):'';
+
+/* ---------- home: the plan is the screen ---------- */
+const rowHTML=(h,ic,t,d,cls='')=>`<a class="rw ${cls}" href="${h}"><span class="rw-i">${icn(ic)}</span><span class="rw-b"><b>${t}</b><span>${d}</span></span><span class="rw-g">${icn('go')}</span></a>`;
+const lenHTML=p=>`<div class="seg pl-len" role="group" aria-label="Сколько времени есть">${[10,15,25].map(n=>`<button class="chip ${(p.len||15)===n?'on':''}" data-len="${n}" aria-pressed="${(p.len||15)===n}">${n} мин</button>`).join('')}</div>`;
+function planRun(i){PLC=null;SESS=null;QZ=null;planRun.i=i;if(location.hash==='#plan')go();else location.hash='#plan';}
+function planHomeHTML(){const p=curPlan(),g=planProgress(p),done=g.d===g.n,nx=p.steps.findIndex(s=>!s.done);
+  const min=done?0:Math.max(1,g.min),d=new Intl.DateTimeFormat('ru',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+  return `<section class="plan-home ${done?'done-all':''}"><div class="ph-a"><div class="ph-d">${d[0].toUpperCase()+d.slice(1)}</div>
+   <h1>${done?'План выполнен':`<b>${min}</b> ${plural(min,'минута','минуты','минут').replace(/^\d+ /,'')} на сегодня`}</h1>
+   <p>${done?`Планов подряд: ${planStreak()}. Завтра соберётся новый.`:p.hold?'Сначала закрепим пройденное, новая тема вернётся позже.':p.nonew===2?'Сегодня закрепляем вчерашнюю тему.':g.d?'Продолжаем с того же места.':'Повторение, новое и проверка уже собраны.'}</p>
+   <div class="ph-go">${done?'<a class="btn pri" href="#speak">Поговорить по-английски</a>':`<button class="btn pri" data-prun="${nx}" data-primary>${g.d?'Продолжить':'Начать'}</button>`}${lenHTML(p)}</div></div>
+   <div class="ph-b"><div class="ph-line" aria-hidden="true">${p.steps.map((s,i)=>`<i class="${s.done?'d':i===nx?'c':''}" style="flex:${Math.max(1.4,stepMin(s))}"></i>`).join('')}</div>
+   <div class="ph-st">${p.steps.map((s,i)=>{const [t,x]=stepTitle(s);return `<button type="button" class="${s.done?'d':i===nx?'c':''}" ${s.done?'disabled':`data-prun="${i}"`}><span class="ph-i">${s.done?icn('check'):STEP_IC[s.k]}</span><span class="ph-t"><b>${esc(t)}</b><span>${esc(x)}</span></span><span class="ph-m">${s.done?'готово':stepMin(s)+' мин'}</span></button>`;}).join('')}</div></div></section>`;}
+function weekHTML(){const si=streakInfo(),g=P.m.goal==null?40:P.m.goal,a=goalToday(),t=today(),W=['вс','пн','вт','ср','чт','пт','сб'];
+  const v=[];for(let i=6;i>=0;i--){const x=P.m.days[dayKey(t-i)]||{};v.push([x.a||(x.n||0)+(x.q||0),W[new Date((t-i)*DAY).getUTCDay()]]);}const mx=Math.max(g||40,...v.map(x=>x[0]))*1.06;
+  return `<section class="v6-goal"><div class="wk-t"><b>${a}</b><span>${g?`из ${g} ответов сегодня`:'ответов сегодня'}</span></div>
+   <div class="wk-b" role="img" aria-label="Ответы за неделю: ${v.map(x=>x[1]+' '+x[0]).join(', ')}">${g?`<hr style="bottom:calc(20px + (100% - 20px)*${(g/mx).toFixed(3)})">`:''}${v.map((x,i)=>`<span class="${i===6?'t':''} ${g&&x[0]>=g?'ok':''}"><i style="height:calc((100% - 20px)*${x[0]?Math.max(.06,x[0]/mx).toFixed(3):0})"></i><small>${x[1]}</small></span>`).join('')}</div>
+   <p class="small muted">${si.n?`${plural(si.n,'день','дня','дней')} подряд`:'Серия начнётся сегодня'}${si.fz?`, в запасе ${plural(si.fz,'заморозка','заморозки','заморозок')}`:''}${si.saved?'. Вчера серию спасла заморозка':''}</p></section>`;}
+function vHome(app){
+  const due=dueCount(),nw=newIds(newLeft()).length,started=U.some(u=>P.us[u.id]&&P.us[u.id].on),first=!started&&!P.m.diag;
+  const last=P.m.lastUnit&&UB[P.m.lastUnit],next=nextNewUnit(),cu=last||next,st=cu&&unitStats(cu),d=DUELS[today()%DUELS.length],bd=BLK?blDue().length:0,bn=BLK?blFresh(blNewLeft()).length:0;
+  app.innerHTML=`<div class="hm">${planHomeHTML()}
+   ${first?`<section class="panel dg-cta"><div><h2>Уже знаешь часть тем?</h2><p>Диагностика на 10–12 минут отметит знакомые темы, и план не будет тратить на них время.</p><div class="row"><a class="btn pri" href="#diag">Определить уровень</a><a class="btn ghost" href="${unitHash(U[0])}">Начать с Unit 1</a></div></div></section>`:''}
+   <div class="hm-2"><section class="hm-l"><h2>Отдельно от плана</h2><div class="rws">
+    ${cu?rowHTML(unitHash(cu),'theory',`${last?'Продолжить':'Начать'} ${esc(unitLabel(cu))}`,`<span lang="en" class="en">${esc(cu.t)}</span>${st.seen?` <em>${st.seen} из ${st.total} карточек</em>`:''}`):''}
+    ${next&&last&&next!==last?rowHTML(unitHash(next),'units',`Следующая тема: ${esc(unitLabel(next))}`,`<span lang="en" class="en">${esc(next.t)}</span>`):''}
+    ${due+nw?rowHTML('#review','review',plural(due+nw,'карточка','карточки','карточек'),`${due} на повтор${nw?`, ${plural(nw,'новая','новые','новых')}`:''}`):''}
+    ${rowHTML('#speak','speak','Поговорить по-английски',tkPend()?'Вставь отчёт о разговоре, ошибки станут карточками':bd||bn?`Разговор с Claude и блоки речи: ${[bd?bd+' на повтор':'',bn?plural(bn,'новая','новые','новых'):''].filter(Boolean).join(', ')}`:'Разговор с Claude, ситуации, медицина')}</div></section>
+   <div class="hm-r">${first?'':weekHTML()}<section class="v6-tiles" aria-label="Быстрая тренировка"><button class="v6-t" id="v6Bz" type="button">${icn('blitz')}<b>Блиц 60 секунд</b></button><a class="v6-t" href="#compare-${esc(d.id)}">${icn('compare')}<b lang="en">${esc(duelHeads(d).join(' / '))}</b></a><a class="v6-t" href="#tenses">${icn('tenses')}<b>Карта времён</b></a><a class="v6-t" href="#glossary">${icn('glossary')}<b>Мой словарь</b></a></section></div></div>
+   ${first?`<details class="panel hw"><summary>Как заниматься</summary><ol class="how"><li><span>Каждый день открывай план. Он сам собирает повторение, новую тему и проверки.</span></li><li><span>Не угадывай, жми «Не знаю». Карточка сама вернётся.</span></li><li><span>Отвечай вслух, когда можно.</span></li></ol></details>`:''}</div>`;
+  $$('[data-prun]',app).forEach(b=>b.addEventListener('click',()=>planRun(+b.dataset.prun)));
+  $$('[data-len]',app).forEach(b=>b.addEventListener('click',()=>{planSetLen(+b.dataset.len);vHome(app);}));
+  $('#v6Bz',app).addEventListener('click',quickBlitz);}
+
+/* ---------- speaking: all ways to talk on one page ---------- */
+function vSpeakHub(app){const p=tkPend(),bd=BLK?blDue().length:0,bn=BLK?blFresh(blNewLeft()).length:0,sq=sitPick(),al=BLK?Object.keys(BLB).length:0,mine=BLK?Object.keys(BLB).filter(blMine).length:0;
+  app.innerHTML=`<h1>Говорить</h1><p class="lead">Сначала готовые фразы, потом короткая сцена, потом живой разговор. Так паузы уходят быстрее всего.</p><div class="sp-way">
+   ${[['#blocks','blocks','Блоки речи',`Фразы, которые выскакивают сами.${al?` Твоих уже ${mine} из ${al}.`:''}`,bd||bn?[bd?bd+' на повтор':'',bn?plural(bn,'новая','новые','новых'):''].filter(Boolean).join(', '):'на сегодня всё','5 мин'],
+     [sq?'#situation/'+sq.id:'#situation','situation','Ситуация дня',sq?esc(sq.t)+'. Четыре реплики, потом сравнишь с образцом.':'Откроется, когда начнёшь нужные темы.','','4 мин'],
+     ['#talk','talk','Разговор с Claude',p?'Поговорил? Вставь отчёт, ошибки станут карточками.':'Голосом, на твоей грамматике. Ошибки станут карточками.',p?'ждёт отчёт':'','5 мин']]
+    .map(([h,ic,t,x,n,m],i)=>`<a href="${h}" class="${(p?i===2:bd||bn?i===0:i===1)?'now':''}"><span class="sp-i">${icn(ic)}</span><span class="sp-b"><b>${t}</b><span>${x}</span>${n?`<em>${n}</em>`:''}</span><span class="sp-m">${m}</span></a>`).join('')}</div>
+   <h2 class="t">Ещё практика</h2><div class="rws">${rowHTML('#med','med','Медицинский английский','Приём, анамнез, назначения')}${rowHTML('#audio','audio','Аудиоповторение','Слушай фразы из своих тем и повторяй в дороге')}</div>`;}
+
+/* ---------- when the cards come back: real dates of this session ---------- */
+function nextTimes(s){const t=today(),by={};for(const id of Object.keys(s.first)){const st=P.c[id];if(!st||isSusp(id))continue;const d=Math.max(1,st[0]-t);by[d]=(by[d]||0)+1;}
+  const ds=Object.keys(by).map(Number).sort((a,b)=>a-b);if(!ds.length)return'';const bk=[[1,1,'завтра'],[2,4,'2–4 дня'],[5,10,'неделя'],[11,30,'месяц'],[31,9999,'позже']].map(([a,b,l])=>[l,ds.filter(d=>d>=a&&d<=b).reduce((x,d)=>x+by[d],0)]).filter(x=>x[1]),mx=Math.max(...bk.map(x=>x[1]));
+  return `<div class="nt"><h3>Когда карточки вернутся</h3><div class="nt-l">${bk.map(([l,n])=>`<span><i style="--k:${(0.45+0.55*Math.sqrt(n/mx)).toFixed(2)}">${n}</i><small>${l}</small></span>`).join('')}</div><p class="small muted">Чем увереннее ответ, тем дальше карточка. Ошибки вернутся первыми.</p></div>`;}

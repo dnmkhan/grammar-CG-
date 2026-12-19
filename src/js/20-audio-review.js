@@ -24,7 +24,7 @@ function vAudio(app){
   const m=P.m;const mode=m.apMode||'rep',src=m.apSrc||'mine',n=m.apN||20;
   if(AP&&AP.list.length){return apRender(app);}
   const units=apUnits(src);
-  app.innerHTML=`<h1 style="font-size:34px;margin-bottom:6px">Аудиоповторение</h1><p class="muted" style="margin:0 0 16px">Занятие без рук: тренажёр читает фразы из твоих тем, а ты повторяешь вслух в паузах. Удобно в дороге или на прогулке — держи экран включённым.</p>
+  app.innerHTML=`<h1>Аудиоповторение</h1><p class="muted" style="margin:0 0 16px">Занятие без рук: тренажёр читает фразы из твоих тем, а ты повторяешь вслух в паузах. Удобно в дороге или на прогулке — держи экран включённым.</p>
    <div class="panel"><div class="ap-f"><div class="small muted">Что делать</div><div class="chips">${[['rep','Слушай и повторяй'],['tr','Переведи вслух']].map(([k,l])=>`<button class="chip ${mode===k?'on':''}" data-apm="${k}">${l}</button>`).join('')}</div>
     <p class="small muted" style="margin:6px 0 0">${mode==='tr'?'Видишь фразу по-русски, в паузе говоришь её по-английски, потом слышишь правильный вариант и повторяешь за диктором.':'Слышишь фразу, в паузе повторяешь её вслух с той же интонацией (шэдоуинг), потом фраза звучит ещё раз.'}</p></div>
     <div class="ap-f"><div class="small muted">Откуда фразы</div><div class="chips">${[['mine','Мои юниты'],['weak','Слабые места']].map(([k,l])=>`<button class="chip ${src===k?'on':''}" data-aps="${k}">${l}</button>`).join('')}</div>

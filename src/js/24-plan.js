@@ -57,17 +57,7 @@ function stepTitle(s){const u=s.uid&&UB[s.uid];
 const STEP_IC={duel:'⇄',rev:'↻',weak:'◎',theory:'📖',cards:'▤',check:'✓',speak:'💬',listen:'🎧',sit:'🗣',blk:'🧱'};
 function planProgress(p){const n=p.steps.length,d=p.steps.filter(s=>s.done).length;return{n,d,min:p.steps.filter(s=>!s.done).reduce((a,s)=>a+stepMin(s),0),all:p.steps.reduce((a,s)=>a+stepMin(s),0)};}
 function planStreak(){const set=new Set(P.m.pd||[]);let t=today(),n=0;if(!set.has(t))t--;while(set.has(t)){n++;t--;}return n;}
-function planHomeHTML(){
-  const p=curPlan(),g=planProgress(p);const done=g.d===g.n;const nx=p.steps.find(s=>!s.done);
-  const R=34,C=2*Math.PI*R,frac=g.n?g.d/g.n:0;
-  return `<section class="panel plan-home">
-   <div class="ph-ring"><svg viewBox="0 0 80 80" width="80" height="80"><circle cx="40" cy="40" r="${R}" class="rg-bg"/><circle cx="40" cy="40" r="${R}" class="rg-fg" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-frac)).toFixed(1)}"/></svg><b>${g.d}/${g.n}</b></div>
-   <div class="ph-b"><div class="kick">План на сегодня · ${done?'выполнен':'≈ '+g.min+' мин'}</div>
-     <h2>${done?'Готово! План выполнен 🎉':nx?esc(stepTitle(nx)[0])+(g.d?' — продолжим':''):''}</h2>
-     <p class="muted small">${done?`Серия выполненных планов: ${plural(planStreak(),'день','дня','дней')}. Завтра будет новый план.`:esc(nx?stepTitle(nx)[1]:'')}</p>
-     <div class="ph-steps">${p.steps.map(s=>`<span class="ph-s ${s.done?'d':s===nx?'c':''}" title="${esc(stepTitle(s)[0])}">${s.done?'✓':STEP_IC[s.k]}</span>`).join('')}</div>
-     <div class="row" style="margin-top:12px"><a class="btn pri" href="#plan">${done?'Посмотреть план':g.d?'Продолжить план':'Начать план'}</a>${done?'':`<span class="small muted">Повторение, новое и проверка — в одном потоке</span>`}</div></div></section>`;
-}
+function planSetLen(n){P.m.planLen=n;const old=P.m.plan;buildPlan();if(old&&old.day===today()){for(const s of P.m.plan.steps){const o=old.steps.find(x=>x.k===s.k&&x.uid===s.uid&&(s.k!=='sit'||x.id===s.id)&&!!x.kc===!!s.kc&&(!(s.kc||s.ms||s.mc)||String(x.units)===String(s.units))&&!!x.ms===!!s.ms&&!!x.mc===!!s.mc&&x.done);if(o)s.done=1;}}touchMeta();}
 function planDone(i,skip){const p=P.m.plan;if(!p||p.day!==today()||!Array.isArray(p.steps)||!p.steps[i]||p.steps[i].done)return;p.steps[i].done=1;
   if(!skip){if(p.steps[i].k==='cards')P.m.nd=p.day;if(p.steps[i].k==='speak')P.m.sd=p.day;if(p.steps[i].k==='sit')P.m.std=p.day;} // a skipped step keeps its slot for tomorrow
   if(p.steps.every(s=>s.done)){const pd=P.m.pd||[];if(!pd.includes(p.day))pd.push(p.day);P.m.pd=pd.slice(-400);}
@@ -75,23 +65,23 @@ function planDone(i,skip){const p=P.m.plan;if(!p||p.day!==today()||!Array.isArra
 function vPlan(app){
   const p=curPlan(),g=planProgress(p);
   if(PLC&&PLC.i!=null&&!p.steps[PLC.i])PLC=null;
-  const head=`<div class="pl-h"><div><div class="kick">План на сегодня</div><h1>${g.d===g.n?'План выполнен 🎉':'≈ '+g.min+' мин осталось'}</h1></div>
-   ${PLC&&PLC.i!=null?'':`<div class="seg pl-len">${[10,15,25].map(n=>`<button class="chip ${(p.len||15)===n?'on':''}" data-len="${n}">${n} мин</button>`).join('')}</div>`}</div>
+  const head=`<div class="pl-h"><div><div class="kick">План на сегодня</div><h1>${g.d===g.n?'План выполнен':'≈ '+g.min+' мин осталось'}</h1></div>
+   ${PLC&&PLC.i!=null?'':lenHTML(p)}</div>
    <div class="bar pl-bar"><i class="m" style="width:${g.n?g.d/g.n*100:0}%"></i></div>${p.hold?`<div class="box small" style="margin-top:10px"><b>Сегодня без новой темы.</b> Накопилось повторений: ещё ${p.hold} сверх сегодняшней порции. Сначала закрепим пройденное — новая тема вернётся, как только догонишь. Можно выбрать «25 мин» или пройти больше в «Повторении».</div>`:p.nonew===2?`<div class="box small" style="margin-top:10px"><b>Сегодня без новой темы:</b> вчера была новая — сегодня закрепляем её. Новая тема будет завтра.${(p.len||15)<25?' Хочешь сейчас — выбери «25 мин».':''}</div>`:p.nonew?`<div class="box small" style="margin-top:10px"><b>Сегодня без новой темы:</b> за ${p.len||15} мин важнее повторить пройденное. ${(p.len||15)<25?'Хочешь и новую тему — выбери «25 мин».':'Новая тема будет в следующем плане.'}</div>`:''}`;
   if(PLC&&PLC.i!=null){
     const s=p.steps[PLC.i];const [ti]=stepTitle(s);
-    app.innerHTML=`${head}<div class="row pl-run"><button class="btn ghost" id="plBack">← К плану</button><span class="small muted">Шаг ${PLC.i+1} из ${g.n} · ${esc(ti)}</span><button class="btn ghost" id="plSkip" style="margin-left:auto">Пропустить шаг</button></div><div id="planBox"></div>`;
-    $('#plBack').addEventListener('click',()=>{stopAll();PLC=null;SESS=null;QZ=null;SITX=null;BLX=null;vPlan(app);});
+    app.innerHTML=`${head}<div class="row pl-run"><button class="btn ghost" id="plBack">← На главную</button><span class="small muted">Шаг ${PLC.i+1} из ${g.n} · ${esc(ti)}</span><button class="btn ghost" id="plSkip" style="margin-left:auto">Пропустить шаг</button></div><div id="planBox"></div>`;
+    $('#plBack').addEventListener('click',()=>{stopAll();PLC=null;SESS=null;QZ=null;SITX=null;BLX=null;location.hash='#home';});
     $('#plSkip').addEventListener('click',()=>{stopAll();planDone(PLC.i,1);PLC=null;SESS=null;QZ=null;SITX=null;BLX=null;planNext(app);});
     runStep(s,PLC.i,$('#planBox'));return;
   }
   const nx=p.steps.findIndex(s=>!s.done);
-  app.innerHTML=`${head}<p class="muted" style="margin:10px 0 14px">План собирается заново каждый день: сначала то, что вот-вот забудется, затем слабые места, новая тема и проверка вперемешку — так грамматика запоминается надёжнее всего.</p>
-   <div class="pl-list">${p.steps.map((s,i)=>{const [t,d]=stepTitle(s);return `<div class="pl-s ${s.done?'d':i===nx?'c':''}"><span class="pl-i">${s.done?'✓':STEP_IC[s.k]}</span><div class="pl-b"><b>${esc(t)}</b><div class="small muted">${esc(d)}</div></div><span class="small muted pl-m">${s.done?'готово':'≈ '+stepMin(s)+' мин'}</span>${!s.done?`<button class="btn ${i===nx?'pri':'ghost'}" data-run="${i}">${i===nx?'Начать':'Открыть'}</button>`:''}</div>`;}).join('')}</div>
+  app.innerHTML=`${head}
+   <div class="pl-list">${p.steps.map((s,i)=>{const [t,d]=stepTitle(s);return `<div class="pl-s ${s.done?'d':i===nx?'c':''}"><span class="pl-i">${s.done?icn('check'):STEP_IC[s.k]}</span><div class="pl-b"><b>${esc(t)}</b><div class="small muted">${esc(d)}</div></div><span class="small muted pl-m">${s.done?'готово':'≈ '+stepMin(s)+' мин'}</span>${!s.done?`<button class="btn ${i===nx?'pri':'ghost'}" data-run="${i}">${i===nx?'Начать':'Открыть'}</button>`:''}</div>`;}).join('')}</div>
    ${g.d===g.n?`<div class="panel pl-fin"><h3>Отличная работа!</h3><p>Серия выполненных планов: <b>${plural(planStreak(),'день','дня','дней')}</b>. Завтра план соберётся заново.</p><div class="row"><a class="btn pri" href="#talk">Поговорить с Claude вслух</a><a class="btn" href="#blocks">Блоки речи</a><a class="btn" href="#audio">Аудиоповторение</a><a class="btn" href="#weak">Слабые места</a><a class="btn" href="#units">Юниты</a><button class="btn ghost" id="plMore">Ещё один план</button></div></div>`:''}
    <div class="row" style="margin-top:14px"><button class="btn ghost small" id="plRebuild">Пересобрать план</button></div>`;
   $$('[data-run]',app).forEach(b=>b.addEventListener('click',()=>{PLC={i:+b.dataset.run};SESS=null;QZ=null;vPlan(app);window.scrollTo(0,0);}));
-  $$('[data-len]',app).forEach(b=>b.addEventListener('click',()=>{P.m.planLen=+b.dataset.len;const old=P.m.plan;buildPlan();if(old&&old.day===today()){for(const s of P.m.plan.steps){const o=old.steps.find(x=>x.k===s.k&&x.uid===s.uid&&(s.k!=='sit'||x.id===s.id)&&!!x.kc===!!s.kc&&(!(s.kc||s.ms||s.mc)||String(x.units)===String(s.units))&&!!x.ms===!!s.ms&&!!x.mc===!!s.mc&&x.done);if(o)s.done=1;}}touchMeta();vPlan(app);}));
+  $$('[data-len]',app).forEach(b=>b.addEventListener('click',()=>{planSetLen(+b.dataset.len);vPlan(app);}));
   $('#plRebuild').addEventListener('click',()=>{buildPlan();vPlan(app);});
   const mo=$('#plMore');if(mo)mo.addEventListener('click',()=>{buildPlan();vPlan(app);});
 }

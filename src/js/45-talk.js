@@ -109,8 +109,6 @@ function tkImport(txt){
 function myRowHTML(e){const u=UB[e.unit];
   return `<div class="my-r" data-myr="${esc(e.id)}"><div class="full"><span lang="en">${md(sayRDiff(e.sentence,e.fixed))}</span>${spkBtn(e.fixed)}</div><div class="small muted">Ты сказал: <span lang="en">${esc(e.sentence)}</span></div>${e.why?`<div class="small my-y">${esc(e.why)}</div>`:''}
    <div class="my-f">${u&&e.known!==false?`<a class="small" href="${unitHash(u)}">${esc(unitLabel(u))} · ${esc(u.r)}</a>`:'<span></span>'}${myBtn(e.id)}</div></div>`;}
-function talkHomeHTML(){const p=tkPend();const L=tkList();const d=L.length?today()-Math.floor(L[0].ts/DAY):null;
-  return `<a class="panel tk-home${p?' wait':''}" href="#talk"><span class="tk-ic" aria-hidden="true">${TK_WAVE}</span><span class="tk-hb"><b>${p?'Поговорил? Вставь отчёт':'Поговори с Claude вслух'}</b><span class="small muted">${p?'Ошибки из разговора станут карточками':d===null?'5 минут на твоей грамматике, ошибки станут карточками':d<=0?'Сегодня уже говорили. Можно ещё':`Последний разговор: ${d===1?'вчера':plural(d,'день','дня','дней')+' назад'}`}</span></span><span class="tk-go" aria-hidden="true">→</span></a>`;}
 const TK_WAVE='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3"/></svg>';
 function vTalk(app){
   if(TK.res)return tkResult(app);
