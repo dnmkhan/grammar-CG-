@@ -8,3 +8,4 @@ tools/audio/missing.json
 node_modules/
 shots/
 .ai-out/
+data/twins.json

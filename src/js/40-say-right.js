@@ -4,7 +4,7 @@
 const SAYR_MAX=3;
 function sayRItems(s,wrong){
   if(!s.sayr){const out=[];
-    for(const id of wrong){const c=CARD[id];if(!c||c.y==='q')continue;const full=fullOf(c);
+    for(const id of wrong){const c=twinOf(s,CARD[id]);if(!c||c.y==='q')continue;const full=fullOf(c);
       if(!full||/___/.test(full)||!/[A-Za-z]/.test(full)||spkTarget(full).split(' ').length<2)continue;
       out.push({id,full,hl:sayRHl(c,full,s.wg&&s.wg[id]),st:null,given:'',err:0});if(out.length>=SAYR_MAX)break;}
     s.sayr=out;}
@@ -50,7 +50,7 @@ function bindSayR(box,s){const root=$('#sayR',box);if(!root||!s.sayr)return;
   $$('[data-srself]',root).forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.srself;s.sayr[i].st='self';rer(i);}));
   $$('[data-srmic]',root).forEach(b=>b.addEventListener('click',()=>{const inp=$('#srIn'+b.dataset.srmic,root);if(inp)micClick(b,inp);}));
   const chk=i=>{const x=s.sayr[i],inp=$('#srIn'+i,root);const v=inp?inp.value:'';if(!v.trim()){toast('Скажи фразу в микрофон или напиши её');return;}
-    const r=sayRCheck(CARD[x.id],x.full,v);x.given=v;x.st=r.ok?'ok':'miss';x.err=r.err;rer(i);if(!r.ok&&sayAns())say(x.full);};
+    const r=sayRCheck(twinOf(s,CARD[x.id]),x.full,v);x.given=v;x.st=r.ok?'ok':'miss';x.err=r.err;rer(i);if(!r.ok&&sayAns())say(x.full);};
   $$('[data-srchk]',root).forEach(b=>b.addEventListener('click',()=>chk(+b.dataset.srchk)));
   $$('.sayr-in',root).forEach(inp=>inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();chk(+inp.id.slice(4));}}));
 }
