@@ -14,7 +14,7 @@ key=lambda d:(datetime.date(1970,1,1)+datetime.timedelta(days=d)).isoformat()
 st=lambda due,last,reps=2,lap=0:[due,3,250,reps,lap,last,3.0,5.0]
 def account():
     return {'meta':{'k':'meta','ts':NOW-24*H,'m':{'newPerDay':15,'planLen':25,'theme':'dark','rate':1,'days':{key(T-i):{'n':5,'nw':2,'q':3,'a':30,'w':2} for i in range(1,6)},
-              'sk':[T-5,T-1],'pd':[T-2,T-1],'wj':[{'ts':NOW-30*H,'u':'1','w':'he go','r':'he goes','why':'-'}],'mx':[[C1[2],T-1]],'lastUnit':'1','ts':NOW-24*H,
+              'sk':[T-5,T-1],'pd':[T-2,T-1],'wj':[{'ts':NOW-30*H,'u':'1','w':'he go','r':'he goes','why':'-'}],'mx':[[C1[2],T-1]],'msc':{'anam':{'b':90,'l':90,'d':T-2,'n':1}},'lastUnit':'1','ts':NOW-24*H,
               'gl':[{'w':'ward','tr':'палата','b':1,'due':T+2,'ts':NOW-50*H},{'w':'nurse','tr':'медсестра','b':0,'due':T,'ts':NOW-50*H}]}},
             'u-1':{'k':'u-1','ts':NOW-24*H,'c':{i:st(T+3,T-1) for i in C1[:8]},'s':{'on':1,'e':{'ca':40,'cw':4},'r':'1101111111','sd':[[T-6,8,1],[T-1,12,0]]}}}
 MOCK=r"""(()=>{const K='__acc';if(!sessionStorage.getItem(K))sessionStorage.setItem(K,JSON.stringify(%s));const rd=()=>JSON.parse(sessionStorage.getItem(K));
@@ -58,13 +58,14 @@ async def main():
         ctx,pg=await case(b,None,acc,errs); A,L=await state(pg)
         ok('wiped history is rebuilt',A['meta']['m']['days'].get(key(T-1),{}).get('a')==12 and key(T-6) in A['meta']['m']['days'],A['meta']['m']['days']); await ctx.close()
         # 3) real work on a never-synced device: both sides are joined
-        loc=local({'days':{key(T):{'n':4,'nw':1,'q':0,'a':4,'w':1}},'sk':[T,T],'ts':NOW-1000,'mx':[[C1[0],T]],'gl':[{'w':'fever','tr':'жар','b':0,'due':T,'ts':NOW-2000}]},
+        loc=local({'days':{key(T):{'n':4,'nw':1,'q':0,'a':4,'w':1}},'sk':[T,T],'ts':NOW-1000,'mx':[[C1[0],T]],'msc':{'anam':{'b':60,'l':60,'d':T,'n':1}},'gl':[{'w':'fever','tr':'жар','b':0,'due':T,'ts':NOW-2000}]},
                   {C1[0]:st(T+9,T,3),C1[9]:st(T+1,T,1),C2[0]:st(T+1,T,1)},{'1':{'on':1,'e':{'ca':3,'cw':1},'r':'110','sd':[[T,3,1]]},'2':{'on':1}},{'1':NOW-1000,'2':NOW-1000})
         ctx,pg=await case(b,loc,account(),errs); A,L=await state(pg); m=A['meta']['m']; u=A['u-1']
         ok('join: days of both sides',len(m['days'])>=6 and m['days'][key(T)]['a']==4 and m['days'][key(T-1)]['a']==30,m['days'])
         ok('join: streak spans are one',m.get('sk')==[T-5,T],m.get('sk'))
         ok('join: settings of the account win over defaults',m['planLen']==25 and m['theme']=='dark',m)
         ok('join: mistakes and words of both',{x[0] for x in m['mx']}=={C1[0],C1[2]} and {x['w'] for x in m['gl']}=={'ward','nurse','fever'},[m['mx'],m['gl']])
+        ok('join: medical scenario keeps the best result and the last run',m['msc']['anam']=={'b':90,'l':60,'d':T,'n':1},m.get('msc'))
         ok('join: cards of both, the later review wins',len(u['c'])==9 and u['c'][C1[0]][5]==T and u['c'][C1[1]][5]==T-1 and C2[0] in A['u-2']['c'],u['c'])
         ok('join: unit statistics are not reset',u['s']['e']['ca']==40 and len(u['s']['sd'])==3 and u['s']['on']==1,u['s']); await ctx.close()
         # 4) a deleted word stays deleted, also after another device joins

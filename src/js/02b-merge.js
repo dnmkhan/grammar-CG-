@@ -1,7 +1,8 @@
 /* ================= merging progress from two places (device ↔ account, device ↔ Gist) =================
    Why: «the newer document wins» lost data. A fresh browser built today's plan before the account copy had
    arrived, so its EMPTY document was newer and replaced the streak, days, settings and mistakes journal.
-   Rule now: nothing is dropped. Counters take the larger value, lists are joined, cards keep the later review,
+   Rule now: nothing is dropped. Counters take the larger value (a day studied on two devices is therefore counted
+   by its larger half, never twice), lists are joined, cards keep the later review,
    single settings come from the newer side (defaults of a device that has never synced do not count).
    P.sy   this device has already taken part in a sync (local only)
    P.m.ep «epoch»: set when the learner resets or replaces all progress; data of an older epoch is ignored
@@ -36,6 +37,8 @@ function mergeMeta(A,B,fresh){
   if(fresh&&(A.mx||B.mx)){const l=[...(A.mx||[]),...(B.mx||[])].sort((x,y)=>y[1]-x[1]);o.mx=joinBy(l,[],x=>x[0]).slice(0,80);}
   if(A.du||B.du){o.du={};for(const k of new Set([...Object.keys(A.du||{}),...Object.keys(B.du||{})])){const x=(A.du||{})[k],y=(B.du||{})[k];
     o.du[k]=!x||!y?x||y:Object.assign({},num(x.d)>=num(y.d)?x:y,{b:Math.max(num(x.b),num(y.b)),n:Math.max(num(x.n),num(y.n))});}}
+  if(A.msc||B.msc){o.msc={};for(const k of new Set([...Object.keys(A.msc||{}),...Object.keys(B.msc||{})])){const x=(A.msc||{})[k],y=(B.msc||{})[k]; // medical scenarios
+    o.msc[k]=!x||!y?x||y:Object.assign({},num(x.d)>=num(y.d)?x:y,{b:Math.max(num(x.b),num(y.b)),n:Math.max(num(x.n),num(y.n))});}}
   for(const k of ['preDone','lsPos'])if(A[k]||B[k])o[k]=Object.assign({},B[k],A[k]);
   if(A.sit||B.sit)o.sit=maxCounts(A.sit||{},B.sit||{});
   {const gx=maxCounts(A.gx||{},B.gx||{});if(Object.keys(gx).length)o.gx=gx;

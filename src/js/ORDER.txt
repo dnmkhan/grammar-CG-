@@ -26,6 +26,7 @@
 25-global-clicks.js
 29-extra-data.js
 29b-situations-data.js
+29c-med-data.js
 30-duels.js
 31-tense-map.js
 32-blitz.js
@@ -39,4 +40,5 @@
 40-say-right.js
 41-separators.js
 42-situation.js
+43-med.js
 99-boot.js

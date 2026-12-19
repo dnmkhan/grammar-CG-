@@ -42,7 +42,7 @@ async function initSync(){
     const fromCache=!!(snap&&snap.metadata&&snap.metadata.fromCache);
     const push=applyRemote(docs,!fromCache);persist();
     // a cached snapshot may be incomplete: show it, but ask the server again before anything is written back
-    if(fromCache&&!S.ready&&(S.cr=(S.cr||0)+1)<=3){softRender();setTimeout(initSync,5000);return;}
+    if(fromCache&&!S.ready){S.cr=(S.cr||0)+1;softRender();setTimeout(initSync,S.cr<=3?5000:30000);return;} // writes wait in W.pend, the progress is safe on the device
     S.ready=true;S.at=Date.now();setSync('synced');
     if(!fromCache)push.forEach(k=>W.pend.add(k));
     flushW();softRender();

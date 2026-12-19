@@ -25,7 +25,7 @@ function vHome(app){
         ${tot?'<a class="btn" href="#review">Только повторение</a>':''}
         ${next?`<a class="btn" href="${unitHash(next)}">${startedUnits?'Следующий':'Начать с'}: ${esc(unitLabel(next))}</a>`:''}
         ${last&&last!==next?`<a class="btn ghost" href="${unitHash(last)}">Продолжить ${esc(unitLabel(last))}</a>`:''}
-        ${medOn()?'<button class="btn ghost" data-med="1">🩺 Медицинский английский</button>':''}
+        <a class="btn ghost" href="#med">🩺 Медицинский английский</a>
       </div>
     </div>
     <div class="stack" aria-hidden="true"><div class="ic"></div><div class="ic"></div><div class="ic top"><div class="lbl">Стопка на сегодня</div><div class="big">${tot}</div><div class="sub">${streak()?'Серия: '+plural(streak(),'день','дня','дней')+' подряд':'Начни серию сегодня'}</div></div></div>

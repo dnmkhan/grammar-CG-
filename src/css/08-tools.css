@@ -32,3 +32,10 @@ body.rd-open{overflow:hidden}
 .sit-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.sit-act .btn{min-height:44px}.sit-act .btn svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
 .sit-samp{margin-top:8px}.sit-samp .full{margin:6px 0}.sit-t .res{margin:8px 0}
 .sit-fin{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.sit-fin h3{margin:0 0 6px}
+/* «Медицинский маршрут»: list of scenarios and the scenario page */
+.med-list{display:grid;gap:10px;margin-bottom:14px}@media(min-width:700px){.med-list{grid-template-columns:1fr 1fr}}
+.med-li{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);padding:14px 16px}.med-li b{font-size:17px}
+.med-li.soon{opacity:.6;border-style:dashed;padding:10px 16px}.med-li.soon b{font-size:15px}
+.med-pr{display:flex;flex-direction:column;gap:4px;margin-top:6px}.med-pr .bar{max-width:320px}
+.med-units{margin:14px 0 0;display:flex;flex-direction:column}.med-units a{display:block;padding:10px 2px;min-height:44px;box-sizing:border-box;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}.med-units a b{color:var(--blue2);margin-right:6px}
+.med-act,.med-mix{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.med-act>div,.med-mix>div{flex:1 1 240px}.med-act .btn,.med-mix .btn{min-height:44px}
