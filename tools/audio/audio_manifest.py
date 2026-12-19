@@ -80,6 +80,9 @@ for s in EXTRA.get('med', []):   # medical scenarios: the card's full sentence (
         full = c.get('full') or (c['a'][0] if c['y'] in ('t', 'e') else None)
         if full: add(full, 'v6', 'med')
 
+import blocks_parse
+for t in blocks_parse.texts(blocks_parse.parse()): add(t, 'blocks', 'block')   # «Блоки речи» (src/js/46-blocks.js)
+
 out, seen = [], {}
 for t, it in items.items():
     k = fnv(t)

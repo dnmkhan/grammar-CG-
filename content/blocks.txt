@@ -1,0 +1,333 @@
+# «Блоки речи» — готовые фразы по задачам разговора. Сборка делает из файла data/blocks.json (tools/blocks_parse.py).
+# ## id | задача
+# id | фраза, *ударный* слог в звёздочках, … = дальше своё | перевод | как и когда (р: разговорное, н: нейтральное)
+# E: пример = перевод
+# S: ситуация, на которую надо ответить | образец (содержит фразу). Ровно три, все разные: фраза вспоминается каждый раз в новой ситуации.
+# Тексты оригинальные. Новые фразы озвучить: python3 tools/audio/missing.py. Менять id нельзя: по нему хранится прогресс.
+
+## time | Выиграть время
+think | Let me *think* for a *sec*. | Дай секунду подумать. | р: Говори вместо «эээ». Sec — это second.
+E: Which day is better? Let me think for a sec. = Какой день лучше? Дай секунду подумать.
+S: Друг спрашивает, когда ты свободен на этой неделе. Ты не помнишь расписание. | Let me think for a sec. Thursday, after four.
+S: Тебя спросили, какой фильм ты посоветуешь. | Let me think for a sec. Do you like comedies?
+S: Преподаватель спросил, сколько костей в кисти. | Let me think for a sec. Twenty-seven.
+goodq | That's a good *ques*tion. | Хороший вопрос. | н: Даёт пару секунд и звучит вежливо.
+E: Why medicine? That's a good question. = Почему медицина? Хороший вопрос.
+S: Тебя спросили, почему ты живёшь именно в Алматы. | That's a good question. I think it's the mountains.
+S: На собеседовании спрашивают, кем ты будешь через десять лет. | That's a good question. I hope I'll be a cardiologist.
+S: Младший брат спросил, почему небо синее. | That's a good question. Let's look it up.
+put | How do I *put* this? | Как бы это сказать? | р: Когда мысль есть, а слов пока нет. Не «how to say».
+E: He's, how do I put this, a bit too relaxed. = Он, как бы это сказать, слишком расслабленный.
+S: Друг спрашивает, понравился ли тебе его суп. Суп был так себе. | How do I put this? It needs a little salt.
+S: Надо мягко сказать соседу, что он громко поёт. | How do I put this? You sing a bit too loud.
+S: Тебя просят описать очень странного преподавателя. | How do I put this? He's not like other people.
+head | Off the top of my *head*, … | Навскидку, … | р: Отвечаешь сразу, без проверки.
+E: Off the top of my head, about twenty people. = Навскидку, человек двадцать.
+S: Спрашивают, сколько студентов в твоей группе. Точно не помнишь. | Off the top of my head, about fifteen.
+S: Нужно назвать три симптома гриппа, не готовясь. | Off the top of my head, fever, cough and headache.
+S: Спросили, сколько стоит такси до аэропорта. | Off the top of my head, around three thousand tenge.
+depends | It de*pends* on … | Зависит от … | н: Предлог on, а не from.
+E: It depends on the weather. = Зависит от погоды.
+S: Спрашивают, пойдёшь ли ты в горы в субботу. | It depends on the weather.
+S: Спрашивают, сколько часов ты учишься в день. | It depends on the day. Usually three or four.
+S: Пациент спрашивает, когда его выпишут. | It depends on your test results.
+honest | To be *hon*est, … | Честно говоря, … | н: H не читается: «онэст».
+E: To be honest, I didn't sleep at all. = Честно говоря, я вообще не спал.
+S: Спрашивают, готов ли ты к экзамену. Ты не готов. | To be honest, I'm not ready at all.
+S: Друг зовёт на концерт, а ты устал. | To be honest, I'd rather stay at home.
+S: Спрашивают, нравится ли тебе новая книга. Скучная. | To be honest, it's a bit boring.
+thing | The *thing* is, … | Дело в том, что … | р: Мягко вводит причину или проблему.
+E: I'd love to come. The thing is, I have an exam. = Я бы с радостью. Дело в том, что у меня экзамен.
+S: Объясни, почему не сможешь прийти на день рождения. | The thing is, I'm on duty that night.
+S: Друг просит в долг, а у тебя самого пусто. | The thing is, I'm out of money too.
+S: Объясни преподавателю, почему доклад не готов. | The thing is, my laptop died yesterday.
+word | What's the *word* for it? | Как же это называется? | р: Забыл слово? Спроси и опиши его.
+E: You hang clothes on it. What's the word for it? = На неё вешают одежду. Как же это называется?
+S: Ты забыл слово «штопор». Опиши его. | What's the word for it? You open wine with it.
+S: Ты забыл, как по-английски «гипс». | He has a hard thing on his arm. What's the word for it?
+S: Ты забыл слово «подстаканник». | You put a glass in it. What's the word for it?
+never | I've never *real*ly thought about it. | Я об этом особо не думал. | н: Честный ответ на неожиданный вопрос.
+E: My favourite colour? I've never really thought about it. = Любимый цвет? Я об этом особо не думал.
+S: Спрашивают, хотел бы ты жить в другой стране. | I've never really thought about it. Maybe for a year.
+S: Спрашивают, каким животным ты хотел бы быть. | I've never really thought about it. A cat, probably.
+S: Спрашивают, почему все пьют чай с молоком. | I've never really thought about it. It just tastes good.
+where | Where *was* I? | На чём я остановился? | р: Тебя перебили, и ты возвращаешься к мысли.
+E: Sorry, that was my mum. Where was I? = Извини, это мама звонила. На чём я остановился?
+S: Ты рассказывал историю, но зазвонил телефон. | Sorry about that. Where was I?
+S: На докладе тебя отвлёк вопрос из зала. | Thank you for the question. So, where was I?
+S: Ты потерял мысль посреди рассказа про поездку. | Wait, where was I? Oh yes, the train.
+
+## opin | Сказать мнение
+see | The way I *see* it, … | Как я это вижу, … | н: Живая замена вечному I think.
+E: The way I see it, sleep is more important than marks. = Как я это вижу, сон важнее оценок.
+S: Спор: нужно ли студенту работать? | The way I see it, a small job is useful.
+S: Что важнее для врача: опыт или знания? | The way I see it, you need both.
+S: Нужна ли школьная форма? | The way I see it, kids should choose for themselves.
+say | I'd *say* … | Я бы сказал, … | н: Мягкая оценка: сколько, какой, насколько.
+E: I'd say it takes about an hour. = Я бы сказал, это займёт около часа.
+S: Оцени свой английский. | I'd say it's somewhere between A2 and B1.
+S: Сколько лет этому актёру? Прикинь. | I'd say he's about forty.
+S: Насколько сложной была контрольная? | I'd say it was harder than usual.
+ask | If you *ask* me, … | По-моему, … | р: Говоришь мнение, даже если не просили.
+E: If you ask me, the old phone was better. = По-моему, старый телефон был лучше.
+S: Друзья спорят, куда поехать. Ты за озеро. | If you ask me, we should go to the lake.
+S: Подруга выбирает между двумя куртками. | If you ask me, the green one looks better.
+S: Все хвалят новый сериал, а тебе он не понравился. | If you ask me, it's too long.
+sure | I'm pretty *sure* … | Я почти уверен, что … | р: Pretty здесь «довольно», а не «красивый».
+E: I'm pretty sure the library closes at eight. = Я почти уверен, что библиотека закрывается в восемь.
+S: Спросили, будет ли завтра лекция. Кажется, да. | I'm pretty sure we have one at nine.
+S: Друг не может найти ключи. Ты видел их на кухне. | I'm pretty sure they're in the kitchen.
+S: Спросили, кто написал эту статью. Почти точно твой профессор. | I'm pretty sure it was our professor.
+notsure | I'm not *sure* about that. | Я в этом не уверен. | н: Вежливое «не согласен».
+E: Coffee is bad for you? I'm not sure about that. = Кофе вреден? Я в этом не уверен.
+S: Друг говорит, что все врачи богатые. | I'm not sure about that. Young doctors don't earn much.
+S: Тебе говорят, что английский можно выучить за месяц. | I'm not sure about that. It takes longer.
+S: Сосед уверяет, что простуда лечится мёдом. | I'm not sure about that. It only helps a sore throat.
+reason | The main *rea*son is … | Главная причина в том, что … | н: Отвечай так на любое Why?
+E: The main reason is that I like helping people. = Главная причина в том, что мне нравится помогать людям.
+S: Почему ты учишь английский? | The main reason is that I want to read medical articles.
+S: Почему люди опаздывают на пары? | The main reason is the traffic.
+S: Почему пациенты бросают пить лекарства? | The main reason is that they feel better.
+other | On the *oth*er hand, … | С другой стороны, … | н: Показывает, что ты видишь обе стороны.
+E: It's expensive. On the other hand, it will last for years. = Это дорого. С другой стороны, прослужит годами.
+S: Назови плюс и минус жизни в общежитии. | It's noisy. On the other hand, you're never alone.
+S: Онлайн-учёба: удобно, но… | It's convenient. On the other hand, it's hard to focus.
+S: Ночные дежурства: тяжело, но… | It's hard. On the other hand, you learn a lot.
+worth | It's *worth* it. | Оно того стоит. | р: Про усилия, деньги, время. Отрицание: It's not worth it.
+E: The climb is hard, but it's worth it. = Подъём тяжёлый, но оно того стоит.
+S: Друг сомневается, идти ли в горы в пять утра. | Come with us. It's worth it.
+S: Шесть лет учиться на врача: не зря? | It's a long time, but it's worth it.
+S: Спрашивают, стоит ли платить за этот курс. Ты доволен. | It's not cheap, but it's worth it.
+like | What I *like* about it is … | Мне в этом нравится то, что … | н: Развёрнутый ответ вместо «It's good».
+E: What I like about it is the view. = Мне в этом нравится вид.
+S: Чем тебе нравится твой город? | What I like about it is the mountains.
+S: Чем хорош твой телефон? | What I like about it is the camera.
+S: Почему ты выбрал именно этот спортзал? | What I like about it is that it's always empty.
+matter | It doesn't really *mat*ter. | Это не так уж важно. | р: И про мнение, и про выбор: «мне всё равно».
+E: Tea or coffee? It doesn't really matter. = Чай или кофе? Не так уж важно.
+S: Спрашивают, где сесть в кафе. Тебе всё равно. | It doesn't really matter. You choose.
+S: Друг переживает, что надел разные носки. | It doesn't really matter. Nobody will notice.
+S: Спрашивают, утром или вечером пить витамин. Без разницы. | It doesn't really matter. Just take it every day.
+
+## clar | Уточнить мысль
+mean | What I *mean* is … | Я имею в виду, что … | н: Тебя не так поняли или ты сам сбился.
+E: It's hard. What I mean is, I need more time. = Это трудно. Я имею в виду, что мне нужно больше времени.
+S: Ты сказал, что анатомия тебя пугает. Объясни, почему. | What I mean is, there are too many names.
+S: Друг решил, что ты на него обижен. Поправь его. | What I mean is, I'm just tired today.
+S: Ты сказал «город стал другим». Уточни. | What I mean is, it's much bigger now.
+words | In other *words*, … | Другими словами, … | н: Скажи то же проще.
+E: The test is negative. In other words, you're healthy. = Тест отрицательный. Другими словами, вы здоровы.
+S: Скажи проще: «Магазин работает круглосуточно». | In other words, it never closes.
+S: Объясни пациенту, что «гипертония» значит высокое давление. | In other words, your blood pressure is too high.
+S: Друг долго объяснял, что денег у него нет. Подведи итог. | In other words, you want me to pay.
+example | Let me give you an ex*am*ple. | Приведу пример. | н: Пример спасает, когда сложно объяснить.
+E: Habits are strong. Let me give you an example. = Привычки сильны. Приведу пример.
+S: Ты сказал, что в Алматы погода меняется быстро. Докажи. | Let me give you an example. Yesterday we had sun and snow.
+S: Ты говоришь, что брат ленивый. | Let me give you an example. He orders food from the next building.
+S: Ты объясняешь, что врач должен уметь слушать. | Let me give you an example. One patient only told me the truth on day three.
+kind | It's a *kind* of … | Это что-то вроде … | р: Объясни незнакомое через знакомое.
+E: Baursak? It's a kind of fried bread. = Баурсак? Это что-то вроде жареного хлеба.
+S: Иностранец спрашивает, что такое кумыс. | It's a kind of milk drink, a bit sour.
+S: Объясни, что такое домбра. | It's a kind of guitar with two strings.
+S: Объясни бабушке, что такое подкаст. | It's a kind of radio show on your phone.
+use | It's *some*thing you *use* to … | Это штука, которой … | н: Забыл слово? Скажи, для чего предмет.
+E: It's something you use to open bottles. = Это штука, которой открывают бутылки.
+S: Ты забыл слово «термометр». | It's something you use to check your temperature.
+S: Ты забыл слово «зонт». | It's something you use to stay dry.
+S: Ты забыл слово «скальпель». | It's something you use to cut the skin.
+exactly | Not ex*act*ly. | Не совсем. | р: Мягкое «нет», дальше уточнение.
+E: Are you a doctor? Not exactly. I'm still a student. = Вы врач? Не совсем. Я ещё студент.
+S: Спрашивают: «Ты живёшь в центре?» Ты живёшь рядом с центром. | Not exactly. It's about ten minutes away.
+S: Спрашивают: «Это твоя сестра?» Это двоюродная. | Not exactly. She's my cousin.
+S: Спрашивают: «Ты программист?» Ты медик, который пишет код. | Not exactly. I study medicine, but I can code.
+notmeant | That's not what I *meant*. | Я не это имел в виду. | н: Meant, а не mean: ты говоришь о том, что уже сказал.
+E: No, no, that's not what I meant. = Нет-нет, я не это имел в виду.
+S: Ты сказал «ты сегодня выглядишь иначе», и подруга обиделась. | That's not what I meant. You look great.
+S: Друг решил, что ты отказываешься помогать. | That's not what I meant. I can help tomorrow.
+S: Сосед подумал, что ты назвал его старым. | Sorry, that's not what I meant. I said your car is old.
+start | Let me *start* again. | Давай я начну сначала. | н: Запутался во фразе? Это нормально, начни заново.
+E: Sorry, let me start again. = Извини, давай я начну сначала.
+S: Ты запутался, объясняя дорогу до университета. | Let me start again. First, take bus number five.
+S: На докладе ты сбился в первом предложении. | Sorry, let me start again. Today I'll talk about sleep.
+S: Ты рассказываешь анекдот и перепутал начало. | No, wait. Let me start again.
+know | Do you know what I *mean*? | Понимаешь, о чём я? | р: Проверяешь, что тебя понимают.
+E: It's good but strange. Do you know what I mean? = Хорошо, но странно. Понимаешь, о чём я?
+S: Ты описал другу странное чувство перед экзаменом. | I'm calm and scared at once. Do you know what I mean?
+S: Ты объясняешь, что город зимой «тихий». | Everything sounds softer in the snow. Do you know what I mean?
+S: Ты описываешь человека, который улыбается одними губами. | He smiles, but his eyes don't. Do you know what I mean?
+by | What do you *mean* by that? | Что ты имеешь в виду? | н: Говори спокойно, иначе звучит резко.
+E: "It's complicated." "What do you mean by that?" = «Всё сложно». — «Что ты имеешь в виду?»
+S: Друг сказал: «С ним всё ясно». Тебе не ясно. | What do you mean by that?
+S: Преподаватель сказал, что твоя работа «интересная». | Thank you. What do you mean by that?
+S: Пациент говорит, что у него «голова плывёт». | What do you mean by that? Do you feel dizzy?
+
+## story | Рассказать историю
+believe | You won't be*lieve* what *hap*pened. | Ты не поверишь, что случилось. | р: Сразу захватывает внимание.
+E: You won't believe what happened on the bus today. = Ты не поверишь, что случилось сегодня в автобусе.
+S: Ты встретил в лифте известного певца. Начни рассказ. | You won't believe what happened this morning.
+S: На паре уснул сам преподаватель. | You won't believe what happened in class.
+S: Ты нашёл кошелёк, а в нём фото твоего соседа. | You won't believe what happened on my way home.
+started | It all *start*ed when … | Всё началось с того, что … | н: После when — past simple.
+E: It all started when I missed the bus. = Всё началось с того, что я опоздал на автобус.
+S: Расскажи, как ты полюбил медицину. | It all started when my grandfather got ill.
+S: Почему вы с другом поссорились? | It all started when he lost my book.
+S: Как у тебя появился кот? | It all started when I heard a noise under the car.
+about | I was just a*bout* to … | Я как раз собирался … | н: И тут что-то помешало.
+E: I was just about to call you. = Я как раз собирался тебе позвонить.
+S: Друг звонит, а ты держал телефон, чтобы набрать его. | I was just about to call you!
+S: Мама просит помыть посуду. Ты уже шёл это делать. | I was just about to do it.
+S: Ты почти лёг спать, и вдруг погас свет. | I was just about to go to bed when the lights went out.
+sudden | All of a *sud*den, … | Внезапно … | н: Поворот в истории.
+E: All of a sudden, the dog started to bark. = Внезапно собака залаяла.
+S: Вы шли в горах при ясном небе. И тут дождь. | All of a sudden, it started to rain.
+S: Тихая лекция, и вдруг у кого-то громко зазвонил телефон. | All of a sudden, somebody's phone rang.
+S: Пациент спокойно говорил и вдруг побледнел. | All of a sudden, he turned white.
+turned | It *turned* out … | Оказалось, что … | н: Выясняется правда.
+E: It turned out we were on the wrong train. = Оказалось, мы сели не на тот поезд.
+S: Ты искал очки полчаса, а они были на голове. | It turned out they were on my head.
+S: Вы готовились к экзамену, а он завтра. | It turned out the exam was the next day.
+S: Новый сосед показался строгим, а он клоун в цирке. | It turned out he works in a circus.
+short | To make a long story *short*, … | Короче говоря, … | р: Пропускаешь детали и идёшь к концу.
+E: To make a long story short, we got lost. = Короче говоря, мы заблудились.
+S: Рассказ о поездке затянулся. Итог: вы опоздали на самолёт. | To make a long story short, we missed our plane.
+S: Долгая история о ремонте. Итог: ты всё сделал сам. | To make a long story short, I did it myself.
+S: Как ты попал в эту группу? Итог: перепутали списки. | To make a long story short, they mixed up the lists.
+end | In the *end*, … | В итоге … | н: In the end — итог; at the end — в конце чего-то.
+E: In the end, everything was fine. = В итоге всё было хорошо.
+S: Вы долго выбирали ресторан. Что решили? | In the end, we ordered pizza at home.
+S: Ты боялся операции, а прошла она легко. | In the end, it wasn't so bad.
+S: Друг три года выбирал профессию. | In the end, he became a teacher.
+part | The best *part* was … | Лучше всего было … | р: Выдели главное впечатление.
+E: The best part was the food. = Лучше всего была еда.
+S: Расскажи, что понравилось на свадьбе. | The best part was the dancing.
+S: Как прошла поездка на озеро? | The best part was swimming at night.
+S: Первый день практики в больнице: что запомнилось? | The best part was talking to the patients.
+forget | I'll never for*get* … | Никогда не забуду … | н: Дальше предмет, человек или день.
+E: I'll never forget that day. = Никогда не забуду тот день.
+S: Вспомни свой первый экзамен в университете. | I'll never forget my first exam.
+S: Расскажи о любимом школьном учителе. | I'll never forget my chemistry teacher.
+S: Ты впервые увидел океан. | I'll never forget that moment.
+ended | I ended *up* … | В итоге я … | р: Вышло не так, как планировал. Дальше -ing или место.
+E: I ended up walking home. = В итоге я пошёл домой пешком.
+S: Хотел посмотреть одну серию, а посмотрел весь сезон. | I ended up watching the whole season.
+S: Автобуса не было, такси дорогое. | I ended up walking for an hour.
+S: Пошёл за хлебом, а купил новый рюкзак. | I ended up buying a backpack.
+
+## resp | Ответить собеседнику
+sense | That makes *sense*. | Логично. Понятно. | р: Показывает, что ты понял объяснение.
+E: You study at night? That makes sense. It's quiet. = Учишься ночью? Логично. Тихо.
+S: Друг объяснил, что ездит на метро, потому что быстрее. | That makes sense.
+S: Врач объяснил, зачем сдавать кровь натощак. | That makes sense. I'll come before breakfast.
+S: Подруга переехала поближе к работе. | That makes sense. You'll save a lot of time.
+noway | No *way*! | Да ладно! Не может быть! | р: Сильное удивление, только с друзьями.
+E: You met him? No way! = Ты его встретил? Да ладно!
+S: Друг говорит, что выиграл поездку в Японию. | No way! When are you going?
+S: Одногруппница сдала экзамен на сто баллов. | No way! How did you do it?
+S: Говорят, что занятия отменили на неделю. | No way! Are you serious?
+same | Same *here*. | Я тоже. И у меня так же. | р: Подходит и к «люблю», и к «не люблю».
+E: "I'm so tired." "Same here." = «Я так устал». — «Я тоже».
+S: Друг говорит: «Я умираю с голоду». Ты тоже. | Same here. Let's get something to eat.
+S: Одногруппник говорит, что ничего не понял на лекции. | Same here. Let's ask somebody.
+S: Новый знакомый говорит, что приехал сюда три года назад. Ты тоже. | Same here! What a coincidence.
+iknow | I *know* what you mean. | Я тебя понимаю. | н: Сочувствие: «у меня бывало так же».
+E: Mondays are hard. I know what you mean. = Понедельники тяжёлые. Я тебя понимаю.
+S: Друг жалуется, что не высыпается перед экзаменами. | I know what you mean. I slept three hours.
+S: Коллега говорит, что с грубыми пациентами тяжело. | I know what you mean. It happens to everyone.
+S: Подруга скучает по дому. | I know what you mean. I miss my family too.
+go | How did it *go*? | Как всё прошло? | р: Про экзамен, встречу, свидание.
+E: You had an interview today. How did it go? = У тебя было собеседование. Как всё прошло?
+S: Друг только что вышел с экзамена. | So, how did it go?
+S: Сестра вчера ходила к стоматологу. | You saw the dentist yesterday. How did it go?
+S: Одногруппник выступал с докладом, а ты болел. | I'm sorry I missed it. How did it go?
+you | What about *you*? | А ты? | н: Вернуть вопрос — лучший способ не молчать.
+E: I'm from Almaty. What about you? = Я из Алматы. А ты?
+S: Ты рассказал, что любишь футбол. Верни вопрос. | I like football. What about you?
+S: Тебя спросили, какие у тебя планы. Ответь и спроси в ответ. | I'm staying at home. What about you?
+S: Вы знакомитесь, ты назвал свою профессию. | I'm a medical student. What about you?
+good | Sounds *good* to me. | Меня устраивает. Давай. | р: Быстрое согласие с планом.
+E: Seven o'clock? Sounds good to me. = В семь? Меня устраивает.
+S: Друг предлагает встретиться в шесть у входа. | Sounds good to me. See you there.
+S: Группа решает делить доклад на троих. | Sounds good to me. I'll take the first part.
+S: Предлагают заказать плов на всех. | Sounds good to me. I'm hungry.
+sorry | I'm sorry to *hear* that. | Мне очень жаль. | н: Ответ на плохие новости. Подходит и для пациентов.
+E: Your cat is ill? I'm sorry to hear that. = Твоя кошка болеет? Мне очень жаль.
+S: Друг не прошёл собеседование. | I'm sorry to hear that. You'll find something better.
+S: Пациент говорит, что плохо спит уже месяц. | I'm sorry to hear that. Let's see what we can do.
+S: У соседки сломалась машина перед отпуском. | I'm sorry to hear that. Can I help?
+point | That's a good *point*. | Верно подмечено. | н: Признаёшь довод, даже если споришь.
+E: That's a good point. I didn't think of that. = Верно подмечено. Я об этом не подумал.
+S: Ты за машину, а друг напомнил про пробки. | That's a good point. Let's take the train.
+S: В споре тебе напомнили, что у студентов мало денег. | That's a good point. It should be free for them.
+S: Одногруппница заметила, что слайды слишком мелкие. | That's a good point. I'll make them bigger.
+again | Could you say that a*gain*? | Можешь повторить? | н: Не молчи и не кивай, если не понял.
+E: Sorry, could you say that again? = Извини, можешь повторить?
+S: По телефону плохо слышно адрес. | Sorry, could you say that again?
+S: Иностранец быстро спросил дорогу. | Could you say that again, a bit slower?
+S: Пациент назвал лекарство, которого ты не знаешь. | Could you say that again? I'd like to write it down.
+
+## pat | Говорить с пациентом
+brings | What *brings* you here to*day*? | Что вас привело сегодня? | н: Открытый вопрос для начала приёма.
+E: Good morning. What brings you here today? = Доброе утро. Что вас привело сегодня?
+S: Ты врач. Пациент сел напротив. Начни приём. | Hello, please sit down. What brings you here today?
+S: Пожилая женщина вошла в кабинет и молчит. | Good afternoon. What brings you here today?
+S: На практике в поликлинике первый пациент твой. | Hi, I'm a medical student. What brings you here today?
+long | How *long* have you had this? | Как давно это у вас? | н: Have had, потому что это длится до сих пор.
+E: I see. How long have you had this? = Понятно. Как давно это у вас?
+S: Пациент показывает сыпь на руке. Узнай, как давно она. | How long have you had this?
+S: Женщина жалуется на кашель. | How long have you had this? More than a week?
+S: Мужчина говорит о боли в колене. | And how long have you had this?
+wherex | Where ex*act*ly does it *hurt*? | Где именно болит? | н: После does глагол без -s: hurt.
+E: Where exactly does it hurt? Can you show me? = Где именно болит? Можете показать?
+S: Пациент говорит, что болит живот. Уточни место. | Where exactly does it hurt? Please show me.
+S: Подросток упал с велосипеда и держится за ногу. | Where exactly does it hurt? Here?
+S: Пациентка говорит: «Болит вся спина». | Where exactly does it hurt? Higher or lower?
+worse | Does anything make it *worse*? | От чего-нибудь становится хуже? | н: Вторая половина вопроса: …or better?
+E: Does anything make it worse? Walking, for example? = От чего-нибудь становится хуже? Например, от ходьбы?
+S: У пациента болит голова. Узнай, что усиливает боль. | Does anything make it worse? Light or noise?
+S: Боль в груди. Спроси, что её усиливает. | Does anything make it worse? Like climbing stairs?
+S: Пациентка жалуется на изжогу. | Does anything make it worse? Coffee, for example?
+allergic | Are you al*ler*gic to anything? | У вас есть на что-нибудь аллергия? | н: Ударение на второй слог: al-LER-gic.
+E: Before I write this, are you allergic to anything? = Прежде чем я это выпишу: у вас есть на что-нибудь аллергия?
+S: Ты собираешься назначить антибиотик. Что спросишь? | Are you allergic to anything?
+S: Пациента готовят к операции. | One more question. Are you allergic to anything?
+S: У ребёнка сыпь после обеда. Спроси его. | Are you allergic to anything? Nuts, maybe?
+taking | Are you *tak*ing any *med*icine? | Вы принимаете какие-нибудь лекарства? | н: Continuous: речь о нынешнем периоде.
+E: Are you taking any medicine at the moment? = Вы сейчас принимаете какие-нибудь лекарства?
+S: Новый пациент с высоким давлением. | Are you taking any medicine for that?
+S: Пожилой пациент жалуется на слабость. Проверь лекарства. | Are you taking any medicine? Anything new?
+S: Беременная женщина пришла с простудой. | Are you taking any medicine right now?
+check | I'm just going to *check* … | Я сейчас проверю … | н: Предупреди пациента, прежде чем трогать.
+E: I'm just going to check your blood pressure. = Я сейчас измерю вам давление.
+S: Ты собираешься послушать сердце пациента. | I'm just going to check your heart.
+S: Надо измерить ребёнку температуру. | I'm just going to check your temperature. It won't hurt.
+S: Надо посмотреть горло. | I'm just going to check your throat. Open wide.
+hurts | Tell me if it *hurts*. | Скажите, если будет больно. | н: После if настоящее время, без will.
+E: I'll press here. Tell me if it hurts. = Я нажму здесь. Скажите, если будет больно.
+S: Ты осматриваешь живот пациента. | I'm going to press gently. Tell me if it hurts.
+S: Ты сгибаешь больное колено. | I'll move your leg. Tell me if it hurts.
+S: Ты снимаешь повязку. | I'll do it slowly. Tell me if it hurts.
+next | Let me ex*plain* what happens *next*. | Я объясню, что будет дальше. | н: Снимает тревогу: пациент знает план.
+E: Let me explain what happens next. = Я объясню, что будет дальше.
+S: Пациент волнуется перед рентгеном. | Let me explain what happens next. It only takes a minute.
+S: Анализ взяли, пациент не знает, что делать. | Let me explain what happens next. We'll call you tomorrow.
+S: Пациента кладут в больницу. | Let me explain what happens next. First, you'll see the surgeon.
+questions | Do you have any *ques*tions? | У вас есть вопросы? | н: Заканчивай так каждый приём.
+E: That's everything from me. Do you have any questions? = У меня всё. У вас есть вопросы?
+S: Ты объяснил, как пить лекарство. Закончи разговор. | Take it after meals. Do you have any questions?
+S: Ты закончил доклад на семинаре. | That's all. Do you have any questions?
+S: Ты рассказал пациенту об операции. | That's the plan. Do you have any questions?
+
+# Темы для минуты речи: T: вопрос = перевод
+T: What was the hardest day of this month? = Какой день этого месяца был самым трудным?
+T: Why did you choose your profession? = Почему ты выбрал свою профессию?
+T: Is it better to study alone or in a group? = Лучше учиться одному или в группе?
+T: Tell me about a trip that went wrong. = Расскажи о поездке, где всё пошло не так.
+T: What would you change in your city? = Что бы ты изменил в своём городе?
+T: What do people not understand about your studies? = Чего люди не понимают о твоей учёбе?
+T: Tell me about a person who helped you. = Расскажи о человеке, который тебе помог.
+T: Do we spend too much time on our phones? = Мы слишком много сидим в телефонах?
+T: What did you learn the hard way? = Чему тебя научила ошибка?
+T: What does a perfect day look like for you? = Как выглядит твой идеальный день?
+P: You are the doctor. Your patient has had a headache for three days. Start the visit. = Ты врач. У пациента три дня болит голова. Начни приём.
+P: You are the doctor. Your patient fell and hurt his arm. Start the visit. = Ты врач. Пациент упал и ушиб руку. Начни приём.
+P: You are the doctor. Your patient can't sleep. Start the visit. = Ты врач. Пациент не может спать. Начни приём.

@@ -15,7 +15,7 @@ that run immediately (const values, event listeners); the boot module (99-boot.j
 """
 import hashlib, json, os, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import twins_parse
+import twins_parse, blocks_parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, DIST = os.path.join(ROOT, 'src'), os.path.join(ROOT, 'dist')
@@ -64,6 +64,7 @@ def copy_tree(dst):
     for d in ('data', 'audio'):
         shutil.copytree(os.path.join(ROOT, d), os.path.join(dst, d))
     twins_parse.write(os.path.join(dst, 'data', 'twins.json'))   # content/twins*.txt, see tools/twins_parse.py
+    blocks_parse.write(os.path.join(dst, 'data', 'blocks.json')) # content/blocks.txt, see tools/blocks_parse.py
 
 
 def build_app(html):
@@ -109,10 +110,10 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventLis
     k = s.rindex('</body>'); s = s[:k] + reg + s[k:]
     open(os.path.join(dst, 'index.html'), 'w', encoding='utf-8').write(s)
     h = hashlib.sha1(s.encode())
-    for f in ('data/units.json', 'data/verbs.json', 'data/twins.json', 'audio/index.json'):
+    for f in ('data/units.json', 'data/verbs.json', 'data/twins.json', 'data/blocks.json', 'audio/index.json'):
         h.update(open(os.path.join(dst, f), 'rb').read())
     ver = h.hexdigest()[:10]
-    shell = ['./', 'index.html', 'manifest.webmanifest', 'data/units.json', 'data/verbs.json', 'data/twins.json', 'audio/index.json', 'favicon.png',
+    shell = ['./', 'index.html', 'manifest.webmanifest', 'data/units.json', 'data/verbs.json', 'data/twins.json', 'data/blocks.json', 'audio/index.json', 'favicon.png',
              'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png']
     sw = rd(os.path.join(ROOT, 'static', 'sw.template.js')).replace('__VER__', ver).replace('__SHELL__', json.dumps(shell))
     open(os.path.join(dst, 'sw.js'), 'w').write(sw)
