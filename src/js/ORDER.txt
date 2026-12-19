@@ -45,4 +45,5 @@
 45-talk.js
 46-blocks.js
 47-shell.js
+48-steps.js
 99-boot.js

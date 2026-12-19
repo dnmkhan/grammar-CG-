@@ -42,7 +42,7 @@ function renderQuiz(box){
     if(r.mid&&!r.ov&&!r.no&&!(ai&&!ai.busy&&!ai.err))h+=`<div class="ask"><div class="ask-q">${r.typo?'Это просто опечатка, а грамматика верная?':'Ответ отличается от эталона. Твой вариант тоже правильный?'}</div><div class="act"><button class="btn pri" id="selfOk" data-primary>Да, засчитать</button><button class="btn" id="selfNo">Нет, ошибся</button>${aib}</div></div>`;
     else h+=`<div class="act"><button class="btn pri big" id="qnext" data-primary>${q.i+1<q.items.length?'Дальше':'Результат'} <kbd>Enter</kbd></button>${!r.ok&&!r.ov&&c.y!=='c'&&String(r.given||'').trim()&&!r.same?'<button class="lnk" id="selfOk2">мой ответ тоже верный</button>':''}${aib}</div>`;
   }
-  h+='</div></div>';box.innerHTML=h;
+  h+='</div></div>';box.innerHTML=h;if(ans)sheetWrap(box,c,q.cur);
   const fin=r=>{q.cur=r;if(q.diag){quizCommit(q,c);q.i++;q.phase='q';q.cur=null;renderQuiz(box);return;}q.phase='a';renderQuiz(box);};
   const dk=$('#qdk',box);if(dk)dk.addEventListener('click',()=>fin({ok:false,given:'',pick:-1}));
   if(c.y==='b'&&!ans){const B=q.bt;$$('[data-bp]',box).forEach(t=>t.addEventListener('click',()=>{B.ans.push(+t.dataset.bp);renderQuiz(box);}));

@@ -53,7 +53,9 @@ async def main():
             await pg.wait_for_timeout(200)
             title=await pg.inner_text('.pl-run .small'); print('running:',title)
             if 'Новая тема' in title:
-                await pg.screenshot(path=HERE+'/shots/52_theory.png'); await pg.click('#plTh'); continue
+                await pg.screenshot(path=HERE+'/shots/52_theory.png')
+                while await pg.inner_text('#lsNx')=='Дальше': await pg.click('#lsNx')
+                await pg.click('#lsNx'); continue
             if 'Скажи своё' in title:
                 await pg.wait_for_selector('#prTask:not([disabled])'); await pg.click('#prTask'); await pg.wait_for_selector('.pr-q')
                 await pg.fill('#prIn',"I have lived in Almaty for 2019. I like the city Almaty. I study hard.")

@@ -6,8 +6,7 @@ function vUnits(app){
   const f=(k,v,l)=>`<button class="chip ${UF[k]===v?'on':''}" data-k="${k}" data-v="${v}">${l}</button>`;
   let html=`<h1>Темы</h1>
   ${(()=>{const l=P.m.lastUnit&&UB[P.m.lastUnit],n=nextNewUnit();const g=l||n;return g?`<a class="u-cont" href="${unitHash(g)}"><span class="small muted">${l?'Продолжить':'Начать'}</span><b>${esc(unitLabel(g))} · ${esc(g.t)}</b><span aria-hidden="true">→</span></a>`:'';})()}
-  <div class="filters">${f('lv','all','Все уровни')}${f('lv','A2','A2')}${f('lv','B1','B1')}${f('lv','B2','B2')}</div>
-  <div class="filters" style="margin-top:-8px">${f('st','all','Все')}${f('st','new','Не начатые')}${f('st','on','В повторении')}${f('st','cons','Закреплённые')}${f('st','done','Освоенные')}</div><div class="ulist">`;
+  <div class="filters">${f('lv','all','Все уровни')}${f('lv','A2','A2')}${f('lv','B1','B1')}${f('lv','B2','B2')}<span class="f-s"></span>${f('st','all','Все')}${f('st','new','Не начатые')}${f('st','on','В повторении')}${f('st','cons','Закреплённые')}${f('st','done','Освоенные')}</div><div class="ulist">`;
   for(const s of SECS){
     const us=s.units.filter(u=>{const st=unitStats(u),on=P.us[u.id]&&P.us[u.id].on,done=masteryOf(u).level===2;
       if(UF.lv!=='all'&&u.lv!==UF.lv)return false;if(UF.st==='new'&&(on||st.seen))return false;if(UF.st==='on'&&!on)return false;if(UF.st==='done'&&!done)return false;if(UF.st==='cons'&&masteryOf(u).level!==1)return false;return true;});

@@ -122,7 +122,8 @@ async def main():
         }""")
         if th_btn >= 0:
             await pg.click(f'.pl-s >> nth={th_btn} >> button[data-run]')
-            await pg.wait_for_selector('#plTh')
+            await pg.wait_for_selector('#plTh',state='attached')
+            await pg.click('#lsX')  # the plan opens the lesson step by step
             await pg.click('[data-lm="sum"]')
             await pg.wait_for_selector('#ls-sum')
             assert await pg.query_selector('#plTh') is not None, "Plan #plTh erased on switch to Шпаргалка!"

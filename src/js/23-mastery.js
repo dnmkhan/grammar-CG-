@@ -101,5 +101,5 @@ function msSessionNote(u){const m=masteryOf(u),L=esc(unitLabel(u));
   return `<p class="ms-note muted small">${L}, до «закреплено»: ${esc(msMissing(m).join(', ')||'ещё немного')}.</p>`;
 }
 /* «Прогресс»: the nearest checks */
-function msNextHTML(){const L=U.map(u=>({u,m:masteryOf(u)})).filter(x=>x.m.level).sort((a,b)=>a.m.due-b.m.due);
+function msNextHTML(){const L=U.map(u=>({u,m:masteryOf(u)})).filter(x=>x.m.level).sort((a,b)=>a.m.due-b.m.due);if(!L.length)return'';
   return `<div class="panel" style="margin-top:14px"><h3 class="st-h">Проверки через время</h3>${L.length?`<p class="small muted" style="margin:0 0 8px">Тема становится освоенной, если правило помнится спустя недели. Проверки сами придут в план.</p>${L.slice(0,6).map(({u,m})=>`<a class="ms-row" href="${unitHash(u)}"><span class="ms ${m.level===2?'ms2':'ms1'}">${m.level===2?'освоено':'закреплено'}</span><span class="ms-row-t"><b>${esc(unitLabel(u))}</b> ${esc(shortT(u))}</span><span class="small ${m.ready?'warn-t':'muted'}">${msDate(m.due)}</span></a>`).join('')}${L.length>6?`<p class="small muted" style="margin:8px 0 0">И ещё ${L.length-6}.</p>`:''}`:'<p class="muted small">Здесь появятся темы, в которых ты держишь 90% верных ответов в разные дни.</p>'}</div>`;}

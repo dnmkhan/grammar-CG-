@@ -14,10 +14,11 @@ function vTenses(app){
      <div class="small" style="margin-top:10px"><b>Не путай с:</b></div><div class="chips">${nb.map(x=>`<button class="chip" data-tn="${x.i}">${esc(x.n)}</button>`).join('')}</div>
      <div class="row" style="margin-top:12px;flex-wrap:wrap">${us.map(u=>`<a class="btn ${u===us[0]?'pri':''}" href="${unitHash(u)}">${esc(unitLabel(u))}</a>`).join('')}</div></div>`;}
   app.innerHTML=`<h1>Карта времён</h1>
-  <p class="muted" style="margin:0 0 14px">Все 12 времён на одной карте. Строка — <b>когда</b> (прошлое, настоящее, будущее). Столбец — <b>как смотрим на действие</b>: просто факт, процесс, результат или длительность. Нажми на клетку.</p>
+  ${twHTML()}<h2 class="t">Все 12 времён</h2>
   <div class="tn-leg small muted"><span><i class="ms2"></i>освоено</span><span><i class="on"></i>в изучении</span></div>
   ${grid}${det||'<div class="box small muted" style="margin-top:12px">Выбери время на карте — появятся формула, сигналы, пример с озвучкой и похожие времена.</div>'}
   <div class="panel du-act" style="margin-top:14px"><div><b>Угадай время</b><div class="small muted">12 предложений — по одному на каждое время. Определи время по выделенному глаголу.${P.m.tnBest?` Лучший результат: <b>${P.m.tnBest}%</b>.`:''}</div></div><button class="btn pri" id="tnGo">Начать</button></div>`;
   $$('[data-tn]',app).forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.tn;VIEW.tn=VIEW.tn===i&&b.classList.contains('tn-t')?null:i;vTenses(app);const el=$('#tnDet');if(el&&matchMedia('(max-width:820px)').matches)el.scrollIntoView({behavior:'smooth',block:'start'});}));
+  twBind();
   $('#tnGo').addEventListener('click',()=>{const items=shuffle(TENSES.map(t=>shuffle(t.cards)[0].id));QZ={items,i:0,phase:'q',log:[],duel:'tenses',blind:1,title:'Угадай время'};vTenses(app);window.scrollTo(0,0);});
 }

@@ -32,7 +32,7 @@ async def main():
         ok('only the task on the screen',not await pg.is_visible('#nav') and not await pg.is_visible('.hdr') and await pg.is_visible('.fx-x'))
         await pg.click('.fx-x'); await pg.wait_for_selector('.plan-home'); ok('the cross leads home',await pg.is_visible('#nav'))
         # cards: the gap shows the typed text, then the sentence completes itself; the main button does not move
-        await pg.evaluate("location.hash='#u-1'"); await pg.wait_for_selector('.tabs'); await pg.click('.tabs button[data-t="cards"]'); ys=[]; typed=filled=False
+        await pg.evaluate("location.hash='#u-1'"); await pg.wait_for_selector('.tabs'); await pg.click('.tabs button[data-t="cards"]'); ys=[]; typed=filled=False; sheet=True
         for i in range(14):
             await pg.wait_for_selector('.fc'); c=await pg.evaluate('window.__eguCur()')
             if c['y']=='g' and c['f'].count('___')==1 and not typed:
@@ -42,10 +42,30 @@ async def main():
                 filled=await pg.eval_on_selector_all('.fr .gap.fl b',"e=>e.map(x=>x.textContent)")==[c['a'][0].replace('*','')]
             elif c['y']=='c': await pg.click(f".opt[data-o=\"{c['k'] if i%2 else (c['k']+1)%2}\"]")
             else: await pg.click('#flip')
-            await pg.wait_for_selector('.fc.flipped'); await pg.evaluate('window.scrollTo(0,0)'); await pg.wait_for_timeout(60)
+            await pg.wait_for_selector('.fc.flipped'); sheet&=len(await pg.query_selector_all('.sheet [data-primary]'))==1; await pg.evaluate('window.scrollTo(0,0)'); await pg.wait_for_timeout(320)
             ys.append(await pg.evaluate("Math.round(document.querySelector('[data-primary]').getBoundingClientRect().bottom)")) if await pg.query_selector('.act .big[data-primary]') else None
             await pg.click('[data-primary]'); await pg.wait_for_timeout(60)
-        ok('the gap shows what is typed',typed); ok('the sentence completes itself',filled); ok('the main button stays in its place',len(ys)>5 and len(set(ys))==1,ys)
+        ok('the gap shows what is typed',typed); ok('the verdict and the button stand in one sheet',sheet); ok('the sentence completes itself',filled); ok('the main button stays in its place',len(ys)>5 and len(set(ys))==1,ys)
+        # a lesson: one thought on the screen, every part of the lesson is shown once, the end leads to the cards
+        await pg.evaluate("location.hash='#home'"); await pg.wait_for_selector('.plan-home'); await pg.evaluate("location.hash='#u-9'"); await pg.wait_for_selector('#lsGo'); await pg.click('#lsGo'); tall=[]; empty=0; k=0
+        ids=set(await pg.eval_on_selector_all('.lsn>.ls-sec','e=>e.map(x=>x.id)')); got=set()
+        while True:
+            k+=1; v=await pg.eval_on_selector_all('.lsn>*','e=>e.filter(x=>x.getClientRects().length).map(x=>[x.id,x.innerText.trim().length])')
+            got|={x[0] for x in v}; empty+=len(v)!=1 or v[0][1]<20; tall.append(await pg.evaluate('+(document.documentElement.scrollHeight/innerHeight).toFixed(1)'))
+            t=await pg.inner_text('#lsNx')
+            if t!='Дальше' or k>30: break
+            await pg.click('#lsNx')
+        ok('a lesson shows one part at a time',not empty and k>5,(empty,k)); ok('no part of the lesson is lost',ids<=got,ids-got); print('     steps',k,'screens a step',tall)
+        await pg.click('#lsNx'); await pg.wait_for_selector('.fc'); ok('the lesson leads to the cards',not await pg.query_selector('#lsb'))
+        # the tense trainer never gives the answer first; all 12 tenses open
+        await pg.evaluate("location.hash='#tenses'"); await pg.wait_for_selector('#twS'); seen=set(); early=0
+        for r in range(3):
+            bb=await (await pg.query_selector('#twS')).bounding_box(); await pg.mouse.click(bb['x']+bb['width']*[.2,.5,.8][r],bb['y']+60)
+            for c in range(4):
+                await pg.click(f'[data-tc="{c}"]'); early+=bool(await pg.query_selector('.tw-en')); await pg.click('#twO'); seen.add(await pg.inner_text('#twA p b'))
+        ok('12 tenses, the answer only after the try',len(seen)==12 and not early,(seen,early))
+        await pg.evaluate("location.hash='#stats'"); await pg.wait_for_selector('.bmap'); ok('145 topics on the map',len(await pg.query_selector_all('[data-mu]'))==145)
+        await pg.click('[data-mu="100"]'); await pg.click('#bmC a'); await pg.wait_for_selector('.tabs'); ok('the map opens a topic','u-100' in pg.url)
         await b.close()
     print('errors',errs); sys.exit(1 if errs or bad else 0)
 asyncio.run(main())

@@ -174,7 +174,7 @@ function renderSession(box){
     h+=backHTML(c,s.res,s.ai)+exHTML(s.ex)+(s.res&&!(s.res.ok||s.res.ov)||!s.res&&c.y!=='q'?leechHTML(c,s):'')+actHTML(c,s);
   }
   h+='</div></div>';
-  box.innerHTML=h;
+  box.innerHTML=h;if(s.flipped)sheetWrap(box,c,s.res);
   {const un=$('#sUndo',box);if(un)un.addEventListener('click',()=>sessUndo(box));}
   const inp=$('#inp',box);
   const doCheck=()=>{const val=inp?inp.value:'';if(!val.trim()&&!c.a.some(isEmptyAns)){s.flipped=true;s.res=s.hint?s.hint.r:null;s.hint=null;renderSession(box);return;}const r=judge(c,val);

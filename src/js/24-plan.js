@@ -99,7 +99,7 @@ function runStep(s,i,box){
     renderSession(box);return;}
   if(s.k==='theory'){tabTheory(u,box);box.insertAdjacentHTML('afterbegin',`<div class="pl-th"><div class="kick">${esc(unitLabel(u))} · ${esc(u.sr)}</div><h2>${esc(u.t)}</h2><div class="muted">${esc(u.r)}</div></div>`);
     box.insertAdjacentHTML('beforeend',`<div class="box pr-cta"><div><b>Прочитал и послушал примеры?</b><div class="small muted">Дальше — карточки этой темы.</div></div><button class="btn pri" id="plTh">Готово, дальше →</button></div>`);
-    $('#plTh',box).addEventListener('click',()=>{planDone(i);planNext();});return;}
+    const nx=()=>{planDone(i);planNext();};$('#plTh',box).addEventListener('click',nx);lsStart(u,box,nx);return;}
   if(s.k==='duel'){const d=DUB[s.id];if(!d){planDone(i);planNext();return;}
     if(!QZ||!QZ.plan||QZ.pi!==i)startQuiz(box,duelItems(d),{plan:1,pi:i,duel:d.id,blind:1,title:'Не путай: '+duelHeads(d).join(' · ')});else renderQuiz(box);return;}
   if(s.k==='check'){
