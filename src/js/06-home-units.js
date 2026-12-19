@@ -32,7 +32,7 @@ function vHome(app){
   </section>`}
   ${homeV6HTML()}
   <div class="grid2">
-    <div class="panel st"><div class="row" style="justify-content:space-between"><div class="stat"><b>${mature}</b><span class="muted small">выучено карточек</span></div><div class="stat"><b>${seen}</b><span class="muted small">в изучении</span></div><div class="stat"><b>${startedUnits}</b><span class="muted small">начато юнитов</span></div><div class="stat"><b>${U.filter(u=>masteryOf(u).level===2).length}</b><span class="muted small">освоено юнитов</span></div></div>
+    <div class="panel st"><div class="row" style="justify-content:space-between"><div class="stat"><b>${mature}</b><span class="muted small">выучено карточек</span></div><div class="stat"><b>${seen}</b><span class="muted small">в изучении</span></div><div class="stat"><b>${startedUnits}</b><span class="muted small">начато юнитов</span></div><div class="stat"><b>${U.filter(u=>masteryOf(u).level===1).length} / ${U.filter(u=>masteryOf(u).level===2).length}</b><span class="muted small">закреплено / освоено</span></div></div>
       <div class="days" title="Активность за 14 дней">${days.map(v=>`<i class="${v?'':'z'}" style="height:${Math.max(6,v/mx*100)}%"></i>`).join('')}</div><div class="muted small" style="margin-top:6px">Активность за 2 недели · <a href="#stats">весь прогресс →</a></div></div>
     <div class="panel"><h3 style="font-size:19px;margin-bottom:10px">Как заниматься</h3><ol class="how">
       <li><span>Каждый день — <b>План на сегодня</b> (10, 15 или 25 мин). Он сам собирает повторение, новую тему и проверки.</span></li>
@@ -55,16 +55,16 @@ function vUnits(app){
   let html=`<h1 style="font-size:34px;margin-bottom:6px">Юниты</h1><p class="muted" style="margin:0 0 10px">145 юнитов и 7 приложений. Уровень — ориентир, книга не обязывает идти по порядку.</p>
   ${(()=>{const l=P.m.lastUnit&&UB[P.m.lastUnit],n=nextNewUnit();const g=l||n;return g?`<a class="u-cont" href="${unitHash(g)}"><span class="small muted">${l?'Продолжить':'Начать'}</span><b>${esc(unitLabel(g))} · ${esc(g.t)}</b><span aria-hidden="true">→</span></a>`:'';})()}
   <div class="filters">${f('lv','all','Все уровни')}${f('lv','A2','A2')}${f('lv','B1','B1')}${f('lv','B2','B2')}</div>
-  <div class="filters" style="margin-top:-8px">${f('st','all','Все')}${f('st','new','Не начатые')}${f('st','on','В повторении')}${f('st','done','Освоенные')}</div><div class="ulist">`;
+  <div class="filters" style="margin-top:-8px">${f('st','all','Все')}${f('st','new','Не начатые')}${f('st','on','В повторении')}${f('st','cons','Закреплённые')}${f('st','done','Освоенные')}</div><div class="ulist">`;
   for(const s of SECS){
     const us=s.units.filter(u=>{const st=unitStats(u),on=P.us[u.id]&&P.us[u.id].on,done=masteryOf(u).level===2;
-      if(UF.lv!=='all'&&u.lv!==UF.lv)return false;if(UF.st==='new'&&(on||st.seen))return false;if(UF.st==='on'&&!on)return false;if(UF.st==='done'&&!done)return false;return true;});
+      if(UF.lv!=='all'&&u.lv!==UF.lv)return false;if(UF.st==='new'&&(on||st.seen))return false;if(UF.st==='on'&&!on)return false;if(UF.st==='done'&&!done)return false;if(UF.st==='cons'&&masteryOf(u).level!==1)return false;return true;});
     if(!us.length)continue;
     html+=`<h3 id="sec-${esc(s.en.replace(/[^a-z]/gi,''))}">${esc(s.ru)}</h3><div class="sr">${esc(s.en)}</div>`;
     for(const u of us){const st=unitStats(u),on=P.us[u.id]&&P.us[u.id].on,done=masteryOf(u).level===2;const q=P.us[u.id]&&P.us[u.id].q;
-      html+=`<a class="urow" href="${unitHash(u)}"><span class="num ${done?'ms2':on?'on':''}">${esc(u.id)}</span><span><div class="tt">${esc(u.t)}</div><div class="rr">${esc(u.r)}</div></span><span class="side"><span class="tag ${esc(u.lv)}">${esc(u.lv)}</span>${(()=>{const m=masteryOf(u);return m.level===2?'<span class="ms ms2">освоено</span>':m.level===1?'<span class="ms ms1">освоение 1/2</span>':(P.us[u.id]&&P.us[u.id].kn&&!(P.us[u.id].on))?'<span class="ms msk" title="по диагностике">знаю</span>':'';})()}<span class="bar" style="width:84px"><i class="m" style="width:${st.mature/st.total*100}%"></i><i class="l" style="width:${st.learn/st.total*100}%"></i></span>${q!=null?`<span class="small muted">тест ${q}%</span>`:''}</span></a>`;}
+      html+=`<a class="urow" href="${unitHash(u)}"><span class="num ${done?'ms2':on?'on':''}">${esc(u.id)}</span><span><div class="tt">${esc(u.t)}</div><div class="rr">${esc(u.r)}</div></span><span class="side"><span class="tag ${esc(u.lv)}">${esc(u.lv)}</span>${(()=>{const m=masteryOf(u);return m.level===2?'<span class="ms ms2">освоено</span>':m.level===1?`<span class="ms ms1">${m.ready?'пора проверить':'закреплено'}</span>`:(P.us[u.id]&&P.us[u.id].kn&&!(P.us[u.id].on))?'<span class="ms msk" title="по диагностике">знаю</span>':'';})()}<span class="bar" style="width:84px"><i class="m" style="width:${st.mature/st.total*100}%"></i><i class="l" style="width:${st.learn/st.total*100}%"></i></span>${q!=null?`<span class="small muted">тест ${q}%</span>`:''}</span></a>`;}
   }
-  if(!html.includes('class="urow"'))html+=`<p class="muted">${UF.st==='done'?'Освоенных юнитов пока нет. Юнит считается освоенным после двух занятий без ошибок в разные дни.':'Под этот фильтр пока ничего не подходит.'}</p>`;html+='</div>';app.innerHTML=html;
+  if(!html.includes('class="urow"'))html+=`<p class="muted">${UF.st==='done'?'Освоенных юнитов пока нет. Сначала юнит закрепляется (90% верных в разные дни), а через 2 недели ты подтверждаешь его проверкой.':UF.st==='cons'?'Здесь появятся юниты, где у тебя 90% верных ответов в два разных дня.':'Под этот фильтр пока ничего не подходит.'}</p>`;html+='</div>';app.innerHTML=html;
   $$('.chip',app).forEach(b=>b.addEventListener('click',()=>{UF[b.dataset.k]=b.dataset.v;vUnits(app);}));
   if(UF.sec){const el=document.getElementById('sec-'+UF.sec.replace(/[^a-z]/gi,''));UF.sec=null;if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),30);}
 }
@@ -82,7 +82,7 @@ function vUnit(app){
   <div class="tabs" role="tablist">${[['theory','Теория'],['cards','Карточки'],['quiz','Тест'],['listen','Слушать'],['speak','Скажи своё']].map(([k,l])=>`<button role="tab" aria-selected="${VIEW.tab===k}" data-t="${k}" class="${VIEW.tab===k?'on':''}">${l}</button>`).join('')}</div>
   <div id="tab" role="tabpanel"></div>
   <div class="pager">${prev?`<a class="btn ghost" href="${unitHash(prev)}">← ${esc(unitLabel(prev))}</a>`:'<span></span>'}${next?`<a class="btn ghost" href="${unitHash(next)}">${esc(unitLabel(next))} →</a>`:''}</div>`;
-  {const mb=$('#msBtn');if(mb)mb.addEventListener('click',msInfo);}
+  {const mb=$('#msBtn');if(mb)mb.addEventListener('click',()=>msInfo(u));}
   $('#addRev').addEventListener('click',()=>{const cur=P.us[u.id]||{};cur.on=cur.on?0:1;P.us[u.id]=cur;touchUnit(u.id);vUnit(app);toast(cur.on?'Карточки юнита добавлены в повторение':'Юнит убран из новых карточек (уже изученные остаются)');});
   $$('.tabs button',app).forEach(b=>b.addEventListener('click',()=>{stopAll();SESS=null;QZ=null;SH=null;VIEW.tab=b.dataset.t;vUnit(app);const nb=$('.tabs button[data-t="'+VIEW.tab+'"]',app);if(nb)nb.focus({preventScroll:true});}));
   const tab=$('#tab');

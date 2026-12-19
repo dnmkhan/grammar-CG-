@@ -5,7 +5,9 @@
    First meeting and cards that are not yet recalled (reps 0) always use the original sentence; then the sentences rotate:
    original → twin 1 → … → original. P.us[unit].tw{cardId:n} = the sentence shown last (0 = original). */
 let TWN=null;
-function twinsLoad(){fetchJSON('data/twins.json').then(j=>{TWN=j||{};}).catch(()=>{});}
+function twinsLoad(){fetchJSON('data/twins.json').then(j=>{TWN=j||{};
+  /* for delayed checks a twin is also a task of its own: id w:<card>:<n>, never scheduled (parentOf() gives its card) */
+  for(const [id,L] of Object.entries(TWN)){const c=CARD[id];if(c)L.forEach((x,i)=>{const k='w:'+id+':'+i;CARD[k]=Object.assign({},x,{id:k,u:c.u,tw:1});});}}).catch(()=>{});}
 function twinOf(s,c){
   if(!s||!c||c.gen||c.my||c.y==='q')return c;
   const tv=s.tv||(s.tv={});

@@ -14,11 +14,12 @@
     window.__eguTwins=()=>TWN;window.__eguJudgeCard=(c,v)=>{const r=judge(Object.assign({u:'1'},c),v);return{ok:r.ok,mid:!!r.mid,typo:!!r.typo,form:!!r.form};}; // test hooks
     window.__eguPack=async n=>{await audLoad();AUD.pk.clear();return(await audPack(AUD.packs.indexOf(n))).byteLength;};
     window.__eguTouch=()=>touchMeta();window.__eguBack=()=>{S.at=0;document.dispatchEvent(new Event('visibilitychange'));};
+    window.__eguMs=id=>masteryOf(UB[id]);window.__eguMsCheck=id=>msCheckQuiz([id]).items.map(i=>({id:i,u:CARD[i].u,y:CARD[i].y}));window.__eguStat=(u,g,w)=>{statAdd(u,'c',g,w);touchUnit(u);};window.__eguQz=()=>QZ&&QZ.items&&CARD[QZ.items[QZ.i]]?{u:CARD[QZ.items[QZ.i]].u}:{};
     window.__eguGlDel=w=>glDel(w); // test hook
     window.__eguSoft=()=>softRender(); // test hook: what a background sync (db / Gist) triggers
     window.__eguHint=id=>{const c=CARD[id];return c?{hint:workedHint(c),words:workedAnsWords(c),x:plain(c.x||'')}:null;};
     window.__eguJudge=(id,v)=>{const c=CARD[id];if(!c)return null;const r=judge(c,v);return{ok:r.ok,mid:!!r.mid,why:whyWrong(c,r)};};
-    window.__eguCards=uid=>Object.values(CARD).filter(c=>c.u===uid&&!/^(d|tn):/.test(c.id)).map(c=>({id:c.id,y:c.y,gen:c.gen||0,f:c.f,a:c.a||null,o:c.o||null,k:c.k,full:c.full||null,w:c.w||null}));
+    window.__eguCards=uid=>Object.values(CARD).filter(c=>c.u===uid&&!/^(d|tn|w):/.test(c.id)).map(c=>({id:c.id,y:c.y,gen:c.gen||0,f:c.f,a:c.a||null,o:c.o||null,k:c.k,full:c.full||null,w:c.w||null}));
     window.__eguQueue=()=>SESS&&SESS.queue?{mode:SESS.mode,ids:SESS.queue.slice()}:null; // test hook: the current card session
     window.__eguCur=()=>{const id=SESS&&SESS.queue&&SESS.pos<SESS.queue.length?SESS.queue[SESS.pos]:QZ&&QZ.items?QZ.items[QZ.i]:null;const c=id&&(SESS&&SESS.queue&&SESS.pos<SESS.queue.length?sessCard(SESS,CARD[id]):CARD[id]);return c?{y:c.y,k:c.k,a:c.a,f:c.f,w:c.w||null}:null;};
     regAllMy();hdrInit();go();

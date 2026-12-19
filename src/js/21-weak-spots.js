@@ -1,13 +1,13 @@
 /* ================= weak spots: answer statistics ================= */
-function statAdd(uid,kind,g){
+function statAdd(uid,kind,g,w){ // w: weight of the answer as evidence of mastery (23-mastery.js)
   if(!UB[uid])return;const us=P.us[uid]||(P.us[uid]={});const e=us.e||(us.e={});
   const ok=g>=3,hard=g===2;
   e[kind+'a']=(e[kind+'a']||0)+1;if(hard)e[kind+'h']=(e[kind+'h']||0)+1;else if(!ok)e[kind+'w']=(e[kind+'w']||0)+1;
   us.r=((us.r||'')+(ok?'1':hard?'h':'0')).slice(-30);
-  if(kind!=='s')msTrack(uid,g);
+  msTrack(uid,g,w||0,kind);
   const k=dayKey(today());const d=P.m.days[k]||(P.m.days[k]={n:0,nw:0,q:0});d.a=(d.a||0)+1;if(!ok)d.w=(d.w||0)+(hard?0.5:1);goalCheck();
 }
-function qlog(q,x){q.log.push(x);const c=CARD[x.cid];if(c){if(!c.duel)statAdd(c.u,'q',x.ok?3:1);touchUnit(c.u);touchMeta();}}
+function qlog(q,x){q.log.push(x);const c=CARD[x.cid];if(c){if(!c.duel)statAdd(c.u,'q',x.ok?3:1,msWeight(c));touchUnit(c.u);touchMeta();}}
 function weakOf(u){
   const us=P.us[u.id]||{},e=us.e||{};
   const a=(e.ca||0)+(e.qa||0)+(e.sa||0),w=(e.cw||0)+0.5*(e.ch||0)+(e.qw||0)+(e.sw||0);
