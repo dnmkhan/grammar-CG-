@@ -2,8 +2,10 @@
 const TTS={c:null,synth:('speechSynthesis' in window)?window.speechSynthesis:null,voice:null,busy:false};
 function pickVoice(){if(!TTS.synth)return;const vs=TTS.synth.getVoices()||[];TTS.voice=vs.find(v=>/en[-_]GB/i.test(v.lang)&&/natural|google|daniel|serena|kate/i.test(v.name))||vs.find(v=>/en[-_]GB/i.test(v.lang))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null;}
 if(TTS.synth){pickVoice();try{TTS.synth.onvoiceschanged=pickVoice;}catch(e){}}
+let spkCur=null;
+function spkMark(el){if(spkCur&&spkCur!==el)spkCur.classList.remove('playing');spkCur=el||null;if(spkCur)spkCur.classList.add('playing');}
 function speechOK(){return P.m.rec!==false||!!(TTS.c||TTS.synth);}
-function stopSpeech(){AUD.gen=(AUD.gen||0)+1;audStop();try{TTS.c&&TTS.c.stop();}catch(e){}try{TTS.synth&&TTS.synth.cancel();}catch(e){}}
+function stopSpeech(){spkMark(null);AUD.gen=(AUD.gen||0)+1;audStop();try{TTS.c&&TTS.c.stop();}catch(e){}try{TTS.synth&&TTS.synth.cancel();}catch(e){}}
 function synthSay(text){return new Promise(res=>{if(!TTS.synth)return res();try{if(TTS.synth.speaking||TTS.synth.pending)TTS.synth.cancel();const u=TTS.u=new SpeechSynthesisUtterance(text);u.lang=(TTS.voice&&TTS.voice.lang)||'en-GB';if(TTS.voice)u.voice=TTS.voice;u.rate=P.m.rate||1;let done=false;const fin=()=>{if(!done){done=true;res();}};u.onend=fin;u.onerror=fin;setTimeout(fin,Math.max(4000,text.length*160/(P.m.rate||1)));TTS.synth.speak(u);}catch(e){res();}});}
 /* ---- recorded voice (Kokoro · Heart): audio/index.json + audio/<pack>.mp3 ---- */
 const AUD={idx:null,packs:[],ld:null,pk:new Map(),urls:new Map(),dec:new Map(),el:null,ctx:null,cur:null,mode:'el',silent:false,unlocked:false};

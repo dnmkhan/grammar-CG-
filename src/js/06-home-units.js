@@ -1,37 +1,26 @@
 /* ================= views: home ================= */
 function pathOrder(){const lv=['A2','B1','B2'];const out=[];for(const l of lv)for(const u of U)if(u.lv===l&&!/^A/.test(u.id))out.push(u);for(const u of U)if(/^A/.test(u.id))out.push(u);return out;}
-function homeHelloHTML(firstRun){const h=new Date().getHours();const hi=h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер';
-  const sk=streak(),g=P.m.goal==null?40:P.m.goal,a=goalToday();
-  const sub=firstRun?'Начнём? План на сегодня уже собран.':sk?`${plural(sk,'день','дня','дней')} подряд — держи ритм`:'Сделай пару карточек — начнётся серия дней';
-  return `<div class="hello"><div class="hello-t"><b>${hi}!</b><span>${sub}</span></div>${g&&!firstRun?`<div class="hello-g" title="Дневная цель: ${g} ответов"><i style="width:${Math.min(100,Math.round(a/g*100))}%"></i><span>${Math.min(a,g)}/${g}</span></div>`:''}</div>`;}
+function homeHelloHTML(firstRun){const dt=new Date(),h=dt.getHours();const hi=h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер';
+  const wd=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'][dt.getDay()],mn=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'][dt.getMonth()];
+  const p=curPlan(),g=planProgress(p);
+  const sub=firstRun?'Начнём? Персональный план на сегодня уже собран.':g.d===g.n?'Отличная работа — план на сегодня закрыт':`Осталось ${plural(g.n-g.d,'шаг','шага','шагов')} в плане · ≈ ${g.min} мин`;
+  return `<div class="hello"><div class="hello-t"><b>${hi}!</b><span>${sub}</span></div><span class="hello-dt">${wd}, ${dt.getDate()} ${mn}</span></div>`;}
 function vHome(app){
-  const due=dueCount(),nw=newIds(newLeft()).length,tot=due+nw;
   const startedUnits=U.filter(u=>P.us[u.id]&&P.us[u.id].on).length;
   let seen=0,mature=0;for(const id in P.c){if(!CARD[id])continue;seen++;if(P.c[id][1]>=21)mature++;}
-  const next=nextNewUnit();
-  const last=P.m.lastUnit&&UB[P.m.lastUnit];
   const t=today();const days=[];for(let i=13;i>=0;i--){const x=P.m.days[dayKey(t-i)];days.push(x?(x.n||0)+(x.q||0):0);}const mx=Math.max(10,...days);
+  const secCols=['#264CD8','#0C8273','#D97706','#8B3267','#128050','#4F46E5'];
   let secHTML='';
-  for(const s of SECS){let tot2=0,se=0,ma=0;for(const u of s.units){const st=unitStats(u);tot2+=st.total;se+=st.seen;ma+=st.mature;}
-    secHTML+=`<a class="sec" href="#units" data-sec="${esc(s.en)}"><div><div class="n">${esc(s.ru)}</div><div class="r">${esc(s.en)} · ${s.units.length} ${s.units.length===1?'юнит':s.units.length<5?'юнита':'юнитов'}</div></div><div class="bar" title="выучено / в изучении"><i class="m" style="width:${ma/tot2*100}%"></i><i class="l" style="width:${(se-ma)/tot2*100}%"></i></div><div class="p">${Math.round(se/tot2*100)}%</div></a>`;}
+  SECS.forEach((s,si)=>{let tot2=0,se=0,ma=0;for(const u of s.units){const st=unitStats(u);tot2+=st.total;se+=st.seen;ma+=st.mature;}
+    secHTML+=`<a class="sec" href="#units" data-sec="${esc(s.en)}"><div class="sec-t"><i class="sec-dot" style="background:${secCols[si%secCols.length]}"></i><div><div class="n">${esc(s.ru)}</div><div class="r">${esc(s.en)} · ${s.units.length} ${s.units.length===1?'юнит':s.units.length<5?'юнита':'юнитов'}</div></div></div><div class="bar" title="выучено / в изучении"><i class="m" style="width:${ma/tot2*100}%"></i><i class="l" style="width:${(se-ma)/tot2*100}%"></i></div><div class="p">${Math.round(se/tot2*100)}%</div></a>`;});
   const firstRun=!startedUnits&&!P.m.diag;if(firstRun&&!P.m.news)P.m.news='2612f';
-  app.innerHTML=`${homeHelloHTML(firstRun)}${planHomeHTML()}${firstRun?`<section class="panel dg-cta"><div class="dg-ic">🎯</div><div><h2>Уже знаешь часть тем?</h2><p>Короткая диагностика (10–12 минут) отметит знакомые темы — план не будет тратить на них время.</p><div class="row"><a class="btn pri" href="#diag">Определить уровень</a><a class="btn ghost" href="${unitHash(U[0])}">Начать с Unit 1</a></div></div></section>`:''}
+  const icDg='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>';
+  app.innerHTML=`${homeHelloHTML(firstRun)}${planHomeHTML()}${firstRun?`<section class="panel dg-cta"><div class="dg-ic" aria-hidden="true">${icDg}</div><div><h2>Уже знаешь часть тем?</h2><p>Короткая диагностика (10–12 минут) отметит знакомые темы — план не будет тратить на них время.</p><div class="row"><a class="btn pri" href="#diag">Определить уровень</a><a class="btn ghost" href="${unitHash(U[0])}">Начать с Unit 1</a></div></div></section>`:''}
   ${!firstRun&&P.m.news!=='2612f'?`<section class="panel news"><div><b>Что нового</b><p class="small" style="margin:4px 0 0">Новый раздел <b>«Не путай!»</b> — 25 пар похожих конструкций со сравнением и заданиями вперемешку (раз в неделю он сам появляется в плане). <b>Карта времён</b> с игрой «Угадай время», <b>блиц 60 секунд</b>, <b>мой словарь</b> — нажми на любое слово в примере. В карточках можно <b>отменить ответ</b> (Z), тема скрыта до ответа, а серия дней не сгорит из-за одного пропуска — за каждые 7 дней даётся заморозка. Быстрый переход — кнопка поиска вверху или Ctrl+K.</p></div><button class="lnk" id="newsOk">Понятно</button></section>`:''}
-  ${firstRun?'':(()=>{const goU=last||next||U[0];const sitP=typeof sitPick==='function'?sitPick():null;
-    const icRev='<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>';
-    const icBook='<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13v4H6a2 2 0 0 1-2-2z"/></svg>';
-    const icMed='<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
-    const icSit='<svg viewBox="0 0 24 24"><path d="M4 5h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>';
-    return `<section class="ql-sec"><div class="ql-head"><h2>Быстрый старт</h2><span class="small muted">Отдельно от плана</span></div><div class="ql-grid">
-      <a class="ql-c" href="#review"><span class="ql-ic" aria-hidden="true">${icRev}</span><b>${tot?plural(tot,'карточка','карточки','карточек'):'Повторение'}</b><span>${tot?`${due?due+' повтор':'новые'} · ≈${Math.max(1,Math.round(tot*0.35))} мин`:'Всё на сегодня пройдено'}</span></a>
-      <a class="ql-c c-ok" href="${unitHash(goU)}"><span class="ql-ic" aria-hidden="true">${icBook}</span><b>${last?'Продолжить':'Следующий'}: ${esc(unitLabel(goU))}</b><span>${esc(goU.r)}</span></a>
-      <a class="ql-c c-med" href="#med"><span class="ql-ic" aria-hidden="true">${icMed}</span><b>Медицина</b><span>Клинические диалоги и анамнез</span></a>
-      <a class="ql-c c-sit" href="${sitP?'#situation/'+esc(sitP.id):'#situation'}"><span class="ql-ic" aria-hidden="true">${icSit}</span><b>Ситуация дня</b><span>${sitP?esc(sitP.t):'Короткие живые диалоги'}</span></a>
-    </div></section>`;})()}
   ${homeV6HTML()}
   <div class="grid2">
-    <div class="panel st"><div class="row" style="justify-content:space-between"><div class="stat"><b>${mature}</b><span class="muted small">выучено карточек</span></div><div class="stat"><b>${seen}</b><span class="muted small">в изучении</span></div><div class="stat"><b>${startedUnits}</b><span class="muted small">начато юнитов</span></div><div class="stat"><b>${U.filter(u=>masteryOf(u).level===2).length}</b><span class="muted small">освоено юнитов</span></div></div>
-      <div class="days" title="Активность за 14 дней">${days.map(v=>`<i class="${v?'':'z'}" style="height:${Math.max(6,v/mx*100)}%"></i>`).join('')}</div><div class="muted small" style="margin-top:6px">Активность за 2 недели · <a href="#stats">весь прогресс →</a></div></div>
+    <div class="panel st"><div class="row" style="justify-content:space-between"><div class="stat"><b>${mature}</b><span class="muted small">выучено</span></div><div class="stat"><b>${seen}</b><span class="muted small">в изучении</span></div><div class="stat"><b>${startedUnits}</b><span class="muted small">начато юнитов</span></div><div class="stat"><b>${U.filter(u=>masteryOf(u).level===2).length}</b><span class="muted small">освоено</span></div></div>
+      <div class="days" title="Активность за 14 дней">${days.map(v=>`<i class="${v?'':'z'}" style="height:${Math.max(8,v/mx*100)}%"></i>`).join('')}</div><div class="muted small" style="margin-top:8px;display:flex;justify-content:space-between;align-items:center"><span>Активность за 2 недели</span><a href="#stats" style="font-weight:600;text-decoration:none">Весь прогресс →</a></div></div>
     <details class="panel how-det" ${firstRun?'open':''}><summary>Как заниматься эффективнее</summary><ol class="how">
       <li><span>Каждый день — <b>План на сегодня</b> (10, 15 или 25 мин). Он сам собирает повторение, новую тему и проверки.</span></li>
       <li><span>Новая тема: <b>разминка → урок</b> (можно по шагам) → <b>карточки</b> → <b>тест</b>. Отвечай вслух, когда можно.</span></li>
@@ -40,7 +29,7 @@ function vHome(app){
       <li><span>Путаешь похожие формы — открой <b>«Не путай!»</b>. Раз в неделю — <b>«Мои ошибки»</b> в «Повторении».</span></li></ol></details>
   </div>
   <h2 class="t">Разделы книги</h2>
-  <div class="panel">${secHTML}</div>
+  <div class="panel sec-list">${secHTML}</div>
   <p class="muted small" style="margin-top:18px">Маршрут для уровня A2–B1: сначала юниты A2, затем B1, затем B2 — кнопка «Следующий» ведёт по этому порядку.</p>`;
   $$('.sec',app).forEach(a=>a.addEventListener('click',()=>{UF.sec=a.dataset.sec;}));homeV6Bind(app);
   const nk=$('#newsOk',app);if(nk)nk.addEventListener('click',()=>{P.m.news='2612f';touchMeta();const n=$('.news',app);if(n)n.remove();});
@@ -74,7 +63,9 @@ function vUnit(app){
   if(P.m.lastUnit!==u.id){P.m.lastUnit=u.id;if(S.ready)touchMeta();else persist();}
   const on=P.us[u.id]&&P.us[u.id].on;const st=unitStats(u);const L=msLabel(u);
   const prev=U[u.i-1],next=U[u.i+1];
-  app.innerHTML=`<div class="uh ${VIEW.tab==='theory'?'':'compact'}"><div class="kick">${esc(unitLabel(u))} · ${esc(u.sr)}</div><h1>${esc(u.t)}</h1><div class="ru">${esc(u.r)}</div>
+  const uR=19,uC=2*Math.PI*uR,uFr=st.total?(st.seen/st.total):0;
+  app.innerHTML=`<div class="uh ${VIEW.tab==='theory'?'uh-hero':'compact'}"><div class="uh-top"><div class="uh-tx"><div class="kick">${esc(unitLabel(u))} · ${esc(u.sr)}</div><h1>${esc(u.t)}</h1><div class="ru">${esc(u.r)}</div></div>
+    <div class="uh-ring" title="Изучено ${st.seen} из ${st.total} карточек"><svg viewBox="0 0 48 48" width="48" height="48"><circle cx="24" cy="24" r="${uR}" class="uh-rb"/><circle cx="24" cy="24" r="${uR}" class="uh-rf" stroke-dasharray="${uC.toFixed(1)}" stroke-dashoffset="${(uC*(1-uFr)).toFixed(1)}"/></svg><b>${Math.round(uFr*100)}%</b></div></div>
     <div class="row"><span class="tag ${esc(u.lv)}">${esc(u.lv)}</span><button class="ms ${L.c}" id="msBtn" title="${esc(L.l)}">${L.s}</button><span class="small muted">${st.total} карточек · выучено ${st.mature} · в изучении ${st.learn}</span>
     <button class="btn ${on?'':'pri'}" id="addRev" style="margin-left:auto">${on?'В повторении ✓':'Добавить в повторение'}</button></div></div>
   <div class="tabs" role="tablist">${[['theory','Теория'],['cards','Карточки'],['quiz','Тест'],['listen','Слушать'],['speak','Скажи своё']].map(([k,l])=>`<button role="tab" aria-selected="${VIEW.tab===k}" data-t="${k}" class="${VIEW.tab===k?'on':''}">${l}</button>`).join('')}</div>

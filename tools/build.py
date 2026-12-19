@@ -84,8 +84,8 @@ def build_site(html):
                          {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]},
               open(os.path.join(dst, 'manifest.webmanifest'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     head = """<meta name="description" content="Тренажёр английской грамматики: уроки, карточки, тесты, озвучка и интервальное повторение.">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F5F0">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131210">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F3EC">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11100E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Grammar">

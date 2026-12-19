@@ -15,14 +15,17 @@ function medProgHTML(s){const st=medScStat(s),r=medScRec(s.id);
   return `<div class="med-pr"><div class="bar" role="img" aria-label="Пройдено ${st.seen} из ${st.total}"><i class="m" style="width:${Math.round(st.seen/st.total*100)}%"></i></div><span class="small muted">${st.seen?`пройдено ${st.seen} из ${st.total}${st.learned?`, выучено ${st.learned}`:''}${st.due?`, к повторению ${st.due}`:''}${r?` · последний результат ${r.l}%`:''}`:`${plural(st.total,'задание','задания','заданий')} · ещё не начато`}</span></div>`;}
 function vMed(app){
   if(SESS&&SESS.mode==='msc'){const s=MEDB[SESS.msc];
-    app.innerHTML=`<div class="row" style="margin-bottom:10px"><button class="btn ghost" id="endS">← ${s?esc(s.t):'К сценариям'}</button><span class="small muted">🩺 Медицинский английский</span></div><div id="sessBox"></div>`;
+    app.innerHTML=`<div class="row" style="margin-bottom:10px"><button class="btn ghost" id="endS">← ${s?esc(s.t):'К сценариям'}</button><span class="small muted">Медицинский английский</span></div><div id="sessBox"></div>`;
     $('#endS').addEventListener('click',()=>{SESS=null;vMed(app);window.scrollTo(0,0);});renderSession($('#sessBox'));return;}
   const s=VIEW.med&&MEDB[VIEW.med];if(s)return medScPage(app,s);
-  app.innerHTML=`<div class="kick">Медицинский маршрут</div><h1>Медицинский английский</h1>
-  <p class="muted" style="margin:8px 0 14px">Грамматика в ситуациях из практики: приём, анамнез, назначения. Каждый сценарий — короткая серия обычных заданий. Ответы попадают в интервальное повторение и сохраняются, как карточки юнитов.</p>
-  <div class="med-list">${MEDS.map(x=>`<a class="panel med-li" href="#med/${esc(x.id)}"><b>${esc(x.t)}</b><span class="small sit-u">${x.units.map(u=>UB[u]?esc(unitLabel(UB[u])):'').filter(Boolean).join(', ')}</span>${medProgHTML(x)}</a>`).join('')}
-   ${MED_SOON.map(t=>`<div class="panel med-li soon" aria-disabled="true"><b>${esc(t)}</b><span class="small muted">Скоро</span></div>`).join('')}</div>
-  ${medOn()?`<div class="panel med-mix"><div><b>Микс из юнитов</b><div class="small muted">${MED_N} карточек с ситуациями из больницы, приёма и учёбы — из юнитов, которые ты уже начал.</div></div><button class="btn" data-med="1">🩺 ${MED_N} карточек</button></div>`:''}`;
+  const ecg='<svg class="mh-ecg" viewBox="0 0 420 72" aria-hidden="true" preserveAspectRatio="none"><path d="M0 44h66l12-22 14 40 12-52 13 46 9-12h54l11-16 11 28 10-38 10 26h58l12-22 14 40 12-52 13 46 9-12h80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const cross='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  app.innerHTML=`<section class="panel med-hero">${ecg}<div class="mh-top"><span class="mh-ic" aria-hidden="true">${cross}</span><span class="mh-pill">Клиническая практика</span></div>
+   <h1>Медицинский английский</h1>
+   <p class="mh-sub">Грамматика в ситуациях из реальной практики: приём, сбор анамнеза, осмотр и назначения. Ответы попадают в интервальное повторение FSRS.</p></section>
+  <div class="med-list">${MEDS.map(x=>`<a class="panel med-li" href="#med/${esc(x.id)}"><div class="med-lh"><b>${esc(x.t)}</b><span class="med-ar" aria-hidden="true">→</span></div><span class="small sit-u">${x.units.map(u=>UB[u]?esc(unitLabel(UB[u])):'').filter(Boolean).join(', ')}</span>${medProgHTML(x)}</a>`).join('')}
+   ${MED_SOON.map(t=>`<div class="panel med-li soon" aria-disabled="true"><b>${esc(t)}</b><span class="small muted">Скоро в маршруте</span></div>`).join('')}</div>
+  ${medOn()?`<div class="panel med-mix"><div><b>Микс из юнитов</b><div class="small muted">${MED_N} карточек с ситуациями из больницы, приёма и учёбы — из юнитов, которые ты уже начал.</div></div><button class="btn pri" data-med="1">${MED_N} карточек →</button></div>`:''}`;
 }
 function medScPage(app,s){const st=medScStat(s),r=medScRec(s.id),ids=medScIds(s);
   app.innerHTML=`<div class="row" style="margin-bottom:10px"><a class="btn ghost" href="#med">← Все сценарии</a></div>

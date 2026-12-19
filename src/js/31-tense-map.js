@@ -3,13 +3,13 @@ function tenseState(t){const ms=t.units.map(id=>UB[id]).filter(Boolean);const lv
 function vTenses(app){
   if(QZ&&QZ.duel==='tenses'){quizBack(app,'К карте времён',()=>vTenses(app));return;}
   const sel=VIEW.tn!=null?TENSES[VIEW.tn]:null;
-  const tile=t=>`<button class="tn-t ${tenseState(t)} ${sel===t?'sel':''}" data-tn="${t.i}"><b>${esc(t.n.replace(/^(Past|Present|Future) /,''))}</b><span>${esc(t.f)}</span></button>`;
-  let grid=`<div class="tn-grid"><div class="tn-c0"></div>${TCOLS.map((c,i)=>`<div class="tn-ch"><b>${c}</b><span>${TCOLR[i]}</span></div>`).join('')}`;
+  const tile=t=>`<button class="tn-t ${tenseState(t)} ${sel===t?'sel':''}" data-tn="${t.i}" data-col="${t.c}"><b>${esc(t.n.replace(/^(Past|Present|Future) /,''))}</b><span>${esc(t.f)}</span></button>`;
+  let grid=`<div class="tn-grid"><div class="tn-c0"></div>${TCOLS.map((c,i)=>`<div class="tn-ch" data-col="${i}"><b>${c}</b><span>${TCOLR[i]}</span></div>`).join('')}`;
   for(let r=0;r<3;r++){grid+=`<div class="tn-rh"><b>${TROWS[r]}</b><span>${TROWE[r]}</span></div>`;for(let c=0;c<4;c++)grid+=tile(TENSES.find(x=>x.r===r&&x.c===c));}
   grid+='</div>';
   let det='';
   if(sel){const nb=TENSES.filter(x=>x!==sel&&(x.r===sel.r||x.c===sel.c));const us=sel.units.map(id=>UB[id]).filter(Boolean);const dg=DIAGS[sel.diag]?diagHTML(sel.diag):'';
-    det=`<div class="panel tn-det" id="tnDet"><div class="kick">${TROWS[sel.r]} · ${TCOLS[sel.c]} — ${TCOLR[sel.c]}</div><h2>${esc(sel.n)}</h2><div class="du-f">${esc(sel.f)}</div><p>${esc(sel.ru)}.</p>
+    det=`<div class="panel tn-det" id="tnDet" data-col="${sel.c}"><div class="kick">${TROWS[sel.r]} · ${TCOLS[sel.c]} — ${TCOLR[sel.c]}</div><h2>${esc(sel.n)}</h2><div class="du-f">${esc(sel.f)}</div><p>${esc(sel.ru)}.</p>
      <div class="small"><b>Сигналы:</b> ${esc(sel.sw)}</div><div class="du-ex">${exRow(sel.e[0],sel.e[1])}</div>${dg}
      <div class="small" style="margin-top:10px"><b>Не путай с:</b></div><div class="chips">${nb.map(x=>`<button class="chip" data-tn="${x.i}">${esc(x.n)}</button>`).join('')}</div>
      <div class="row" style="margin-top:12px;flex-wrap:wrap">${us.map(u=>`<a class="btn ${u===us[0]?'pri':''}" href="${unitHash(u)}">${esc(unitLabel(u))}</a>`).join('')}</div></div>`;}

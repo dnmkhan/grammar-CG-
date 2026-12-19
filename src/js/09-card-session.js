@@ -130,6 +130,20 @@ function actHTML(c,s){
   if(ok)return okActHTML(c,s,po,iv,aib);
   return `<div class="act"><button class="btn pri big" data-g="1" data-primary>Дальше <kbd>Enter</kbd></button>${r&&String(r.given||'').trim()&&c.y!=='c'&&!r.same?'<button class="lnk" data-ov="1">мой ответ тоже верный</button>':''}${aib}</div><div class="nx small muted">Эта карточка вернётся через пару карточек — ответь на неё ещё раз.</div>`;
 }
+function liveGapBind(box,inp,c,flipped,res){
+  if(!c||c.y!=='g')return;
+  const gs=$$('.fr .gap',box);if(gs.length!==1)return;
+  const gap=gs[0];
+  if(!flipped&&inp){
+    const sync=()=>{const v=inp.value.trim();gap.classList.toggle('live',!!v);gap.classList.toggle('empty-live',!v);gap.textContent=v||'…';};
+    sync();inp.addEventListener('input',sync);
+  }else if(flipped){
+    const ok=!!(res&&(res.ok||res.ov));
+    const ans=isEmptyAns(c.a[0])?'—':plain(c.a[0]);
+    gap.textContent=ok&&res.given&&res.given.trim()?res.given.trim():ans;
+    gap.classList.add(ok?'gap-ok':'gap-ans');
+  }
+}
 function renderSession(box){
   const s=SESS;box=box||$('#sessBox')||$('#tab');if(!s||!box)return;
   box.dataset.pr='s';
@@ -139,7 +153,7 @@ function renderSession(box){
   if(s.orderFor!==c.id){s.order=c.y==='c'?shuffle(c.o.map((_,i)=>i)):[];s.orderFor=c.id;s.ai=null;s.ex=null;s.said=false;s.hint=null;s.t0=performance.now();s.lat=null;s.hid=document.hidden;}s.exFor=c.id;if(s.flipped&&s.lat==null&&s.t0)s.lat=performance.now()-s.t0;
   const [tag,tagc]=sessTag(s,c);
   const total=s.queue.length,pct=Math.round(s.pos/total*100);
-  let h=`<div class="sess"><div class="prog"><span>${s.pos+1} / ${total}</span><div class="bar"><i class="m" style="width:${pct}%"></i></div>${s.undo&&!s.flipped?'<button class="lnk undo" id="sUndo" title="Отменить последний ответ (Z)">↶ отменить</button>':''}${s.combo>=3?`<span class="combo">🔥 ${s.combo} подряд</span>`:''}<span title="верно с первой попытки">${Object.values(s.first).filter(Boolean).length} ✓</span></div><div class="fc ${s.flipped?'flipped':''} ${s.shown!==s.pos+':'+c.id?'enter':''}">`;s.shown=s.pos+':'+c.id;
+  let h=`<div class="sess"><div class="prog"><span>${s.pos+1} / ${total}</span><div class="bar"><i class="m" style="width:${pct}%"></i></div>${s.undo&&!s.flipped?'<button class="lnk undo" id="sUndo" title="Отменить последний ответ (Z)">↶ отменить</button>':''}${s.combo>=3?`<span class="combo">🔥 ${s.combo} подряд</span>`:''}<span title="верно с первой попытки">${Object.values(s.first).filter(Boolean).length} ✓</span></div><div class="fc-deck${total-s.pos>1?' has-next':''}"><div class="fc ${s.flipped?'flipped':''} ${s.shown!==s.pos+':'+c.id?'enter':''}">`;s.shown=s.pos+':'+c.id;
   h+=frontHTML(c,{tag,tagc,showUnit:(s.mode!=='unit'&&(s.flipped||P.m.blind===false))||(s.flipped&&!!s.uid&&c.u!==s.uid),flipped:s.flipped});
   if(!s.flipped){
     if(c.y==='c')h+=optsHTML(c,s.order,null)+`<div class="act"><button class="lnk" id="sdk">Не знаю</button></div>`;
@@ -151,7 +165,7 @@ function renderSession(box){
     if(c.y==='c')h+=optsHTML(c,s.order,s.res);
     h+=backHTML(c,s.res,s.ai)+exHTML(s.ex)+(s.res&&!(s.res.ok||s.res.ov)||!s.res&&c.y!=='q'?leechHTML(c,s):'')+actHTML(c,s);
   }
-  h+='</div></div>';
+  h+='</div></div></div>';
   box.innerHTML=h;
   {const un=$('#sUndo',box);if(un)un.addEventListener('click',()=>sessUndo(box));}
   const inp=$('#inp',box);
@@ -159,6 +173,7 @@ function renderSession(box){
     if(s.hint){r.fix=1;s.hint=null;}else if(!r.ok&&!r.mid&&!r.same&&val.trim()){const fx=s.fx||(s.fx={});const w=!fx[c.id]&&whyWrong(c,r);if(w){fx[c.id]=1;s.hint={lab:w.lab,t:maskAns(w.t,c),r,v:val};renderSession(box);return;}}
     s.res=r;s.flipped=true;renderSession(box);};
   if(inp){if(s.hint)inp.value=s.hint.v;focusInput(inp,c.y==='e'||!!s.hint);inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();doCheck();}});}
+  liveGapBind(box,inp,c,s.flipped,s.res);
   const b=$('#chk',box);if(b)b.addEventListener('click',doCheck);
   const fl=$('#flip',box);if(fl)fl.addEventListener('click',()=>{s.flipped=true;s.res=s.hint?s.hint.r:null;s.hint=null;renderSession(box);});
   if(c.y==='b'&&!s.flipped&&s.bt){const B=s.bt;$$('[data-bp]',box).forEach(t=>t.addEventListener('click',()=>{B.ans.push(+t.dataset.bp);renderSession(box);}));

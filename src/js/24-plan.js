@@ -64,14 +64,15 @@ function planProgress(p){const n=p.steps.length,d=p.steps.filter(s=>s.done).leng
 function planStreak(){const set=new Set(P.m.pd||[]);let t=today(),n=0;if(!set.has(t))t--;while(set.has(t)){n++;t--;}return n;}
 function planHomeHTML(){
   const p=curPlan(),g=planProgress(p);const done=g.d===g.n;const nx=p.steps.find(s=>!s.done);
-  const R=34,C=2*Math.PI*R,frac=g.n?g.d/g.n:0;
-  return `<section class="panel plan-home">
-   <div class="ph-ring"><svg viewBox="0 0 80 80" width="80" height="80"><circle cx="40" cy="40" r="${R}" class="rg-bg"/><circle cx="40" cy="40" r="${R}" class="rg-fg" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-frac)).toFixed(1)}"/></svg><b>${g.d}/${g.n}</b></div>
-   <div class="ph-b"><div class="kick">План на сегодня · ${done?'выполнен':'≈ '+g.min+' мин'}</div>
-     <h2>${done?'Готово! План выполнен 🎉':nx?esc(stepTitle(nx)[0])+(g.d?' — продолжим':''):''}</h2>
-     <p class="muted small">${done?`Серия выполненных планов: ${plural(planStreak(),'день','дня','дней')}. Завтра будет новый план.`:esc(nx?stepTitle(nx)[1]:'')}</p>
+  const R=36,C=2*Math.PI*R,frac=g.n?g.d/g.n:0;
+  return `<section class="panel plan-home${done?' is-done':''}">
+   <svg class="ph-art" viewBox="0 0 320 220" aria-hidden="true"><circle cx="278" cy="36" r="118" fill="none" stroke="currentColor" stroke-width="1" opacity=".12"/><circle cx="278" cy="36" r="76" fill="none" stroke="currentColor" stroke-width="1" opacity=".14"/><circle cx="24" cy="204" r="88" fill="none" stroke="currentColor" stroke-width="1" opacity=".09"/></svg>
+   <div class="ph-ring"><svg viewBox="0 0 88 88" width="88" height="88"><circle cx="44" cy="44" r="${R}" class="rg-bg"/><circle cx="44" cy="44" r="${R}" class="rg-fg" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-frac)).toFixed(1)}"/></svg><b>${g.d}/${g.n}</b></div>
+   <div class="ph-b"><div class="kick"><span class="ph-pill">План на сегодня</span><span class="ph-time">${done?'выполнен ✓':'≈ '+g.min+' мин'}</span></div>
+     <h2>${done?'План на сегодня выполнен!':nx?esc(stepTitle(nx)[0])+(g.d?' — продолжим':''):''}</h2>
+     <p class="small ph-sub">${done?`Серия выполненных планов: ${plural(planStreak(),'день','дня','дней')}. Завтра соберём новый.`:esc(nx?stepTitle(nx)[1]:'')}</p>
      <div class="ph-steps">${p.steps.map(s=>`<span class="ph-s ${s.done?'d':s===nx?'c':''}" title="${esc(stepTitle(s)[0])}">${s.done?'✓':STEP_IC[s.k]}</span>`).join('')}</div>
-     <div class="row" style="margin-top:12px"><a class="btn pri" href="#plan">${done?'Посмотреть план':g.d?'Продолжить план':'Начать план'}</a>${done?'':`<span class="small muted">Повторение, новое и проверка — в одном потоке</span>`}</div></div></section>`;
+     <div class="row ph-act"><a class="btn pri ph-cta" href="#plan">${done?'Посмотреть план':g.d?'Продолжить план →':'Начать план →'}</a>${done?'':`<span class="small ph-hint">Повторение, новое и проверка в одном потоке</span>`}</div></div></section>`;
 }
 function planDone(i,skip){const p=P.m.plan;if(!p||p.day!==today()||!Array.isArray(p.steps)||!p.steps[i]||p.steps[i].done)return;p.steps[i].done=1;
   if(!skip){if(p.steps[i].k==='cards')P.m.nd=p.day;if(p.steps[i].k==='speak')P.m.sd=p.day;if(p.steps[i].k==='sit')P.m.std=p.day;} // a skipped step keeps its slot for tomorrow

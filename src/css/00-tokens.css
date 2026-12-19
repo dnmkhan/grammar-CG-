@@ -1,108 +1,110 @@
-/* VOICE: a calm, luminous, tactile study studio — warm paper, crisp ink, joyful focus.
-   IDEA: an editorial grammar studio & index cards on warm daylight paper (and warm obsidian at night).
-   COLOUR & TYPE: warm ivory (#F7F5F0) + crisp white cards + vibrant cobalt (#2B4FD8) + sunlit highlighter (#FFE055);
-   botanical emerald for mastery, warm coral for mistakes. Fira Sans Condensed display, Golos Text body.
-   LAYOUT: mobile-first 390px with frosted translucent iOS bars; light calm 248px sidebar on desktop ≥1024px. */
+/* VOICE: a luminous, tactile editorial study studio — warm daylight paper, jewel focal cards, joyful focus.
+   IDEA: an iconic modern learning studio combining warm physical stationery with luminous jewel bento surfaces.
+   COLOUR & TYPE: warm linen paper (#F6F3EC) + pure white cards + sapphire hero (#1A369C → #335CE8) + sunlit canary (#FFE055);
+   clinical emerald (#0B6B61) for medical route, botanical green for mastery, warm coral for mistakes.
+   Manrope (600–800) crisp display + Golos Text (400–700) calm body.
+   LAYOUT: mobile-first 390px with frosted translucent iOS bars; warm stone 252px sidebar on desktop ≥1024px. */
 :root{
-  --bg:#F7F5F0;
-  --sidebar:#EFECE4;
-  --ink:#1C1B18;
-  --mute:#6B655C;
-  --line:rgba(28,25,23,.09);
-  --line2:rgba(28,25,23,.15);
-  --soft:#EFECE4;
+  --bg:#F6F3EC;
+  --sidebar:#EDE9E0;
+  --ink:#191815;
+  --mute:#696359;
+  --line:rgba(25,24,21,.085);
+  --line2:rgba(25,24,21,.145);
+  --soft:#ECE8DE;
   --card:#FFFFFF;
-  --blue:#2B4FD8;
-  --blue2:#2B4FD8;
-  --blue-dark:#1D38A6;
-  --blue-soft:rgba(43,79,216,.09);
+  --blue:#264CD8;
+  --blue2:#264CD8;
+  --blue-dark:#19349E;
+  --blue-soft:rgba(38,76,216,.09);
   --blue-ink:#FFFFFF;
-  --hl:#FFE055;
-  --hl2:rgba(255,216,61,.46);
-  --ok:#158052;
-  --okbg:#E6F6EE;
-  --bad:#D03945;
-  --badbg:#FDECEE;
-  --warn:#9E6500;
-  --warnbg:#FEF5D8;
-  --med:#0E8A78;
-  --medbg:#E4F5F2;
-  --plum:#8F3468;
+  --hl:#FFE156;
+  --hl2:rgba(255,220,70,.48);
+  --ok:#128050;
+  --okbg:#E5F6EE;
+  --bad:#CF3644;
+  --badbg:#FDEBED;
+  --warn:#A36400;
+  --warnbg:#FEF4D4;
+  --med:#0C8273;
+  --medbg:#E2F5F1;
+  --plum:#8B3267;
   --plumbg:#FAECF4;
-  --glass:rgba(247,245,240,.84);
-  --shadow:0 1px 2px rgba(28,25,23,.04),0 6px 20px -4px rgba(28,25,23,.07);
-  --shadow-lg:0 2px 6px rgba(28,25,23,.05),0 14px 36px -8px rgba(28,25,23,.12);
+  --glass:rgba(246,243,236,.84);
+  --shadow:0 1px 2px rgba(25,24,21,.04),0 6px 20px -5px rgba(25,24,21,.075);
+  --shadow-lg:0 2px 6px rgba(25,24,21,.05),0 18px 40px -10px rgba(25,24,21,.13);
+  --font-display:"Manrope","Golos Text",system-ui,-apple-system,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme=light]){
-    --bg:#131210;
-    --sidebar:#191815;
-    --ink:#F3EFE7;
-    --mute:#A39C90;
-    --line:rgba(243,239,231,.09);
-    --line2:rgba(243,239,231,.16);
-    --soft:#24221E;
-    --card:#1C1B18;
-    --blue:#3E63EB;
-    --blue2:#7BA0FF;
-    --blue-dark:#2441B3;
-    --blue-soft:rgba(123,160,255,.14);
+    --bg:#11100E;
+    --sidebar:#171613;
+    --ink:#F4F0E8;
+    --mute:#A49D91;
+    --line:rgba(244,240,232,.085);
+    --line2:rgba(244,240,232,.155);
+    --soft:#23211D;
+    --card:#1B1A17;
+    --blue:#3C62ED;
+    --blue2:#7CA2FF;
+    --blue-dark:#2340B5;
+    --blue-soft:rgba(124,162,255,.14);
     --blue-ink:#FFFFFF;
-    --hl:#F2CA46;
-    --hl2:rgba(242,202,70,.24);
-    --ok:#49D493;
-    --okbg:rgba(73,212,147,.13);
-    --bad:#FF7B85;
-    --badbg:rgba(255,123,133,.14);
-    --warn:#F3C653;
-    --warnbg:rgba(243,198,83,.14);
-    --med:#45CCB8;
-    --medbg:rgba(69,204,184,.14);
-    --plum:#F096C6;
-    --plumbg:rgba(240,150,198,.14);
-    --glass:rgba(19,18,16,.84);
-    --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px -6px rgba(0,0,0,.42);
-    --shadow-lg:0 4px 12px rgba(0,0,0,.45),0 18px 42px -8px rgba(0,0,0,.55);
+    --hl:#F3CB48;
+    --hl2:rgba(243,203,72,.24);
+    --ok:#4AD694;
+    --okbg:rgba(74,214,148,.13);
+    --bad:#FF7C86;
+    --badbg:rgba(255,124,134,.14);
+    --warn:#F4C855;
+    --warnbg:rgba(244,200,85,.14);
+    --med:#45CEBA;
+    --medbg:rgba(69,206,186,.14);
+    --plum:#F096C8;
+    --plumbg:rgba(240,150,200,.14);
+    --glass:rgba(17,16,14,.84);
+    --shadow:0 1px 2px rgba(0,0,0,.38),0 8px 24px -6px rgba(0,0,0,.46);
+    --shadow-lg:0 4px 12px rgba(0,0,0,.48),0 20px 44px -10px rgba(0,0,0,.6);
     color-scheme:dark;
   }
 }
 :root[data-theme=dark]{
-  --bg:#131210;
-  --sidebar:#191815;
-  --ink:#F3EFE7;
-  --mute:#A39C90;
-  --line:rgba(243,239,231,.09);
-  --line2:rgba(243,239,231,.16);
-  --soft:#24221E;
-  --card:#1C1B18;
-  --blue:#3E63EB;
-  --blue2:#7BA0FF;
-  --blue-dark:#2441B3;
-  --blue-soft:rgba(123,160,255,.14);
+  --bg:#11100E;
+  --sidebar:#171613;
+  --ink:#F4F0E8;
+  --mute:#A49D91;
+  --line:rgba(244,240,232,.085);
+  --line2:rgba(244,240,232,.155);
+  --soft:#23211D;
+  --card:#1B1A17;
+  --blue:#3C62ED;
+  --blue2:#7CA2FF;
+  --blue-dark:#2340B5;
+  --blue-soft:rgba(124,162,255,.14);
   --blue-ink:#FFFFFF;
-  --hl:#F2CA46;
-  --hl2:rgba(242,202,70,.24);
-  --ok:#49D493;
-  --okbg:rgba(73,212,147,.13);
-  --bad:#FF7B85;
-  --badbg:rgba(255,123,133,.14);
-  --warn:#F3C653;
-  --warnbg:rgba(243,198,83,.14);
-  --med:#45CCB8;
-  --medbg:rgba(69,204,184,.14);
-  --plum:#F096C6;
-  --plumbg:rgba(240,150,198,.14);
-  --glass:rgba(19,18,16,.84);
-  --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px -6px rgba(0,0,0,.42);
-  --shadow-lg:0 4px 12px rgba(0,0,0,.45),0 18px 42px -8px rgba(0,0,0,.55);
+  --hl:#F3CB48;
+  --hl2:rgba(243,203,72,.24);
+  --ok:#4AD694;
+  --okbg:rgba(74,214,148,.13);
+  --bad:#FF7C86;
+  --badbg:rgba(255,124,134,.14);
+  --warn:#F4C855;
+  --warnbg:rgba(244,200,85,.14);
+  --med:#45CEBA;
+  --medbg:rgba(69,206,186,.14);
+  --plum:#F096C8;
+  --plumbg:rgba(240,150,200,.14);
+  --glass:rgba(17,16,14,.84);
+  --shadow:0 1px 2px rgba(0,0,0,.38),0 8px 24px -6px rgba(0,0,0,.46);
+  --shadow-lg:0 4px 12px rgba(0,0,0,.48),0 20px 44px -10px rgba(0,0,0,.6);
   color-scheme:dark;
 }
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:68px}
 @media(max-width:1023px){html{scroll-padding-bottom:calc(82px + env(safe-area-inset-bottom))}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 "Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
-h1,h2,h3{font-family:"Fira Sans Condensed","Golos Text",system-ui,sans-serif;line-height:1.12;letter-spacing:-.015em;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.58 "Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:800;line-height:1.15;letter-spacing:-.026em;margin:0;text-wrap:balance}
 a{color:var(--blue2)}
 button,input,textarea,select{font:inherit;color:inherit}
 a,button,input,textarea,select,label,.tile,.opt{touch-action:manipulation}

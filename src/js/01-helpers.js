@@ -20,7 +20,7 @@ const IC={
  x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
  mid:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>'
 };
-const spkBtn=(en,cls='')=>`<button class="ico spk ${cls}" data-say="${esc(plain(en))}" aria-label="Озвучить" title="Озвучить">${IC.spk}</button>`;
+const spkBtn=(en,cls='')=>`<button class="ico spk ${cls}" data-say="${esc(plain(en))}" aria-label="Озвучить" title="Озвучить">${IC.spk}<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>`;
 function toast(msg,ms=2600){const t=$('#toast');t.textContent=msg;{const l=$('#srLive');if(l){l.textContent='';setTimeout(()=>{l.textContent=msg;},60);}}t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,ms);}
 function modal(html){const m=$('#modal'),b=$('#modalBody');if(m.hidden)modal.ret=document.activeElement;b.innerHTML=html;m.hidden=false;const hd=b.querySelector('h1,h2,h3,h4');if(hd){hd.id=hd.id||'mdlT';b.setAttribute('aria-labelledby',hd.id);}else b.removeAttribute('aria-labelledby');const f=$('#modalBody button');if(f)f.focus();else{b.tabIndex=-1;b.focus();}}
 function closeModal(){$('#modal').hidden=true;const r=modal.ret;modal.ret=null;if(r&&r!==document.body&&document.contains(r))try{r.focus({preventScroll:true});}catch(e){}}

@@ -15,17 +15,25 @@ function sitCheck(tr,v){const r=judge({y:'t',a:tr.a.map(a=>plain(a)),f:'',ru:''}
   if(r.ok){const i=tr.a.findIndex(a=>plain(a)===r.best);return{st:'ok',best:i>=0?tr.a[i]:best,err:0};}
   return{st:r.mid||err<=2?'mid':'cmp',best,err};}
 function sitStart(id,plan){const s=SITB[id];if(!s)return null;SITX={id,i:0,ans:s.turns.map(()=>({st:null,given:'',best:null,err:0,rep:0})),plan:plan||null,fin:false};return SITX;}
+function sitAvatarSVG(id){
+  const k=String(id||'');
+  if(/clinic|doc|hosp|med|ward/i.test(k))return '<svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg>';
+  if(/pharm|drug/i.test(k))return '<svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="M9.5 9.5l5 5"/></svg>';
+  if(/cafe|coffee|rest|food/i.test(k))return '<svg viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2"/></svg>';
+  if(/uni|campus|exam|prof|study|lect/i.test(k))return '<svg viewBox="0 0 24 24"><path d="M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>';
+  return '<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.5-3.2 4-4.5 7-4.5s5.5 1.3 7 4.5"/></svg>';
+}
 function vSituation(app){
   const id=VIEW.sit;
   if(!id||!SITB[id]){const done=P.m.sit||{};
-    app.innerHTML=`<div class="kick">Говорение</div><h1>Ситуация дня</h1><p class="muted" style="margin:8px 0 14px">Короткий диалог из четырёх реплик: собеседник говорит, ты отвечаешь вслух или текстом. Потом сравниваешь с образцом и повторяешь его вслух. На повторение карточек это не влияет.</p>
-     <div class="sit-list">${SITS.map(s=>`<a class="panel sit-li" href="#situation/${esc(s.id)}"><b>${esc(s.t)}</b><span class="small muted">${esc(s.sc)}</span><span class="small sit-u">${s.units.map(u=>UB[u]?esc(unitLabel(UB[u])):'').join(', ')}${sitReady(s)?'':' · темы ещё впереди'}${done[s.id]?' · ✓ пройдено':''}</span></a>`).join('')}</div>`;
+    app.innerHTML=`<div class="kick">Говорение</div><h1>Ситуация дня</h1><p class="muted" style="margin:8px 0 16px">Короткий диалог из четырёх реплик: собеседник говорит, ты отвечаешь вслух или текстом. Потом сравниваешь с образцом и повторяешь его вслух.</p>
+     <div class="sit-list">${SITS.map(s=>`<a class="panel sit-li" href="#situation/${esc(s.id)}"><span class="sit-li-ic" aria-hidden="true">${sitAvatarSVG(s.id)}</span><div class="sit-li-b"><b>${esc(s.t)}</b><span class="small muted">${esc(s.sc)}</span><span class="small sit-u">${s.units.map(u=>UB[u]?esc(unitLabel(UB[u])):'').join(', ')}${sitReady(s)?'':' · темы ещё впереди'}${done[s.id]?' · ✓ пройдено':''}</span></div></a>`).join('')}</div>`;
     return;}
   if(!SITX||SITX.id!==id||SITX.plan)sitStart(id);
   app.innerHTML='<div id="sitBox"></div>';sitRender($('#sitBox',app));
 }
 function sitTurnHTML(s,x,i,cur){const tr=s.turns[i],a=x.ans[i];
-  let h=`<div class="sit-t${cur?' cur':''}" data-sti="${i}"><div class="sit-bub them"><div class="sit-who small muted">Собеседник</div><div class="full"><span lang="en">${esc(tr.l)}</span>${spkBtn(tr.l)}</div><div class="small muted sit-ru">${esc(tr.lr)}</div></div>`;
+  let h=`<div class="sit-t${cur?' cur':''}" data-sti="${i}"><div class="sit-row-them"><span class="sit-av" aria-hidden="true">${sitAvatarSVG(s.id)}</span><div class="sit-bub them"><div class="sit-who small muted">Собеседник</div><div class="full"><span lang="en">${esc(tr.l)}</span>${spkBtn(tr.l)}</div><div class="small muted sit-ru">${esc(tr.lr)}</div></div></div>`;
   if(!cur&&a.st){h+=`<div class="sit-bub me"><div class="sit-who small muted">Ты</div>${a.st==='self'?`<div class="full"><span>${md(a.best||tr.a[0])}</span></div>`:`<div lang="en">${esc(a.given)}</div>`}</div></div>`;return h;}
   if(!cur)return h+'</div>';
   h+=`<div class="sit-task"><div class="small muted">Твоя реплика · ${esc(tr.gr)}</div><p>${esc(tr.g)}</p></div>`;

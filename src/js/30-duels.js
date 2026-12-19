@@ -47,7 +47,7 @@ function duelPage(app,d){
   <div class="du-cols n${d.cols.length}">${d.cols.map((c,i)=>`<div class="du-col p${i}"><h3>${esc(c.h)}</h3><div class="du-f">${esc(c.f)}</div><ul>${c.p.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="du-ex">${exRow(c.e[0],c.e[1])}</div></div>`).join('')}</div>
   ${dg?`<div class="panel du-dg">${dg}</div>`:''}
   <div class="panel du-act"><div><b>Проверь себя</b><div class="small muted">12 заданий вперемешку: 6 на выбор между формами и 6 из карточек этих юнитов. ${r?`Лучший результат: <b>${r.b}%</b>, последний: ${r.l}%.`:''}</div></div>
-   <div class="row"><button class="btn pri" id="duGo">Начать · 12 заданий</button><button class="btn" id="duBz">⚡ Блиц 60 секунд</button></div></div>
+   <div class="row"><button class="btn pri" id="duGo">Начать · 12 заданий</button><button class="btn" id="duBz"><svg class="si" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2"><path d="M13 2L4.5 13.5H12L11 22l8.5-11.5H12z"/></svg>Блиц 60 с</button></div></div>
   <div class="row" style="margin-top:12px;flex-wrap:wrap;gap:6px"><span class="small muted">Юниты:</span>${us.map(u=>`<a class="chip" href="${unitHash(u)}">${esc(unitLabel(u))} · ${esc(u.t.replace(/\s*\(.*$/,''))}</a>`).join('')}</div>`;
   $('#duGo').addEventListener('click',()=>{QZ={items:duelItems(d),i:0,phase:'q',log:[],duel:d.id,blind:1,title:'Не путай: '+duelHeads(d).join(' · ')};vCompare(app);window.scrollTo(0,0);});
   $('#duBz').addEventListener('click',()=>startBlitz(us,{from:'duel',extra:d.cards.map(c=>c.id),title:duelHeads(d).join(' · '),back:()=>{BZ=null;vCompare($('#app'));}}));

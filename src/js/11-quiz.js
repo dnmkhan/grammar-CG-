@@ -29,7 +29,7 @@ function renderQuiz(box){
   const ans=q.phase==='a';
   if(q.orderFor!==c.id){q.order=c.y==='c'?shuffle(c.o.map((_,i)=>i)):[];q.orderFor=c.id;q.ai=null;q.ex=null;q.said=false;}q.exFor=c.id;
   const okN=q.log.filter(x=>x.ok).length;
-  let h=`<div class="sess"><div class="prog"><span>Вопрос ${q.i+1} / ${q.items.length}</span><div class="bar"><i class="m" style="width:${q.i/q.items.length*100}%"></i></div><span>${okN} ✓</span></div><div class="fc ${ans?'flipped':''} ${q.shown!==q.i?'enter':''}">`;q.shown=q.i;
+  let h=`<div class="sess"><div class="prog"><span>Вопрос ${q.i+1} / ${q.items.length}</span><div class="bar"><i class="m" style="width:${q.i/q.items.length*100}%"></i></div><span>${okN} ✓</span></div><div class="fc-deck${q.items.length-q.i>1?' has-next':''}"><div class="fc ${ans?'flipped':''} ${q.shown!==q.i?'enter':''}">`;q.shown=q.i;
   h+=frontHTML(c,{showUnit:!q.uid&&!q.diag&&(ans||!q.blind),flipped:ans});
   if(c.y==='c'){h+=optsHTML(c,q.order,ans?q.cur:null);if(!ans)h+=`<div class="act"><button class="lnk" id="qdk">Не знаю</button></div>`;}
   else if(c.y==='b'&&!ans){if(!q.bt||q.bt.id!==c.id)q.bt={id:c.id,pool:btShuffle(c.w.length),ans:[]};const B=q.bt;
@@ -41,7 +41,7 @@ function renderQuiz(box){
     if(r.mid&&!r.ov&&!r.no&&!(ai&&!ai.busy&&!ai.err))h+=`<div class="ask"><div class="ask-q">${r.typo?'Это просто опечатка, а грамматика верная?':'Ответ отличается от эталона. Твой вариант тоже правильный?'}</div><div class="act"><button class="btn pri" id="selfOk" data-primary>Да, засчитать</button><button class="btn" id="selfNo">Нет, ошибся</button>${aib}</div></div>`;
     else h+=`<div class="act"><button class="btn pri big" id="qnext" data-primary>${q.i+1<q.items.length?'Дальше':'Результат'} <kbd>Enter</kbd></button>${!r.ok&&!r.ov&&c.y!=='c'&&String(r.given||'').trim()&&!r.same?'<button class="lnk" id="selfOk2">мой ответ тоже верный</button>':''}${aib}</div>`;
   }
-  h+='</div></div>';box.innerHTML=h;
+  h+='</div></div></div>';box.innerHTML=h;
   const fin=r=>{q.cur=r;if(q.diag){quizCommit(q,c);q.i++;q.phase='q';q.cur=null;renderQuiz(box);return;}q.phase='a';renderQuiz(box);};
   const dk=$('#qdk',box);if(dk)dk.addEventListener('click',()=>fin({ok:false,given:'',pick:-1}));
   if(c.y==='b'&&!ans){const B=q.bt;$$('[data-bp]',box).forEach(t=>t.addEventListener('click',()=>{B.ans.push(+t.dataset.bp);renderQuiz(box);}));
@@ -56,6 +56,7 @@ function renderQuiz(box){
     inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();sub();}});$('#qchk',box).addEventListener('click',sub);
     $('#qskip',box).addEventListener('click',()=>fin({ok:false,given:'',best:c.a[0]}));
     const m=$('#qmic',box);if(m)m.addEventListener('click',()=>micClick(m,inp));}
+  liveGapBind(box,inp,c,ans,q.cur);
   const ov=()=>{q.cur.ov=true;q.cur.mid=false;renderQuiz(box);};
   const so=$('#selfOk',box);if(so)so.addEventListener('click',ov);
   const so2=$('#selfOk2',box);if(so2)so2.addEventListener('click',ov);
