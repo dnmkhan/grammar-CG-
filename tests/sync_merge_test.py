@@ -56,6 +56,12 @@ async def main():
         # opening it again changes nothing (no endless rewriting)
         await pg.reload(); await pg.wait_for_function("document.querySelector('#sync')&&document.querySelector('#sync').dataset.s==='synced'"); await pg.wait_for_timeout(2200)
         ok('second start writes nothing',not await pg.evaluate('window.__writes||0'),await pg.evaluate('window.__writes||0')); await ctx.close()
+        # 1b) a check failed on the device, the account still holds the older «закреплено» with its answers; and the other way round
+        old={'md':[[T-20,10,10],[T-16,10,10]],'mc':{'c':1,'n':0,'d':T-1,'l':T-16}}; bad={'md':[],'mc':{'c':0,'n':0,'l':T}}
+        for nm,here,there,newer in (('on this device',bad,old,1),('on this device, older copy newer',bad,old,0),('on another device',old,bad,1)):
+            acc=account(); acc['u-1']['s'].update(there); loc=local(m={'ts':NOW},us={'1':{'on':1,**here}},ut={'1':NOW if newer else NOW-48*H},sy=1)
+            ctx,pg=await case(b,loc,acc,errs); A,L=await state(pg); s=L['us']['1']; ok('a failed check '+nm+' is not undone by sync',s['mc'].get('c')==0 and s.get('md')==[] and A['u-1']['s']['mc'].get('c')==0,s)
+            ok('and the topic is in work again: '+nm,await pg.evaluate("window.__eguMs('1').level")==0); await ctx.close()
         # 2) the history was already wiped in the account: rebuilt from the units
         acc=account(); acc['meta']['m']['days']={}; acc['meta']['m'].pop('sk')
         ctx,pg=await case(b,None,acc,errs); A,L=await state(pg)
