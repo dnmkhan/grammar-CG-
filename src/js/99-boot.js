@@ -11,7 +11,7 @@
     for(const u of U){let s=SECS.find(x=>x.en===u.s);if(!s){s={en:u.s,ru:u.sr,units:[]};SECS.push(s);}s.units.push(u);}
     window.__eguStats=()=>{const t=today();const ids=Object.keys(P.c).filter(id=>CARD[id]);return{day:t,cards:ids.length,due:ids.filter(id=>P.c[id][0]<=t).length,mature:ids.filter(id=>P.c[id][1]>=21).length,on:U.filter(u=>P.us[u.id]&&P.us[u.id].on).map(u=>u.id),ms:U.filter(u=>masteryOf(u).level===2).map(u=>u.id),ms1:U.filter(u=>masteryOf(u).level===1).map(u=>u.id),avgR:ids.length?+(ids.reduce((s,id)=>s+cardR(id),0)/ids.length).toFixed(3):0,leech:leechIds().length,ivls:ids.map(id=>P.c[id][1])};};
     window.__eguPlan=m=>{Object.assign(P.m,m||{});const p=buildPlan();return{nonew:p.nonew,hold:p.hold,steps:p.steps.map(s=>s.k)};};
-    window.__eguTwins=()=>TWN;window.__eguJudgeCard=(c,v)=>{const r=judge(Object.assign({u:'1'},c),v);return{ok:r.ok,mid:!!r.mid};}; // test hooks
+    window.__eguTwins=()=>TWN;window.__eguJudgeCard=(c,v)=>{const r=judge(Object.assign({u:'1'},c),v);return{ok:r.ok,mid:!!r.mid,typo:!!r.typo,form:!!r.form};}; // test hooks
     window.__eguPack=async n=>{await audLoad();AUD.pk.clear();return(await audPack(AUD.packs.indexOf(n))).byteLength;};
     window.__eguTouch=()=>touchMeta();window.__eguBack=()=>{S.at=0;document.dispatchEvent(new Event('visibilitychange'));};
     window.__eguGlDel=w=>glDel(w); // test hook

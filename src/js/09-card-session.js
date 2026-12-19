@@ -10,11 +10,17 @@ function chLev(a,b){if(Math.abs(a.length-b.length)>3)return 9;return lev(a.split
 /* Is a one-letter difference a wrong FORM and not a typo? rise / rises, begin / began, a / an, in / on, a lost article.
    Such an answer is exactly the mistake the card is about, so it is never offered as «just a typo». */
 const FORM_W=new Set('a an the i he she it we they you me him her us them my his its our your their this that these those who whose which what is are am was were be been do does did has have had will would can could may might must shall should in on at of to for from by with as than then so too not no any some one much many more most less least'.split(' '));
-const FORM_END=/^(s|es|d|ed|ing|n|en|r|er|st|est|ly)$/;
+/* the short word must be a real one: «frien», «neve», «ofte», «alway» are typos. So a bare -d counts only after «e» (live / lived),
+   -r / -st only for adjectives in «e» (nice / nicer), -n is left to the list of irregular verbs (take / taken). */
+const FORM_END=/^(s|es|ed|ing|er|est|ly)$/;
+const FORM_ADJ=new Set('nice large late safe wide close simple strange fine brave free wise rude pure rare huge gentle polite little'.split(' '));
+const FORM_NOT=new Set('always this perhaps besides sometimes across news unless less plus his hundred need indeed'.split(' '));
+function formTail(s,l){const t=l.slice(s.length);if(FORM_NOT.has(l))return false;
+  return FORM_END.test(t)||t==='d'&&/[^e]e$/.test(s)||(t==='r'||t==='st')&&FORM_ADJ.has(s);}
 let formVerbs=null;
 function formPair(a,b){if(a===b)return false;if(FORM_W.has(a)&&FORM_W.has(b))return true;
   const [s,l]=a.length<b.length?[a,b]:[b,a];
-  if(s.length>=2&&(l.startsWith(s)&&FORM_END.test(l.slice(s.length))||s.endsWith('y')&&l===s.slice(0,-1)+'ies'||s.endsWith('y')&&l===s.slice(0,-1)+'ied'))return true;
+  if(s.length>=2&&(l.startsWith(s)&&formTail(s,l)||s.endsWith('y')&&l===s.slice(0,-1)+'ies'||s.endsWith('y')&&l===s.slice(0,-1)+'ied'))return true;
   if(!formVerbs&&VERBS.length)formVerbs=new Set(VERBS.flatMap(v=>[v.v1,v.v2,v.v3].join(' / ').toLowerCase().split(/\s*\/\s*/)));
   return !!formVerbs&&formVerbs.has(a)&&formVerbs.has(b);}
 function formSlip(given,ans){const A=given.split(' ').filter(Boolean),B=ans.split(' ').filter(Boolean);
@@ -27,10 +33,10 @@ function judge(c,val){
   let r=check(given,c.a,c.full,c.y==='g'?c.f:null);if(!r.ok)r=spellRetry(c,given)||frontRetry(c,given)||r;
   if(r.ok)return{ok:true,best:r.best,given,score:1};
   const ng=normBase(given),nb=normBase(r.best||'');
-  let typo=false,form=false;
+  let td=99,fd=99; // the nearest answer decides: a typo in one variant is not a wrong form of another one
   if(ng&&nb&&!isEmptyAns(r.best||''))for(const na of new Set([nb,...c.a.filter(a=>!isEmptyAns(a)).map(normBase)])){const d=chLev(ng,na),L=Math.max(ng.length,na.length);
-    if(d>0&&L>=4&&d<=Math.max(1,Math.floor(L/12))){if(formSlip(ng,na))form=true;else typo=true;}}
-  if(form)typo=false;
+    if(d>0&&L>=4&&d<=Math.max(1,Math.floor(L/12))){if(formSlip(ng,na))fd=Math.min(fd,d);else td=Math.min(td,d);}}
+  const form=fd<99&&fd<=td;let typo=td<fd;
   const knownW='get'.includes(c.y)&&Array.isArray(c.w)&&c.w.some(w=>Array.isArray(w)&&normBase(String(w[0]))===ng);
   if(knownW)typo=false;
   const mid=!knownW&&(typo||(isWrite(c)&&r.score>=0.6));
@@ -65,11 +71,11 @@ function verdictHTML(c,r){
 function whyWrong(c,r){
   if(!r||r.ok||r.ov)return null;
   if(c.y==='c'){const i=r.pick;if(i==null||i<0||!c.ow||!c.ow[i])return null;return{lab:'Почему не «'+c.o[i]+'»',t:c.ow[i]};}
-  if(r.form&&!(Array.isArray(c.w)&&c.w.length))return{lab:'Проверь форму',t:'Это не опечатка: правило решают окончание слова, форма глагола или маленькое слово вроде a, the, in.'};
-  if(!'get'.includes(c.y)||!Array.isArray(c.w)||!c.w.length||!Array.isArray(c.w[0])||!String(r.given||'').trim())return null;
+  const fm=r.form?{lab:'Проверь форму',t:'Похоже, дело не в опечатке. Посмотри на окончание слова, форму глагола и маленькие слова вроде a, the, in.'}:null;
+  if(!'get'.includes(c.y)||!Array.isArray(c.w)||!c.w.length||!Array.isArray(c.w[0])||!String(r.given||'').trim())return fm;
   const ng=normBase(r.given);let best=null,bd=9;
   for(const [wa,why] of c.w){const vs=variants(wa);if(vs.includes(ng))return{lab:'Типичная ошибка',t:why};const d=chLev(ng,normBase(wa));const L=Math.max(ng.length,4);if(d<bd&&d<=Math.max(1,Math.floor(L/14))){bd=d;best=why;}}
-  return best?{lab:'Типичная ошибка',t:best}:null;
+  return best?{lab:'Типичная ошибка',t:best}:fm;
 }
 function whyHTML(c,r){const w=whyWrong(c,r);return w?`<div class="whyw"><b>${esc(w.lab)}:</b> ${md(w.t)}</div>`:'';}
 function backHTML(c,r,ai){

@@ -49,9 +49,10 @@ async def main():
         b=await p.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
         ctx,pg=await page(b,errs,ids); bad=await pg.evaluate(JUDGE);
         J=lambda a,v,y='g': pg.evaluate("([a,v,y])=>window.__eguJudgeCard({y,f:'___',a:[a]},v)",[a,v,y])
-        for a,v in (('rises','rise'),('agree','agrees'),('began','begin'),('studies','study'),('an hour','a hour'),('on Monday','in Monday')): r=await J(a,v); ok(f'«{v}» for «{a}» is a wrong form, not a typo',not r['ok'] and not r['mid'],r)
-        for a,v in (('rises','rizes'),('hospital','hosptal'),('beautiful','beatiful')): r=await J(a,v); ok(f'«{v}» is still a typo',r['mid'],r)
-        r=await J('I have got a very big cat at home.','I have got very big cat at home.','t'); ok('a lost article in a sentence is «almost», never «just a typo»',r['mid'],r)
+        for a,v in (('rises','rise'),('agree','agrees'),('began','begin'),('studies','study'),('an hour','a hour'),('on Monday','in Monday'),('lived','live'),('nicer','nice'),('taken','take')): r=await J(a,v); ok(f'«{v}» for «{a}» is a wrong form, not a typo',not r['ok'] and not r['mid'],r)
+        for a,v in (('rises','rizes'),('hospital','hosptal'),('beautiful','beatiful'),('friend','frien'),('never','neve'),('often','ofte'),('children','childre'),('first','firs'),('teacher','teache'),('always','alway')): r=await J(a,v); ok(f'«{v}» is still a typo',r['mid'] and r['typo'],r)
+        r=await J('I have got a very big cat at home.','I have got very big cat at home.','t'); ok('a lost article in a sentence is «almost», never «just a typo»',r['mid'] and not r['typo'] and r['form'],r)
+        r=await pg.evaluate("()=>window.__eguJudgeCard({y:'t',f:'x',a:['The doctor is talking to a patient at the moment.','The doctor is talking to the patient at the moment.']},'The doctor is talkng to a patient at the moment.')"); ok('a typo near one variant is not a wrong form of another',r['typo'] and not r['form'],r)
         bad=list(bad); ok('judge agrees with every twin',not bad,'\n'.join(bad[:40]))
         for k in range(4):
             tag=await pg.inner_text('.fc .tg'); c=await answer(pg); ok(f'card {k+1} is a twin',any(c['f']==TW[i][0]['f'] for i in ids) and tag.lower()=='новое предложение',[c['f'],tag])
