@@ -12,8 +12,11 @@ function fnv32(s){const b=new TextEncoder().encode(s);let h=0x811c9dc5;for(let i
 function audKey(t){return fnv32(String(t).replace(/\s+/g,' ').trim());}
 function audT(p,ms){return Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),ms))]);}
 function audLoad(){if(!AUD.ld)AUD.ld=fetch('audio/index.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(j=>{AUD.packs=j.p||[];AUD.idx=j.k||{};return true;}).catch(()=>{AUD.ld=null;return false;});return AUD.ld;}
+function audPackLen(pi){if(!AUD.len){AUD.len=[];for(const k in AUD.idx||{}){const e=AUD.idx[k];AUD.len[e[0]]=Math.max(AUD.len[e[0]]||0,e[1]+e[2]);}}return AUD.len[pi]||0;}
 function audPack(pi){let p=AUD.pk.get(pi);if(p){AUD.pk.delete(pi);AUD.pk.set(pi,p);return p;}
-  p=fetch('audio/'+AUD.packs[pi]+'.mp3').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer();});AUD.pk.set(pi,p);p.catch(()=>{if(AUD.pk.get(pi)===p)AUD.pk.delete(pi);});
+  // new phrases are appended to a pack: an older cached copy is too short for the index, so it is fetched again past the caches
+  const u='audio/'+AUD.packs[pi]+'.mp3',get=o=>fetch(u,o).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer();});
+  p=get().then(b=>b.byteLength>=audPackLen(pi)?b:get({cache:'reload'}).catch(()=>b));AUD.pk.set(pi,p);p.catch(()=>{if(AUD.pk.get(pi)===p)AUD.pk.delete(pi);});
   while(AUD.pk.size>24)AUD.pk.delete(AUD.pk.keys().next().value);return p;}
 const packOf=u=>'u'+(/^\d+$/.test(u.id)?u.id.padStart(3,'0'):u.id.toLowerCase());
 async function audPrefetchPack(name){if(P.m.rec===false)return;if(!AUD.idx&&!(await audLoad()))return;const pi=AUD.packs.indexOf(name);if(pi>=0)audPack(pi).catch(()=>{});}

@@ -7,7 +7,7 @@ const glDue=()=>{const t=today();return glList().filter(x=>(x.due||0)<=t);};
 function glSave(o){const w=String(o.w||'').trim();if(!w)return null;const ex=glFind(w);const t=today();
   if(ex){Object.assign(ex,{tr:o.tr!=null?String(o.tr).trim():ex.tr,ctx:o.ctx||ex.ctx,u:o.u||ex.u});}else glList().unshift({w,tr:String(o.tr||'').trim(),ctx:String(o.ctx||'').slice(0,240),u:o.u||'',b:0,due:t,ts:Date.now()});
   if(glList().length>1500)glList().length=1500;touchMeta();return glFind(w);}
-function glDel(w){P.m.gl=glList().filter(x=>glKey(x.w)!==glKey(w));touchMeta();}
+function glDel(w){(P.m.gx||(P.m.gx={}))[glKey(w)]=Date.now();P.m.gl=glList().filter(x=>glKey(x.w)!==glKey(w));touchMeta();}
 async function glTranslate(w,ctx){if(!SMP.api)throw{code:'no_key'};
   const j=await SMP.api.json(`Translate one English word or short phrase for a Russian-speaking learner (level A2–B1).\nWord: "${w}"\nSentence: "${ctx||''}"\nGive the Russian meaning that fits this sentence. Reply with only JSON: {"tr":"1–4 Russian words","note":"very short note in Russian about the form or usage (e.g. «прош. время от go»), or empty string"}`,{modelTier:'quick',cache:true});
   if(!j||typeof j.tr!=='string')throw{code:'invalid_json'};return {tr:j.tr.slice(0,60),note:String(j.note||'').slice(0,120)};}
@@ -90,7 +90,7 @@ function renderGD(app){
   else{const r=d.cur;h+=`<div class="res ${r.ok?'ok':'bad'}">${r.ok?IC.ok+'Верно!':IC.x+'Запомни'}</div><div class="ans">${esc(x.w)}</div>${!r.ok&&r.given?`<div class="small muted">Ты написал: <del class="dl">${esc(r.given)}</del></div>`:''}${x.ctx?`<div class="full"><span>${esc(x.ctx)}</span>${spkBtn(x.ctx)}</div>`:''}<div class="act"><button class="btn pri big" id="gdN" data-primary>Дальше <kbd>Enter</kbd></button></div>`;}
   h+='</div></div>';app.innerHTML=h;
   $('#gdB').addEventListener('click',()=>{GD=null;vGlossary(app);});
-  if(d.ph==='q'){const i=$('#gdI');focusInput(i);const sub=skip=>{const g=skip?'':i.value.trim();const ok=!!g&&glKey(g)===glKey(x.w);
+  if(d.ph==='q'){const i=$('#gdI');focusInput(i);const sub=skip=>{const x=d.q[d.i];/* a sync may have replaced the object since the page was drawn */const g=skip?'':i.value.trim();const ok=!!g&&glKey(g)===glKey(x.w);
       if(!(x.w in d.seen)){d.seen[x.w]=ok;const t=today();if(ok){x.b=Math.min(6,(x.b||0)+1);x.due=t+GL_GAP[x.b];d.ok++;}else{x.b=0;x.due=t+1;d.miss.push(x);}touchMeta();}
       if(!ok)d.q.push(x);d.cur={ok,given:g};d.ph='a';renderGD(app);say(x.ctx||x.w);};
     i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sub();}});$('#gdC').addEventListener('click',()=>sub());$('#gdS').addEventListener('click',()=>sub(true));}

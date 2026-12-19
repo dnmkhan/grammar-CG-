@@ -12,9 +12,10 @@ async function ranged(req,res){const h=req.headers.get('range');if(!h||!res||res
   const m=/bytes=(\d*)-(\d*)/.exec(h);if(!m)return res;const buf=await res.arrayBuffer();const n=buf.byteLength;
   let a=m[1]===''?Math.max(0,n-(+m[2]||0)):+m[1],b=m[1]!==''&&m[2]!==''?Math.min(+m[2],n-1):n-1;if(a>b||a>=n)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+n}});
   return new Response(buf.slice(a,b+1),{status:206,headers:{'Content-Type':res.headers.get('Content-Type')||'audio/mpeg','Content-Range':`bytes ${a}-${b}/${n}`,'Content-Length':String(b-a+1),'Accept-Ranges':'bytes'}});}
-async function audio(req){const c=await caches.open(AC);const key=new Request(req.url);const m=await c.match(key,{ignoreSearch:true});
+async function audio(req){const c=await caches.open(AC);const key=new Request(req.url);const fresh=req.cache==='reload'; // the app found the cached pack outdated
+  const m=!fresh&&await c.match(key,{ignoreSearch:true});
   if(m)return ranged(req,m);
-  const r=await fetch(key);if(r&&r.ok){put(AC,key,r.clone());return ranged(req,r);}return r;}
+  const r=await fetch(fresh?new Request(req.url,{cache:'reload'}):key);if(r&&r.ok){put(AC,key,r.clone());return ranged(req,r);}return r;}
 async function cacheFirst(req,name){
   const c=await caches.open(name);const m=await c.match(req,{ignoreSearch:true});if(m)return m;
   const r=await fetch(req);if(r&&(r.ok||r.type==='opaque'))put(name,req,r.clone());return r;}

@@ -70,7 +70,7 @@ dist/               build output — never edit, never commit
 - A new module: create `src/js/NN-name.js`, add it to `ORDER.txt` before `99-boot.js`. The build refuses to
   run if a file is not listed.
 - Module guide (where to look):
-  `01-helpers` ($, esc, md, plural, today, IC icons) · `02-storage-srs` (P state, persistence, sync, schedule) ·
+  `01-helpers` ($, esc, md, plural, today, IC icons) · `02-storage-srs` (P state, persistence, sync, schedule) · `02b-merge` (joining progress of two devices — read its header before touching sync) ·
   `03-answer-check` (judge, typo/alt answers) · `04-speech` (recorded audio, say(), TTS, dictation) ·
   `05-router` (parseHash, go, render, stopAll) · `06-home-units` · `07-diagrams` · `08-lesson` ·
   `09-card-session` (renderSession, gradeCard, backHTML) · `10-generated-items` (cloze/tiles from examples) ·
@@ -94,6 +94,10 @@ dist/               build output — never edit, never commit
 - Rendering: views build HTML strings and set `innerHTML`; always escape user/content text with `esc()` or
   `md()` (md also escapes). Keyboard: Enter/Space = button with `data-primary`, digits = options.
 - Test hooks: `window.__eguCur()` (current card/quiz item), `window.__eguStats()`. Keep them.
+
+- **Progress must never be lost.** Sync joins both sides (`applyRemote` in `02b-merge.js`), it never replaces a whole
+  document. Automatic changes (building the plan) use `touchAuto()`, not `touchMeta()`. A new field in `P.m` that is a list,
+  a counter or a record needs a rule in `mergeMeta`. Guarded by `tests/sync_merge_test.py`.
 
 ## 5. UI rules
 
