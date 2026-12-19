@@ -15,7 +15,7 @@ const FORM_W=new Set('a an the i he she it we they you me him her us them my his
 const FORM_END=/^(s|es|ed|ing|er|est|ly)$/;
 const FORM_ADJ=new Set('nice large late safe wide close simple strange fine brave free wise rude pure rare huge gentle polite little'.split(' '));
 const FORM_NOT=new Set('always this perhaps besides sometimes across news unless less plus his hundred need indeed'.split(' '));
-function formTail(s,l){const t=l.slice(s.length);if(FORM_NOT.has(l))return false;
+function formTail(s,l){const t=l.slice(s.length);if(FORM_NOT.has(l)||t==='s'&&/[sui]s$/.test(l))return false; // serious, class, diagnosis: the last -s is a part of the word
   return FORM_END.test(t)||t==='d'&&/[^e]e$/.test(s)||(t==='r'||t==='st')&&FORM_ADJ.has(s);}
 let formVerbs=null;
 function formPair(a,b){if(a===b)return false;if(FORM_W.has(a)&&FORM_W.has(b))return true;

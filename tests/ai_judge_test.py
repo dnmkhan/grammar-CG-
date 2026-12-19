@@ -7,7 +7,9 @@ from playwright.async_api import async_playwright
 B='http://127.0.0.1:8766/index.html'
 INIT=r"""(()=>{const fake=async()=>({text:'ok'});fake.json=async function(p){window.__p=(window.__p||[]).concat([String(p).slice(0,60)]);await new Promise(r=>setTimeout(r,300));
  if(String(p).includes('You check one answer'))return {ok:true,why:'Так тоже правильно: Present perfect передаёт результат.',fixed:'same'};return {};};
- window.claude={use:async n=>n==='sample'?fake:null};})();"""
+ window.claude={use:async n=>n==='sample'?fake:null};
+ // the order of cards is random: with the usual 15 new cards a day nothing may be left for the review page
+ if(!localStorage.getItem('egu5.progress.v1'))localStorage.setItem('egu5.progress.v1',JSON.stringify({c:{},ut:{},us:{},vb:{},vts:0,m:{newPerDay:40,days:{},ts:1}}));})();"""
 async def main():
     errs=[]
     async with async_playwright() as p:
