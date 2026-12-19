@@ -21,7 +21,7 @@ function mergeSpan(a,b){const ok=x=>Array.isArray(x)&&x.length===2;if(!ok(a))ret
   return a[0]<=b[1]+1&&b[0]<=a[1]+1?[Math.min(a[0],b[0]),Math.max(a[1],b[1])]:a[1]>=b[1]?a:b;}
 function mergePlan(a,b){const ok=p=>isObj(p)&&Array.isArray(p.steps);if(!ok(a))return ok(b)?b:null;if(!ok(b))return a;if(a.day!==b.day)return a.day>b.day?a:b;
   const n=p=>p.steps.filter(s=>s.done).length;return n(b)>n(a)?b:a;}
-const META_MAX=['bz','tnBest','nd','sd','std','duLast','goalDay'];
+const META_MAX=['blm','bld','bz','tnBest','nd','sd','std','duLast','goalDay'];
 /* A = newer side, B = older side; fresh = which side ('a' / 'b') has never synced, its defaults are not choices */
 function mergeMeta(A,B,fresh){
   A=jcopy(A||{});B=jcopy(B||{});const D=DEF().m,o=Object.assign({},B,A);
@@ -36,6 +36,8 @@ function mergeMeta(A,B,fresh){
   /* mistakes: a solved one leaves the list, so join only when one side has never synced */
   if(fresh&&(A.mx||B.mx)){const l=[...(A.mx||[]),...(B.mx||[])].sort((x,y)=>y[1]-x[1]);o.mx=joinBy(l,[],x=>x[0]).slice(0,80);}
   if(A.tk||B.tk)o.tk=joinBy(A.tk,B.tk,x=>x&&x.h).sort((x,y)=>num(y&&y.ts)-num(x&&x.ts)).slice(0,40); // talks
+  if(A.bl||B.bl){o.bl={};for(const k of new Set([...Object.keys(A.bl||{}),...Object.keys(B.bl||{})])){const x=(A.bl||{})[k],y=(B.bl||{})[k]; // speech blocks: the later review, all the days of use
+    o.bl[k]=!x||!y?x||y:Object.assign({},num(x.l)>num(y.l)||(num(x.l)===num(y.l)&&num(x.x)>=num(y.x))?x:y,{u:[...new Set([...(x.u||[]),...(y.u||[])])].sort((p,q)=>p-q).slice(-8)},x.t||y.t?{t:Math.min(x.t||1e9,y.t||1e9)}:{});}}
   if(A.du||B.du){o.du={};for(const k of new Set([...Object.keys(A.du||{}),...Object.keys(B.du||{})])){const x=(A.du||{})[k],y=(B.du||{})[k];
     o.du[k]=!x||!y?x||y:Object.assign({},num(x.d)>=num(y.d)?x:y,{b:Math.max(num(x.b),num(y.b)),n:Math.max(num(x.n),num(y.n))});}}
   if(A.msc||B.msc){o.msc={};for(const k of new Set([...Object.keys(A.msc||{}),...Object.keys(B.msc||{})])){const x=(A.msc||{})[k],y=(B.msc||{})[k]; // medical scenarios
