@@ -22,7 +22,7 @@ function tabSpeak(u,tab){
   const s=prState(u);const us=P.us[u.id]||{};const hist=(Array.isArray(us.sp)?us.sp:[]).slice(0,5);
   const can=!!SMP.api&&!SMP.denied;
   let h=`<div class="panel pr"><div class="pr-h"><h3>Скажи своё</h3><span class="tag ${esc(u.lv)}">${esc(u.lv)}</span></div>
-   <p class="muted small" style="margin:4px 0 12px">Claude даёт задание по теме юнита, ты отвечаешь 3–5 своими предложениями (можно голосом), а Claude проверяет: исправляет ошибки, объясняет их по-русски и показывает, как сказал бы носитель. Ошибки попадают в «Слабые места», их можно превратить в карточки.</p>`;
+   <p class="muted small" style="margin:4px 0 12px">Claude даёт задание по теме юнита, ты отвечаешь 3–5 своими предложениями (можно голосом), а Claude проверяет: исправляет ошибки, объясняет их по-русски и показывает, как сказал бы носитель. Ошибки попадают в «Слабые места» и возвращаются карточками.</p>`;
   if(!SMP.ready)h+=`<div class="box small muted">Подключаю Claude…</div>`;
   else if(!can)h+=`<div class="box">${SMP.denied?'Доступ к Claude для тренажёра не разрешён. Обнови страницу и нажми «Разрешить», когда Claude спросит.':(SMP.site?'Чтобы Claude давал задания и проверял ответы, добавь свой ключ ИИ (Gemini — бесплатно, Claude, OpenAI или OpenRouter) в <a href="#prefs">Настройках</a>. Без ключа можно писать ответы как тренировку, но без проверки.':'Проверка работает, когда тренажёр открыт в Claude — на сайте claude.ai или в приложении.')}</div>`;
   if(s.task){const T=s.task;
@@ -82,7 +82,7 @@ Reply with only JSON, no other text:
 }
 function prSan(j,text){
   const str=x=>typeof x==='string'?x.trim():'';
-  const errs=(Array.isArray(j&&j.errors)?j.errors:[]).map(e=>({wrong:str(e&&e.wrong),right:str(e&&e.right),why:str(e&&e.why),unit:e&&e.unit!=null?String(e.unit).replace(/^unit\s*/i,'').toUpperCase().replace(/^A(\d)$/,'A$1'):'',target:!!(e&&e.target),sentence:str(e&&e.sentence),fixed:str(e&&e.fixed)})).filter(e=>e.wrong||e.right).slice(0,20);
+  const errs=(Array.isArray(j&&j.errors)?j.errors:[]).map(e=>({wrong:str(e&&e.wrong),right:str(e&&e.right),why:str(e&&e.why),unit:e&&e.unit!=null?String(e.unit).replace(/^unit\s*/i,'').toUpperCase().replace(/^A(\d)$/,'A$1'):'',target:!!(e&&e.target),sentence:str(e&&e.sentence),fixed:str(e&&e.fixed),ru:str(e&&e.ru)})).filter(e=>e.wrong||e.right).slice(0,20);
   errs.forEach(e=>{if(!UB[e.unit])e.unit='';});
   let score=Math.round(Number(j&&j.score));if(!isFinite(score))score=0;score=Math.max(0,Math.min(100,score));
   const tg=['good','partly','no'].includes(j&&j.target_ok)?j.target_ok:'partly';
@@ -107,7 +107,7 @@ ${text.slice(0,3000)}
 
 How to check:
 1. Find every real mistake: grammar, word choice, word order, spelling, articles, prepositions, and punctuation only when it matters. Do NOT flag correct British or American variants, contractions, or acceptable informal style. Do not invent mistakes; if the text is correct, return an empty list.
-2. For each mistake give: "wrong" — the smallest wrong fragment exactly as the student wrote it; "right" — its correction; "why" — a clear explanation in simple Russian (1–2 sentences) that names the rule; "unit" — the number of the unit from the list below whose rule this mistake breaks (string like "69" or "A6", or null if none fits); "target" — true if it is about this lesson's grammar; "sentence" — the student's whole original sentence containing it; "fixed" — that whole sentence fully corrected.
+2. For each mistake give: "wrong" — the smallest wrong fragment exactly as the student wrote it; "right" — its correction; "why" — a clear explanation in simple Russian (1–2 sentences) that names the rule; "unit" — the number of the unit from the list below whose rule this mistake breaks (string like "69" or "A6", or null if none fits); "target" — true if it is about this lesson's grammar; "sentence" — the student's whole original sentence containing it; "fixed" — that whole sentence fully corrected; "ru" — a natural Russian translation of the fixed sentence.
 3. Judge specifically how the student used this lesson's grammar (used correctly / partly / not used at all) and say it in Russian.
 4. "corrected" = the student's full text with minimal corrections (keep their words and ideas). "natural" = how a native speaker would naturally say the same, at B1 level, same meaning, short.
 5. "score" 0–100: accuracy plus task completion (correct and complete answer ≈ 90–100; a few small slips ≈ 70–85; many mistakes or task not done ≈ below 60). If the answer is not in English, or empty, score 0 and explain in target_note.
@@ -116,11 +116,11 @@ Units of the book (number — title):
 ${unitIndexList()}
 
 Reply with only JSON, no other text:
-{"score":85,"target_ok":"good|partly|no","target_note":"...","corrected":"...","natural":"...","errors":[{"wrong":"...","right":"...","why":"...","unit":"12","target":true,"sentence":"...","fixed":"..."}],"good":"one sentence in Russian: what was done well","tip":"one concrete tip in Russian for next time"}`;
+{"score":85,"target_ok":"good|partly|no","target_note":"...","corrected":"...","natural":"...","errors":[{"wrong":"...","right":"...","why":"...","unit":"12","target":true,"sentence":"...","fixed":"...","ru":"..."}],"good":"one sentence in Russian: what was done well","tip":"one concrete tip in Russian for next time"}`;
   SMP.ctl=new AbortController();prBusy(s,u,tab,'Claude проверяет текст… обычно 10–40 секунд');
   try{
     const j=await SMP.api.json(prompt,{modelTier:'default',signal:SMP.ctl.signal,onText:()=>prStatus('Claude пишет разбор…')});
-    const R=prSan(j,text);s.res=R;s.phase='idle';s.added=false;
+    const R=prSan(j,text);s.res=R;s.phase='idle';
     prSave(u,s,R);
     if(VIEW.r==='plan'&&PLC&&PLC.uid===u.id)planDone(PLC.i);
   }catch(e){s.phase='idle';s.err=e&&e.code==='cancelled'?'':smpErr(e);}
@@ -136,34 +136,27 @@ function prSave(u,s,R){
   if(!us.on)us.on=1;
   P.m.wj=[...R.errors.map(e=>({ts:Date.now(),u:e.unit||u.id,w:e.wrong,r:e.right,why:e.why})),...(P.m.wj||[])].slice(0,150);
   touched.forEach(id=>touchUnit(id));logDay('q');
+  R.mine=prMine(R,u);R.added=R.mine.filter(e=>myAdd(e,1)).length;updateBadge();
 }
+/* whole sentences worth a card: one per sentence, the topic of the lesson first, 6 at most */
+function prMine(R,u){const seen=new Set();return R.errors.slice().sort((a,b)=>b.target-a.target).map(e=>Object.assign({},e,{known:!!e.unit,unit:e.unit||u.id})).filter(e=>{if(!myOk(e))return false;e.id=myId(e);if(seen.has(e.id))return false;seen.add(e.id);return true;}).slice(0,6);}
 function prResultHTML(s,u){
   const R=s.res;const cls=R.score>=85?'ok':R.score>=60?'mid':'bad';
   const tgt={good:['ok','Тема юнита использована верно'],partly:['mid','Тема юнита — частично'],no:['bad','Тема юнита не использована']}[R.target_ok];
   const changed=normBase(R.corrected)!==normBase(R.text);
-  const mine=R.errors.filter(e=>e.sentence&&e.fixed&&normBase(e.sentence)!==normBase(e.fixed));
   let h=`<div class="pr-r"><div class="pr-score ${cls}"><b>${R.score}</b><span>/100</span></div><div><div class="res ${tgt[0]}" style="margin:0 0 6px">${esc(tgt[1])}</div>${R.target_note?`<div class="small">${esc(R.target_note)}</div>`:''}</div></div>`;
   if(changed)h+=`<h4 class="pr-h4">Твой текст с исправлениями</h4><div class="diff pr-diff">${diffHTML(R.text,R.corrected)}</div>`;
-  if(R.errors.length){h+=`<h4 class="pr-h4">Ошибки · ${R.errors.length}</h4>`+R.errors.map(e=>{const eu=UB[e.unit];return `<div class="pr-e"><div class="diff"><del>${esc(e.wrong||'—')}</del> → <ins>${esc(e.right||'—')}</ins>${e.target?' <span class="tag">тема юнита</span>':''}</div>${e.why?`<div class="small">${esc(e.why)}</div>`:''}${eu&&eu.id!==u.id?`<a class="small" href="${unitHash(eu)}">${esc(unitLabel(eu))} · ${esc(eu.t)} →</a>`:''}</div>`;}).join('');}
+  if(R.errors.length){h+=`<h4 class="pr-h4">Ошибки · ${R.errors.length}</h4>${(R.mine||[]).length?'<p class="small muted" style="margin:0 0 6px">Вернутся карточками, первый раз завтра. Лишнюю можно убрать.</p>':''}`+R.errors.map(e=>{const eu=UB[e.unit];const mc=(R.mine||[]).find(m=>m.wrong===e.wrong&&m.right===e.right&&m.sentence===e.sentence);return `<div class="pr-e"><div class="diff"><del>${esc(e.wrong||'—')}</del> → <ins>${esc(e.right||'—')}</ins>${e.target?' <span class="tag">тема юнита</span>':''}</div>${e.why?`<div class="small">${esc(e.why)}</div>`:''}${eu&&eu.id!==u.id?`<a class="small" href="${unitHash(eu)}">${esc(unitLabel(eu))} · ${esc(eu.t)} →</a>`:''}${mc?`<div class="my-f"><span></span>${myBtn(mc.id)}</div>`:''}</div>`;}).join('');}
   else h+=`<div class="res ok" style="margin-top:12px">${IC.ok} Ошибок не найдено — отлично!</div>`;
   if(R.natural)h+=`<h4 class="pr-h4">Как сказал бы носитель</h4><div class="full"><span>${esc(R.natural)}</span>${spkBtn(R.natural)}</div>`;
   if(R.good)h+=`<div class="pr-good small"><b>Хорошо:</b> ${esc(R.good)}</div>`;
   if(R.tip)h+=`<div class="pr-tip small"><b>Совет:</b> ${esc(R.tip)}</div>`;
-  h+=`<div class="row" style="margin-top:14px">${mine.length?`<button class="btn pri" id="prCards" ${s.added?'disabled':''}>${s.added?'Добавлено в карточки ✓':`Ошибки → в мои карточки · ${mine.length}`}</button>`:''}${VIEW.r==='plan'?planNextBtn():''}<button class="btn" id="prNew">Новое задание</button><button class="btn ghost" id="prRedo">Исправить и проверить снова</button></div>`;
+  h+=`<div class="row" style="margin-top:14px">${VIEW.r==='plan'?planNextBtn():''}<button class="btn" id="prNew">Новое задание</button><button class="btn ghost" id="prRedo">Исправить и проверить снова</button></div>`;
   return h;
 }
 function prBindResult(s,u,tab){
   const R=s.res;if(!R)return;bindPlanNext(tab);
-  const ca=$('#prCards',tab);if(ca)ca.addEventListener('click',()=>{
-    const t=today();let n=0;const touched=new Set();
-    for(const e of R.errors){if(!e.sentence||!e.fixed||normBase(e.sentence)===normBase(e.fixed))continue;
-      const uid=e.unit||u.id;const us=P.us[uid]||(P.us[uid]={});us.my=us.my||[];
-      const id='my'+fnv32(e.sentence+'|'+e.fixed);if(us.my.some(m=>m.id===id))continue;
-      const x=(e.why?e.why+' ':'')+'('+e.wrong+' → '+e.right+')';
-      us.my.push({id,f:e.sentence,a:[e.fixed],x});if(us.my.length>60)us.my.shift();
-      us.on=1;regMy(uid,{my:[{id,f:e.sentence,a:[e.fixed],x}]});P.c[id]=[t,0,230,0,0,t];n++;touched.add(uid);}
-    touched.forEach(id=>touchUnit(id));s.added=true;tabSpeak(u,tab);updateBadge();
-    toast(n?`Добавлено ${plural(n,'карточка','карточки','карточек')} — они уже в «Повторении»`:'Эти ошибки уже есть в карточках');});
+  myRowsBind(tab,R.mine||[]);
   const nw=$('#prNew',tab);if(nw)nw.addEventListener('click',()=>{s.res=null;s.text='';prDraft(u.id,'');prGetTask(u,tab);});
   const rd=$('#prRedo',tab);if(rd)rd.addEventListener('click',()=>{s.res=null;tabSpeak(u,tab);const i=$('#prIn',tab);if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}});
 }

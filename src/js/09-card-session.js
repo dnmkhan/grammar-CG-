@@ -4,7 +4,7 @@ const sayAns=()=>P.m.sayAns!==false;
 const fullOf=c=>c.full||(c.y==='t'||c.y==='e'?c.a[0]:null);
 const ansOf=c=>c.y==='b'?c.full:c.y==='c'?c.o[c.k]:c.y==='q'?plain(c.b):(isEmptyAns(c.a[0])?'— (ничего не нужно)':plain(c.a[0]));
 const isWrite=c=>c.y==='t'||c.y==='e';
-function typeLabel(c){return c.lbl?c.lbl:c.rt?'Теперь без вариантов — впиши ответ сам':c.y==='b'?'Собери фразу по-английски':c.gen?'Вставь пропуск · пример из урока':c.my?'Моя ошибка — исправь':TYPE[c.y];}
+function typeLabel(c){return c.lbl?c.lbl:c.rt?'Теперь без вариантов — впиши ответ сам':c.y==='b'?'Собери фразу по-английски':c.gen?'Вставь пропуск · пример из урока':c.my?(c.y==='t'?'Моя фраза — скажи по-английски':'Моя ошибка — исправь'):TYPE[c.y];}
 function gapWords(c){if(c.y!=='g')return 0;const a=c.a.find(x=>!isEmptyAns(x));return a?plain(a).trim().split(/\s+/).filter(w=>w&&!/^(\.\.\.|…|\/)$/.test(w)).length:0;}
 function chLev(a,b){if(Math.abs(a.length-b.length)>3)return 9;return lev(a.split(''),b.split(''));}
 /* Is a one-letter difference a wrong FORM and not a typo? rise / rises, begin / began, a / an, in / on, a lost article.
@@ -15,7 +15,7 @@ const FORM_W=new Set('a an the i he she it we they you me him her us them my his
 const FORM_END=/^(s|es|ed|ing|er|est|ly)$/;
 const FORM_ADJ=new Set('nice large late safe wide close simple strange fine brave free wise rude pure rare huge gentle polite little'.split(' '));
 const FORM_NOT=new Set('always this perhaps besides sometimes across news unless less plus his hundred need indeed'.split(' '));
-function formTail(s,l){const t=l.slice(s.length);if(FORM_NOT.has(l))return false;
+function formTail(s,l){const t=l.slice(s.length);if(FORM_NOT.has(l)||t==='s'&&/[sui]s$/.test(l))return false; // serious, class, diagnosis: the last -s is a part of the word
   return FORM_END.test(t)||t==='d'&&/[^e]e$/.test(s)||(t==='r'||t==='st')&&FORM_ADJ.has(s);}
 let formVerbs=null;
 function formPair(a,b){if(a===b)return false;if(FORM_W.has(a)&&FORM_W.has(b))return true;
