@@ -16,7 +16,7 @@ def account():
     return {'meta':{'k':'meta','ts':NOW-24*H,'m':{'newPerDay':15,'planLen':25,'theme':'dark','rate':1,'days':{key(T-i):{'n':5,'nw':2,'q':3,'a':30,'w':2} for i in range(1,6)},
               'sk':[T-5,T-1],'pd':[T-2,T-1],'wj':[{'ts':NOW-30*H,'u':'1','w':'he go','r':'he goes','why':'-'}],'mx':[[C1[2],T-1]],'msc':{'anam':{'b':90,'l':90,'d':T-2,'n':1}},'lastUnit':'1','ts':NOW-24*H,
               'gl':[{'w':'ward','tr':'палата','b':1,'due':T+2,'ts':NOW-50*H},{'w':'nurse','tr':'медсестра','b':0,'due':T,'ts':NOW-50*H}]}},
-            'u-1':{'k':'u-1','ts':NOW-24*H,'c':{i:st(T+3,T-1) for i in C1[:8]},'s':{'on':1,'e':{'ca':40,'cw':4},'r':'1101111111','sd':[[T-6,8,1],[T-1,12,0]]}}}
+            'u-1':{'k':'u-1','ts':NOW-24*H,'c':{i:st(T+3,T-1) for i in C1[:8]},'s':{'on':1,'e':{'ca':40,'cw':4},'r':'1101111111','sd':[[T-6,8,1],[T-1,12,2]]}}}
 MOCK=r"""(()=>{const K='__acc';if(!sessionStorage.getItem(K))sessionStorage.setItem(K,JSON.stringify(%s));const rd=()=>JSON.parse(sessionStorage.getItem(K));
 const col={get:async()=>{await new Promise(r=>setTimeout(r,%d));const cf=window.__cacheFirst>0;if(cf)window.__cacheFirst--;const R=cf?{}:rd();return{docs:Object.entries(R).map(([id,v])=>({id,data:()=>v})),metadata:{fromCache:cf}}},
  doc:k=>({set:async v=>{const R=rd();R[k]=JSON.parse(JSON.stringify(v));sessionStorage.setItem(K,JSON.stringify(R));window.__writes=(window.__writes||0)+1;}})};
@@ -56,6 +56,12 @@ async def main():
         # opening it again changes nothing (no endless rewriting)
         await pg.reload(); await pg.wait_for_function("document.querySelector('#sync')&&document.querySelector('#sync').dataset.s==='synced'"); await pg.wait_for_timeout(2200)
         ok('second start writes nothing',not await pg.evaluate('window.__writes||0'),await pg.evaluate('window.__writes||0')); await ctx.close()
+        # 1b) a check failed on the device, the account still holds the older «закреплено» with its answers; and the other way round
+        old={'md':[[T-20,10,10],[T-16,10,10]],'mc':{'c':1,'n':0,'d':T-1,'l':T-16}}; bad={'md':[],'mc':{'c':0,'n':0,'l':T}}
+        for nm,here,there,newer in (('on this device',bad,old,1),('on this device, older copy newer',bad,old,0),('on another device',old,bad,1)):
+            acc=account(); acc['u-1']['s'].update(there); loc=local(m={'ts':NOW},us={'1':{'on':1,**here}},ut={'1':NOW if newer else NOW-48*H},sy=1)
+            ctx,pg=await case(b,loc,acc,errs); A,L=await state(pg); s=L['us']['1']; ok('a failed check '+nm+' is not undone by sync',s['mc'].get('c')==0 and s.get('md')==[] and A['u-1']['s']['mc'].get('c')==0,s)
+            ok('and the topic is in work again: '+nm,await pg.evaluate("window.__eguMs('1').level")==0); await ctx.close()
         # 2) the history was already wiped in the account: rebuilt from the units
         acc=account(); acc['meta']['m']['days']={}; acc['meta']['m'].pop('sk')
         ctx,pg=await case(b,None,acc,errs); A,L=await state(pg)

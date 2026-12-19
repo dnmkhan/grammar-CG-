@@ -130,9 +130,9 @@ Reply with only JSON, no other text:
 function prSave(u,s,R){
   const us=P.us[u.id]||(P.us[u.id]={});
   us.sp=[{ts:Date.now(),score:R.score,t:s.task&&!s.task.free?s.task.task.slice(0,90):''},...(Array.isArray(us.sp)?us.sp:[])].slice(0,6);
-  statAdd(u.id,'s',R.target_ok==='good'?3:R.target_ok==='partly'?2:1);
+  statAdd(u.id,'s',R.target_ok==='good'?3:R.target_ok==='partly'?2:1,2);
   const touched=new Set([u.id]);
-  for(const e of R.errors){if(e.unit&&e.unit!==u.id){statAdd(e.unit,'s',1);touched.add(e.unit);}}
+  for(const e of R.errors){if(e.unit&&e.unit!==u.id){statAdd(e.unit,'s',1,1);touched.add(e.unit);}}
   if(!us.on)us.on=1;
   P.m.wj=[...R.errors.map(e=>({ts:Date.now(),u:e.unit||u.id,w:e.wrong,r:e.right,why:e.why})),...(P.m.wj||[])].slice(0,150);
   touched.forEach(id=>touchUnit(id));logDay('q');

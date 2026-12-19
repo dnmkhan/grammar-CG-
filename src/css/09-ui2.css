@@ -86,3 +86,12 @@
 .sum-m{display:flex;flex-direction:column;gap:6px}
 .sm-p{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
 .sm-a{color:var(--mute)}
+/* mastery: three steps, the nearest checks */
+.ms-st{list-style:none;margin:14px 0;padding:0;display:grid;gap:14px}
+.ms-st li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
+.ms-st i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;background:var(--soft);color:var(--mute);border:1px solid var(--line)}
+.ms-st .d i{background:var(--okbg);color:var(--ok);border-color:transparent}.ms-st .c i{background:var(--warnbg);color:var(--warn);border-color:transparent}
+.ms-now{display:block;margin-top:3px;color:var(--ink)}
+.ms-row{display:flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none;border-top:1px solid var(--line)}
+.ms-row:first-of-type{border-top:0}.ms-row-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-res{margin:10px 0}
