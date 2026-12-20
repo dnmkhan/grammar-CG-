@@ -329,18 +329,24 @@ jobs:
     if: ${{ !cancelled() && needs.decide_apply.result == 'success' && needs.decide_apply.outputs.task != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 110
+    permissions:                     # the model runs code here: nothing in this job may write to GitHub
+      contents: read
+      issues: read
+      pull-requests: read
     env:
       ROUND: ${{ needs.gate.outputs.round }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 30
+          persist-credentials: false
       - uses: ./.github/actions/setup
       - run: python3 tools/team/context.py task ${{ needs.decide_apply.outputs.task }}
       - continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
           allowed_bots: '*'
           prompt: |
             Follow the instructions in tools/team/prompts/claude_build.md exactly.
@@ -349,9 +355,36 @@ jobs:
             --permission-mode default
             --allowedTools "Read,Glob,Grep,Edit,Write,Bash(python3 tools/build.py:*),Bash(python3 tools/team/shots.py:*),Bash(python3 tests/run_all.py:*),Bash(python3 tests/*),Bash(python3 tools/extra_parse.py:*),Bash(python3 tools/audio/missing.py:*),Bash(node --check:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(ls:*),Bash(grep:*),Bash(find:*),Bash(wc:*),Bash(head:*),Bash(tail:*),Bash(cat:*),Bash(python3 -c:*)"
             --max-turns 200
-      - name: Scripts from the repository, whatever the model wrote
+      - name: The change as a patch
         if: ${{ !cancelled() }}
-        run: git -c core.hooksPath=/dev/null checkout HEAD -- .github tools/team && git -c core.hooksPath=/dev/null clean -fdq .github tools/team
+        run: git add -A && git diff --cached --binary > .ai-out/change.patch && wc -c .ai-out/change.patch
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: build-out
+          include-hidden-files: true
+          path: |
+            .ai-out/change.patch
+            .ai-out/pr.md
+            .ai-out/pr-note.md
+
+  build_pr:
+    needs: [gate, decide_apply, build]
+    if: ${{ !cancelled() && needs.build.result != 'skipped' && needs.decide_apply.outputs.task != '' }}
+    runs-on: ubuntu-latest
+    env:
+      ROUND: ${{ needs.gate.outputs.round }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: build-out
+          path: .ai-out
+      - name: Take the change, never the team's own rules and scripts
+        run: if [ -s .ai-out/change.patch ]; then git apply --binary --exclude='.github/*' --exclude='tools/team/*' .ai-out/change.patch; fi
       - name: Open pull request
         id: pr
         run: python3 tools/team/pr.py open ${{ needs.decide_apply.outputs.task }}

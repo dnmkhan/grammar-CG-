@@ -32,6 +32,10 @@ jobs:
     if: vars.TEAM_PAUSED != 'true' && (github.event_name == 'workflow_dispatch' || (!github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository && !startsWith(github.head_ref, 'ai/')))
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    permissions:                     # runs the code of the pull request: read only
+      contents: read
+      issues: read
+      pull-requests: read
     outputs:
       ref: ${{ steps.meta.outputs.ref }}
       ai: ${{ steps.meta.outputs.ai }}
@@ -45,6 +49,7 @@ jobs:
         with:
           ref: ${{ steps.meta.outputs.ref }}
           fetch-depth: 50
+          persist-credentials: false
       - uses: ./.github/actions/setup
       - id: tests
         continue-on-error: true
@@ -133,12 +138,15 @@ jobs:
     needs: [tests, gemini_mac, gemini_api]
     if: always() && needs.tests.result == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 40
+    outputs:
+      action: ${{ steps.decide.outputs.action }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ needs.tests.outputs.ref }}
           fetch-depth: 50
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           name: review-in
@@ -175,14 +183,41 @@ jobs:
         run: |
           if [ "${{ steps.g.outputs.ok }}" = "true" ]; then export GEMINI_OUT="$(cat .ai-out/gemini-out.txt)"; fi
           python3 tools/team/pr.py decide $PR $ROUND
+      - uses: actions/upload-artifact@v4
+        if: steps.decide.outputs.action == 'fix'
+        with:
+          name: fix-in
+          include-hidden-files: true
+          path: |
+            .ai-out/feedback.md
+            .ai-out/review.md
+
+  fix:
+    needs: [tests, decide]
+    if: ${{ !cancelled() && needs.decide.outputs.action == 'fix' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:                     # the model runs code here: nothing in this job may write to GitHub
+      contents: read
+      issues: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.tests.outputs.ref }}
+          fetch-depth: 50
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: fix-in
+          path: .ai-out
       - uses: ./.github/actions/setup
-        if: steps.decide.outputs.action == 'fix'
       - name: Claude fixes the review points
-        if: steps.decide.outputs.action == 'fix'
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
           allowed_bots: '*'
           prompt: |
             Follow the instructions in tools/team/prompts/claude_fix.md exactly.
@@ -191,11 +226,36 @@ jobs:
             --permission-mode default
             --allowedTools "Read,Glob,Grep,Edit,Write,Bash(python3 tools/build.py:*),Bash(python3 tests/run_all.py:*),Bash(python3 tests/*),Bash(python3 tools/extra_parse.py:*),Bash(python3 tools/audio/missing.py:*),Bash(node --check:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(ls:*),Bash(grep:*),Bash(find:*),Bash(wc:*),Bash(head:*),Bash(tail:*),Bash(cat:*),Bash(python3 -c:*)"
             --max-turns 100
-      - name: Scripts from the repository, whatever the model wrote
-        if: ${{ !cancelled() && steps.decide.outputs.action == 'fix' }}
-        run: git -c core.hooksPath=/dev/null checkout HEAD -- .github tools/team && git -c core.hooksPath=/dev/null clean -fdq .github tools/team
+      - name: The change as a patch
+        if: ${{ !cancelled() }}
+        run: git add -A && git diff --cached --binary > .ai-out/change.patch && wc -c .ai-out/change.patch
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: fix-out
+          include-hidden-files: true
+          path: |
+            .ai-out/change.patch
+            .ai-out/pr.md
+            .ai-out/pr-note.md
+
+  fix_push:
+    needs: [tests, decide, fix]
+    if: ${{ !cancelled() && needs.decide.outputs.action == 'fix' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.tests.outputs.ref }}
+          fetch-depth: 50
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: fix-out
+          path: .ai-out
+      - name: Take the change, never the team's own rules and scripts
+        run: if [ -s .ai-out/change.patch ]; then git apply --binary --exclude='.github/*' --exclude='tools/team/*' .ai-out/change.patch; fi
       - name: Push the fixes and start the next round
-        if: steps.decide.outputs.action == 'fix'
         run: |
           if [ -f .ai-out/pr-note.md ]; then gh pr comment $PR -R $GITHUB_REPOSITORY -F .ai-out/pr-note.md; fi
           python3 tools/team/pr.py push $PR $ROUND

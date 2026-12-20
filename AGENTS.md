@@ -152,7 +152,7 @@ backend and no proxy; AI providers are called directly from the browser with the
 
 ## 8. The AI team (automation in GitHub)
 
-Claude and Gemini work on this repo on their own every night (see `docs/TEAM.md` for the owner's view):
+Claude and Gemini work on this repo on their own every day (see `docs/TEAM.md` for the owner's view):
 - `.github/workflows/team-rounds.yml` (15:07–21:30 Almaty, while the owner's Mac is on) — three rounds a day: theory, practice, interface.
   One run = one round: Claude examines today's material and researches → Gemini (Mac, `agy`; with `GEMINI_MAC` not `true` the API) argues →
   Claude decides by `tools/team/prompts/quality.md` → Claude builds → PR. `tools/team/rounds.py` picks the round.
