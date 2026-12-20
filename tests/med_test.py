@@ -2,7 +2,9 @@
 Checks: the list shows the scenario and the «Скоро» teasers (390 px, no horizontal scroll); the scenario page links its units;
 the session runs the 10 cards med:anam:N through the normal card code (a «Не знаю» card comes back), finishing stores FSRS state
 for every card, P.m.msc and the progress line; the cards are written into the unit docs u-<unit> of the db sync and come back from
-a remote doc on another device; they never appear in a unit's own lesson; every listed answer is accepted and listed mistakes rejected."""
+a remote doc on another device; they never appear in a unit's own lesson; every listed answer is accepted and listed mistakes rejected.
+Step 2 (issue #35): the scenario «Назначения и рекомендации» (med:rx:N, units 31–35) is listed, runs, saves and syncs the same way,
+and does not mark units 31–35 as started; mustn't / don't have to are never accepted for each other."""
 import os, sys, json
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
 sys.path.insert(0,HERE)
@@ -15,6 +17,7 @@ DB=r"""(remote)=>{window.__docs={};const col={get:async()=>({docs:Object.entries
   doc:k=>({set:async v=>{window.__docs[k]=JSON.parse(JSON.stringify(v));}})};
   window.claude={use:async n=>n==='db'?{collection:()=>col}:n==='user'?{id:async()=>'tester'}:null};}"""
 IDS=['med:anam:%d'%i for i in range(1,11)]
+RX=['med:rx:%d'%i for i in range(1,11)]
 
 async def mk(b,remote=None,dark=False,seed=True):
     ctx=await b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,color_scheme='dark' if dark else 'light')
@@ -45,18 +48,23 @@ async def main():
         ctx=await mk(b); pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
         await pg.goto(APP+'#med'); await pg.wait_for_selector('.med-li')
         n=await pg.eval_on_selector_all('a.med-li','e=>e.length'); soon=await pg.eval_on_selector_all('.med-li.soon','e=>e.length')
-        check('list: 1 scenario + «Скоро» teasers',n==1 and soon>=2,(n,soon))
+        check('list: 2 scenarios + «Скоро» teasers',n==2 and soon>=2,(n,soon))
+        hrefs=await pg.eval_on_selector_all('a.med-li','e=>e.map(x=>x.getAttribute("href"))'); txt=await pg.inner_text('.med-list')
+        check('«Назначения» listed after «Сбор анамнеза», its teaser gone',hrefs==['#med/anam','#med/rx'] and txt.count('Назначения')==1,(hrefs,txt))
         w=await pg.evaluate('document.documentElement.scrollWidth'); check('no horizontal scroll at 390 px',w<=390,w)
         await pg.screenshot(path=HERE+'/shots/med_list.png',full_page=True)
         # every listed answer is accepted, listed mistakes are not (same rules as cards_audit_test)
         bad=await pg.evaluate("""()=>{const out=[];
-          const all=['5','6','7','8','11','12','13'].flatMap(u=>window.__eguCards(u)).filter(c=>c.id.startsWith('med:'));
+          const all=['5','6','7','8','11','12','13','31','32','33','35'].flatMap(u=>window.__eguCards(u)).filter(c=>c.id.startsWith('med:'));
           for(const c of all){if(c.y==='c'){if(!(c.k>=0&&c.k<c.o.length))out.push(c.id+' k');continue;}
             for(const a of c.a){const r=window.__eguJudge(c.id,a);if(!r||!r.ok)out.push(c.id+' rejects «'+a+'»');}
             for(const x of (c.w||[])){const r=window.__eguJudge(c.id,x[0]);if(r&&r.ok)out.push(c.id+' accepts mistake «'+x[0]+'»');}}
           return {n:all.length,out};}""")
-        check('10 cards registered, answers / mistakes judged right',bad['n']==10 and not bad['out'],bad)
-        extra=[("med:anam:5","I have had a fever since Saturday",True),("med:anam:6","have had",True),("med:anam:9","I have broken my leg two years ago.",False),("med:anam:3","How long do you have these headaches?",False)]
+        check('20 cards registered, answers / mistakes judged right',bad['n']==20 and not bad['out'],bad)
+        extra=[("med:anam:5","I have had a fever since Saturday",True),("med:anam:6","have had",True),("med:anam:9","I have broken my leg two years ago.",False),("med:anam:3","How long do you have these headaches?",False),
+               ("med:rx:4","You do not have to come on an empty stomach",True),("med:rx:4","You must not come on an empty stomach.",False),
+               ("med:rx:10","must not",True),("med:rx:10","don't have to",False),("med:rx:10","needn't",False),("med:rx:3","must",False),
+               ("med:rx:6","have to finish",True),("med:rx:9","You'd better stay in bed for two days.",True),("med:rx:8","You must drink more water.",False)]
         for cid,v,exp in extra:
             r=await pg.evaluate('([i,v])=>window.__eguJudge(i,v)',[cid,v]); check(f'judge {cid} «{v}» → {exp}',bool(r and r['ok'])==exp,r)
         # the scenario page
@@ -91,6 +99,27 @@ async def main():
         await pg.click('[data-t="cards"]'); await pg.wait_for_selector('#tab .fc')
         q=await pg.evaluate('window.__eguQueue()')
         check('unit 11 lesson has no med cards',q and q['mode']=='unit' and len(q['ids'])>5 and not any(x.startswith('med:') for x in q['ids']),q and len(q['ids']))
+        # scenario 2 «Назначения и рекомендации» (issue #35): page, full run, progress, units 31–35 stay not started
+        await pg.goto(APP+'#med/rx'); await pg.wait_for_selector('#mscGo')
+        chips=await pg.eval_on_selector_all('.med-units a[href^="#u-"]','e=>e.map(x=>x.getAttribute("href"))')
+        check('rx page links units 31, 32, 33, 35',set(chips)=={'#u-31','#u-32','#u-33','#u-35'},chips)
+        intro=await pg.inner_text('h1 + p'); check("rx intro explains mustn't vs don't have to","mustn't" in intro and "don't have to" in intro,intro)
+        await pg.click('#mscGo'); await pg.wait_for_selector('#sessBox .fc'); i=0
+        while i<15 and not await pg.query_selector('#sessBox .done'):
+            cur,ok=await answer(pg); i+=1
+            if not ok: errs.append('rx answer not accepted: '+json.dumps(cur,ensure_ascii=False))
+        await pg.wait_for_selector('#sessBox .done'); await pg.wait_for_timeout(1800)
+        check('rx session: 10 answers',i==10,i)
+        st=json.loads(await pg.evaluate("localStorage.getItem('egu5.progress.v1')"))
+        check('FSRS state for all 10 rx cards',all(k in st['c'] for k in RX),[k for k in st['c'] if ':rx:' in k])
+        check('rx result in P.m.msc',(st['m'].get('msc') or {}).get('rx',{}).get('l')==100,st['m'].get('msc'))
+        check('units 31–35 not marked as started',not any((st['us'].get(u) or {}).get('on') for u in ('31','32','33','34','35')),{u:st['us'].get(u) for u in ('31','32','33','35')})
+        docs=await pg.evaluate('window.__docs')
+        check('synced: u-32 holds med:rx:1, u-35 holds med:rx:7','med:rx:1' in (docs.get('u-32') or {}).get('c',{}) and 'med:rx:7' in (docs.get('u-35') or {}).get('c',{}),list(docs))
+        await pg.goto(APP+'#med'); await pg.wait_for_selector('a.med-li .med-pr')
+        prs=await pg.eval_on_selector_all('a.med-li .med-pr','e=>e.map(x=>x.innerText)')
+        check('list progress for rx: 10 of 10, 100%',len(prs)==2 and '10 из 10' in prs[1] and '100%' in prs[1],prs)
+        await pg.screenshot(path=HERE+'/shots/med_list2.png',full_page=True)
         await ctx.close()
         # another device: the progress comes from the remote unit doc, dark theme
         remote={'u-11':{'k':'u-11','ts':5,'c':{'med:anam:3':d11['med:anam:3']},'s':{}}}
