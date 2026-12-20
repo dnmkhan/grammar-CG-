@@ -47,6 +47,8 @@ def ask(text, limit):
     return '' if proc.returncode else out
 
 
+if shutil.which('caffeinate'):                  # macOS: no idle sleep while Gemini answers (ends together with this script)
+    subprocess.Popen(['caffeinate', '-i', '-s', '-w', str(os.getpid())], stdin=subprocess.DEVNULL)
 need = os.environ.get('AGY_NEED', '')            # a complete answer: `json` = one whole JSON object, else this text (VERDICT:)
 good = lambda t: bool(t.strip()) and (isinstance(extract_json(t), dict) if need == 'json' else not need or need in t)
 text = ask(prompt, int(os.environ.get('AGY_TIMEOUT', '840')))

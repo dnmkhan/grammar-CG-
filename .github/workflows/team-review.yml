@@ -91,6 +91,32 @@ jobs:
           name: gemini-out
           path: .ai-out/gemini-out.txt
 
+  # The Mac fell asleep in the middle of the answer (GitHub: "runner lost communication"): ask once more when it is awake.
+  gemini_retry:
+    needs: [tests, gemini_mac]
+    if: ${{ !cancelled() && needs.gemini_mac.result == 'failure' }}
+    runs-on: [self-hosted, gemini-mac]
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/team
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: review-in
+          path: .ai-out
+      - env:
+          AGY_MODEL: ${{ vars.AGY_MODEL }}
+          AGY_NEED: 'VERDICT:'
+        run: python3 tools/team/agy_run.py .ai-out/gemini-prompt.md .ai-out/gemini-out.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gemini-out
+          path: .ai-out/gemini-out.txt
+
   gemini_api:
     needs: tests
     if: vars.GEMINI_MAC != 'true'
@@ -135,7 +161,7 @@ jobs:
           path: .ai-out/gemini-out.txt
 
   claude_review:
-    needs: [tests, gemini_mac, gemini_api]
+    needs: [tests, gemini_mac, gemini_retry, gemini_api]
     if: ${{ !cancelled() && needs.tests.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -185,7 +211,7 @@ jobs:
           path: .ai-out/claude-review.md
 
   decide:
-    needs: [tests, gemini_mac, gemini_api, claude_review]
+    needs: [tests, gemini_mac, gemini_retry, gemini_api, claude_review]
     if: ${{ !cancelled() && needs.tests.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
