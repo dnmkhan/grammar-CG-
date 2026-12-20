@@ -357,7 +357,7 @@ jobs:
             --max-turns 200
       - name: The change as a patch
         if: ${{ !cancelled() }}
-        run: git add -A && git diff --cached --binary > .ai-out/change.patch && wc -c .ai-out/change.patch
+        run: git add -A && git diff --cached --binary --no-renames > .ai-out/change.patch && wc -c .ai-out/change.patch
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:

@@ -134,13 +134,15 @@ jobs:
           name: gemini-out
           path: .ai-out/gemini-out.txt
 
-  decide:
+  claude_review:
     needs: [tests, gemini_mac, gemini_api]
-    if: always() && needs.tests.result == 'success'
+    if: ${{ !cancelled() && needs.tests.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    outputs:
-      action: ${{ steps.decide.outputs.action }}
+    permissions:                     # the model reads other people's text: nothing in this job may write to GitHub
+      contents: read
+      issues: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -165,6 +167,7 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
           allowed_bots: '*'
           prompt: |
             Read tools/team/prompts/review.md (you are Claude) and review the pull request described in .ai-out/review.md.
@@ -174,9 +177,43 @@ jobs:
             --permission-mode default
             --allowedTools "Read,Glob,Grep,Write"
             --max-turns 40
-      - name: Scripts from the repository, whatever the model wrote
-        if: ${{ !cancelled() }}
-        run: git -c core.hooksPath=/dev/null checkout HEAD -- .github tools/team && git -c core.hooksPath=/dev/null clean -fdq .github tools/team
+      - uses: actions/upload-artifact@v4
+        with:
+          name: claude-review
+          include-hidden-files: true
+          if-no-files-found: ignore
+          path: .ai-out/claude-review.md
+
+  decide:
+    needs: [tests, gemini_mac, gemini_api, claude_review]
+    if: ${{ !cancelled() && needs.tests.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      action: ${{ steps.decide.outputs.action }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.tests.outputs.ref }}
+          fetch-depth: 50
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: review-in
+          path: .ai-out
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: gemini-out
+          path: .ai-out
+      - id: g
+        run: |
+          if grep -qE 'VERDICT:\s*(APPROVE|CHANGES)' .ai-out/gemini-out.txt 2>/dev/null; then echo "ok=true" >> $GITHUB_OUTPUT; else echo "ok=false" >> $GITHUB_OUTPUT; fi
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: claude-review
+          path: .ai-out
       - id: decide
         env:
           TESTS: ${{ needs.tests.outputs.result }}
@@ -228,7 +265,7 @@ jobs:
             --max-turns 100
       - name: The change as a patch
         if: ${{ !cancelled() }}
-        run: git add -A && git diff --cached --binary > .ai-out/change.patch && wc -c .ai-out/change.patch
+        run: git add -A && git diff --cached --binary --no-renames > .ai-out/change.patch && wc -c .ai-out/change.patch
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
