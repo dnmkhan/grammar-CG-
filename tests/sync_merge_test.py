@@ -51,7 +51,7 @@ async def main():
             ok(f'new browser, {nm}: settings, plans, journal, words kept',m.get('planLen')==25 and m.get('theme')=='dark' and m.get('pd')==[T-2,T-1] and len(m.get('wj',[]))==1 and len(m.get('gl',[]))==2,m)
         ok('new browser: cards are here',len(L['c'])==8)
         ok('new browser: a lost day is rebuilt from the unit',A['meta']['m']['days'].get(key(T-6),{}).get('a')==8,A['meta']['m']['days'])
-        ok('new browser: streak is shown','🔥' in (await pg.inner_text('#hStreak')),await pg.inner_text('#hStreak'))
+        ok('new browser: streak is shown','6 дней' in (await pg.inner_text('#hStreak')),await pg.inner_text('#hStreak'))
         plan=L['m'].get('plan'); ok('new browser: the plan is built from the real progress',bool(plan) and plan['len']==25 and any(s['k']=='check' and s.get('ms') for s in plan['steps']),plan)
         # opening it again changes nothing (no endless rewriting)
         await pg.reload(); await pg.wait_for_function("document.querySelector('#sync')&&document.querySelector('#sync').dataset.s==='synced'"); await pg.wait_for_timeout(2200)

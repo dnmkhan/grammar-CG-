@@ -37,7 +37,7 @@ function lessonRelHTML(u){
   const ds=typeof duelsOf==='function'?duelsOf(u.id):[];
   const hasTense=typeof TENSES!=='undefined'&&TENSES.some(t=>t.units&&t.units.includes(String(u.id)));
   if(!ds.length&&!hasTense)return '';
-  return `<div class="box ls-rel"><div class="ls-rel-h"><b>Сравни с похожими темами</b><span class="small muted">Чтобы не путать формы в реальной речи</span></div><div class="chips" style="margin-top:8px">${ds.map(d=>`<a class="chip" href="#compare-${esc(d.id)}">⇄ ${esc(duelHeads(d).join(' vs '))}</a>`).join('')}${hasTense?'<a class="chip" href="#tenses">🗺 Карта 12 времён</a>':''}</div></div>`;
+  return `<div class="box ls-rel"><div class="ls-rel-h"><b>Сравни с похожими темами</b><span class="small muted">Чтобы не путать формы в реальной речи</span></div><div class="chips" style="margin-top:8px">${ds.map(d=>`<a class="chip" href="#compare-${esc(d.id)}">⇄ ${esc(duelHeads(d).join(' vs '))}</a>`).join('')}${hasTense?'<a class="chip" href="#tenses">Карта 12 времён</a>':''}</div></div>`;
 }
 const LSEC=[['sit','Ситуация'],['core','Суть'],['form','Форма'],['use','Употребление'],['mean','Смысл'],['work','Разбор'],['check','Проверь себя'],['mist','Ошибки'],['self','Объясни'],['sum','Шпаргалка']];
 function tabTheory(u,tab){
@@ -60,6 +60,7 @@ function tabTheory(u,tab){
   let h=`<div class="lsn">
    <div class="ls-bar"><div class="seg"><button class="chip ${mode==='full'?'on':''}" data-lm="full">Урок · ${readMin(u)} мин</button><button class="chip ${mode==='sum'?'on':''}" data-lm="sum">Шпаргалка</button></div>
    ${mode==='full'?`<button class="chip ${P.m.showRu?'':'on'}" id="ruT">${P.m.showRu?'Скрыть перевод':'Показать перевод'}</button>`:''}<span class="ls-read small" id="lsRead" ${(P.us[u.id]||{}).th?'':'hidden'}>✓ прочитано</span></div>${(()=>{const sid=(P.m.lsPos||{})[u.id];const L=LSEC.find(([k])=>'ls-'+k===sid);return mode==='full'&&L&&sid!=='ls-sit'&&sid!=='ls-sum'?`<button class="chip ls-resume" id="lsResume" data-go="${sid}">↓ Продолжить с раздела «${L[1]}»</button>`:'';})()}`;
+  if(mode==='full')h+=`<button class="btn pri big ls-go" id="lsGo" type="button" data-primary>Пройти урок по шагам</button>`;
   if(mode==='full')h+=`<div class="ls-sticky"><nav class="ls-toc" aria-label="Разделы урока">${LSEC.filter(([k])=>!(k==='sit'&&!I)&&!(k==='form'&&!u.f.length)&&!(k==='mist'&&!u.m.length)&&!(k==='mean'&&!_mi)&&!(k==='work'&&!_we)&&!(k==='check'&&!chk.length)).map(([k,l],i)=>`<a href="#" data-go="ls-${k}"><i>${i+1}</i>${l}</a>`).join('')}</nav><div class="ls-prog"><i id="lsProg"></i></div></div>`;
   if(mode==='full')h+=_pre;
   if(mode==='full'&&I){h+=`<section class="ls-sec ls-hero" id="ls-sit"><div class="ls-k"><i>${num()}</i>Ситуация</div><p class="ls-story">${md(I.ru)}</p>
@@ -93,6 +94,7 @@ function tabTheory(u,tab){
      <div class="row" style="margin-top:10px"><button class="btn" id="lsCopy">Скопировать шпаргалку</button>${mode==='sum'?'<button class="btn ghost" data-lm="full">Открыть полный урок</button>':''}</div></section>`;
   h+=`</div>`;
   root.innerHTML=h;
+  {const g=$('#lsGo',root);if(g)g.addEventListener('click',()=>lsStart(u,root,()=>{const t=$('.tabs button[data-t="cards"]');if(t)t.click();}));}
   const ruBtn=$('#ruT',root);
   if(ruBtn)ruBtn.addEventListener('click',()=>{P.m.showRu=!P.m.showRu;touchMeta();document.body.classList.toggle('hide-ru',!P.m.showRu);ruBtn.classList.toggle('on',!P.m.showRu);ruBtn.textContent=P.m.showRu?'Скрыть перевод':'Показать перевод';if(P.m.showRu)$$('.rt.show',root).forEach(el=>el.classList.remove('show'));});
   $$('[data-lm]',root).forEach(b=>b.addEventListener('click',()=>{P.m.lmode=b.dataset.lm;touchMeta();tabTheory(u,tab);const t=$('.lsn',tab);if(t)t.scrollIntoView({block:'start'});}));
@@ -124,7 +126,7 @@ function tabTheory(u,tab){
   window.removeEventListener('scroll',window.__lsS||(()=>{}));window.__lsS=null;
   if(mode==='full'){const bar=$('#lsProg',root),toc=$('.ls-toc',root),links=$$('.ls-toc a',root),secs=$$('.ls-sec',root);
     let lastSec='',raf=0;
-    const update=()=>{raf=0;if(!document.body.contains(root)){window.removeEventListener('scroll',onS);return;}
+    const update=()=>{raf=0;if(LSX)return;if(!document.body.contains(root)){window.removeEventListener('scroll',onS);return;}
       const r=root.getBoundingClientRect(),tot=Math.max(1,r.height-window.innerHeight);
       const p=Math.max(0,Math.min(1,(-r.top+80)/tot));
       if(bar)bar.style.width=(p*100)+'%';

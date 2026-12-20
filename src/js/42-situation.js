@@ -46,7 +46,7 @@ function sitRender(box){const x=SITX,s=x&&SITB[x.id];if(!s||!box)return;
   const n=s.turns.length;
   let h=`<div class="panel sit" id="sit"><div class="sit-h"><div class="kick">Ситуация дня · ${s.units.map(u=>UB[u]?esc(unitLabel(UB[u])):'').join(', ')}</div><h2>${esc(s.t)}</h2><p class="small muted" style="margin:4px 0 0">${esc(s.sc)}</p></div>`;
   if(x.fin){const ok=x.ans.filter(a=>a.st==='ok').length;
-    h+=`${s.turns.map((_,i)=>sitTurnHTML(s,x,i,false)).join('')}<div class="sit-fin" role="status"><h3>Диалог пройден 🎉</h3><p class="muted">${ok===n?`Все ${n} ответа совпали с образцом — отлично! Завтра попробуй сказать то же быстрее, не глядя в подсказку.`:`${ok?`С образцом совпало ${ok} из ${n}. `:''}Повтори вслух образцы, которые получились не сразу, — так конструкция быстрее станет твоей.`}</p>
+    h+=`${s.turns.map((_,i)=>sitTurnHTML(s,x,i,false)).join('')}<div class="sit-fin" role="status"><h3>Диалог пройден</h3><p class="muted">${ok===n?`Все ${n} ответа совпали с образцом — отлично! Завтра попробуй сказать то же быстрее, не глядя в подсказку.`:`${ok?`С образцом совпало ${ok} из ${n}. `:''}Повтори вслух образцы, которые получились не сразу, — так конструкция быстрее станет твоей.`}</p>
       <div class="row">${x.plan?planNextBtn():''}<button class="btn${x.plan?' ghost':' pri'}" id="sitAgain">Пройти ещё раз</button>${x.plan?'':'<a class="btn ghost" href="#situation">Другие ситуации</a>'}</div></div>`;}
   else{h+=`<div class="small muted sit-n">Реплика ${x.i+1} из ${n}</div><div class="bar"><i class="m" style="width:${x.i/n*100}%"></i></div>`;
     for(let i=0;i<=x.i;i++)h+=sitTurnHTML(s,x,i,i===x.i);}

@@ -1,5 +1,5 @@
 /* ===== quick rule drawer: peek at the unit's rule without leaving a session ===== */
-function ruleBtnHTML(c){const u=c&&UB[c.u];if(!u||c.duel==='tenses')return '';return `<div class="rl-row"><button class="lnk rl-b" data-rule="${esc(u.id)}" type="button">📖 Правило: ${esc(unitLabel(u))}</button></div>`;}
+function ruleBtnHTML(c){const u=c&&UB[c.u];if(!u||c.duel==='tenses')return '';return `<div class="rl-row"><button class="lnk rl-b" data-rule="${esc(u.id)}" type="button">Правило: ${esc(unitLabel(u))}</button></div>`;}
 function ruleOpen(uid){const u=UB[uid];if(!u)return;
   let d=$('#rdrawer');if(!d){d=document.createElement('div');d.id='rdrawer';d.className='rdrawer';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');document.body.appendChild(d);
     d.addEventListener('click',e=>{const openFull=e.target.closest&&e.target.closest('[data-rfull]');

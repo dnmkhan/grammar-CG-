@@ -5,6 +5,9 @@ from common import CHROME
 import asyncio, json
 from playwright.async_api import async_playwright
 B='http://127.0.0.1:8766/index.html'
+async def tab(pg,sel):
+    if await pg.query_selector('body.focus'): await pg.click('[data-fxx]')   # the practice screen hides the tabs: leave it first
+    await pg.click(sel)
 async def main():
     errs=[]
     async with async_playwright() as p:
@@ -13,7 +16,7 @@ async def main():
         await ctx.route(lambda u:'fonts.g' in u, lambda r:r.abort())
         pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
         pg.on('console',lambda m:m.type=='error' and 'favicon' not in m.text and errs.append('console: '+m.text))
-        await pg.goto(B+'#u-12'); await pg.wait_for_selector('.tabs'); await pg.click('.tabs button[data-t="cards"]'); await pg.wait_for_selector('.fc')
+        await pg.goto(B+'#u-12'); await pg.wait_for_selector('.tabs'); await tab(pg,'.tabs button[data-t="cards"]'); await pg.wait_for_selector('.fc')
         seq=[]
         for i in range(40):
             if not await pg.query_selector('.fc'): break
@@ -42,7 +45,7 @@ async def main():
         st=await pg.evaluate("()=>{const p=JSON.parse(localStorage.getItem('egu5.progress.v1'));const e=p.us['12'].e;return {e,r:p.us['12'].r,sd:p.us['12'].sd}}")
         print('stats',st)
         # quiz with generated items
-        await pg.click('.tabs button[data-t="quiz"]'); await pg.wait_for_selector('.fc')
+        await tab(pg,'.tabs button[data-t="quiz"]'); await pg.wait_for_selector('.fc')
         types=[]
         for i in range(12):
             types.append((await pg.text_content('.fc .ty span')).strip())
@@ -60,7 +63,7 @@ async def main():
         print('quiz types',types)
         await pg.screenshot(path=HERE+'/shots/aud/n_qdone.png',full_page=True)
         # listen modes
-        await pg.click('.tabs button[data-t="listen"]'); await pg.wait_for_selector('.lmode')
+        await tab(pg,'.tabs button[data-t="listen"]'); await pg.wait_for_selector('.lmode')
         await pg.click('[data-lm="dict"]'); await pg.wait_for_selector('#dIn')
         await pg.fill('#dIn','I have been working here for six month'); await pg.keyboard.press('Enter'); await pg.wait_for_selector('#dNext')
         await pg.screenshot(path=HERE+'/shots/aud/n_dict.png')

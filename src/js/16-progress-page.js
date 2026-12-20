@@ -1,7 +1,7 @@
 /* ================= progress page ================= */
 /* a new learner sees what this page will show, not a wall of zeros */
-function statsEmptyHTML(){const it=[['🧠','Сила памяти','какая доля карточек вспомнится прямо сейчас'],['🎯','Точность','сколько ответов верно с первой попытки'],['🔥','Серия дней','сколько дней подряд ты занимаешься'],['🗺','Маршрут A2 → B2','какие темы освоены, начаты и впереди']];
-  return `<h1 style="font-size:34px;margin-bottom:6px">Прогресс</h1><section class="panel empty-st"><div class="es-ic" aria-hidden="true">📈</div><h2>Здесь появится твой прогресс</h2><p class="muted">Пройди первые карточки — и страница оживёт. Вот что ты будешь видеть:</p>
+function statsEmptyHTML(){const it=[[icn('weak'),'Сила памяти','какая доля карточек вспомнится прямо сейчас'],[icn('check'),'Точность','сколько ответов верно с первой попытки'],[icn('flame'),'Серия дней','сколько дней подряд ты занимаешься'],[icn('units'),'Маршрут A2 → B2','какие темы освоены, начаты и впереди']];
+  return `<h1>Прогресс</h1><section class="panel empty-st"><h2>Здесь появится твой прогресс</h2><p class="muted">Пройди первые карточки — и страница оживёт. Вот что ты будешь видеть:</p>
    <div class="es-grid">${it.map(([i,h,d])=>`<div class="es-i"><span aria-hidden="true">${i}</span><div><b>${h}</b><div class="small muted">${d}</div></div></div>`).join('')}</div>
    <div class="row" style="justify-content:center;margin-top:14px"><a class="btn pri" href="#plan">Начать план на сегодня</a><a class="btn ghost" href="#diag">Определить уровень</a></div></section>`;}
 function vStats(app){
@@ -17,7 +17,7 @@ function vStats(app){
   const lv=['A2','B1','B2'].map(l=>{const us=U.filter(u=>u.lv===l&&!/^A/.test(u.id));const ms=us.filter(u=>masteryOf(u).level===2).length,co=us.filter(u=>masteryOf(u).level===1).length;const st=us.filter(u=>(P.us[u.id]&&P.us[u.id].on)||unitStats(u).seen).length;const kn=us.filter(u=>P.us[u.id]&&P.us[u.id].kn&&!(P.us[u.id].on)).length;return{l,n:us.length,ms,co,st:Math.max(st,ms+co),kn};});
   const secs=SECS.map(s=>{let a=0,w=0;for(const u of s.units){const e=(P.us[u.id]||{}).e||{};a+=(e.ca||0)+(e.qa||0);w+=(e.cw||0)+(e.qw||0);}return{s,a,w};}).filter(x=>x.a>=5).map(x=>({...x,acc:Math.round((1-x.w/x.a)*100)})).sort((a,b)=>a.acc-b.acc);
   const lc=leechIds();
-  app.innerHTML=`<h1 style="font-size:34px;margin-bottom:6px">Прогресс</h1><p class="muted" style="margin:0 0 16px">Как работает твоя память и где ты сейчас на маршруте A2 → B2.</p>
+  app.innerHTML=`<h1>Прогресс</h1>${bookMapHTML()}
   <div class="st-grid">
    <div class="panel st-k"><b>${ids.length>=10?memR+'%':'—'}</b><span>сила памяти сейчас</span><small class="muted">${ids.length>=10?'средняя вероятность вспомнить изученные карточки':'появится после 10 изученных карточек'}</small></div>
    <div class="panel st-k"><b>${acc==null||a30<10?'—':acc+'%'}</b><span>точность за 30 дней</span><small class="muted">цель — около ${Math.round(retention()*100)}%</small></div>
@@ -26,12 +26,12 @@ function vStats(app){
   <div class="grid2" style="margin-top:14px">
    <div class="panel"><h3 class="st-h">Карточки</h3><div class="st-bar"><i class="m" style="flex:${nM}"></i><i class="y" style="flex:${nY}"></i><i class="l" style="flex:${nL}"></i><i class="n" style="flex:${newC}"></i></div>
     <div class="st-leg"><span><i class="m"></i>выучено ${nM}</span><span><i class="y"></i>закрепляются ${nY}</span><span><i class="l"></i>в изучении ${nL}</span><span><i class="n"></i>впереди ${newC}</span></div></div>
-   <div class="panel"><h3 class="st-h">Повторения на 7 дней</h3><div class="st-fc">${fc.map((n,i)=>`<div><span class="v">${n}</span><i style="height:${Math.max(3,n/fmx*100)}%"></i><span class="d">${i===0?'<span style="font-size:10px">сегодня</span>':i===1?'завтра':['вс','пн','вт','ср','чт','пт','сб'][new Date((t+i)*864e5).getUTCDay()]}</span></div>`).join('')}</div></div></div>
+   <div class="panel"><h3 class="st-h">Повторения на 7 дней</h3><div class="st-fc">${fc.map((n,i)=>`<div><span class="v">${n}</span><i style="height:${Math.max(3,n/fmx*100)}%"></i><span class="d ${i?'':'t'}">${['вс','пн','вт','ср','чт','пт','сб'][new Date((t+i)*864e5).getUTCDay()]}</span></div>`).join('')}</div></div></div>
   <div class="panel" style="margin-top:14px"><h3 class="st-h">Маршрут по уровням</h3>${lv.map(x=>`<div class="st-lv"><b>${x.l}</b><div class="st-bar sm"><i class="m" style="flex:${x.ms}"></i><i class="y" style="flex:${x.co}"></i><i class="l" style="flex:${x.st-x.ms-x.co}"></i><i class="k" style="flex:${x.kn}"></i><i class="n" style="flex:${Math.max(0,x.n-x.st-x.kn)}"></i></div><span class="small muted">освоено ${x.ms} · закреплено ${x.co} · начато ${x.st} · знакомо ${x.kn} из ${x.n}</span></div>`).join('')}
    <div class="st-leg"><span><i class="m"></i>освоено</span><span><i class="y"></i>закреплено</span><span><i class="l"></i>в работе</span><span><i class="k"></i>знакомо по диагностике</span><span><i class="n"></i>впереди</span></div></div>
   ${msNextHTML()}
   <div class="grid2" style="margin-top:14px">
-   <div class="panel"><h3 class="st-h">Точность по разделам</h3>${secs.length?secs.slice(0,8).map(x=>`<div class="st-sec"><span>${esc(x.s.ru)}</span><div class="st-bar sm"><i class="${x.acc>=90?'m':x.acc>=75?'y':'b'}" style="flex:${x.acc}"></i><i class="n" style="flex:${100-x.acc}"></i></div><b>${x.acc}%</b></div>`).join(''):'<p class="muted small">Появится, когда наберётся хотя бы по 5 ответов в разделе.</p>'}</div>
+   ${!secs.length?'':`<div class="panel"><h3 class="st-h">Точность по разделам</h3>${secs.slice(0,8).map(x=>`<div class="st-sec"><span>${esc(x.s.ru)}</span><div class="st-bar sm"><i class="${x.acc>=90?'m':x.acc>=75?'y':'b'}" style="flex:${x.acc}"></i><i class="n" style="flex:${100-x.acc}"></i></div><b>${x.acc}%</b></div>`).join('')}</div>`}
    <div class="panel"><h3 class="st-h">Активность за 4 недели</h3><div class="st-cal">${cal.map(n=>`<i style="opacity:${n?0.25+0.75*n/cmx:1}" class="${n?'on':''}" title="${n}"></i>`).join('')}</div>
     <h3 class="st-h" style="margin-top:16px">Не держатся в памяти ${lc.length?`· ${lc.length}`:''}</h3>${lc.length?`<p class="small muted" style="margin:0 0 8px">Ты ошибся в них ${LEECH} раза и больше. Лучше один раз перечитать правило, чем зубрить.</p><div class="chips">${[...new Set(lc.map(id=>CARD[id].u))].slice(0,8).map(uid=>`<a class="chip" href="${unitHash(UB[uid])}">${esc(unitLabel(UB[uid]))}</a>`).join('')}</div><div class="row" style="margin-top:10px"><button class="btn" id="stLeech">Тренировать трудные</button></div>`:'<p class="muted small">Пока таких нет.</p>'}</div></div>
   <p class="small muted" style="margin-top:16px">Интервалы считает алгоритм FSRS — тот же, что в Anki. Целевую долю вспоминаний можно поменять в Настройках.</p>`;

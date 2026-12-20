@@ -30,15 +30,17 @@ function tkUnits(){const on=id=>UB[id]&&P.us[id]&&P.us[id].on;const out=[];const
   add(P.m.lastUnit);U.map(weakOf).filter(x=>x.enough&&x.rate>=0.12).sort((a,b)=>b.score-a.score).slice(0,3).forEach(x=>add(x.u.id));
   Object.entries(P.ut).sort((a,b)=>b[1]-a[1]).forEach(([id])=>add(id));return out.slice(0,5);}
 /* recent own mistakes to meet again, one per rule */
-function tkMist(){const seen=new Set(),out=[];for(const j of P.m.wj||[]){if(!j||!j.w||!j.r||seen.has(j.u))continue;seen.add(j.u);out.push(j);if(out.length>=3)break;}return out;}
+function tkMist(){const seen=new Set(),out=[];for(const j of P.m.wj||[]){if(!j||!j.w||!j.r||seen.has(j.u||j.w))continue;seen.add(j.u||j.w);out.push(j);if(out.length>=3)break;}return out;}
 function tkWords(){return glList().filter(x=>x.w&&x.b<4).slice().sort((a,b)=>(a.due||0)-(b.due||0)).slice(0,4).map(x=>x.w);}
+/* speech blocks the learner already knows but does not use yet */
+function tkBlocks(){return Object.keys(P.m.bl||{}).filter(id=>BLB[id]&&!blMine(id)&&BLB[id].j!=='pat').sort((a,b)=>blS(b).x-blS(a).x).slice(0,4).map(id=>BLB[id].t);}
 const tkShort=u=>plain(u.t).replace(/\s*\(.*$/,'').trim();
 function tkReportSpec(un){
   const ids=[...new Set([...un,...TK_UNITS])].filter(id=>UB[id]);
   return `Use exactly this plain-text form: one label per line, no tables, no bold, no extra comments.
 REPORT
 GOOD: one sentence in Russian about what I did well
-${un.length?`USED: ${un.map(id=>id+'=good').join('; ')}   (how I used each focus unit: good, partly or no)\n`:''}Then for each important mistake, 6 at most, the most useful first:
+${un.length?`USED: ${un.map(id=>id+'=good|partly|no').join('; ')}   (choose one for each focus unit, honestly: no if I did not use it)\n`:''}Then for each important mistake, 6 at most, the most useful first:
 ERROR: my whole sentence as I said it
 RIGHT: the same sentence corrected, keep my words
 WHY: the rule in simple Russian, 1–2 sentences
@@ -46,15 +48,16 @@ RU: natural Russian translation of the corrected sentence
 UNIT: the number of the matching unit from the list below, or -
 Then 2–4 useful phrases that I needed:
 WORD: English phrase — перевод
+BLOCKS: the phrases from my list that I said myself, separated by ;
 END
 Only real mistakes in grammar, word choice or word order. My words come from speech recognition, so ignore punctuation, capital letters, fillers, self-corrections and words that were clearly misheard. If there are no mistakes, write no ERROR lines.
 Units: ${ids.map(id=>id+' '+tkShort(UB[id])).join('; ')}`;}
-function tkPrompt(tp,un,len){const T=TKT[tp]||TK_TOPICS[0],us=un.map(id=>UB[id]).filter(Boolean),mi=tkMist(),wd=tkWords();
+function tkPrompt(tp,un,len){const T=TKT[tp]||TK_TOPICS[0],us=un.map(id=>UB[id]).filter(Boolean),mi=tkMist(),wd=tkWords(),bk=tkBlocks();
   return `You are my English speaking partner. After this message I will switch to voice mode.
 About me: ${aboutMe()}
 
 Topic: ${T[2]}.
-${us.length?`Grammar to practise: ${us.map(u=>`unit ${u.id} ${plain(u.t)}`).join('; ')}. Ask questions that make me NEED this grammar. Do not name it and do not explain it.\n`:''}${mi.length?`I made these mistakes before: ${mi.map(j=>`"${j.w}" → "${j.r}"`).join('; ')}. Create moments where I have to say it right, without telling me.\n`:''}${wd.length?`I am learning these words, bring some of them up: ${wd.join(', ')}.\n`:''}
+${us.length?`Grammar to practise: ${us.map(u=>`unit ${u.id} ${plain(u.t)}`).join('; ')}. Ask questions that make me NEED this grammar. Do not name it and do not explain it.\n`:''}${mi.length?`I made these mistakes before: ${mi.map(j=>`"${j.w}" → "${j.r}"`).join('; ')}. Create moments where I have to say it right, without telling me.\n`:''}${wd.length?`I am learning these words, bring some of them up: ${wd.join(', ')}.\n`:''}${bk.length?`I am training these phrases: ${bk.map(x=>`"${x}"`).join('; ')}. Give me chances to use them, but do not say them for me.\n`:''}
 How to talk:
 - Speak simple, natural English (B1). One or two short sentences, then ONE question. I should talk much more than you.
 - Give me time. If my answer is very short, ask me for a detail. If I use a Russian word, give me the English one and let me repeat the sentence.
@@ -72,20 +75,23 @@ function tkManual(t){modal(`<h3 style="margin-top:0">Скопируй задан
   $('#mNo').addEventListener('click',closeModal);const a=$('#tkMan');a.focus();a.select();}
 
 /* ----- the report ----- */
-const TK_LAB=/(?:^|[\s*_>#`-])(REPORT|GOOD|USED|ERROR|RIGHT|WHY|RU|UNIT|WORD|END)(?:\s*\d{1,2})?[\s*_`]*(?::|：)|(?:^|\n)[\s*_>#`]*(REPORT|END)[\s*_`]*(?=\n|$)/g;
+const TK_LAB=/(?:^|[\s*_>#`-])(REPORT|GOOD|USED|ERROR|RIGHT|WHY|RU|UNIT|WORD|BLOCKS|END)(?:\s*\d{1,2})?[\s*_`]*(?::|：)|(?:^|\n)[\s*_>#`]*(REPORT|END)[\s*_`]*(?=\n|$)/g;
 function tkParse(txt){
   const s=String(txt||'').replace(/\r/g,'').replace(/\u00a0/g,' ').slice(0,20000);const M=[];let m;TK_LAB.lastIndex=0;
   while((m=TK_LAB.exec(s)))M.push({k:m[1]||m[2],a:m.index,b:m.index+m[0].length});
   const cl=x=>x.replace(/\s+/g,' ').trim().replace(/^[-–•*_`>\s]+|[-–•*_`\s]+$/g,'').replace(/^["«“”]+(.*?)["»“”]+$/,'$1').trim().slice(0,400);
-  const R={good:'',used:{},err:[],words:[]};let e=null;
+  const R={good:'',used:{},err:[],words:[],bl:[]};let e=null;
   M.forEach((x,i)=>{const raw=s.slice(x.b,i+1<M.length?M[i+1].a:s.length),v=cl(raw.trim().split(/\n\s*\n/)[0]);
     if(x.k==='GOOD')R.good=v;
-    else if(x.k==='USED'){for(const q of v.matchAll(/\b([AaАа]?\d{1,3})\s*[=:–—-]\s*(good|partly|no)\b/gi)){const id=q[1].toUpperCase().replace('А','A');if(UB[id])R.used[id]=q[2].toLowerCase();}}
+    else if(x.k==='USED'){for(const q of v.matchAll(/\b([AaАа]?\d{1,3})\s*[=:–—-]\s*(good|partly|no)\b(?!\s*\|)/gi)){const id=q[1].toUpperCase().replace('А','A');if(UB[id])R.used[id]=q[2].toLowerCase();}}
+    else if(x.k==='BLOCKS')R.bl=Object.keys(BLB).filter(id=>blS(id)&&v.split(';').some(q=>blHit(q,BLB[id])));
     else if(x.k==='ERROR'){e={sentence:v};R.err.push(e);}
     else if(x.k==='WORD'){const p=/^(.+?)\s+[—–-]\s+(.+)$/.exec(v);if(p&&/[A-Za-z]/.test(p[1]))R.words.push({w:p[1].trim().slice(0,60),tr:p[2].trim().slice(0,80)});}
     else if(e){if(x.k==='RIGHT')e.fixed=v;else if(x.k==='WHY')e.why=v;else if(x.k==='RU')e.ru=/[А-Яа-яЁё]/.test(v)?v:'';else if(x.k==='UNIT'){const q=/[AАaа]?\d{1,3}/.exec(v);const id=q?q[0].toUpperCase().replace('А','A'):'';e.unit=UB[id]?id:'';}}});
+  /* mistakes without their RIGHT line must not disappear silently: «ERROR: none» is not a mistake */
+  const lost=R.err.filter(x=>/[A-Za-z]{2}/.test(x.sentence)&&!/^(?:none|no|nothing|n\/a|no (?:\w+ )?(?:mistakes?|errors?).*)\W*$/i.test(x.sentence)&&!/[A-Za-z]/.test(x.fixed||'')).length;
   R.err=R.err.filter(x=>x.sentence&&x.fixed&&/[A-Za-z]/.test(x.sentence)&&/[A-Za-z]/.test(x.fixed)&&normBase(x.sentence)!==normBase(x.fixed)).slice(0,8);
-  R.words=R.words.slice(0,6);R.ok=M.some(x=>x.k==='REPORT'||x.k==='GOOD')||R.err.length>0;return R;}
+  R.words=R.words.slice(0,6);R.lost=lost;R.ok=(M.some(x=>x.k==='REPORT'||x.k==='GOOD')||R.err.length>0)&&!(lost&&!R.err.length);return R;}
 function tkImport(txt){
   const R=tkParse(txt);if(!R.ok)return null;const pd=tkPend()||{},un=(pd.un||[]).filter(id=>UB[id]);
   const base=un[0]||(UB[P.m.lastUnit]?P.m.lastUnit:U[0].id);
@@ -95,8 +101,8 @@ function tkImport(txt){
   if(!R.dup){
     for(const id in R.used)if(R.used[id]!=='no'&&P.us[id]&&P.us[id].on){statAdd(id,'s',R.used[id]==='good'?3:2,2);touchUnit(id);}
     for(const e of R.err){if(e.known&&P.us[e.unit]&&P.us[e.unit].on)statAdd(e.unit,'s',1,1);myAdd(e,1);}
-    P.m.wj=[...R.err.map(e=>({ts:Date.now(),u:e.unit,w:e.sentence,r:e.fixed,why:e.why||''})),...(P.m.wj||[])].slice(0,150);
-    P.m.tk=[{h:R.h,ts:Date.now(),tp:R.tp,n:R.err.length},...tkList()].slice(0,40);logDay('q');touchMeta();updateBadge();}
+    P.m.wj=[...R.err.map(e=>({ts:Date.now(),u:e.known?e.unit:'',w:e.sentence,r:e.fixed,why:e.why||''})),...(P.m.wj||[])].slice(0,150);
+    R.bl.forEach(blUse);P.m.tk=[{h:R.h,ts:Date.now(),tp:R.tp,n:R.err.length},...tkList()].slice(0,40);logDay('q');touchMeta();updateBadge();}
   tkPend(null);TK.txt='';TK.say=false;TK.sr={first:{},sayr:R.err.slice(0,SAYR_MAX).map(e=>({id:e.id,full:e.fixed,hl:sayRDiff(e.sentence,e.fixed),st:null,given:'',err:0}))};
   return R;}
 
@@ -105,8 +111,6 @@ function tkImport(txt){
 function myRowHTML(e){const u=UB[e.unit];
   return `<div class="my-r" data-myr="${esc(e.id)}"><div class="full"><span lang="en">${md(sayRDiff(e.sentence,e.fixed))}</span>${spkBtn(e.fixed)}</div><div class="small muted">Ты сказал: <span lang="en">${esc(e.sentence)}</span></div>${e.why?`<div class="small my-y">${esc(e.why)}</div>`:''}
    <div class="my-f">${u&&e.known!==false?`<a class="small" href="${unitHash(u)}">${esc(unitLabel(u))} · ${esc(u.r)}</a>`:'<span></span>'}${myBtn(e.id)}</div></div>`;}
-function talkHomeHTML(){const p=tkPend();const L=tkList();const d=L.length?today()-Math.floor(L[0].ts/DAY):null;
-  return `<a class="panel tk-home${p?' wait':''}" href="#talk"><span class="tk-ic" aria-hidden="true">${TK_WAVE}</span><span class="tk-hb"><b>${p?'Поговорил? Вставь отчёт':'Поговори с Claude вслух'}</b><span class="small muted">${p?'Ошибки из разговора станут карточками':d===null?'5 минут на твоей грамматике, ошибки станут карточками':d<=0?'Сегодня уже говорили. Можно ещё':`Последний разговор: ${d===1?'вчера':plural(d,'день','дня','дней')+' назад'}`}</span></span><span class="tk-go" aria-hidden="true">→</span></a>`;}
 const TK_WAVE='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3"/></svg>';
 function vTalk(app){
   if(TK.res)return tkResult(app);
@@ -150,7 +154,7 @@ function tkWait(app,p){
   const inp=$('#tkTxt',app);inp.addEventListener('input',()=>{TK.txt=inp.value;});
   const run=()=>{TK.txt=inp.value;if(!inp.value.trim()){TK.err='Сначала вставь ответ Claude на слово «Отчёт».';}
     else{const R=tkImport(inp.value);if(R){TK.err='';TK.paste=false;TK.res=R;vTalk(app);window.scrollTo(0,0);return;}
-      TK.err='Это не похоже на отчёт: не нашёл строк ERROR и RIGHT. Нажми «Скопировать форму отчёта» ниже, отправь её в тот же чат и вставь новый ответ.';}
+      TK.err=(tkParse(inp.value).lost?'Нашёл ошибки, но без исправлений: нет строк RIGHT.':'Это не похоже на отчёт: не нашёл строк ERROR и RIGHT.')+' Нажми «Скопировать форму отчёта» ниже, отправь её в тот же чат и вставь новый ответ.';}
     const e=$('#tkErr',app);e.textContent=TK.err;e.hidden=false;scrollIntoComfort(e);};
   $('#tkAdd',app).addEventListener('click',run);
   const ps=$('#tkPaste',app);if(ps)ps.addEventListener('click',async()=>{try{const t=await navigator.clipboard.readText();if(!t.trim())throw 0;inp.value=t;TK.txt=t;if(tkParse(t).ok)run();else inp.focus();}catch(e){inp.focus();toast('Нажми на поле и выбери «Вставить»');}});
@@ -163,6 +167,8 @@ function tkResult(app){const R=TK.res,n=R.err.length;
   app.innerHTML=`<div class="kick">Говорение${TKT[R.tp]?' · '+esc(TKT[R.tp][1]):''}</div><h1>${n?'Разбор разговора':'Чистый разговор!'}</h1>
   ${R.good?`<div class="pr-good tk-good">${esc(R.good)}</div>`:''}
   ${used.length?`<div class="chips tk-used">${used.map(([id,v])=>`<a class="chip" href="${unitHash(UB[id])}">${esc(unitLabel(UB[id]))}: ${v==='good'?'звучит верно':'ещё не всегда'}</a>`).join('')}</div>`:''}
+  ${R.bl.length?`<div class="chips tk-used">${R.bl.map(id=>`<a class="chip" href="#blocks">${esc(BLB[id].t)} ✓</a>`).join('')}</div>`:''}
+  ${R.lost?`<div class="box small">Ещё ${plural(R.lost,'ошибка','ошибки','ошибок')} без исправления в отчёте, их добавить не получилось.</div>`:''}
   ${R.dup?'<div class="box small">Этот отчёт уже был добавлен, второй раз он не считается.</div>':''}
   ${n?`<div class="panel tk-errs"><h2 class="tk-q">${plural(n,'ошибка','ошибки','ошибок')} → карточки</h2><p class="small muted">Первый раз придут завтра. Лишнюю можно убрать.</p>${R.err.map(myRowHTML).join('')}${TK.say?'':'<button class="btn tk-say" id="tkSay">Повторить исправленное вслух</button>'}</div>${TK.say?sayRHTML(TK.sr):''}`:`<p class="muted tk-lead">${R.good?'':'Claude не нашёл ошибок. '}В следующий раз возьми тему посложнее или тренируй новую грамматику.</p>`}
   ${R.words.length?`<div class="panel tk-words"><h2 class="tk-q">Полезные фразы</h2>${R.words.map((w,i)=>`<div class="tk-w"><span><b lang="en">${esc(w.w)}</b><span class="small muted">${esc(w.tr)}</span></span><button class="btn ghost" data-tkw="${i}" ${glFind(w.w)?'disabled':''}>${glFind(w.w)?'В словаре':'В словарь'}</button></div>`).join('')}</div>`:''}

@@ -9,3 +9,4 @@ node_modules/
 shots/
 .ai-out/
 data/twins.json
+data/blocks.json

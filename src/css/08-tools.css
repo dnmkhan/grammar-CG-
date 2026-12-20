@@ -4,18 +4,18 @@
 .rdrawer[hidden]{display:none}
 .rd-in{background:var(--card);width:min(460px,100%);height:100%;overflow-y:auto;padding:18px 18px calc(24px + env(safe-area-inset-bottom));box-shadow:-8px 0 30px rgba(10,16,30,.2);overscroll-behavior:contain}
 .rd-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.rd-h h3{margin:4px 0 8px;font-size:21px}
-.rd-k{background:var(--soft);border-radius:12px;padding:10px 12px;margin:6px 0 10px;line-height:1.5}
+.rd-k{background:var(--soft);border-radius:var(--r1);padding:10px 12px;margin:6px 0 10px;line-height:1.5}
 .rd-dg .dgw{margin:6px 0 10px;padding:8px 6px 6px}
 .rd-f{margin-bottom:10px;gap:6px}.rd-f .fx-row{padding:8px 10px}
 .rd-sw{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}
-.rd-ru{background:var(--soft);border-radius:10px;padding:8px 10px;margin-bottom:10px;line-height:1.45}
+.rd-ru{background:var(--soft);border-radius:var(--r1);padding:8px 10px;margin-bottom:10px;line-height:1.45}
 .rd-p{padding-left:20px;margin:0;line-height:1.45}.rd-p li{margin:0 0 10px}
 .rd-ex{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:14.5px}.rd-ex span{flex:1}
 .rd-ms{border-top:1px dashed var(--line);padding-top:10px;margin-top:6px}.rd-m{margin:8px 0;font-size:14.5px}.rd-m del{color:var(--bad)}
 .rd-mr{display:flex;align-items:center;gap:8px}.rd-mt{flex:1;min-width:0}
 @media (max-width:640px){.rdrawer{align-items:flex-end}.rd-in{height:auto;max-height:86vh;width:100%;border-radius:18px 18px 0 0}}
 body.rd-open{overflow:hidden}
-.recbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 12px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;background:var(--soft)}
+.recbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 12px;padding:10px 12px;border:1px dashed var(--line);border-radius:var(--r1);background:var(--soft)}
 .recbar .btn.rec{background:var(--bad);border-color:var(--bad);color:#fff}
 /* «Скажи правильно» after a card session */
 .sayr-i{padding:10px 0;border-top:1px solid var(--line)}.sayr-i:first-of-type{border-top:0}
@@ -25,10 +25,10 @@ body.rd-open{overflow:hidden}
 .sit-li{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);padding:14px 16px}.sit-li b{font-size:17px}.sit-u{color:var(--blue2)}
 .sit-h{margin-bottom:10px}.sit-n{margin:6px 0 4px}.sit .bar{margin-bottom:6px}
 .sit-t{padding:10px 0;border-top:1px solid var(--line)}.sit-t:first-of-type{border-top:0}
-.sit-bub{max-width:92%;border-radius:14px;padding:8px 12px;margin:6px 0}.sit-bub .full{margin:2px 0;padding:0;background:none}
+.sit-bub{max-width:92%;border-radius:var(--r2);padding:8px 12px;margin:6px 0}.sit-bub .full{margin:2px 0;padding:0;background:none}
 .sit-bub.them{background:var(--soft)}.sit-bub.me{margin-left:auto;background:var(--card);border:1.5px solid var(--blue2)}.sit-who{font-weight:600}.sit-ru{margin-top:2px}
 .sit-task{margin:10px 0 8px;padding:10px 12px;border-left:3px solid var(--blue2);background:var(--card)}.sit-task p{margin:2px 0 0;font-weight:600}
-.sit-in{width:100%;box-sizing:border-box;font-size:17px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);min-height:76px;resize:vertical}.sit-in:focus{border-color:var(--blue2);outline:none}
+.sit-in{width:100%;box-sizing:border-box;font-size:17px;padding:12px 14px;border-radius:var(--r1);border:1.5px solid var(--line);background:var(--bg);min-height:76px;resize:vertical}.sit-in:focus{border-color:var(--blue2);outline:none}
 .sit-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.sit-act .btn{min-height:44px}.sit-act .btn svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
 .sit-samp{margin-top:8px}.sit-samp .full{margin:6px 0}.sit-t .res{margin:8px 0}
 .sit-fin{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.sit-fin h3{margin:0 0 6px}
