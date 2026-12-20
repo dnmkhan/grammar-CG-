@@ -1,6 +1,6 @@
 """Small helpers for the AI-team workflows: GitHub API through the `gh` CLI (GH_TOKEN in the environment),
 JSON extraction from model answers, GitHub Actions outputs. Used only inside .github/workflows."""
-import json, os, re, subprocess, sys
+import json, os, re, subprocess, sys, time
 
 REPO = os.environ.get('GITHUB_REPOSITORY', 'dnmkhan/grammar-CG-')
 OUT = os.path.join(os.getcwd(), '.ai-out')
@@ -21,7 +21,12 @@ LABELS = {  # name: (colour, description)
 
 
 def gh(*args, input=None, check=True):
-    r = subprocess.run(['gh', *args], input=input, capture_output=True, text=True)
+    read = args[0] == 'api' and (('-X' not in args) or args[args.index('-X') + 1] == 'GET')
+    for wait in (5, 20, 60, 0):      # GitHub answers 5xx now and then: ask again, but only for reading (a write could be done twice)
+        r = subprocess.run(['gh', *args], input=input, capture_output=True, text=True)
+        if not r.returncode or not read or not wait or not re.search(r'HTTP 5\d\d|timeout|connection reset|EOF', r.stderr, re.I):
+            break
+        time.sleep(wait)
     if check and r.returncode:
         sys.stderr.write(f"gh {' '.join(args[:3])} failed: {r.stderr[-800:]}\n")
         raise SystemExit(1)
