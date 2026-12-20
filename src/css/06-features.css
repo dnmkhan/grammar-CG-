@@ -237,7 +237,7 @@ b.hl.ap{padding-left:0!important}
 .ls-q-fb{margin-top:10px}.ls-q-fb .full{background:var(--card);margin-bottom:0}
 .warn-t{color:var(--warn)}
 .lc-in{min-height:46px}
-.ls-read{color:var(--ok);font-weight:700;align-self:center}
+.ls-read{display:inline-flex;margin-left:6px;vertical-align:-3px}.ls-read[hidden]{display:none}.ls-read svg{width:16px;height:16px;display:block}
 .ls-resume{margin:8px 0 0;border-color:var(--blue2);color:var(--blue2)}
 @media(max-width:600px){
  .ls-pt{display:block}

@@ -58,15 +58,15 @@ function tabTheory(u,tab){
   const chk=mode==='full'?lessonChecks(u,usedIds,chkReserve,pqFulls):[];
   const dgCode=diagOf(u);
   let h=`<div class="lsn">
-   <div class="ls-bar"><div class="seg"><button class="chip ${mode==='full'?'on':''}" data-lm="full">Урок · ${readMin(u)} мин</button><button class="chip ${mode==='sum'?'on':''}" data-lm="sum">Шпаргалка</button></div>
-   ${mode==='full'?`<button class="chip ${P.m.showRu?'':'on'}" id="ruT">${P.m.showRu?'Скрыть перевод':'Показать перевод'}</button>`:''}<span class="ls-read small" id="lsRead" ${(P.us[u.id]||{}).th?'':'hidden'}>✓ прочитано</span></div>${(()=>{const sid=(P.m.lsPos||{})[u.id];const L=LSEC.find(([k])=>'ls-'+k===sid);return mode==='full'&&L&&sid!=='ls-sit'&&sid!=='ls-sum'?`<button class="chip ls-resume" id="lsResume" data-go="${sid}">↓ Продолжить с раздела «${L[1]}»</button>`:'';})()}`;
+   <div class="ls-bar"><div class="seg"><button class="chip ${mode==='full'?'on':''}" data-lm="full">Урок · ${readMin(u)} мин<span class="ls-read" id="lsRead" role="img" aria-label="прочитано" title="Прочитано" ${(P.us[u.id]||{}).th?'':'hidden'}>${IC.ok}</span></button><button class="chip ${mode==='sum'?'on':''}" data-lm="sum">Шпаргалка</button></div>
+   ${mode==='full'?`<button class="chip ${P.m.showRu?'':'on'}" id="ruT" aria-pressed="${!P.m.showRu}">Без перевода</button>`:''}</div>${(()=>{const sid=(P.m.lsPos||{})[u.id];const L=LSEC.find(([k])=>'ls-'+k===sid);return mode==='full'&&L&&sid!=='ls-sit'&&sid!=='ls-sum'?`<button class="chip ls-resume" id="lsResume" data-go="${sid}">↓ Продолжить с раздела «${L[1]}»</button>`:'';})()}`;
   if(mode==='full')h+=`<button class="btn pri big ls-go" id="lsGo" type="button" data-primary>Пройти урок по шагам</button>`;
   if(mode==='full')h+=`<div class="ls-sticky"><nav class="ls-toc" aria-label="Разделы урока">${LSEC.filter(([k])=>!(k==='sit'&&!I)&&!(k==='form'&&!u.f.length)&&!(k==='mist'&&!u.m.length)&&!(k==='mean'&&!_mi)&&!(k==='work'&&!_we)&&!(k==='check'&&!chk.length)).map(([k,l],i)=>`<a href="#" data-go="ls-${k}"><i>${i+1}</i>${l}</a>`).join('')}</nav><div class="ls-prog"><i id="lsProg"></i></div></div>`;
   if(mode==='full')h+=_pre;
   if(mode==='full'&&I){h+=`<section class="ls-sec ls-hero" id="ls-sit"><div class="ls-k"><i>${num()}</i>Ситуация</div><p class="ls-story">${md(I.ru)}</p>
      <div class="ls-model"><div><div class="en">${md(I.en)}</div><div class="rt">${esc(I.tr)}</div></div>${spkBtn(I.en)}</div>
      ${(u.cq||[]).length?`<div class="ls-ccq"><div class="ls-sub">Проверь, что понял смысл фразы</div>${u.cq.map((q,qi)=>`<div class="ccq" data-q="${qi}"><div class="ccq-q">${esc(q.q)}</div><div class="ccq-o">${q.o.map((o,oi)=>`<button class="chip" data-o="${oi}">${esc(o)}</button>`).join('')}</div><div class="ccq-f" hidden></div></div>`).join('')}</div>`:''}</section>`;}
-  h+=`<section class="ls-sec" id="ls-core"><div class="ls-k"><i>${mode==='full'?num():'•'}</i>Суть</div><div class="key">${md(u.k)}</div>${dgCode?diagHTML(dgCode):''}</section>`;
+  h+=`<section class="ls-sec" id="ls-core"><div class="ls-k">${mode==='full'?`<i>${num()}</i>`:''}Суть</div><div class="key">${md(u.k)}</div>${dgCode?diagHTML(dgCode):''}</section>`;
   if(mode==='full'){
     if(u.f.length){const fxHtml=u.f.map(fmlChips).join('');
       h+=`<section class="ls-sec" id="ls-form"><div class="ls-k"><i>${num()}</i>Как строится</div><div class="fx-box">${fxHtml}</div>${fmlLegendHTML(fxHtml)}</section>`;}
@@ -77,7 +77,7 @@ function tabTheory(u,tab){
       if(shown.length)h+=`<div class="ls-ex">${shown.map(([en,ru])=>exRow(en,ru)).join('')}${more.length?`<div class="ls-more" hidden>${more.map(([en,ru])=>exRow(en,ru)).join('')}</div><button class="btn ghost ls-mb">Ещё ${plural(more.length,'пример','примера','примеров')}</button>`:''}</div>`;
       if(pq)h+=`<div class="ls-q" data-pq="${pi}"><div class="ls-q-h">Проверь себя</div><div class="ls-q-f">${md(pq.f)}</div><div class="ruh">${esc(pq.ru)}</div><div class="ls-q-row"><input class="inp ls-q-in" placeholder="Вставь пропуск…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button class="btn pri ls-q-ok">Проверить</button></div><div class="ls-q-fb" hidden></div></div>`;
       h+='</div></article>';});
-    if(u.sw.length)h+=`<div class="box"><h4>Слова-подсказки</h4><div class="chips">${u.sw.map(w=>`<span>${esc(w)}</span>`).join('')}</div></div>`;
+    if(u.sw.length)h+=`<div class="box"><h4>Слова-подсказки</h4><div class="chips">${u.sw.map(w=>`<span>${nbs(esc(w))}</span>`).join('')}</div></div>`;
     if(u.ru.length)h+=`<div class="box ru"><h4>Как это по-русски</h4>${u.ru.map(x=>`<p style="margin:4px 0">${md(x)}</p>`).join('')}</div>`;
     h+='</section>';
     if(_mi)h+=meaningHTML(u,num());if(_we)h+=workedHTML(u,num());
@@ -86,17 +86,17 @@ function tabTheory(u,tab){
     h+=selfExHTML(u,num());
     h+=lessonRelHTML(u);
   }
-  h+=`<section class="ls-sec ls-sum" id="ls-sum"><div class="ls-k"><i>${mode==='full'?num():'•'}</i>Шпаргалка</div><div class="sum-c"><div class="sum-h">${esc(unitLabel(u))} · ${esc(u.t)}</div>
+  h+=`<section class="ls-sec ls-sum" id="ls-sum"><div class="ls-k">${mode==='full'?`<i>${num()}</i>`:''}Шпаргалка</div><div class="sum-c"><div class="sum-h">${esc(unitLabel(u))} · ${slash(u.t)}</div>
      ${u.f.length?`<div class="sum-f fx-box fx-c">${u.f.map(fmlChips).join('')}</div>`:''}
      <ol class="sum-l">${u.p.map(p=>`<li><b>${md(p.h)}</b>${p.e[0]?`<div class="sum-e"><span>${md(p.e[0][0])}</span>${spkBtn(p.e[0][0])}</div>`:''}</li>`).join('')}</ol>
-     ${u.sw.length?`<div class="sum-w"><span class="muted small">Подсказки:</span> ${u.sw.map(w=>`<span class="tag">${esc(w)}</span>`).join(' ')}</div>`:''}
+     ${u.sw.length?`<div class="sum-w"><span class="muted small">Подсказки:</span> ${u.sw.map(w=>`<span class="sw">${nbs(esc(w))}</span>`).join(' ')}</div>`:''}
      ${u.m.length?`<div class="sum-m small"><b>Не путай</b>${u.m.slice(0,2).map(([w,r])=>`<div class="sm-p"><span class="sm-w">${md(w)}</span><span class="sm-a" aria-hidden="true">→</span><span class="sm-r">${md(r)}</span></div>`).join('')}</div>`:''}</div>
      <div class="row" style="margin-top:10px"><button class="btn" id="lsCopy">Скопировать шпаргалку</button>${mode==='sum'?'<button class="btn ghost" data-lm="full">Открыть полный урок</button>':''}</div></section>`;
   h+=`</div>`;
   root.innerHTML=h;
   {const g=$('#lsGo',root);if(g)g.addEventListener('click',()=>lsStart(u,root,()=>{const t=$('.tabs button[data-t="cards"]');if(t)t.click();}));}
   const ruBtn=$('#ruT',root);
-  if(ruBtn)ruBtn.addEventListener('click',()=>{P.m.showRu=!P.m.showRu;touchMeta();document.body.classList.toggle('hide-ru',!P.m.showRu);ruBtn.classList.toggle('on',!P.m.showRu);ruBtn.textContent=P.m.showRu?'Скрыть перевод':'Показать перевод';if(P.m.showRu)$$('.rt.show',root).forEach(el=>el.classList.remove('show'));});
+  if(ruBtn)ruBtn.addEventListener('click',()=>{P.m.showRu=!P.m.showRu;touchMeta();document.body.classList.toggle('hide-ru',!P.m.showRu);ruBtn.classList.toggle('on',!P.m.showRu);ruBtn.setAttribute('aria-pressed',String(!P.m.showRu));if(P.m.showRu)$$('.rt.show',root).forEach(el=>el.classList.remove('show'));});
   $$('[data-lm]',root).forEach(b=>b.addEventListener('click',()=>{P.m.lmode=b.dataset.lm;touchMeta();tabTheory(u,tab);const t=$('.lsn',tab);if(t)t.scrollIntoView({block:'start'});}));
   $$('.rt',root).forEach(el=>{el.tabIndex=0;el.addEventListener('click',()=>el.classList.toggle('show'));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.classList.toggle('show');}});});
   $$('.ls-mb',root).forEach(b=>{b.dataset.t=b.textContent;b.addEventListener('click',()=>{const m=b.previousElementSibling;m.hidden=!m.hidden;b.textContent=m.hidden?b.dataset.t:'Скрыть';});});

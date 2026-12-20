@@ -147,3 +147,25 @@ input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(-
 @media(max-width:374px){.shbar .chip{padding:7px 10px}}
 .shbar .chip{white-space:nowrap}.shbar #shCfg[aria-expanded=true]{background:var(--ink);color:var(--bg)}.she{font-family:var(--fe);font-weight:600;font-size:19px}.pl-fin{margin:14px 0}
 @media(max-width:374px){.shbar{gap:5px}}
+/* ===== nothing breaks inside a label =====
+   One line: a pill. Two lines: a rounded box (the radius is half of the one-line height, not 99px). A word never breaks in a label: the row wraps instead. */
+.btn{border-radius:23px;line-height:1.3}.btn.big{border-radius:30px}.chip{border-radius:22px;line-height:1.3}.chips>span{border-radius:17px}
+.btn,.chip,.ms,.tabs button,.tag,.tg,.badge{overflow-wrap:normal;word-break:normal}.ms,.tag,.tabs button,.tg,.badge,.uh .btn{white-space:nowrap;flex:none}
+.btn{max-width:100%}.ls-bar{flex-wrap:wrap;justify-content:space-between}.ls-bar .seg{display:flex;gap:6px;flex:none}.ls-bar .chip{flex:none;white-space:nowrap}
+.sw{font-size:14px;line-height:1.35;color:var(--mute);background:var(--soft);border-radius:var(--r1);padding:5px 10px}
+.tn-grid{grid-template-columns:104px repeat(4,minmax(0,1fr))}.fx-row{grid-template-columns:max-content minmax(0,1fr)}.fx-lab{max-width:150px}.fx-row:not(:has(.fx-lab)){grid-template-columns:1fr}
+.tk-len{flex-wrap:wrap}.us-t b,.uh h1,.urow .tt{hyphens:manual}
+@media(max-width:640px){.tn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.fx-row{grid-template-columns:1fr}.fx-lab{max-width:none}}
+@media(max-width:374px){.ls-bar .seg{flex-wrap:nowrap;flex:none}.ls-bar .chip{flex:none}.us-t b{font-size:15.5px}.urow .tt{font-size:15.5px}.urow{gap:8px}.uh h1{font-size:23px}}
+@media(max-width:340px){.us-t b{font-size:15px}.us summary{padding-left:14px;padding-right:10px;gap:8px}.urow{grid-template-columns:32px minmax(0,1fr) auto}.urow .num{width:32px;height:32px;font-size:14px}.urow .side .bar{width:40px!important}.urow .side .ms{font-size:12px;padding:2px 6px}.urow .rr{font-size:13px}.act .btn,body.focus .fc .act .btn.big{padding-left:8px!important;padding-right:8px!important}.act .btn.big{font-size:17px}}
+.urow .ms{font-size:12.5px;padding:2px 9px;margin-top:6px}.vg-v{border-radius:18px;max-width:100%}.vg-v .spk{flex:none}.fc .ty-r{flex:none}.fc .ty a{white-space:nowrap}.fc .ty>span:first-child{min-width:0}
+.combo{line-height:1.4;padding:4px 11px}.ls-resume{margin:0 0 12px}
+.dg text{paint-order:stroke;stroke:var(--soft);stroke-width:7px;stroke-linejoin:round}.dg .dg-in{stroke:none}
+@media(max-width:560px){.dgw{margin-left:0;margin-right:0}.dg-s{font-size:20px}.dg-m{font-size:18px}}
+@media(max-width:374px){.uh #addRev{margin-left:0!important}.tabs{gap:0}.tabs button{font-size:14px;padding-left:6px;padding-right:6px}}
+.combo{flex:none}
+@media(max-width:340px){.tabs button{font-size:13px;padding-left:3px;padding-right:3px}}
+.nb{white-space:nowrap}.gl-b{white-space:nowrap;flex:none}.tn-t span{font-family:var(--fh)}
+.field>label:has(>input[type=checkbox]){display:flex;align-items:flex-start;gap:10px}.field>label>input[type=checkbox]{margin:1px 0 0}
+main>.row>.btn.ghost{padding-left:0;padding-right:0;margin-right:16px}

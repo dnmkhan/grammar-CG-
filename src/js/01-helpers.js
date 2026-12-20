@@ -1,7 +1,9 @@
 /* ================= helpers ================= */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,(m,t)=>'<b class="hl'+(/^(&#39;|’)/.test(t)?' ap':'')+'">'+t+'</b>').replace(/___/g,'<span class="gap">___</span>');
+/* «V-ing», «-ed»: the hyphen and the ending stay on one line */
+const NB_RE=/(^|[^\w-])((?:V|be)?-(?:ing|ed|er|est|self|selves|s|es|ly|en)(?![\w-]))/g,NB_TO='$1<span class="nb">$2</span>',nbs=h=>h.replace(NB_RE,NB_TO);
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,(m,t)=>'<b class="hl'+(/^(&#39;|’)/.test(t)?' ap':'')+'">'+t+'</b>').replace(/___/g,'<span class="gap">___</span>').replace(NB_RE,NB_TO);
 const plain=s=>String(s||'').replace(/\*\*/g,'');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};

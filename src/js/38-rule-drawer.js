@@ -11,7 +11,7 @@ function ruleOpen(uid){const u=UB[uid];if(!u)return;
   d.innerHTML=`<div class="rd-in"><div class="rd-h"><div><div class="kick">${esc(unitLabel(u))} · ${esc(u.lv)}</div><h3>${esc(u.t)}</h3></div><button class="ico sm" data-rclose aria-label="Закрыть">${IC.x}</button></div>
    <div class="rd-k">${md(u.k)}</div>${dg?`<div class="rd-dg">${diagHTML(dg)}</div>`:''}
    ${(u.f||[]).length?`<div class="rd-f fx-box fx-c">${u.f.map(fmlChips).join('')}</div>`:''}
-   ${(u.sw||[]).length?`<div class="rd-sw"><span class="small muted">Подсказки:</span> <span class="chips">${u.sw.map(w=>`<span>${esc(w)}</span>`).join('')}</span></div>`:''}
+   ${(u.sw||[]).length?`<div class="rd-sw"><span class="small muted">Подсказки:</span> <span class="chips">${u.sw.map(w=>`<span>${nbs(esc(w))}</span>`).join('')}</span></div>`:''}
    ${(u.ru||[]).length?`<div class="rd-ru small"><b>По-русски:</b> ${md(u.ru[0])}</div>`:''}
    <ol class="rd-p">${pts}</ol>${mist?`<div class="rd-ms"><div class="small"><b>Частые ошибки</b></div>${mist}</div>`:''}
    <div class="row" style="margin-top:12px"><a class="btn" href="${unitHash(u)}" data-lt="1" data-rfull="${esc(u.id)}">Открыть урок целиком</a><button class="btn ghost" data-rclose>Вернуться к заданию</button></div></div>`;
