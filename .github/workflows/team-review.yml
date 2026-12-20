@@ -160,6 +160,9 @@ jobs:
             --permission-mode default
             --allowedTools "Read,Glob,Grep,Write"
             --max-turns 40
+      - name: Scripts from the repository, whatever the model wrote
+        if: ${{ !cancelled() }}
+        run: git -c core.hooksPath=/dev/null checkout HEAD -- .github tools/team && git -c core.hooksPath=/dev/null clean -fdq .github tools/team
       - id: decide
         env:
           TESTS: ${{ needs.tests.outputs.result }}
@@ -182,6 +185,9 @@ jobs:
             --permission-mode default
             --allowedTools "Read,Glob,Grep,Edit,Write,Bash(python3 tools/build.py:*),Bash(python3 tests/run_all.py:*),Bash(python3 tests/*),Bash(python3 tools/extra_parse.py:*),Bash(python3 tools/audio/missing.py:*),Bash(node --check:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(ls:*),Bash(grep:*),Bash(find:*),Bash(wc:*),Bash(head:*),Bash(tail:*),Bash(cat:*),Bash(python3 -c:*)"
             --max-turns 100
+      - name: Scripts from the repository, whatever the model wrote
+        if: ${{ !cancelled() && steps.decide.outputs.action == 'fix' }}
+        run: git -c core.hooksPath=/dev/null checkout HEAD -- .github tools/team && git -c core.hooksPath=/dev/null clean -fdq .github tools/team
       - name: Push the fixes and start the next round
         if: steps.decide.outputs.action == 'fix'
         run: |

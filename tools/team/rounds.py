@@ -7,9 +7,9 @@
 The gate is safe to call at any time: today's finished rounds are read from the diary, a pull request under review blocks a new
 round, and outside the owner's hours (his Mac is on, Gemini answers) nothing starts.
 """
-import datetime as dt, os, sys
+import datetime as dt, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gh import REPO, api, gh, diary, open_issues, set_output, team_pr
+from gh import REPO, api, gh, diary, issue_comments, open_issues, set_output, team_pr
 
 ROUNDS = ['theory', 'practice', 'design']
 NAME = {'theory': 'Теория', 'practice': 'Практика', 'design': 'Интерфейс'}
@@ -45,6 +45,12 @@ def under_review():
     return None
 
 
+def last_round(num):
+    """The review round that was reached, so a restarted review does not get three fresh tries."""
+    seen = [int(n) for c in issue_comments(num, 100) for n in re.findall(r'проверка, раунд (\d+)', c['body'][:80])]
+    return max(seen, default=1)
+
+
 def review_active():
     for st in ('in_progress', 'queued', 'pending', 'waiting'):
         r = api(f'repos/{REPO}/actions/workflows/team-review.yml/runs?status={st}&per_page=1', check=False) or {}
@@ -69,7 +75,7 @@ def gate():
     p = under_review()
     if p:
         if not review_active():      # the review was lost (a cancelled run): start it again
-            gh('workflow', 'run', 'team-review.yml', '-f', f"pr={p['number']}", '-f', 'round=1', check=False)
+            gh('workflow', 'run', 'team-review.yml', '-f', f"pr={p['number']}", '-f', f"round={last_round(p['number'])}", check=False)
         print(f"#{p['number']} is under review"); set_output('run', 'false'); return
     done = done_today(now.date())
     r, why = pick(now, done, want, force)

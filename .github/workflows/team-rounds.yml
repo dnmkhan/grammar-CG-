@@ -82,6 +82,9 @@ jobs:
             --permission-mode default
             --allowedTools "Read,Glob,Grep,Write,WebSearch,WebFetch"
             --max-turns 90
+      - name: Scripts from the repository, whatever the model wrote
+        if: ${{ !cancelled() }}
+        run: git -c core.hooksPath=/dev/null checkout HEAD -- . && git -c core.hooksPath=/dev/null clean -fdq -e .ai-out
       - run: python3 tools/team/apply.py claude
       - name: Diary
         if: always()
@@ -216,6 +219,9 @@ jobs:
             --permission-mode default
             --allowedTools "Read,Glob,Grep,Write"
             --max-turns 50
+      - name: Scripts from the repository, whatever the model wrote
+        if: ${{ !cancelled() }}
+        run: git -c core.hooksPath=/dev/null checkout HEAD -- . && git -c core.hooksPath=/dev/null clean -fdq -e .ai-out
       - id: claude
         run: python3 tools/team/apply.py claude
       - name: Diary
@@ -257,6 +263,9 @@ jobs:
             --permission-mode default
             --allowedTools "Read,Glob,Grep,Edit,Write,Bash(python3 tools/build.py:*),Bash(python3 tools/team/shots.py:*),Bash(python3 tests/run_all.py:*),Bash(python3 tests/*),Bash(python3 tools/extra_parse.py:*),Bash(python3 tools/audio/missing.py:*),Bash(node --check:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(ls:*),Bash(grep:*),Bash(find:*),Bash(wc:*),Bash(head:*),Bash(tail:*),Bash(cat:*),Bash(python3 -c:*)"
             --max-turns 200
+      - name: Scripts from the repository, whatever the model wrote
+        if: ${{ !cancelled() }}
+        run: git -c core.hooksPath=/dev/null checkout HEAD -- .github tools/team && git -c core.hooksPath=/dev/null clean -fdq .github tools/team
       - name: Open pull request
         id: pr
         run: python3 tools/team/pr.py open ${{ needs.decide.outputs.task }}
