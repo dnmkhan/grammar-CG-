@@ -7,7 +7,7 @@
 """
 import json, os, re, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gh import REPO, OUT, api, gh, comment, add_labels, remove_label, set_output, var, diary, extract_json
+from gh import REPO, OUT, api, gh, comment, add_labels, remove_label, set_output, var, diary, extract_json, team_pr
 
 PROTECTED = ('.github/', 'tools/team/')        # the team may not change its own rules / automation
 MAX_ROUNDS = int(var('TEAM_MAX_ROUNDS', '3'))
@@ -100,7 +100,7 @@ def cmd_decide(pr, rnd):
     if p.get('state') != 'open':
         set_output('action', 'none'); return
     labels = [l['name'] for l in p.get('labels', [])]
-    ai_pr = p['head']['ref'].startswith('ai/')
+    ai_pr = team_pr(p)
     tests_ok = os.environ.get('TESTS') == 'success'
     reviews = []
     for who, src in (('Gemini', os.environ.get('GEMINI_OUT', '')), ('Claude', os.path.join(OUT, 'claude-review.md'))):

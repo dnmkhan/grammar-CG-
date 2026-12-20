@@ -5,6 +5,9 @@ pseudo-terminal here. Usage: agy_run.py PROMPT_FILE OUTPUT_FILE   (model: env AG
 """
 import os, pty, re, select, shutil, subprocess, sys, time
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gh import extract_json
+
 prompt = open(sys.argv[1], encoding='utf-8').read()
 out_path = sys.argv[2]
 agy = shutil.which('agy') or os.path.expanduser('~/.local/bin/agy')
@@ -44,13 +47,13 @@ def ask(text, limit):
     return '' if proc.returncode else out
 
 
-need = os.environ.get('AGY_NEED', '')            # the answer is complete only with this text (VERDICT: / "ideas")
-good = lambda t: bool(t.strip()) and (not need or need in t)
+need = os.environ.get('AGY_NEED', '')            # a complete answer: `json` = one whole JSON object, else this text (VERDICT:)
+good = lambda t: bool(t.strip()) and (isinstance(extract_json(t), dict) if need == 'json' else not need or need in t)
 text = ask(prompt, int(os.environ.get('AGY_TIMEOUT', '840')))
 if not good(text):                               # a refused tool or a cut answer: once more, from the given text only
     print('--- second try without tools ---')
     again = ask(prompt + '\n\nIMPORTANT: do not use any tools now. Answer only from the text above, in the exact format asked for.', int(os.environ.get('AGY_TIMEOUT', '840')))
-    text = again if again.strip() else text
+    text = again if good(again) or not text.strip() else text
 open(out_path, 'w', encoding='utf-8').write(text)
 if not text.strip():
     sys.exit(1)

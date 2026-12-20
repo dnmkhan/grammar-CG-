@@ -9,7 +9,7 @@ round, and outside the owner's hours (his Mac is on, Gemini answers) nothing sta
 """
 import datetime as dt, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gh import REPO, api, gh, diary, open_issues, set_output
+from gh import REPO, api, gh, diary, open_issues, set_output, team_pr
 
 ROUNDS = ['theory', 'practice', 'design']
 NAME = {'theory': 'Теория', 'practice': 'Практика', 'design': 'Интерфейс'}
@@ -40,7 +40,7 @@ def done_today(day):
 
 def under_review():
     for p in api(f'repos/{REPO}/pulls?state=open&per_page=50') or []:
-        if p['head']['ref'].startswith('ai/') and 'needs-owner' not in [l['name'] for l in p['labels']]:
+        if team_pr(p) and 'needs-owner' not in [l['name'] for l in p['labels']]:
             return p
     return None
 

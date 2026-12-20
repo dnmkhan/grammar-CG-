@@ -117,7 +117,7 @@ jobs:
           path: .ai-out
       - env:
           AGY_MODEL: ${{ vars.AGY_MODEL }}
-          AGY_NEED: '"critiques"'
+          AGY_NEED: json
         run: python3 tools/team/agy_run.py .ai-out/gemini-prompt.md .ai-out/gemini-out.txt
       - uses: actions/upload-artifact@v4
         with:
@@ -127,7 +127,7 @@ jobs:
 
   gemini_api:
     needs: [gate, research]
-    if: always() && needs.research.result == 'success' && vars.GEMINI_MAC != 'true'
+    if: ${{ !cancelled() && needs.research.result == 'success' && vars.GEMINI_MAC != 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -163,11 +163,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: gemini-out
+          include-hidden-files: true
           path: .ai-out/gemini-out.txt
 
   decide:
     needs: [gate, research, gemini_mac, gemini_api]
-    if: always() && needs.research.result == 'success'
+    if: ${{ !cancelled() && needs.research.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     outputs:
@@ -178,6 +179,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 30
+      - uses: actions/download-artifact@v4      # the pictures and measurements of the design round
+        continue-on-error: true
+        with:
+          name: gemini-in
+          path: .ai-out
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with:
@@ -223,12 +229,12 @@ jobs:
           if os.path.exists(f): diary('✅ **Решение круга**\n\n' + open(f, encoding='utf-8').read().strip())
           PY
       - name: Nothing to build, go to the next round
-        if: always() && steps.claude.outputs.task == ''
+        if: ${{ !cancelled() && steps.claude.outputs.task == '' }}
         run: python3 tools/team/rounds.py next
 
   build:
     needs: [gate, decide]
-    if: always() && needs.decide.result == 'success' && needs.decide.outputs.task != ''
+    if: ${{ !cancelled() && needs.decide.result == 'success' && needs.decide.outputs.task != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 110
     env:
@@ -255,5 +261,5 @@ jobs:
         id: pr
         run: python3 tools/team/pr.py open ${{ needs.decide.outputs.task }}
       - name: No pull request, go to the next round
-        if: always() && steps.pr.outputs.pr == ''
+        if: ${{ !cancelled() && steps.pr.outputs.pr == '' }}
         run: python3 tools/team/rounds.py next

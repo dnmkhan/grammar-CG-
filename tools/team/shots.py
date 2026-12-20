@@ -9,7 +9,7 @@ import layout_test as L
 from playwright.async_api import async_playwright
 DST = os.path.join(ROOT, '.ai-out', 'shots'); os.makedirs(DST, exist_ok=True)
 ROUTES = sys.argv[1:] or ['home', 'plan', 'units', 'u-1', 'u-1/cards', 'u-1/quiz', 'u-27', 'review', 'speak', 'blocks', 'stats', 'compare', 'verbs', 'med', 'prefs']
-DARK = {'home', 'u-1', 'u-1/cards'}
+DARK = set(sys.argv[1:]) or {'home', 'u-1', 'u-1/cards'}
 MEASURE = """()=>{const v=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden',a=document.querySelector('#app'),c=[...a.querySelectorAll('button,a,input,select,textarea,summary')].filter(v);
  return {screens:+(document.documentElement.scrollHeight/innerHeight).toFixed(1),words:a.innerText.split(/\\s+/).filter(Boolean).length,controls:c.length,onFirst:c.filter(e=>e.getBoundingClientRect().top<innerHeight).length,small:c.filter(e=>{const r=e.getBoundingClientRect();return r.height<40&&!e.closest('p,li')}).length,h1:(a.querySelector('h1')||{}).innerText||''}}"""
 

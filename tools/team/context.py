@@ -61,7 +61,7 @@ def round_(name, who):
     ctx = '\n'.join([
         f'# Round «{name}»', '', rd(os.path.join(P, f'round_{name}.md')), '', material(name), '',
         f'## Open issues ({len(ideas)} ideas wait)', issues_md(iss) or '(none)', '',
-        '## Recently closed or rejected (do not propose again)', '\n'.join(f"- #{i['number']} {i['title']}" for i in closed if 'pull_request' not in i) or '(none)', '',
+        '## Recently closed or rejected (do not propose again)', '\n'.join(f"- #{i['number']} {i['title']}" for i in closed if 'pull_request' not in i and trusted(i)) or '(none)', '',
         '## Recent commits', git('log', '--oneline', '-25'), '',
         '## CHANGELOG.md (top)', rd(os.path.join(ROOT, 'CHANGELOG.md'), 7000),
     ])

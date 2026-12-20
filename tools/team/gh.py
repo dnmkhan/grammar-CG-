@@ -74,6 +74,12 @@ def trusted(x):
     return x.get('author_association') == 'OWNER' or (x.get('user') or {}).get('login') in ('github-actions[bot]', 'claude[bot]')
 
 
+def team_pr(p):
+    """The team's own pull request: branch ai/… in THIS repository. A fork may name its branch ai/… too: never test, run or merge it."""
+    head = p.get('head') or {}
+    return str(head.get('ref', '')).startswith('ai/') and ((head.get('repo') or {}).get('full_name') or '').lower() == REPO.lower() and trusted(p)
+
+
 def issue_comments(num, last=6):
     cs = api(f'repos/{REPO}/issues/{num}/comments?per_page=100') or []
     return [c for c in cs if trusted(c)][-last:]
