@@ -14,6 +14,7 @@ LABELS = {  # name: (colour, description)
     'ready': ('0e8a16', 'Одобрено: можно делать'),
     'needs-owner': ('d93f0b', 'Ждёт решения владельца'),
     'in-progress': ('1d76db', 'Сейчас в работе'),
+    'round-theory': ('fef2c0', 'Круг «Теория»'), 'round-practice': ('fef2c0', 'Круг «Практика»'), 'round-design': ('fef2c0', 'Круг «Интерфейс»'),
     'ai': ('ededed', 'Сделано ИИ-командой'),
     'size-S': ('f9f9f9', 'Маленькая задача'), 'size-M': ('f9f9f9', 'Средняя задача'), 'size-L': ('f9f9f9', 'Большая задача'),
 }
@@ -62,15 +63,20 @@ def open_issues():
     out = []
     for page in range(1, 4):
         batch = api(f'repos/{REPO}/issues?state=open&per_page=100&page={page}') or []
-        out += [i for i in batch if 'pull_request' not in i]
+        out += [i for i in batch if 'pull_request' not in i and trusted(i)]
         if len(batch) < 100:
             break
     return out
 
 
+def trusted(x):
+    """The repository is public: anyone may write an issue or a comment. The models read only the owner and the team itself."""
+    return x.get('author_association') == 'OWNER' or (x.get('user') or {}).get('login') in ('github-actions[bot]', 'claude[bot]')
+
+
 def issue_comments(num, last=6):
     cs = api(f'repos/{REPO}/issues/{num}/comments?per_page=100') or []
-    return cs[-last:]
+    return [c for c in cs if trusted(c)][-last:]
 
 
 def extract_json(text):

@@ -1,0 +1,3 @@
+**Round 3 · Interface.** Question: does the learner know at once what to do, and does nothing get in his way?
+
+Look at: the first screen of each page (is the main action obvious in 2 seconds?), steps and taps to start practising, words and controls that can go, hierarchy, alignment, spacing, contrast, touch targets, states (empty, loading, error, offline), the same thing looking different on two pages, the dark theme, 390 px. Use the pictures in `.ai-out/shots/*.png` and the measurements below. Keep the visual system of AGENTS.md §5: no redesign of the whole app, no decoration. One page made clearly better is worth more than ten small touches.

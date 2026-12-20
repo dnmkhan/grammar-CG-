@@ -1,0 +1,3 @@
+**Round 2 · Practice.** Question: does a minute of practice give more lasting ability to speak and write?
+
+Look at: cards with two right answers, a wrong key, a hint that gives the answer away, an unnatural sentence, a distractor that nobody would choose; answers that are correct but not accepted; feedback that says «wrong» without saying why; recognition where production is possible; spacing and interleaving; tests that measure memory of a sentence instead of the rule; the speaking tasks (#speak, #talk, #blocks, #situation), the medical route. The cards of the day are below: solve each one yourself, as the learner would, and compare with the key.

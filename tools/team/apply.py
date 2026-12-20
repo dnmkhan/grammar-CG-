@@ -20,7 +20,7 @@ def norm(t):
 def make_ideas(who, ideas, existing):
     made = []
     titles = {norm(i['title']) for i in existing}
-    for it in (ideas or [])[:2]:
+    for it in (ideas or [])[:1]:   # one strong idea a round, not a list
         title = str(it.get('title', '')).strip()[:120]
         if not title or norm(title) in titles:
             continue
@@ -29,7 +29,12 @@ def make_ideas(who, ideas, existing):
         body = (f"{str(it.get('body', '')).strip()}\n\n**Зачем:** {str(it.get('why', '')).strip()}\n\n"
                 f"_Идею предложил {NAME[who]} · размер {size} · область: {it.get('area', '—')}. "
                 f"Второй ИИ оценит её в ближайшем цикле; владелец может поставить метку `ready` (делать) или закрыть issue (не делать)._")
+        src = [str(x).strip() for x in it.get('sources') or [] if str(x).strip().startswith('https://')][:4]
+        if src:
+            body += '\n\n**Источники:**\n' + '\n'.join(f'- {x}' for x in src)
         lab = ['idea', f'from-{who}', f'size-{size}']
+        if os.environ.get('ROUND'):
+            lab.append('round-' + os.environ['ROUND'])
         if size == 'L':
             lab.append('needs-owner')
         r = api(f'repos/{REPO}/issues', 'POST', {'title': title, 'body': body, 'labels': lab}, check=False) or {}
@@ -70,9 +75,10 @@ def main():
     json.dump(made, open(os.path.join(OUT, f'{who}-new.json'), 'w'))
     summary = [f"**{NAME[who]}**: новых идей {len(made)}" + (' (' + ', '.join(f'#{n}' for n in made) + ')' if made else '') + f", отзывов {crit}"]
     task = ''
+    decide = os.environ.get('STAGE') != 'research'   # research: ideas and critiques only, Gemini has not answered yet
     if who == 'claude':
         by = {i['number']: i for i in iss}
-        for n in data.get('promote') or []:
+        for n in (data.get('promote') or []) if decide else []:
             n = int(str(n).lstrip('#')) if str(n).lstrip('#').isdigit() else 0
             if n in by and 'needs-owner' not in [l['name'] for l in by[n]['labels']]:
                 add_labels(n, ['ready'])
@@ -94,14 +100,15 @@ def main():
                 comment(n, f"🤖 **Claude** · закрываю: {str(c.get('reason', '')).strip()[:800]}\n\n_Не согласен — открой issue снова._")
                 api(f'repos/{REPO}/issues/{n}', 'PATCH', {'state': 'closed', 'state_reason': 'not_planned'}, check=False)
         t = str(data.get('task') or '').lstrip('#')
-        if t.isdigit() and int(t) in by:
+        if decide and t.isdigit() and int(t) in by:
             lab = [l['name'] for l in by[int(t)]['labels']]
             if 'needs-owner' not in lab and ('ready' in lab or 'from-owner' in lab or int(t) in [int(str(x).lstrip('#')) for x in data.get('promote') or [] if str(x).lstrip('#').isdigit()]):
                 task = t
                 add_labels(int(t), ['in-progress'])
         if data.get('diary'):
             summary.append(str(data['diary']).strip()[:1500])
-        summary.append(f"Задача на сегодня: #{task}" if task else 'Сегодня без новой задачи.')
+        if decide:
+            summary.append(f"Делаем: #{task}" if task else 'В этом круге ничего не меняем: сильной идеи нет.')
     open(os.path.join(OUT, f'{who}-summary.md'), 'w', encoding='utf-8').write('\n\n'.join(summary))
     set_output('task', task)
 

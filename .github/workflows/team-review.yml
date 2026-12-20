@@ -29,7 +29,7 @@ env:
   ROUND: ${{ inputs.round || '1' }}
 jobs:
   tests:
-    if: vars.TEAM_PAUSED != 'true' && (github.event_name == 'workflow_dispatch' || (!github.event.pull_request.draft && !startsWith(github.head_ref, 'ai/')))
+    if: vars.TEAM_PAUSED != 'true' && (github.event_name == 'workflow_dispatch' || (!github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository && !startsWith(github.head_ref, 'ai/')))
     runs-on: ubuntu-latest
     timeout-minutes: 40
     outputs:
@@ -65,7 +65,7 @@ jobs:
     needs: tests
     if: vars.GEMINI_MAC == 'true'
     runs-on: [self-hosted, gemini-mac]
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -76,6 +76,7 @@ jobs:
           path: .ai-out
       - env:
           AGY_MODEL: ${{ vars.AGY_MODEL }}
+          AGY_NEED: 'VERDICT:'
         run: python3 tools/team/agy_run.py .ai-out/gemini-prompt.md .ai-out/gemini-out.txt
       - uses: actions/upload-artifact@v4
         with:
