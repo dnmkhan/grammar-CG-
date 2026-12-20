@@ -5,7 +5,7 @@
    whose CARD[id].u is the unit into the doc u-<unit>). The cards are not in u.c, so they never mix into the unit's own lesson.
    P.m.msc{id:{b,l,d,n}} = best / last result (%), day of the last run, number of runs (synced with meta). */
 const MEDS=EXTRA.med||[],MEDB={};MEDS.forEach(s=>{MEDB[s.id]=s;});
-const MED_SOON=['Жалобы и симптомы','Осмотр: просим пациента что-то сделать','Назначения и приём лекарств'];
+const MED_SOON=['Жалобы и симптомы','Осмотр: просим пациента что-то сделать'];
 function regMed(){for(const s of MEDS){s.cards=s.it.map(t=>{const id='med:'+s.id+':'+t.n;const c=Object.assign({},t,{id,msc:s.id});delete c.n;CARD[id]=c;return c;});}}
 function medScIds(s){return s.cards.filter(c=>!isSusp(c.id)).map(c=>c.id);}
 function medScStat(s){const t=today();let seen=0,learned=0,due=0;for(const c of s.cards){const st=P.c[c.id];if(!st)continue;seen++;if(st[1]>=21)learned++;if(st[0]<=t&&!isSusp(c.id))due++;}return{total:s.cards.length,seen,learned,due};}
