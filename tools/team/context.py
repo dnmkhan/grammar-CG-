@@ -7,7 +7,7 @@
 """
 import datetime, json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gh import trusted, REPO, OUT, api, open_issues, issue_comments, set_output, ensure_labels
+from gh import trusted, REPO, OUT, api, open_issues, issue_comments, set_output
 
 ROOT = os.getcwd()
 P = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prompts')
@@ -53,7 +53,6 @@ def material(name):
 
 
 def round_(name, who):
-    ensure_labels()
     iss = [i for i in open_issues() if not i['title'].startswith('📓')]
     iss.sort(key=lambda i: ('from-owner' not in labels(i), f'round-{name}' not in labels(i), -i['number']))
     closed = api(f'repos/{REPO}/issues?state=closed&per_page=40') or []

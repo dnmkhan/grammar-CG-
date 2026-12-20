@@ -9,7 +9,7 @@ round, and outside the owner's hours (his Mac is on, Gemini answers) nothing sta
 """
 import datetime as dt, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gh import REPO, api, gh, diary, issue_comments, open_issues, set_output, team_pr
+from gh import REPO, api, gh, diary, ensure_labels, issue_comments, open_issues, set_output, team_pr
 
 ROUNDS = ['theory', 'practice', 'design']
 NAME = {'theory': 'Теория', 'practice': 'Практика', 'design': 'Интерфейс'}
@@ -82,6 +82,7 @@ def gate():
     print(r or '-', why)
     set_output('run', 'true' if r else 'false'); set_output('round', r)
     if r:
+        ensure_labels()
         diary(f'{mark(now.date(), r)}\n▶️ **Круг {len(set(done) | {r})} из 3 · {NAME[r]}** начат')
 
 

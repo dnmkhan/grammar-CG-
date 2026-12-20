@@ -39,6 +39,7 @@ Mac спит — круг ждёт его и продолжается, когд�
 
 - Ключи хранятся в GitHub Secrets — ИИ их не видят.
 - Тесты не дают влить сломанное. Изменения в самой автоматизации команды всегда ждут тебя.
+- ИИ с доступом к интернету работает в шаге без права записи и открывает только проверенные сайты; результат записывает отдельный чистый шаг.
 - **Чужие PR.** Репозиторий открытый, а часть работы идёт на твоём Mac. Settings → Actions → General → *Approval for running fork pull request
   workflows* → **Require approval for all external contributors**. Не одобряй запуск для PR от незнакомых людей.
 - **Пауза:** Settings → Secrets and variables → Actions → вкладка Variables → `TEAM_PAUSED` = `true`.
