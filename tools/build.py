@@ -63,6 +63,7 @@ def check_syntax(html):
 def copy_tree(dst):
     for d in ('data', 'audio'):
         shutil.copytree(os.path.join(ROOT, d), os.path.join(dst, d))
+    shutil.copytree(os.path.join(ROOT, 'static', 'fonts'), os.path.join(dst, 'fonts'))
     twins_parse.write(os.path.join(dst, 'data', 'twins.json'))   # content/twins*.txt, see tools/twins_parse.py
     blocks_parse.write(os.path.join(dst, 'data', 'blocks.json')) # content/blocks.txt, see tools/blocks_parse.py
 
@@ -122,7 +123,8 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventLis
     ver = h.hexdigest()[:10]
     open(os.path.join(dst, 'index.html'), 'w', encoding='utf-8').write(s.replace('__BUILD__', ver))
     shell = ['./', 'index.html', 'manifest.webmanifest', 'data/units.json', 'data/verbs.json', 'data/twins.json', 'data/blocks.json', 'audio/index.json', 'favicon.png',
-             'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png']
+             'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
+             'fonts/golos-cyrillic.woff2', 'fonts/golos-latin.woff2', 'fonts/literata-latin.woff2', 'fonts/literata-cyrillic.woff2']
     sw = rd(os.path.join(ROOT, 'static', 'sw.template.js')).replace('__VER__', ver).replace('__SHELL__', json.dumps(shell))
     open(os.path.join(dst, 'sw.js'), 'w').write(sw)
     shutil.copy(os.path.join(ROOT, 'static', '_headers'), dst)

@@ -13,13 +13,15 @@ function vUnits(app){
     if(!us.length)continue;
     {let tt=0,se=0,ma=0;for(const u of s.units){const x=unitStats(u);tt+=x.total;se+=x.seen;ma+=x.mature;}const cu=UB[P.m.lastUnit]||nextNewUnit(),op=UF.lv!=='all'||UF.st!=='all'||UF.sec===s.en||(!UF.sec&&cu&&s.units.includes(cu));html+=`<details class="us" id="sec-${esc(s.en.replace(/[^a-z]/gi,''))}" ${op?'open':''}><summary><span class="us-t"><b>${esc(s.ru)}</b><span>${plural(s.units.length,'тема','темы','тем')}${se?`, ${Math.round(se/tt*100)}% карточек начато`:''}</span></span><span class="bar" aria-hidden="true"><i class="m" style="width:${ma/tt*100}%"></i><i class="l" style="width:${(se-ma)/tt*100}%"></i></span>${icn('go')}</summary>`;}
     for(const u of us){const st=unitStats(u),on=P.us[u.id]&&P.us[u.id].on,done=masteryOf(u).level===2;const q=P.us[u.id]&&P.us[u.id].q;
-      html+=`<a class="urow" href="${unitHash(u)}"><span class="num ${done?'ms2':on?'on':''}">${esc(u.id)}</span><span><div class="tt">${esc(u.t)}</div><div class="rr">${esc(u.r)}</div></span><span class="side"><span class="tag ${esc(u.lv)}">${esc(u.lv)}</span>${(()=>{const m=masteryOf(u);return m.level===2?'<span class="ms ms2">освоено</span>':m.level===1?`<span class="ms ms1">${m.ready?'пора проверить':'закреплено'}</span>`:(P.us[u.id]&&P.us[u.id].kn&&!(P.us[u.id].on))?'<span class="ms msk" title="по диагностике">знаю</span>':'';})()}<span class="bar" style="width:84px"><i class="m" style="width:${st.mature/st.total*100}%"></i><i class="l" style="width:${st.learn/st.total*100}%"></i></span>${q!=null?`<span class="small muted">тест ${q}%</span>`:''}</span></a>`;}
+      html+=`<a class="urow" href="${unitHash(u)}"><span class="num ${done?'ms2':on?'on':''}">${esc(u.id)}</span><span><div class="tt">${slash(u.t)}</div><div class="rr">${nbs(esc(u.r))}</div>${(()=>{const m=masteryOf(u);return m.level===2?'<span class="ms ms2">освоено</span>':m.level===1?`<span class="ms ms1">${m.ready?'пора проверить':'закреплено'}</span>`:(P.us[u.id]&&P.us[u.id].kn&&!(P.us[u.id].on))?'<span class="ms msk" title="по диагностике">знаю</span>':'';})()}</span><span class="side"><span class="tag ${esc(u.lv)}">${esc(u.lv)}</span><span class="bar" style="width:84px"><i class="m" style="width:${st.mature/st.total*100}%"></i><i class="l" style="width:${st.learn/st.total*100}%"></i></span>${q!=null?`<span class="small muted">тест ${q}%</span>`:''}</span></a>`;}
     html+='</details>';}
   if(!html.includes('class="urow"'))html+=`<p class="muted">${UF.st==='done'?'Освоенных юнитов пока нет. Сначала юнит закрепляется (90% верных в разные дни), а через 2 недели ты подтверждаешь его проверкой.':UF.st==='cons'?'Здесь появятся юниты, где у тебя 90% верных ответов в два разных дня.':'Под этот фильтр пока ничего не подходит.'}</p>`;html+='</div>';app.innerHTML=html;
   $$('.chip',app).forEach(b=>b.addEventListener('click',()=>{UF[b.dataset.k]=b.dataset.v;vUnits(app);}));
   if(UF.sec){const el=document.getElementById('sec-'+UF.sec.replace(/[^a-z]/gi,''));UF.sec=null;if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),30);}
 }
 
+/* a title like «myself/yourself/themselves» may break after a slash, never inside a word */
+function slash(t){return nbs(esc(t)).replace(/([^<])\/(?=[^\s>])/g,'$1/<wbr>');}
 /* ================= views: unit ================= */
 function vUnit(app){
   const u=UB[VIEW.uid];if(!u)return vUnits(app);
@@ -27,8 +29,8 @@ function vUnit(app){
   if(P.m.lastUnit!==u.id){P.m.lastUnit=u.id;if(S.ready)touchMeta();else persist();}
   const on=P.us[u.id]&&P.us[u.id].on;const st=unitStats(u);const L=msLabel(u);
   const prev=U[u.i-1],next=U[u.i+1];
-  app.innerHTML=`<div class="uh ${VIEW.tab==='theory'?'':'compact'}"><div class="kick">${esc(unitLabel(u))} · ${esc(u.sr)}</div><h1>${esc(u.t)}</h1><div class="ru">${esc(u.r)}</div>
-    <div class="row"><span class="tag ${esc(u.lv)}">${esc(u.lv)}</span><button class="ms ${L.c}" id="msBtn" title="${esc(L.l)}">${L.s}</button><span class="small muted">${st.total} карточек · выучено ${st.mature} · в изучении ${st.learn}</span>
+  app.innerHTML=`<div class="uh ${VIEW.tab==='theory'?'':'compact'}"><div class="kick">${esc(unitLabel(u))} · ${esc(u.lv)} · ${esc(u.sr)}</div><h1>${slash(u.t)}</h1><div class="ru">${nbs(esc(u.r))}</div>
+    <div class="row"><button class="ms ${L.c}" id="msBtn" title="${esc(L.l)}">${L.s}</button><span class="small muted">${st.total} карточек · выучено ${st.mature} · в изучении ${st.learn}</span>
     <button class="btn ${on?'':'pri'}" id="addRev" style="margin-left:auto">${on?'В повторении ✓':'Добавить в повторение'}</button></div></div>
   <div class="tabs" role="tablist">${[['theory','Теория'],['cards','Карточки'],['quiz','Тест'],['listen','Слушать'],['speak','Скажи своё']].map(([k,l])=>`<button role="tab" aria-selected="${VIEW.tab===k}" data-t="${k}" class="${VIEW.tab===k?'on':''}">${l}</button>`).join('')}</div>
   <div id="tab" role="tabpanel"></div>

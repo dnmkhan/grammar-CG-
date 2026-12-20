@@ -14,11 +14,11 @@
   .uh .kick{font-size:13px;margin-bottom:3px;letter-spacing:.02em}
   .uh h1{font-size:25px;line-height:1.15;margin-bottom:3px}
   .uh .ru{font-size:15px;margin-bottom:8px}
-  .uh .row{gap:6px;flex-wrap:nowrap}
+  .uh .row{gap:8px}
   .uh .row>.small.muted{display:none}
   .uh #addRev{padding:6px 12px;min-height:34px;font-size:13.5px;white-space:nowrap}
   .tabs{margin:2px 0 12px}
-  .ls-bar{flex-wrap:nowrap;margin-bottom:8px}
+  .ls-bar{margin-bottom:8px}
   .ls-bar .seg{display:flex;gap:6px}
   .ls-bar .chip{padding:6px 11px;min-height:34px;font-size:13.5px;white-space:nowrap}
 }
@@ -51,11 +51,11 @@
   .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-2px;padding:0 2px}
   .filters::-webkit-scrollbar{display:none}
   .filters .chip{flex:none}
-  .urow{grid-template-columns:38px minmax(0,1fr) 58px;gap:10px;padding:10px 6px}
+  .urow{grid-template-columns:38px minmax(0,1fr) minmax(54px,auto);gap:10px;padding:10px 6px}
   .urow .num{width:38px;height:38px;font-size:15px}
   .urow .tt{font-size:15.5px}
   .urow .side .bar{width:54px!important}
-  .urow .side .ms{font-size:11px}
+  .urow .side .ms{font-size:12.5px;padding:2px 8px}
 }
 /* separators and compact formula chips */
 .sep{display:inline-block;width:1.5px;height:.85em;margin:0 .12em;border-radius:1px;background:currentColor;opacity:.3;vertical-align:-.08em}

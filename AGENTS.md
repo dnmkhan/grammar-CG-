@@ -112,7 +112,7 @@ dist/               build output — never edit, never commit
 - Touch targets ≥ 44 px on touch screens; everything usable by keyboard; `aria-label` on icon buttons.
 - Calm visual style: cobalt = action, highlighter yellow = the grammar itself, green and red = only the verdict; one strong
   field a screen. English text is in Literata (`--fe`), Russian in Golos Text (`--fh`). Radii only `--r1 --r2 --r3`, no shadows.
-  Four places (`PLACES` in `47-shell.js`): a new page goes into one of them. While a card is on the screen (`body.focus`) only the task is shown. Don't add UI libraries or new web fonts. No external scripts/CDNs.
+  Four places (`PLACES` in `47-shell.js`): a new page goes into one of them. While a card is on the screen (`body.focus`) only the task is shown. Don't add UI libraries or new web fonts (the two fonts are in `static/fonts`). A label never breaks inside a word or leaves its box: `tests/layout_test.py` measures it on 320–1280 px. No external scripts/CDNs.
 - Don't add features that bypass learning (e.g. showing the answer before trying). Pedagogy: retrieval
   practice, spacing, interleaving, immediate specific feedback, production (typing/speaking) over recognition.
 

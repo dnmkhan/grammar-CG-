@@ -3,7 +3,7 @@ function tenseState(t){const ms=t.units.map(id=>UB[id]).filter(Boolean);const lv
 function vTenses(app){
   if(QZ&&QZ.duel==='tenses'){quizBack(app,'К карте времён',()=>vTenses(app));return;}
   const sel=VIEW.tn!=null?TENSES[VIEW.tn]:null;
-  const tile=t=>`<button class="tn-t ${tenseState(t)} ${sel===t?'sel':''}" data-tn="${t.i}"><b>${esc(t.n.replace(/^(Past|Present|Future) /,''))}</b><span>${esc(t.f)}</span></button>`;
+  const tile=t=>`<button class="tn-t ${tenseState(t)} ${sel===t?'sel':''}" data-tn="${t.i}"><b>${esc(t.n.replace(/^(Past|Present|Future) /,''))}</b><span>${nbs(esc(t.f))}</span></button>`;
   let grid=`<div class="tn-grid"><div class="tn-c0"></div>${TCOLS.map((c,i)=>`<div class="tn-ch"><b>${c}</b><span>${TCOLR[i]}</span></div>`).join('')}`;
   for(let r=0;r<3;r++){grid+=`<div class="tn-rh"><b>${TROWS[r]}</b><span>${TROWE[r]}</span></div>`;for(let c=0;c<4;c++)grid+=tile(TENSES.find(x=>x.r===r&&x.c===c));}
   grid+='</div>';

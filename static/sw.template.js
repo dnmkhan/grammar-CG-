@@ -24,6 +24,7 @@ self.addEventListener('fetch',e=>{
   if(u.origin===location.origin){
     if(req.mode==='navigate'){e.respondWith(netFirst(req,'index.html').catch(()=>caches.match('index.html')));return;}
     if(/\/audio\/[^/]+\.mp3$/.test(u.pathname)){e.respondWith(audio(req));return;}
+    if(/\/fonts\//.test(u.pathname)){e.respondWith(caches.match(req).then(m=>m||netFirst(req)));return;}
     if(u.pathname.endsWith('/sw.js'))return;
     e.respondWith(netFirst(req));return;}
   if(u.host==='fonts.googleapis.com'||u.host==='fonts.gstatic.com'){e.respondWith(cacheFirst(req,FC));return;}
