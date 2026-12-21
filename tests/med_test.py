@@ -53,7 +53,7 @@ async def main():
         n=await pg.eval_on_selector_all('a.med-li','e=>e.length'); soon=await pg.eval_on_selector_all('.med-li.soon','e=>e.length')
         check('list: 3 scenarios + «Скоро» teasers',n==3 and soon>=2,(n,soon))
         hrefs=await pg.eval_on_selector_all('a.med-li','e=>e.map(x=>x.getAttribute("href"))'); txt=await pg.inner_text('.med-list')
-        check('«Назначения» listed after «Сбор анамнеза», its teaser gone',hrefs==['#med/anam','#med/rx','#med/proc'] and txt.count('Назначения')==1,(hrefs,txt))
+        check('«Назначения» and «Объясняем процедуру» listed once each, no duplicate «Скоро» teaser',hrefs==['#med/anam','#med/rx','#med/proc'] and txt.count('Назначения')==1 and txt.count('Объясняем процедуру')==1,(hrefs,txt))
         w=await pg.evaluate('document.documentElement.scrollWidth'); check('no horizontal scroll at 390 px',w<=390,w)
         await pg.screenshot(path=HERE+'/shots/med_list.png',full_page=True)
         # every listed answer is accepted, listed mistakes are not (same rules as cards_audit_test)
@@ -69,7 +69,8 @@ async def main():
                ("med:rx:10","must not",True),("med:rx:10","don't have to",False),("med:rx:10","needn't",False),("med:rx:3","must",False),
                ("med:rx:6","have to finish",True),("med:rx:9","You'd better stay in bed for two days.",True),("med:rx:8","You must drink more water.",False),
                ("med:proc:1","is sent",True),("med:proc:1","sent",False),("med:proc:1","was sent",False),("med:proc:2","will be checked",True),("med:proc:2","will checked",False),
-               ("med:proc:4","The ward is cleaned every day",True),("med:proc:5","The stitches will be removed in ten days.",True),
+               ("med:proc:4","The ward is cleaned every day",True),("med:proc:4","The room is cleaned every day.",True),("med:proc:4","Your ward is cleaned every day.",True),("med:proc:4","The room cleans every day.",False),
+               ("med:proc:8","A blood test will be done tomorrow morning.",True),("med:proc:5","The stitches will be removed in ten days.",True),
                ("med:proc:6","was taken",True),("med:proc:6","was took",False),("med:proc:6","has been taken",False),
                ("med:proc:8","The blood test will be done tomorrow morning",True),("med:proc:8","The blood test will done tomorrow morning.",False),
                ("med:proc:10","must be kept",True),("med:proc:10","must kept",False),("med:proc:10","must be keeped",False)]
