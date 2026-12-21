@@ -30,7 +30,7 @@ body.rd-open{overflow:hidden}
 .sit-task{margin:10px 0 8px;padding:10px 12px;border-left:3px solid var(--blue2);background:var(--card)}.sit-task p{margin:2px 0 0;font-weight:600}
 .sit-in{width:100%;box-sizing:border-box;font-size:17px;padding:12px 14px;border-radius:var(--r1);border:1.5px solid var(--line);background:var(--bg);min-height:76px;resize:vertical}.sit-in:focus{border-color:var(--blue2);outline:none}
 .sit-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.sit-act .btn{min-height:44px}.sit-act .btn svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
-.sit-samp{margin-top:8px}.sit-samp .full{margin:6px 0}.sit-t .res{margin:8px 0}
+.sit-fix{margin:6px 0 0}.sit-fix .muted{font-family:var(--fh)}.sit-samp{margin-top:8px}.sit-samp .full{margin:6px 0}.sit-t .res{margin:8px 0}
 .sit-fin{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.sit-fin h3{margin:0 0 6px}
 /* «Медицинский маршрут»: list of scenarios and the scenario page */
 .med-list{display:grid;gap:10px;margin-bottom:14px}@media(min-width:700px){.med-list{grid-template-columns:1fr 1fr}}
