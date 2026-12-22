@@ -25,6 +25,6 @@
     window.__eguQueue=()=>SESS&&SESS.queue?{mode:SESS.mode,ids:SESS.queue.slice()}:null; // test hook: the current card session
     window.__eguCur=()=>{const id=SESS&&SESS.queue&&SESS.pos<SESS.queue.length?SESS.queue[SESS.pos]:QZ&&QZ.items?QZ.items[QZ.i]:null;const c=id&&(SESS&&SESS.queue&&SESS.pos<SESS.queue.length?sessCard(SESS,CARD[id]):CARD[id]);return c?{y:c.y,k:c.k,a:c.a,f:c.f,w:c.w||null}:null;};
     regAllMy();hdrInit();go();
-    audLoad();twinsLoad();blkLoad();initTTS();initDict();initSync();initSample();
+    audLoad();twinsLoad();blkLoad();dxInit();initTTS();initDict();initSync();initSample();
   }catch(e){if(typeof gen!=='undefined'&&gen!==bootApp.g)return;const off=navigator.onLine===false;$('#app').innerHTML='<div class="load">'+(off?'Нет подключения к интернету — материалы не загрузились.':'Не удалось загрузить материалы.')+'<br><button class="btn pri" id="bootRe" style="margin:12px 0">Попробовать ещё раз</button><br><span class="small">'+esc(e.message||e)+'</span></div>';const rb=$('#bootRe');if(rb)rb.addEventListener('click',()=>{if(U.length||typeof bootApp!=='function'){location.reload();return;}$('#app').innerHTML='<div class="load" id="loading">Загружаю материалы…</div>';bootApp();});}
 })();

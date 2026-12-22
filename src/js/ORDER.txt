@@ -46,4 +46,5 @@
 46-blocks.js
 47-shell.js
 48-steps.js
+49-dict.js
 99-boot.js

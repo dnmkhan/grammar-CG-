@@ -1,0 +1,241 @@
+# medicine: words that the learner needs for the profession; the big dictionary is wrong or unclear about many of them
+angina n: стенокардия (боль за грудиной; это не «ангина» — ангина будет tonsillitis)
+tonsillitis n: ангина, тонзиллит
+insult v: оскорблять|n: оскорбление (это не «инсульт» — инсульт будет stroke)
+concussion n: сотрясение мозга
+stool n: табурет; стул, кал (мед.)
+gut n: кишечник = intestine
+spine n: позвоночник; корешок книги = backbone
+bladder n: мочевой пузырь
+gallbladder n: желчный пузырь
+thyroid n: щитовидная железа
+uterus n: матка = womb
+womb n: матка = uterus
+bowel n: кишечник = intestine + bowel movement — стул, дефекация
+intestine n: кишечник, кишка = bowel + small intestine — тонкая кишка / large intestine — толстая кишка
+colon n: толстая кишка (ободочная); двоеточие
+spleen n: селезёнка
+rib n: ребро
+skull n: череп
+brain n: мозг, головной мозг
+nerve n: нерв; смелость, наглость + get on sb's nerves — действовать на нервы
+vein n: вена
+artery n: артерия
+aorta n: аорта
+tendon n: сухожилие
+ligament n: связка (сустава)
+cartilage n: хрящ
+marrow n: костный мозг (bone marrow)
+tissue n: ткань (организма); бумажная салфетка
+gland n: железа
+hormone n: гормон
+asthma n: астма
+bronchitis n: бронхит
+tuberculosis n: туберкулёз
+hepatitis n: гепатит
+hypertension n: гипертония, повышенное давление = high blood pressure # hypotension
+hypotension n: гипотония, пониженное давление = low blood pressure # hypertension
+leukaemia n: лейкоз, лейкемия
+cancer n: рак (болезнь)
+malignant a: злокачественный # benign
+biopsy n: биопсия
+autopsy n: вскрытие, аутопсия
+ultrasound n: УЗИ, ультразвук
+endoscopy n: эндоскопия
+catheter n: катетер
+suture n: шов (хирургический) = stitch|v: накладывать шов = stitch
+cast n: гипс (повязка при переломе); актёрский состав|v: бросать = throw
+crutch n: костыль + on crutches — на костылях
+wheelchair n: инвалидная коляска, кресло-коляска
+stretcher n: носилки
+gauze n: марля
+splint n: шина (для фиксации перелома)
+ointment n: мазь = cream
+capsule n: капсула
+antiseptic n: антисептик|a: антисептический
+placebo n: плацебо
+sedative n: успокоительное, седативное средство
+numb a: онемевший, без чувствительности
+itch v: чесаться, зудеть|n: зуд
+itchy a: зудящий, вызывающий зуд
+swollen a: опухший, отёкший
+stiff a: жёсткий, негибкий; скованный (о шее, суставах) # flexible + a stiff neck — не повернуть шею
+cramp n: судорога, спазм
+spasm n: спазм
+seizure n: судорожный приступ, припадок = fit
+epilepsy n: эпилепсия
+migraine n: мигрень
+diarrhoea n: диарея, понос # constipation
+constipation n: запор # diarrhoea
+indigestion n: несварение желудка
+ulcer n: язва
+gastritis n: гастрит
+appendicitis n: аппендицит
+hernia n: грыжа
+jaundice n: желтуха
+hives n: крапивница
+eczema n: экзема
+acne n: акне, угри
+blister n: волдырь, водянистая мозоль
+wart n: бородавка
+fungus n: гриб, грибок
+chill n: озноб (чаще chills); прохлада
+sweat v: потеть|n: пот
+phlegm n: мокрота = sputum
+sputum n: мокрота = phlegm
+mucus n: слизь
+runny nose n: насморк
+hoarse a: хриплый, охрипший (о голосе)
+wheeze v: хрипеть, дышать со свистом|n: свистящие хрипы
+breathless a: запыхавшийся, с одышкой = short of breath
+shortness of breath n: одышка
+palpitations n: сильное сердцебиение
+murmur n: шум (в сердце); бормотание|v: бормотать
+infarction n: инфаркт
+thrombosis n: тромбоз
+embolism n: эмболия
+clot n: сгусток, тромб + a blood clot — тромб|v: сворачиваться (о крови)
+haemorrhage n: кровоизлияние, сильное кровотечение = bleeding
+coma n: кома
+resuscitation n: реанимация, оживление + mouth-to-mouth resuscitation — дыхание рот в рот
+defibrillator n: дефибриллятор
+ventilator n: аппарат ИВЛ
+dialysis n: диализ
+donor n: донор # recipient
+recipient n: получатель; реципиент (мед.) # donor
+relapse n: рецидив, возврат болезни # remission
+remission n: ремиссия # relapse
+prognosis n: прогноз (болезни)
+syndrome n: синдром
+disorder n: расстройство, нарушение (болезнь); беспорядок
+therapy n: терапия, лечение = treatment
+gynaecologist n: гинеколог
+obstetrician n: акушер-гинеколог (врач)
+neurologist n: невролог
+psychiatrist n: психиатр
+dermatologist n: дерматолог
+radiologist n: рентгенолог, радиолог
+pathologist n: патолог, патологоанатом
+intern n: интерн, стажёр
+outpatient n: амбулаторный пациент # inpatient
+inpatient n: стационарный пациент # outpatient
+admission n: госпитализация, приём; вход (плата) # discharge
+referral n: направление (к специалисту)
+overdose n: передозировка
+withdrawal n: синдром отмены, ломка; снятие (денег)
+addiction n: зависимость
+shoulder n: плечо
+elbow n: локоть
+knuckle n: сустав пальца, костяшка
+thumb n: большой палец (руки)
+palm n: ладонь; пальма
+thigh n: бедро (часть ноги от таза до колена)
+calf n: икра (ноги); телёнок
+shin n: голень (передняя часть)
+heel n: пятка; каблук
+toe n: палец ноги
+sole n: подошва, ступня снизу|a: единственный = only
+hip n: бедро, тазобедренный сустав
+waist n: талия
+breast n: грудь, молочная железа
+abdomen n: живот, брюшная полость = belly
+belly n: живот = stomach
+navel n: пупок
+groin n: пах
+buttock n: ягодица
+jaw n: челюсть
+chin n: подбородок
+cheek n: щека
+forehead n: лоб
+temple n: висок; храм
+eyebrow n: бровь
+eyelid n: веко
+eyelash n: ресница
+iris n: радужная оболочка; ирис
+retina n: сетчатка
+cornea n: роговица
+nostril n: ноздря
+gum n: десна (чаще gums); жвачка (chewing gum)
+tongue n: язык (орган) + mother tongue — родной язык
+tonsil n: миндалина
+vertebra n: позвонок (мн. vertebrae)
+tibia n: большеберцовая кость
+fibula n: малоберцовая кость
+humerus n: плечевая кость
+radius n: лучевая кость; радиус
+ulna n: локтевая кость
+sternum n: грудина = breastbone
+clavicle n: ключица = collarbone
+collarbone n: ключица = clavicle
+scapula n: лопатка = shoulder blade
+shoulder blade n: лопатка = scapula
+patella n: надколенник, коленная чашечка = kneecap
+kneecap n: коленная чашечка = patella
+pelvis n: таз
+oesophageal a: пищеводный
+upper a: верхний # lower
+lower a: нижний # upper|v: снижать, опускать # raise
+# false friends: they look Russian and mean another thing
+accurate a: точный, верный (это не «аккуратный» — аккуратный будет neat) = precise # inaccurate
+sympathetic a: сочувствующий, понимающий (это не «симпатичный»)
+fabric n: ткань, материал (это не «фабрика» — фабрика будет factory) = material
+actual a: действительный, фактический (это не «актуальный») = real
+receipt n: чек, квитанция (это не «рецепт» — врачебный рецепт будет prescription)
+preservative n: консервант (это не «презерватив»)
+complexion n: цвет лица (это не «комплекция»)
+artist n: художник (это не «артист» — артист будет actor)
+lunatic n: сумасшедший (это не «лунатик»)
+genial a: приветливый, добродушный (это не «гениальный»)
+gymnasium n: спортивный зал (это не «гимназия») = gym
+intelligent a: умный (это не «интеллигентный») = clever, smart # stupid
+prospect n: перспектива (это не «проспект»)
+velvet n: бархат (это не «вельвет»)
+# words that synonyms and antonyms lead to
+glasses n: очки = spectacles + wear glasses — носить очки
+well-known a: известный = famous
+hard-working a: трудолюбивый # lazy
+old-fashioned a: старомодный # modern
+non-stop r: без остановки
+unkind a: недобрый, злой # kind
+unhelpful a: не желающий помочь, бесполезный # helpful
+incapable a: неспособный # capable
+ineffective a: неэффективный # effective
+gifted a: одарённый = talented
+earlier r: раньше # later
+midday n: полдень = noon # midnight
+poorly r: плохо = badly # well
+guidance n: руководство, помощь советом = advice
+co-worker n: коллега = colleague
+check-up n: медосмотр, плановый осмотр
+chemist's n: аптека (брит.) = pharmacy
+tips n: советы; чаевые
+thrilling a: захватывающий = exciting
+unfit a: не в форме; непригодный # fit
+could m: мог, умел (прошедшее от can); мог бы (вежливая просьба, возможность) # couldn't + Could you help me? — Вы не могли бы мне помочь? / could have done — мог бы сделать, но не сделал
+metro n: метро = underground
+km n: километр
+part-time a: на неполный день # full-time
+full-time a: на полный день # part-time
+nearest a: ближайший
+year-old a: летний (о возрасте) + a five-year-old boy — пятилетний мальчик
+catalogue n: каталог
+gastroenterologist n: гастроэнтеролог
+endocrinologist n: эндокринолог
+oncologist n: онколог
+oncology n: онкология
+urologist n: уролог
+nephrologist n: нефролог
+pulmonologist n: пульмонолог
+haematologist n: гематолог
+rheumatologist n: ревматолог
+otolaryngologist n: отоларинголог, лор = ENT specialist
+optometrist n: оптометрист (подбирает очки)
+psychiatry n: психиатрия
+psychology n: психология
+pathology n: патология
+histology n: гистология
+biochemistry n: биохимия
+microbiology n: микробиология
+gynaecology n: гинекология
+dermatology n: дерматология
+epidemiology n: эпидемиология

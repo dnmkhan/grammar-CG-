@@ -1,0 +1,275 @@
+bear n: медведь|v: терпеть, выносить = stand + can't bear — терпеть не могу
+bore v: наводить скуку, надоедать # interest
+bacterium n: бактерия (одна; мн. bacteria)
+bee n: пчела
+bind v: связывать = tie
+bang v: стукнуть, хлопнуть = bump|n: удар, грохот
+bazaar n: базар = market
+beshbarmak n: бешбармак
+british a: британский
+canadian a: канадский
+cannot m: не мочь, нельзя (= can't) # can
+cent n: цент
+cheetah n: гепард
+comedy n: комедия # tragedy
+conditioner n: кондиционер (для волос) + air conditioner — кондиционер (воздуха)
+cracker n: крекер
+crisp a: хрустящий|n: чипс (брит.) = chip
+diagram n: схема, диаграмма
+district n: район = area
+divorce v: разводиться # marry|n: развод # marriage
+dollar n: доллар
+dombra n: домбра
+drone n: дрон, беспилотник
+dutch a: нидерландский, голландский
+ecg n: ЭКГ, электрокардиограмма
+mri n: МРТ, магнитно-резонансная томография
+ct n: КТ, компьютерная томография
+cbc n: общий анализ крови (complete blood count)
+dna n: ДНК
+uv a: ультрафиолетовый
+tv n: телевизор, телевидение + on TV — по телевизору
+pc n: компьютер (персональный)
+id n: удостоверение личности
+pm r: после полудня (с 12:00 до полуночи) # am
+am r: до полудня (с полуночи до 12:00) # pm|v: есть, являюсь (форма be: I am)
+sec n: секунда = second
+mr n: мистер, господин
+mrs n: миссис, госпожа (замужняя)
+dr n: доктор
+economics n: экономика (наука)
+educate v: обучать, давать образование = teach
+eleven u: одиннадцать
+twelve u: двенадцать
+thirteen u: тринадцать
+fourteen u: четырнадцать
+fifteen u: пятнадцать
+sixteen u: шестнадцать
+seventeen u: семнадцать
+eighteen u: восемнадцать
+nineteen u: девятнадцать
+twenty u: двадцать
+thirty u: тридцать
+forty u: сорок
+fifty u: пятьдесят
+sixty u: шестьдесят
+seventy u: семьдесят
+eighty u: восемьдесят
+ninety u: девяносто
+third u: третий
+fourth u: четвёртый
+fifth u: пятый
+sixth u: шестой
+seventh u: седьмой
+eighth u: восьмой
+ninth u: девятый
+tenth u: десятый
+embarrass v: смущать, ставить в неловкое положение
+engage v: вовлекать, привлекать
+engagement n: помолвка; договорённость
+english a: английский|n: английский язык
+englishman n: англичанин
+russian a: русский, российский|n: русский язык; русский, россиянин
+kazakh a: казахский|n: казахский язык; казах
+kazakhstani a: казахстанский
+american a: американский|n: американец
+french a: французский|n: французский язык
+german a: немецкий|n: немецкий язык; немец
+italian a: итальянский|n: итальянский язык; итальянец
+spanish a: испанский|n: испанский язык
+chinese a: китайский|n: китайский язык
+japanese a: японский|n: японский язык
+korean a: корейский|n: корейский язык
+turkish a: турецкий|n: турецкий язык
+arab n: араб|a: арабский
+european a: европейский
+kazakhstan n: Казахстан
+russia n: Россия
+britain n: Великобритания = the UK
+england n: Англия
+america n: Америка
+france n: Франция
+germany n: Германия
+italy n: Италия
+spain n: Испания
+china n: Китай
+japan n: Япония
+korea n: Корея
+turkey n: Турция; индейка
+netherlands n: Нидерланды (всегда с the)
+kyrgyzstan n: Кыргызстан
+uzbekistan n: Узбекистан
+canada n: Канада
+mexico n: Мексика
+egypt n: Египет
+europe n: Европа
+asia n: Азия
+africa n: Африка
+london n: Лондон
+moscow n: Москва
+almaty n: Алматы
+astana n: Астана
+shymkent n: Шымкент
+istanbul n: Стамбул
+usa n: США (всегда с the)
+uk n: Великобритания (всегда с the)
+uae n: ОАЭ (всегда с the)
+exhaust v: изматывать; исчерпывать = tire
+excite v: волновать, увлекать
+everest n: Эверест
+extensive a: обширный = large
+extinguish v: тушить (огонь) = put out
+fate n: судьба = destiny
+flatmate n: сосед по квартире
+foolish a: глупый, безрассудный = silly # wise
+freeway n: автострада (амер.) = motorway
+frenchman n: француз
+fry v: жарить
+fully r: полностью = completely # partly
+gasoline n: бензин (амер.) = petrol
+genetics n: генетика
+giraffe n: жираф
+gladly r: с радостью, охотно = happily
+greatly r: значительно, очень = very much
+gymnastics n: гимнастика
+haematology n: гематология
+haemoglobin n: гемоглобин
+hallway n: коридор, прихожая = corridor
+handwrite v: писать от руки
+heartburn n: изжога
+himalayas n: Гималаи (всегда с the)
+horror n: ужас = fear
+hunter n: охотник
+icy a: ледяной; обледенелый = freezing
+impress v: впечатлять, производить впечатление
+influenza n: грипп (медицинское название) = flu
+insure v: страховать
+interest v: интересовать # bore
+jazz n: джаз
+jog v: бегать трусцой = run + go jogging — выйти на пробежку
+kilogram n: килограмм = kilo
+kingdom n: королевство + the United Kingdom — Соединённое Королевство
+lastly r: наконец, в заключение = finally
+lateness n: опоздание
+lunchtime n: обеденное время
+mall n: торговый центр
+maternity n: материнство + maternity leave — отпуск по беременности и родам
+mathematics n: математика = maths
+mausoleum n: мавзолей
+midwife n: акушерка
+millionaire n: миллионер
+modest a: скромный # boastful
+mount n: гора (в названиях: Mount Everest)
+nicely r: приятно, хорошо = well
+nightclub n: ночной клуб
+noodle n: лапша
+oesophagus n: пищевод
+ophthalmologist n: офтальмолог, глазной врач
+optimist n: оптимист # pessimist
+optional a: необязательный, по желанию # compulsory
+organ n: орган (тела)
+orphan n: сирота
+oyster n: устрица
+pacific a: тихоокеанский + the Pacific Ocean — Тихий океан
+paediatrics n: педиатрия
+pancreas n: поджелудочная железа
+paris n: Париж
+peak n: вершина, пик = top
+physicist n: физик
+physician n: врач, терапевт (это не «физик») = doctor
+pizza n: пицца
+plasma n: плазма
+policeman n: полицейский
+policewoman n: женщина-полицейский
+popcorn n: попкорн
+pray v: молиться
+pump n: насос|v: качать
+publicly r: публично # privately
+pyramid n: пирамида
+quiz n: викторина, небольшой тест = test
+race n: гонка; раса
+reasonably r: разумно; довольно = fairly
+refrigerator n: холодильник = fridge
+regain v: вернуть себе, восстановить = recover # lose + regain consciousness — прийти в сознание
+relation n: отношение, связь; родственник = connection
+relativity n: относительность
+renew v: продлевать, обновлять (паспорт, книгу) = extend
+renovate v: ремонтировать (здание) = do up
+republic n: республика
+residence n: резиденция, место проживания = home
+robber n: грабитель = thief
+royal a: королевский
+sahara n: Сахара (всегда с the)
+saline n: физраствор
+satisfy v: удовлетворять = please
+scalpel n: скальпель
+scarcely r: едва, почти не = hardly
+scare v: пугать = frighten
+seed n: семя, семечко
+servant n: слуга
+shallow a: мелкий, неглубокий # deep
+snowball n: снежок
+socks n: носки
+soda n: газировка = fizzy drink
+southeast n: юго-восток
+southern a: южный # northern
+northern a: северный # southern
+eastern a: восточный # western
+western a: западный # eastern
+spite n: злоба + in spite of — несмотря на
+sterilise v: стерилизовать, дезинфицировать
+sting v: жалить; щипать|n: укус (пчелы)
+storeroom n: кладовая
+subjunctive n: сослагательное наклонение (I suggest he go)
+sue v: подавать в суд на
+sunscreen n: солнцезащитный крем
+supply n: запас, поставка # demand|v: снабжать, поставлять = provide
+tag n: ярлык, метка + question tag — хвостовой вопрос (..., isn't it?)
+tail n: хвост
+tennis n: теннис
+tenge n: тенге
+terrify v: приводить в ужас = scare
+thesis n: диссертация, дипломная работа
+tiger n: тигр
+tough a: жёсткий; трудный; выносливый = hard # easy
+undress v: раздеваться # dress
+union n: союз
+unite v: объединять = join # divide
+unit n: раздел, юнит; единица (измерения)
+united a: объединённый
+unplug v: выключить из розетки # plug in
+unsuccessful a: неудачный # successful
+vast a: огромный = huge
+volcano n: вулкан
+wave n: волна|v: махать (рукой)
+wire n: провод = cable
+wow i: ничего себе!, вау!
+yoga n: йога
+zip n: молния (застёжка)
+sth d: что-то (сокращение something в словарях)
+sb d: кто-то, кого-то (сокращение somebody в словарях)
+etc r: и так далее
+eg r: например = for example
+adj n: прилагательное (сокращение adjective)
+adv n: наречие (сокращение adverb)
+cardiac a: сердечный (мед.)
+swelling n: отёк, опухоль
+rash n: сыпь
+bleed v: кровоточить (идёт кровь)
+bleeding n: кровотечение
+vomit v: рвать (кого-то вырвало) = throw up|n: рвота
+sneeze v: чихать
+pregnant a: беременная
+pregnancy n: беременность
+bruise n: синяк, ушиб
+sprain n: растяжение связок|v: растянуть (связки)
+limb n: конечность (рука или нога)
+joint n: сустав|a: совместный # separate
+chronic a: хронический # acute
+acute a: острый (о болезни, боли) # chronic
+inflammation n: воспаление
+relief n: облегчение
+appetite n: аппетит
+fasting n: голодание, приём натощак
+dosage n: дозировка = dose
+nauseous a: испытывающий тошноту = sick

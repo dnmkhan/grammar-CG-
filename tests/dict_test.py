@@ -1,0 +1,102 @@
+"""Dictionary: hold any word (a button is not pressed), meaning in the sentence, forms, expressions, Russian -> English, tasks do not give answers away,
+saving, the search page, a swipe / Escape, the switch, the big dictionary offline (site)."""
+import asyncio, json, os, sys
+HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
+from common import CHROME, APP, SITE
+from playwright.async_api import async_playwright
+SH=os.path.join(HERE,'shots','dict')+'/'; os.makedirs(SH,exist_ok=True)
+bad=[]
+def ok(c,name,x=''):
+    print('ok  ' if c else 'FAIL',name,'' if c else x)
+    if not c: bad.append(name)
+PT="""async([sel,word])=>{for(const e of document.querySelectorAll(sel)){if(!e.getClientRects().length||!e.textContent.includes(word))continue;e.scrollIntoView({block:'center'});await new Promise(r=>setTimeout(r,120));
+ const w=document.createTreeWalker(e,4);while(w.nextNode()){const i=w.currentNode.data.indexOf(word);if(i<0)continue;const r=document.createRange();r.setStart(w.currentNode,i);r.setEnd(w.currentNode,i+word.length);const b=r.getClientRects()[0];return[b.left+b.width/2,b.top+b.height/2,b.left+4,b.right-4];}}return null;}"""
+async def hold(pg,sel,word,ms=500,slide=None):
+    p=await pg.evaluate(PT,[sel,word]); assert p,(sel,word)
+    c=await pg.context.new_cdp_session(pg); t=lambda k,x=None,y=None:c.send('Input.dispatchTouchEvent',{'type':k,'touchPoints':[] if x is None else [{'x':x,'y':y}]})
+    await t('touchStart',p[0],p[1]); await pg.wait_for_timeout(ms); seen=await pg.evaluate("document.querySelector('#dxHl')?.innerText||''")
+    if slide:
+        q=await pg.evaluate(PT,[sel,slide]); await t('touchMove',q[0],q[1]); await pg.wait_for_timeout(60)
+    await t('touchEnd'); await pg.wait_for_timeout(250); return seen
+opened=lambda pg:pg.evaluate("!!document.querySelector('#dx:not([hidden])')")
+async def text(pg):
+    await pg.wait_for_function("(()=>{const m=document.querySelector('#dxM');return m&&!m.querySelector('.spin')&&m.innerText})()",timeout=15000); return await pg.inner_text('#dxM')
+close=lambda pg:pg.keyboard.press('Escape')
+prog=lambda pg:pg.evaluate("window.__eguFlush&&window.__eguFlush(),JSON.parse(localStorage.getItem('egu5.progress.v1')||'{}')")
+async def main():
+    errs=[]
+    async with async_playwright() as p:
+        b=await p.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
+        ctx=await b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True); pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
+        await pg.goto(APP+'#u-7'); await pg.wait_for_selector('.ex .en'); await pg.wait_for_function('window.__eguDx'); await pg.evaluate("__eguDx.load('core')")
+        # --- a word in an example: the meaning of this very sentence
+        seen=await hold(pg,'.ex .en','passed'); t=await text(pg)
+        ok(seen=='сдать','short translation while the finger holds',seen)
+        ok('pass' in t and 'passed — 2-я и 3-я форма' in t and t.index('сдать')<t.index('Другие значения')<t.index('проходить'),'form and meaning in the sentence',t[:200])
+        await pg.screenshot(path=SH+'word.png')
+        await pg.click('#dx [data-dxsave="pass"]'); await close(pg); await pg.wait_for_timeout(500); g=(await prog(pg))['m'].get('gl',[])
+        ok(any(x['w']=='pass' and 'anatomy exam' in x['ctx'] and x['u']=='7' and 'сдать' in x['tr'] for x in g),'saved with translation, sentence and unit',g)
+        # --- a button: the word opens, the button is not pressed; a short tap still works
+        await hold(pg,'button','Карточки'); t=await text(pg)
+        ok('card' in t and await pg.evaluate("document.querySelector('.tabs .on').textContent.trim()")=='Теория','a held button is not pressed',t[:80]); await close(pg)
+        await pg.evaluate("[...document.querySelectorAll('.tabs button')].find(b=>b.textContent.includes('Слушать')).scrollIntoView({block:'center'})")
+        await pg.tap('.tabs button:has-text("Слушать")'); await pg.wait_for_timeout(200)
+        ok(not await opened(pg) and 'Слушать' in await pg.evaluate("document.querySelector('.tabs .on').textContent"),'a tap on a button works as before')
+        await pg.tap('.tabs button:has-text("Теория")'); await pg.wait_for_timeout(200)
+        # --- a phrase
+        await hold(pg,'.ex .en','technical',slide='problem'); t=await text(pg); ok('technical problem' in t and 'По словам' in t and 'Метро закрыто' in t,'sliding on takes a phrase',t[:120]); await close(pg)
+        # --- a scroll is not a hold
+        c=await ctx.new_cdp_session(pg); q=await pg.evaluate(PT,['.ex .en','technical'])
+        await c.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':q[0],'y':q[1]}]})
+        for d in (12,40,80): await c.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':q[0],'y':q[1]-d}]}); await pg.wait_for_timeout(30)
+        await pg.wait_for_timeout(450); await c.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]}); await pg.wait_for_timeout(150); ok(not await opened(pg),'scrolling opens nothing')
+        # --- chips, back, closing
+        await pg.evaluate("__eguDx.open('begin')"); await text(pg); await pg.click('#dxM .dx-c:has-text("finish")'); t=await text(pg); ok('заканчивать' in t,'an antonym opens',t[:80])
+        await pg.click('#dx [data-dxback]'); ok('begin' in await text(pg) and await pg.evaluate("document.querySelector('[data-dxback]').hidden"),'back to the first word')
+        await pg.mouse.click(195,30); await pg.wait_for_timeout(100); ok(not await opened(pg),'a tap beside closes')
+        # --- lookups
+        R=await pg.evaluate("""async()=>{await Promise.all(['core','base','ru'].map(__eguDx.load));const D=__eguDx,f=(w,p)=>(D.find(w,p)[0]||{}).w,ru=w=>D.ru(w).o.map(x=>x.w);
+          return{went:f('went'),children:f('children'),studies:f('studies'),wound:f('wound'),building:f('building'),fit:[D.fit('patient','Будь терпеливым.'),D.fit('patient','Пациента осмотрели.'),D.fit('ward','Он лежит в палате.')],
+           ex:[D.expr("I'm looking forward to the weekend.",4)[0],D.expr('Could you turn the light off?',10)[0],D.expr('He goes on holiday every year.',3)[0]||''],angina:D.find('angina')[0].t,ru:[ru('пациентами')[0],ru('если')[0],ru('уже')[0],ru('ангина')[0]],
+           s:[D.search('ghbdtn').hit,D.search('руддщ').hit,D.search('recieve').s[0],D.search('appo').s[0]],all:[...document.querySelectorAll('x')].length}}""")
+        ok([R[k] for k in ('went','children','studies','wound','building')]==['go','child','study','wound','building'],'forms of words',R)
+        ok(R['fit']==['терпеливый','пациент','палата'],'the Russian line chooses the meaning',R['fit']); ok(R['ex']==['look forward to','turn off',''],'expressions in a sentence',R['ex'])
+        ok(R['angina']=='стенокардия' and R['ru']==['patient','if','already','tonsillitis'],'Russian to English, false friends',[R['angina'],R['ru']]); ok(R['s']==['привет','hello','receive','appointment'],'wrong keyboard, typo, beginning of a word',R['s'])
+        # --- every word of the units is in the dictionary
+        miss=await pg.evaluate("""async()=>{const U=await(await fetch('data/units.json')).json(),m={};for(const u of U)for(const p of u.p)for(const [en] of p.e||[])for(const w of en.replace(/\\*\\*/g,'').match(/[A-Za-zÀ-ɏ]+(?:['’-][A-Za-zÀ-ɏ]+)*/g)||[])if(/^[a-z]/.test(w)&&w.length>1&&!__eguDx.find(w).length)m[w]=1;return Object.keys(m)}""")
+        ok(len(miss)<=8,'words of all lesson examples are known',miss); print('    not found:',miss)
+        # --- a task waits for an answer: Russian is not translated at once, forms are hidden
+        cards=await pg.evaluate("__eguCards('7')"); seed=[c for c in cards if c['y']=='t'][:1]+[c for c in cards if c['y']=='g' and '(' in c['f']][:1]
+        await pg.evaluate("__eguDx.open('lose')"); ok('lost' in await pg.inner_text('.dx-vf'),'forms of a verb are shown'); await close(pg)
+        for c0 in seed:
+            await pg.evaluate("""([id])=>{const k='egu5.progress.v1',P=JSON.parse(localStorage.getItem(k));const t=Math.floor(Date.now()/864e5);P.c={[id]:[t-1,3,250,2,0,t-4]};P.us={'7':{on:1}};P.m.newPerDay=0;P.m.ts=Date.now();P.m.tw=false;localStorage.setItem(k,JSON.stringify(P));}""",[c0['id']])
+            pg2=await ctx.new_page(); pg2.on('pageerror',lambda e:errs.append(str(e))); await pg2.goto(APP+'#review'); await pg2.wait_for_selector('main .btn'); 
+            if not await pg2.query_selector('.fc'): await pg2.evaluate("(document.querySelector('#app [data-primary]')||document.querySelector('#app .btn.pri')).click()")
+            await pg2.wait_for_selector('.fc'); await pg2.evaluate("__eguDx.load('core')")
+            import re
+            if c0['y']=='t':
+                w=max(re.findall('[А-Яа-яё]+',c0['f']),key=len); await hold(pg2,'.fc .fr',w); t=await text(pg2); ok('Сначала попробуй' in t and not re.search('[A-Za-z]',t),'the answer is not given away',t[:120])
+                await pg2.click('#dx [data-dxgo]'); ok(re.search('[A-Za-z]{2}',await text(pg2)),'still can be opened on purpose'); await close(pg2)
+            else:
+                w=re.search(r'\(([a-z]+)',c0['f'])[1]; await hold(pg2,'.fc .fr',w); t=await text(pg2); ok('после ответа' in t and not await pg2.query_selector('.dx-vf'),'forms stay hidden before the answer',t[:160]); await close(pg2)
+            await pg2.close()
+        # --- the page
+        await pg.goto(APP+'#home'); await pg.evaluate("location.hash='#glossary'"); await pg.wait_for_selector('#dxQ'); await pg.fill('#dxQ','kidney'); await pg.wait_for_function("document.querySelector('#dxPg')?.innerText.includes('почка')")
+        await pg.click('#dxPg [data-dxsave]'); await pg.wait_for_timeout(100); ok('kidney' in await pg.inner_text('#glBox'),'saved from the page, seen in own words'); await pg.screenshot(path=SH+'page.png')
+        await pg.fill('#dxQ','qwrtpsdf'); await pg.wait_for_timeout(500); ok('нет в словаре' in await pg.inner_text('#dxR'),'an unknown word is said plainly',await pg.inner_text('#dxR'))
+        # --- the switch
+        await pg.evaluate("location.hash='#prefs'"); await pg.wait_for_selector('#pGl'); await pg.evaluate("document.querySelector('#pGl').click()"); await pg.evaluate("location.hash='#u-7'"); await pg.wait_for_selector('.ex .en')
+        await hold(pg,'.ex .en','passed'); ok(not await opened(pg),'can be switched off'); await ctx.close()
+        # --- computer: click in an example, double click elsewhere, Escape
+        ctx=await b.new_context(viewport={'width':1280,'height':800}); pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e))); await pg.goto(APP+'#u-7'); await pg.wait_for_selector('.ex .en')
+        q=await pg.evaluate(PT,['.ex .en','passed']); await pg.mouse.click(q[0],q[1]); t=await text(pg); await pg.wait_for_timeout(100); r=await pg.evaluate("(()=>{const r=document.querySelector('#dxIn').getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]})()")
+        ok('сдать' in t and r[0]>=0 and r[1]>=0 and r[2]<=1280 and r[3]<=800 and not(r[0]<q[0]<r[2] and r[1]<q[1]<r[3]),'the window stands beside the word',r); await pg.screenshot(path=SH+'desktop.png'); await close(pg); ok(not await opened(pg),'Escape closes')
+        await ctx.close()
+        # --- the site: the big dictionary is there without the internet
+        ctx=await b.new_context(viewport={'width':390,'height':844}); pg=await ctx.new_page(); await pg.goto(SITE+'#glossary'); await pg.wait_for_function("navigator.serviceWorker.controller",timeout=30000); await pg.reload(); await pg.wait_for_selector('#dxQ')
+        await pg.evaluate("Promise.all(['core','base','ru'].map(__eguDx.load))"); await pg.wait_for_function("caches.open('egu-dict-v1').then(c=>c.keys()).then(k=>k.length===2)"); await ctx.set_offline(True); await pg.reload(); await pg.wait_for_selector('#dxQ')
+        await pg.fill('#dxQ','reluctant'); await pg.wait_for_function("document.querySelector('#dxPg')?.innerText.includes('неохотный')",timeout=15000); ok(True,'works offline'); await b.close()
+    print('errors',errs); 
+    if bad or errs: sys.exit(1)
+    print('DICT OK')
+asyncio.run(main())

@@ -64,11 +64,6 @@ kbd{font:600 12px/1 ui-monospace,monospace;border:1px solid var(--line);border-b
 .vg-v.good{border-color:var(--ok);background:var(--okbg)}.vg-v.bad{border-color:var(--bad);background:var(--badbg)}
 .ico.sm{width:30px;height:30px}.ico.sm svg{width:15px;height:15px}
 /* glossary */
-.gpop{position:fixed;z-index:65;background:var(--card);border:1px solid var(--line);border-radius:var(--r2);box-shadow:0 10px 32px rgba(10,16,30,.22);padding:12px}
-.gpop[hidden]{display:none}
-.gp-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}.gp-h b{font-size:18px}.gp-x{margin-left:auto}
-.gp-c{margin-bottom:8px;line-height:1.4}.gp-n{min-height:16px;margin:4px 0 6px}
-.gp-a{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.gp-a .lnk{margin-left:auto}
 .ex .en,.full>span,.du-ex .en{cursor:text}
 .gl-l{display:grid;gap:8px}
 .gl-r{border:1px solid var(--line);border-radius:var(--r1);padding:10px 12px;background:var(--card)}
