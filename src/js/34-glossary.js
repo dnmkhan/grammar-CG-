@@ -15,9 +15,9 @@ let GQ='',GD=null;
 function vGlossary(app){
   if(GD)return renderGD(app);
   app.innerHTML=`<h1>Словарь</h1>
-  <div class="dx-q"><input class="inp" id="dxQ" type="text" placeholder="Введи любое слово" value="${esc(DXQ)}" aria-label="Найти слово в словаре" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="dx-x" type="button" id="dxQx" aria-label="Очистить" ${DXQ?'':'hidden'}>${IC.x}</button></div>
+  <div class="dx-q"><textarea class="inp" id="dxQ" rows="1" placeholder="Слово или предложение" aria-label="Слово или предложение для перевода" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">${esc(DXQ)}</textarea><button class="dx-x" type="button" id="dxQx" aria-label="Очистить" ${DXQ?'':'hidden'}>${IC.x}</button></div>
   <div id="dxR"></div><section id="glBox" class="gl-box"></section>
-  <p class="dx-src">Слова уроков и медицины составлены для этого тренажёра. Остальные взяты из Wiktionary через <a href="https://www.wikdict.com" target="_blank" rel="noopener">WikDict</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ru" target="_blank" rel="noopener">CC BY-SA 3.0</a>), синонимы и антонимы — из WordNet 3.0, © 2006 Princeton University. <a href="data/dict-LICENSE.txt" target="_blank" rel="noopener">Лицензии</a></p>`;
+  <p class="dx-src">Слова уроков и медицины составлены для этого тренажёра. Остальные взяты из Wiktionary через <a href="https://www.wikdict.com" target="_blank" rel="noopener">WikDict</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ru" target="_blank" rel="noopener">CC BY-SA 3.0</a>), синонимы и антонимы — из WordNet 3.0, © 2006 Princeton University. Предложения переводит онлайн <a href="https://mymemory.translated.net" target="_blank" rel="noopener">MyMemory</a> или ИИ с твоим ключом: текст уходит в этот сервис, личное туда не вставляй. <a href="data/dict-LICENSE.txt" target="_blank" rel="noopener">Лицензии</a></p>`;
   dxPage(app);glDraw();dxHint();
 }
 /* the learner's own words */

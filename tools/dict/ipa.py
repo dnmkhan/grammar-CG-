@@ -24,7 +24,7 @@ def fix(s):
         out.append(w.replace('ˈ', '') if vow == 1 and ' ' not in s else w)
     r = re.sub(r'^([ɪeʌ]|kə)ŋ(?=ˈ[kg])', r'\1n', ' '.join(out))
     i = r.find('ˈ')
-    return (r[:i] + r[i:].replace('ˌ', '')).replace('wɒn', 'wʌn') if i >= 0 else r.replace('wɒn', 'wʌn')
+    return (r[:i] + r[i:].replace('ˌ', '')) if i >= 0 else r
 
 
 def ipa(words):

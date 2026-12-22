@@ -96,9 +96,12 @@ function dxExpr(en,at){const T=dxTokens(en),me=T.findIndex(t=>t.at===at);if(me<0
 /* real sentences of the lessons with this word: first the topics already learnt, short ones */
 function dxForms(w){if(w.length<2)return[w];const s=new Set([w]),C=DX.core,v=w.split(' ')[0],rest=w.slice(v.length);const e=v.replace(/e$/,''),y=v.replace(/y$/,'i'),d=v+v.slice(-1);
   for(const x of [v,v+'s',v+'es',y+'es',v+'d',v+'ed',y+'ed',d+'ed',v+'ing',e+'ing',d+'ing',...(C.bv2[v]||[]),...Object.keys(DX_IRR).filter(k=>DX_IRR[k][0]===v&&!/степень/.test(DX_IRR[k][1]))])s.add(x+rest);return[...s];}
-function dxExamples(w,sep,skip,n=3){if(!DX.ex){DX.ex=[];const seen=new Set();for(const u of U)for(const p of u.p)for(const [en,ru] of p.e||[]){const t=plain(en),k=dxKey(en);if(!ru||seen.has(k)||t.length>110||/ \/ | = |\(/.test(t))continue;seen.add(k);DX.ex.push({t,ru:plain(ru),u:u.id,k});}}
+function dxExamples(w,sep,skip,n=3){if(!DX.ex){DX.ex=[];const seen=new Set(),put=(en,ru,u,c)=>{const t=plain(en),k=dxKey(en);if(!ru||seen.has(k)||t.length>110||/ \/ | = |\(|_/.test(t))return;seen.add(k);DX.ex.push({t,ru:plain(ru),u,k,c});};
+    for(const u of U)for(const p of u.p)for(const [en,ru] of p.e||[])put(en,ru,u.id,'');
+    for(const u of U)for(const c of u.c){if(c.y==='t')put(c.a[0],c.f,u.id,c.id);else if(c.full&&c.ru)put(c.full,c.ru,u.id,c.id);}}
   const q=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),F=dxForms(w).map(q);let re;
   if(sep){const i=w.indexOf(' ');re=new RegExp('\\b(?:'+dxForms(w.slice(0,i)).map(q).join('|')+")(?: [a-z']+){0,3}? "+q(w.slice(i+1))+'\\b','i');}else re=new RegExp("(?<![\\w'-])(?:"+F.join('|')+")(?![\\w-])",'i');
+  if(n===0)return re; // only the pattern: to light the word up in a sentence
   const o=[];for(const x of DX.ex){if(x.k===skip)continue;const m=re.exec(x.t);if(m)o.push(Object.assign({m},x));}
   const on=x=>P.us[x.u]&&P.us[x.u].on?0:1;return o.sort((a,b)=>on(a)-on(b)||Math.abs(a.t.length-42)-Math.abs(b.t.length-42)).slice(0,n);}
 
@@ -120,9 +123,12 @@ function dxRuList(raw){const w=dxYo(raw),l=dxRuLemma(w),C=DX.core,o=[];if(!l)ret
   return{l,o};}
 
 /* ---------- the card ---------- */
+/* names are kept in small letters inside, and shown as they are written */
+const DX_CAP=new Set('i monday tuesday wednesday thursday friday saturday sunday january february march april may_ june july august september october november december english russian kazakh kazakhstani american french german italian spanish chinese japanese korean turkish dutch british canadian arab european englishman frenchman kazakhstan russia britain england america france germany italy spain china japan korea netherlands kyrgyzstan uzbekistan canada mexico egypt europe asia africa london paris moscow almaty astana shymkent istanbul everest himalayas sahara pacific celsius nauryz christmas'.split(' ')),DX_UP=new Set('ecg mri ct cbc dna uv tv pc id usa uk uae'.split(' ')),DX_T1={mr:'Mr',mrs:'Mrs',dr:'Dr'};
+const dxCap=w=>DX_UP.has(w)?w.toUpperCase():DX_T1[w]||(DX_CAP.has(w)?w[0].toUpperCase()+w.slice(1):w);
 const dxLen=w=>{const n=Math.max(...w.split(' ').map(x=>x.length));return n>17?'xl':n>12?'l':'';}; // a long word stays on one line
 const dxHi=(t,m)=>esc(t.slice(0,m.index))+'<mark>'+esc(m[0])+'</mark>'+esc(t.slice(m.index+m[0].length));
-const dxChip=w=>`<button class="dx-c" type="button" lang="en" data-dxw="${esc(w)}">${esc(w)}</button>`;
+const dxChip=w=>`<button class="dx-c" type="button" lang="en" data-dxw="${esc(w)}">${esc(dxCap(w))}</button>`;
 const dxSrc=src=>src==='b'?'<p class="dx-src">Из большого словаря: Wiktionary, WordNet</p>':'';
 function dxSaved(w,tr,ctx,u){const h=!!glFind(w),many=/\s/.test(w)&&!dxFind(w).length;return `<button class="btn ${h?'':'pri'}" type="button" data-dxsave="${esc(w)}" data-tr="${esc(tr)}" data-ctx="${esc(ctx||'')}" data-u="${esc(u||'')}">${h?IC.ok+'В твоих словах':many?'Учить фразу':/\s/.test(w)?'Учить выражение':'Учить слово'}</button>`;}
 function dxEnHTML(v){const F=dxFind(v.w,v.prev),f=F[v.alt||0];if(!f)return'';
@@ -132,21 +138,31 @@ function dxEnHTML(v){const F=dxFind(v.w,v.prev),f=F[v.alt||0];if(!f)return'';
   const s0=fit?bl[fit.bi][1][fit.si]:bl[0][1][0],many=bl.reduce((n,b)=>n+b[1].length,0)>1,quiet=v.quiet;
   const top=sure?sure.f.t:fit?fit.t:s0[0],tr0=sure?sure.x.p[2][sure.f.si][0]:s0[0],hw=sure?sure.x.p[0]:f.w;
   const vb=bl.some(b=>b[0]==='v')&&VERBS.find(q=>q.v1===f.w),low=dxLow(v.w);
-  let h=`<div class="dx-h ${dxLen(f.w)}"><h2 lang="en" id="dxT">${esc(f.w)}</h2>${f.ipa?`<span class="dx-ipa">/${esc(f.ipa)}/</span>`:''}${spkBtn(f.w)}</div>`;
+  let h=`<div class="dx-h ${dxLen(f.w)}"><h2 lang="en" id="dxT">${esc(dxCap(f.w))}</h2></div>`+dxVoice(f.w,f.ipa);
   if(f.note&&low!==f.w.toLowerCase()||f.parts||/^сокращ/.test(f.note))h+=`<p class="dx-nt"><b lang="en">${esc(v.w)}</b> — ${esc(f.note||'другое написание')}</p>`;
-  const pn=b=>DX_POS[b[0]]||'',lead=sure||fit||!many,rest=bl.map((b,bi)=>[b,b[1].filter((s,si)=>!(fit&&!sure&&fit.bi===bi&&fit.si===si))]).filter(x=>x[1].length);
+  const pn=b=>DX_POS[b[0]]||'',lead=sure||fit||!many,rest=bl.map((b,bi)=>[b,b[1].map((s,si)=>[s,si]).filter(([s,si])=>!(fit&&!sure&&fit.bi===bi&&fit.si===si)),bi]).filter(x=>x[1].length);
   const gl=t=>t?`<small${/^[ -~’“”—…éï]+$/.test(t)?' lang="en"':''}>${esc(t)}</small>`:'';
   if(lead)h+=`<p class="dx-top">${esc(top)}${sure?gl(sure.x.p[2][sure.f.si][1]):gl(s0[1])+(f.parts||f.sep!=null||rest.length&&many?'':gl(pn(bl[fit?fit.bi:0])))}</p>`;
+  /* every meaning with its own sentences: written for the dictionary, else one of the lessons that fits */
+  const own=f.src==='c'&&DX.core.ex[f.w]||[],re=dxExamples(f.w,f.sep,'',0),shown=new Set(c?[dxKey(c.en)]:[]),pool=quiet||f.parts?[]:dxExamples(f.w,f.sep,c&&dxKey(c.en),150);
+  const flat=(bi,si)=>bl.slice(0,bi).reduce((n,b)=>n+b[1].length,0)+si;
+  const line=(en,r)=>{const m=re.exec(en);return `<div class="dx-e"><div><p lang="en">${m?dxHi(en,m):esc(en)}</p><p class="ru">${esc(r)}</p></div>${dxSpk(en)}</div>`;};
+  const exOf=(bi,si,n)=>{if(quiet||f.parts)return'';const k=flat(bi,si),A=own.filter(x=>x[0]===k).map(x=>[x[1],x[2]]);
+    if(A.length<n)for(const x of pool){if(A.length>=n)break;if(shown.has(x.k))continue;const q=dxFit(bl,x.ru);if(q&&q.bi===bi&&q.si===si||!many)A.push([x.t,x.ru]);}
+    return A.slice(0,n).map(x=>{shown.add(dxKey(x[0]));return line(x[0],x[1]);}).join('');};
+  if(lead&&!sure)h+=exOf(fit?fit.bi:0,fit?fit.si:0,many?2:3);
+  if(sure){const x=dxExamples(sure.x.p[0],sure.x.p[1],dxKey(c.en),2);if(!quiet)h+=x.map(y=>{shown.add(y.k);return `<div class="dx-e"><div><p lang="en">${dxHi(y.t,y.m)}</p><p class="ru">${esc(y.ru)}</p></div>${dxSpk(y.t)}</div>`;}).join('');}
+  if(c&&!quiet&&(c.en.match(/[A-Za-z]+/g)||[]).length>2)h+=`<button class="dx-sen" type="button" data-dxsen><b lang="en">${esc(c.en)}</b><span>Перевод и озвучка всего предложения</span></button>`;
   if(sure)h+=`<p class="dx-here">Здесь это выражение <button class="dx-c" type="button" lang="en" data-dxw="${esc(hw)}">${esc(hw)}</button></p>`;
   
   if(f.parts)h+=`<div class="dx-cs">${f.parts.map(dxChip).join('')}</div>`;
   if(vb&&!quiet)h+=`<p class="dx-vf" lang="en"><b>${esc(vb.v1)}</b><b>${esc(vb.v2)}</b><b>${esc(vb.v3)}</b></p>`;
   if(x0&&!sure)h+=`<p class="dx-here">Бывает выражение <button class="dx-c" type="button" lang="en" data-dxw="${esc(x0.x.p[0])}">${esc(x0.x.p[0])}</button> <span>${esc(x0.x.p[2][0][0])}</span></p>`;
-  if(many&&rest.length)h+=`<div class="dx-ss">${lead?`<h3>${sure?`Само слово <span lang="en">${esc(f.w)}</span>`:'Другие значения'}</h3>`:''}${rest.map(([b,S])=>`<section>${pn(b)?`<h4>${pn(b)}</h4>`:''}<ol class="${S.length<2?'one':''}">${S.map(s=>`<li><b>${esc(s[0])}</b>${gl(s[1])}</li>`).join('')}</ol></section>`).join('')}</div>`;
+  if(many&&rest.length)h+=`<div class="dx-ss">${lead?`<h3>${sure?`Само слово <span lang="en">${esc(f.w)}</span>`:'Другие значения'}</h3>`:''}${rest.map(([b,S,bi])=>`<section>${pn(b)?`<h4>${pn(b)}</h4>`:''}<ol class="${S.length<2?'one':''}">${S.map(([s,si])=>`<li><b>${esc(s[0])}</b>${gl(s[1])}${exOf(bi,si,1)}</li>`).join('')}</ol></section>`).join('')}</div>`;
   const uses=bl.flatMap(b=>b[4]||[]);
   if(uses.length&&!quiet)h+=`<div class="dx-b"><h3>С какими словами</h3><dl>${uses.map(u=>`<div><dt lang="en">${esc(u[0])}</dt><dd>${esc(u[1])}</dd></div>`).join('')}</dl></div>`;
-  const ex=quiet||/^x$/.test(bl[0][0])&&f.parts?[]:dxExamples(f.w,f.sep,c&&dxKey(c.en));
-  if(ex.length)h+=`<div class="dx-b"><h3>Примеры из уроков</h3>${ex.map(x=>`<div class="dx-e"><div><p lang="en">${dxHi(x.t,x.m)}</p><p class="ru">${esc(x.ru)}</p></div>${spkBtn(x.t)}</div>`).join('')}</div>`;
+  const ex=pool.filter(x=>!shown.has(x.k)).slice(0,2);
+  if(ex.length)h+=`<div class="dx-b"><h3>Ещё из уроков</h3>${ex.map(x=>line(x.t,x.ru)).join('')}</div>`;
   const syn=[...new Set(bl.flatMap(b=>b[2]||[]))].slice(0,8),ant=[...new Set(bl.flatMap(b=>b[3]||[]))].slice(0,6);
   if(syn.length)h+=`<div class="dx-b"><h3>Синонимы</h3><div class="dx-cs">${syn.map(dxChip).join('')}</div></div>`;
   if(ant.length)h+=`<div class="dx-b"><h3>Антонимы</h3><div class="dx-cs">${ant.map(dxChip).join('')}</div></div>`;
@@ -155,27 +171,27 @@ function dxEnHTML(v){const F=dxFind(v.w,v.prev),f=F[v.alt||0];if(!f)return'';
   if(quiet)h+='<p class="dx-src">Формы и примеры откроются после ответа на задание.</p>';
   h+=dxSrc(f.src)+'<div class="dx-ai" id="dxAi" hidden></div>';
   const n=dxCount(hw);
-  h+=`<div class="dx-a">${n>=3&&!glFind(hw)&&!f.parts?`<p>Ты открываешь это слово уже ${n}-й раз. Сохрани его, и оно вернётся на повторение.</p>`:''}${f.parts?'':dxSaved(hw,tr0,c?c.en:ex[0]?ex[0].t:'',c?c.u:'')}${c&&SMP.api?`<button class="btn" type="button" data-dxai="${esc(v.w)}">Объяснить здесь</button>`:''}</div>`;
+  h+=`<div class="dx-a">${n>=3&&!glFind(hw)&&!f.parts?`<p>Ты открываешь это слово уже ${n}-й раз. Сохрани его, и оно вернётся на повторение.</p>`:''}${f.parts?'':dxSaved(hw,tr0,c?c.en:own[0]?own[0][1]:ex[0]?ex[0].t:'',c?c.u:'')}${SMP.api&&!quiet&&!f.parts?`<button class="btn" type="button" data-dxai="${esc(sure?hw:f.w)}">${c?'Объяснить здесь':'Ещё примеры'}</button>`:''}</div>`;
   return h;}
 function dxRuHTML(v){const {l,o}=dxRuList(v.w);if(!o.length)return'';const w=dxYo(v.w);
   return `<div class="dx-h ${dxLen(l)}"><h2 id="dxT">${esc(l===w?v.w.toLowerCase():l)}</h2></div>${l!==w?`<p class="dx-nt"><b>${esc(v.w)}</b> — форма этого слова</p>`:''}
-   <div class="dx-r">${o.map(x=>`<div><button type="button" data-dxw="${esc(x.w)}"><b lang="en">${esc(x.w)}</b>${x.ipa?`<span class="dx-ipa">/${esc(x.ipa)}/</span>`:''}<span>${esc(x.t)}</span>${x.g&&!/^[ -~]+$/.test(x.g)?`<small>${esc(x.g)}</small>`:''}</button>${spkBtn(x.w)}</div>`).join('')}</div>`;}
+   <div class="dx-r">${o.map(x=>`<div><button type="button" data-dxw="${esc(x.w)}"><b lang="en">${esc(dxCap(x.w))}</b>${x.ipa?`<span class="dx-ipa">/${esc(x.ipa)}/</span>`:''}<span>${esc(x.t)}</span>${x.g&&!/^[ -~]+$/.test(x.g)?`<small>${esc(x.g)}</small>`:''}</button>${dxSpk(x.w)}</div>`).join('')}</div>`;}
 /* a phrase: a ready expression, else the known line of the lesson, else word by word */
 function dxPhHTML(v){const t=v.w,en=/[A-Za-z]/.test(t),k=dxYo(t),pr=en&&dxPairs().get(dxKey(t)),ui=!en&&DX.core.ru[k];
-  let h=`<div class="dx-h ph"><h2 id="dxT" ${en?'lang="en"':''}>${esc(t)}</h2>${en?spkBtn(t):''}</div>`;
-  const good=pr?pr.ru:ui?ui.map(x=>x[0].join(', ')).join('; '):'';if(good)h+=`<p class="dx-top" ${ui?'lang="en"':''}>${esc(good)}</p>`;
-  if(!good&&v.ctx&&v.ctx.ru)h+=`<p class="dx-nt">Всё предложение: ${esc(v.ctx.ru)}</p>`;
-  const W=[...new Set(((/\s/.test(t)?t:t.replace(/-/g,' ')).match(DX_W)||[]))].slice(0,12),R=W.map(w=>{if(/[A-Za-z]/.test(w)){const f=dxFind(w)[0];return[w,!f?'':f.parts?f.note.replace('сокращение: ','= '):f.e[1][0][1][0][0],f&&f.w];}const r=dxRuList(w).o[0];return[w,r?r.w:'',r&&w];});
+  let h=`<div class="dx-h ph"><h2 id="dxT" ${en?'lang="en"':''}>${esc(t)}</h2></div>${en?dxVoice(t):''}`;
+  const good=pr?pr.ru:ui?ui.map(x=>x[0].join(', ')).join('; '):'';h+=good?`<p class="dx-top" ${ui?'lang="en"':''}>${esc(good)}</p>${ui?dxVoice(good):''}`:'<p class="dx-nt" id="dxTr" role="status"></p>';
+  if(!good&&v.ctx&&v.ctx.ru&&!dxIsRu(t))h+=`<p class="dx-nt">Всё предложение: ${esc(v.ctx.ru)}</p>`;
+  const W=[...new Set(((/\s/.test(t)?t:t.replace(/-/g,' ')).match(DX_W)||[]))].slice(0,12),R=W.map(w=>{if(/[A-Za-z]/.test(w)){const f=dxFind(w)[0];return[w,!f?'':f.parts?f.note.replace('сокращение: ','= '):f.e[1][0][1][0][0],f&&f.w];}const r=dxRuList(w).o[0];return[w,r?dxCap(r.w):'',r&&w];});
   h+=`<div class="dx-b"><h3>По словам</h3><div class="dx-r">${R.map(([w,tr])=>`<div><button type="button" data-dxw="${esc(w)}"><b ${/[A-Za-z]/.test(w)?'lang="en"':''}>${esc(w)}</b><span>${esc(tr||'нет в словаре')}</span></button></div>`).join('')}</div></div><div class="dx-ai" id="dxAi" hidden></div>
-   <div class="dx-a">${en?dxSaved(t,good,v.ctx?v.ctx.en:'',v.ctx?v.ctx.u:''):''}${SMP.api?`<button class="btn" type="button" data-dxai="${esc(t)}">Перевести целиком</button>`:''}<button class="btn" type="button" data-dxcp="${esc(t)}">Копировать</button></div>`;
+   <div class="dx-a">${en?dxSaved(t,good,v.ctx?v.ctx.en:'',v.ctx?v.ctx.u:''):''}<button class="btn" type="button" data-dxcp="${esc(t)}">Копировать</button></div>`;
   return h;}
 /* the text of a view, or '' when the word is not there */
 function dxHTML(v){return v.k==='ph'?dxPhHTML(v):v.k==='ru'?dxRuHTML(v):dxEnHTML(v);}
-function dxNone(v){const cap=/^[A-Z][a-z]/.test(v.w);return `<div class="dx-h ${dxLen(v.w)}"><h2 id="dxT" ${v.k==='en'?'lang="en"':''}>${esc(v.w)}</h2>${v.k==='en'?spkBtn(v.w):''}</div><p class="dx-top sm">${cap?'Похоже на имя или название.':'Этого слова нет в словаре.'}</p><div class="dx-ai" id="dxAi" hidden></div>
+function dxNone(v){const cap=/^[A-Z][a-z]/.test(v.w);return `<div class="dx-h ${dxLen(v.w)}"><h2 id="dxT" ${v.k==='en'?'lang="en"':''}>${esc(v.w)}</h2></div>${v.k==='en'?dxVoice(v.w):''}${cap?'<p class="dx-nt">Похоже на имя или название.</p><p class="dx-nt" id="dxTr" role="status" data-ask><button class="lnk" type="button" data-dxtry>Перевести онлайн</button></p>':'<p class="dx-nt" id="dxTr" role="status"></p><p class="dx-nt">Этого слова нет в словаре, перевод сделан онлайн.</p>'}<div class="dx-ai" id="dxAi" hidden></div>
   <div class="dx-a">${SMP.api?`<button class="btn pri" type="button" data-dxai="${esc(v.w)}">Спросить ${esc(aiName())}</button>`:''}${v.k==='en'?dxSaved(v.w,'','',''):''}</div>`;}
 /* draws a view into a box; the big dictionary is fetched only when the checked words are not enough */
 function dxDraw(box,v,done){const id=box.dxv=(box.dxv||0)+1,live=()=>box.dxv===id&&box.isConnected;
-  const put=h=>{box.innerHTML=h;if(done)done();};
+  const put=h=>{box.innerHTML=h;dxTrFill(box,v);if(done)done();};
   if(v.gate){put(`<div class="dx-h ${dxLen(v.w)}"><h2 id="dxT">${esc(v.w)}</h2></div><p class="dx-top sm">Сначала попробуй вспомнить сам</p><p class="dx-nt">Этот перевод — часть ответа. Попытка, даже с ошибкой, запоминается лучше готового ответа.</p><div class="dx-a"><button class="btn pri" type="button" data-dxx>Вернуться к заданию</button><button class="btn" type="button" data-dxgo>Всё равно показать</button></div>`);return;}
   const need=v.k==='ru'||v.k==='ph'&&/[А-Яа-яЁё]/.test(v.w)?['core','base','ru']:v.k==='ph'?['core','base']:['core'];
   const wait=!DX.core||v.k!=='en'&&need.some(k=>!DX[k]);
@@ -186,11 +202,11 @@ function dxDraw(box,v,done){const id=box.dxv=(box.dxv||0)+1,live=()=>box.dxv===i
     if(v.k==='en'&&!DX.base){box.innerHTML=`<div class="dx-h ${dxLen(v.w)}"><h2 id="dxT" lang="en">${esc(v.w)}</h2></div><p class="dx-nt" role="status"><span class="spin"></span> Ищу в большом словаре…</p>`;return dxLoad('base').then(()=>{if(live())put(dxHTML(v)||(/[a-z]-[a-z]/i.test(v.w)?dxPhHTML(v):dxNone(v)));});}
     if(v.k==='en'&&/[a-z]-[a-z]/i.test(v.w))return put(dxPhHTML(v));
     put(dxNone(v));}).catch(fail);}
-async function dxAsk(box,v,w){const o=$('#dxAi',box);if(!o)return;o.hidden=false;o.innerHTML=`<span class="spin"></span> ${esc(aiName())} смотрит на предложение…`;const c=v&&v.ctx;
-  try{const j=await SMP.api.json(`Explain one English word or phrase to a Russian-speaking learner (level A2–B1). If the text is Russian, translate it into English instead.\nText: "${w}"\n${c?`Sentence: "${c.en}"\n`:''}Reply with only JSON: {"tr":"exact translation${c?' that fits this sentence':''}, 1–6 words","why":"1–2 short sentences in Russian: the sense here and why this word and not a similar one","ex":"one new short English example"}`,{modelTier:'quick',cache:true});
-    if(!j||typeof j.tr!=='string')throw{code:'invalid_json'};if(!o.isConnected)return;
-    o.innerHTML=`<b>${esc(j.tr.slice(0,120))}</b><p>${esc(String(j.why||'').slice(0,400))}</p>${j.ex?`<p lang="en">${esc(String(j.ex).slice(0,200))}</p>`:''}<small>Ответ ${esc(aiName())}, не словаря</small>`;
-    const s=$('[data-dxsave]',box);if(s&&!s.dataset.tr)s.dataset.tr=j.tr.slice(0,60);}
+async function dxAsk(box,v,w){const o=$('#dxAi',box);if(!o)return;const c=v&&v.ctx;o.hidden=false;o.innerHTML=`<span class="spin"></span> ${esc(aiName())} думает…`;
+  try{const j=await SMP.api.json(`You help a Russian-speaking learner of British English (level A2–B1, medical student) with one word or expression.\nWord: ${JSON.stringify(w)}\n${c?`It stands in this sentence: ${JSON.stringify(c.en)}\n`:''}Reply with only JSON: {"tr":"exact Russian translation${c?' that fits this sentence':''}, 1–6 words","why":"1–2 short sentences in Russian: what it means and how it differs from a similar word","ex":[["short natural English sentence, level A2–B1, where the meaning is clear from the situation","its Russian translation"]]}. Give 3 examples${c?' with the same meaning as in the sentence':', for the most usual meanings'}.`,{modelTier:'quick',cache:true});
+    if(!j||typeof j.tr!=='string')throw{code:'invalid_json'};if(!o.isConnected)return;const E=(Array.isArray(j.ex)?j.ex:[]).filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&typeof x[1]==='string').slice(0,3);
+    o.innerHTML=`<b>${esc(j.tr.slice(0,120))}</b><p>${esc(String(j.why||'').slice(0,400))}</p>${E.map(x=>`<div class="dx-e"><div><p lang="en">${esc(x[0].slice(0,200))}</p><p class="ru">${esc(x[1].slice(0,250))}</p></div>${dxSpk(x[0].slice(0,200))}</div>`).join('')}<small>Ответ ${esc(aiName())}, не словаря</small>`;
+    const s=$('[data-dxsave]',box);if(s&&!s.dataset.tr)s.dataset.tr=j.tr.slice(0,60);const q=$('[data-dxai]',box);if(q)q.remove();o.scrollIntoView({block:'nearest',behavior:'smooth'});}
   catch(e){if(o.isConnected)o.textContent=smpErr(e);}}
 /* what was looked up lately; stays on this device */
 const DX_RC='egu5.dict.recent';
@@ -216,6 +232,8 @@ function dxBox(){let o=$('#dx');if(o)return o;o=document.createElement('div');o.
 /* buttons of a card: the same for the sheet and for the page */
 function dxBind(box,open,cur){box.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('button');if(!t||!box.contains(t))return;const d=t.dataset,v=cur();
   if(d.dxw!=null)open(dxView(d.dxw));
+  else if('dxsen' in d)open({k:'ph',w:v.ctx.en,ctx:v.ctx});
+  else if('dxtry' in d)dxTrFill(box,v,1);
   else if(d.dxalt!=null)open(Object.assign({},v,{alt:+d.dxalt}));
   else if('dxx' in d)dxClose();
   else if('dxgo' in d){v.gate=0;dxShow();}
@@ -278,7 +296,7 @@ function dxOpenHit(h){const t=h.box.s.slice(h.a,h.z).replace(/\s+/g,' ').trim(),
 /* the light on the word, and the short translation over the finger */
 function dxMark(h){let o=$('#dxHl');if(!h){if(o)o.remove();return;}if(!o){o=document.createElement('div');o.id='dxHl';o.setAttribute('aria-hidden','true');document.body.appendChild(o);}o.className='';
   const R=[...h.box.range(h.a,h.z).getClientRects()].filter(r=>r.width>1),t=h.box.s.slice(h.a,h.z).replace(/\s+/g,' ').trim();if(!R.length)return;
-  let s='';if(DX.core&&!(h.gate)){if(/\s/.test(t)){const p=/[A-Za-z]/.test(t)&&(dxFind(t)[0]);s=p?p.e[1][0][1][0][0]:'';}else if(/[A-Za-z]/.test(t)){const f=dxFind(t)[0];if(f){const c=dxCtx(h),k=dxFit(f.e[1],c&&c.ru);s=k?k.t:f.e[1][0][1][0][0];}}else{const r=dxRuList(t).o[0];s=r?r.w:'';}}
+  let s='';if(DX.core&&!(h.gate)){dxAud(); if(/\s/.test(t)){const p=/[A-Za-z]/.test(t)&&(dxFind(t)[0]);s=p?p.e[1][0][1][0][0]:'';}else if(/[A-Za-z]/.test(t)){const f=dxFind(t)[0];if(f){const c=dxCtx(h),k=dxFit(f.e[1],c&&c.ru);s=k?k.t:f.e[1][0][1][0][0];}}else{const r=dxRuList(t).o[0];s=r?r.w:'';}}
   o.innerHTML=R.map(r=>`<i style="left:${r.left-3}px;top:${r.top-1}px;width:${r.width+6}px;height:${r.height+2}px"></i>`).join('')+(s?`<b>${esc(s)}</b>`:'');
   const b=$('b',o);if(b){const w=b.offsetWidth,y=Math.min(...R.map(r=>r.top))-b.offsetHeight-10;b.style.left=Math.round(Math.max(8,Math.min(R[0].left+R[0].width/2-w/2,window.innerWidth-w-8)))+'px';b.style.top=Math.round(y>8?y:Math.max(...R.map(r=>r.bottom))+34)+'px';}}
 /* the card is open: only the light stays, under the card */
@@ -312,7 +330,7 @@ function dxCalm(){const o=$('#dxHl');if(!o)return;if(matchMedia('(min-width:700p
 /* while the finger can hold a word, the phone must not start its own selection */
 function dxSync(){document.documentElement.classList.toggle('dx-on',dxOn());}
 function dxInit(){dxSync();const f=()=>dxLoad('core').catch(()=>{});(window.requestIdleCallback||(g=>setTimeout(g,2500)))(f,{timeout:6000});
-  window.__eguDx={open:w=>dxOpen(dxView(w)),find:(w,p)=>dxFind(w,p).map(x=>({w:x.w,t:x.e[1][0][1][0][0],note:x.note,src:x.src})),expr:(s,a)=>dxExpr(s,a).map(x=>x.p[0]),ru:w=>dxRuList(w),load:k=>dxLoad(k),search:q=>dxSearch(q),fit:(w,ru)=>{const f=dxFind(w)[0],k=f&&dxFit(f.e[1],ru);return k&&k.t;},ex:w=>dxExamples(w,0,'').map(x=>x.t)};} // test hooks
+  window.__eguDx={audit:async()=>{await dxAud();const h=t=>AUD.idx['gb'+audKey(sayText(t))],C=DX.core;return[...C.w.map(w=>w[0]),...C.ph.map(p=>p[0]),...Object.values(C.ex).flat().map(x=>x[1])].filter(t=>!h(t));},bare:()=>{const o=[];for(const [w,ps] of DX.core.w){const d=document.createElement('div');d.innerHTML=dxEnHTML({k:'en',w});if(d.querySelector('#dxT').textContent.toLowerCase()!==w.toLowerCase())continue;const n=d.querySelectorAll('.dx-ss li').length;if(n)d.querySelectorAll('.dx-ss li').forEach((l,i)=>{if(!l.querySelector('.dx-e'))o.push(w+' '+(i+1)+' '+l.querySelector('b').textContent);});else if(!d.querySelector('.dx-e'))o.push(w);}return o;},tr:t=>dxTr(t),parts:t=>dxParts(t),aud:()=>dxAud(),open:w=>dxOpen(dxView(w)),find:(w,p)=>dxFind(w,p).map(x=>({w:x.w,t:x.e[1][0][1][0][0],note:x.note,src:x.src})),expr:(s,a)=>dxExpr(s,a).map(x=>x.p[0]),ru:w=>dxRuList(w),load:k=>dxLoad(k),search:q=>dxSearch(q),fit:(w,ru)=>{const f=dxFind(w)[0],k=f&&dxFit(f.e[1],ru);return k&&k.t;},ex:w=>dxExamples(w,0,'').map(x=>x.t)};} // test hooks
 /* told once, in a lesson, where the words are */
 function dxHint(){if(!dxOn()||VIEW.r!=='unit'&&VIEW.r!=='glossary')return;try{if(localStorage.getItem('egu5.dict.hint'))return;localStorage.setItem('egu5.dict.hint','1');}catch(e){return;}if(VIEW.r==='unit')setTimeout(()=>toast('Удерживай любое слово, чтобы увидеть перевод',5000),900);}
 
@@ -328,19 +346,21 @@ function dxSearch(q,re){q=dxLow(q).replace(/\s+/g,' ');const o={q,hit:'',s:[],fi
       o.s=D.sort((a,b)=>a[0]-b[0]).slice(0,5).map(x=>x[1]);o.near=1;}}
   return o;}
 let DXQ='';
-function dxFirst(w){if(/[а-яё]/i.test(w)){const x=dxRuList(w).o[0];return x?x.w:'';}const f=dxFind(w)[0];return f?f.e[1][0][1][0][0]:'';}
+function dxFirst(w){if(/[а-яё]/i.test(w)){const x=dxRuList(w).o[0];return x?dxCap(x.w):'';}const f=dxFind(w)[0];return f?f.e[1][0][1][0][0]:'';}
 function dxPage(app){const i=$('#dxQ',app),r=$('#dxR',app),x=$('#dxQx',app);let cur=null;
-  const open=v=>{i.value=DXQ=v.w;x.hidden=false;cur=v;res(v);window.scrollTo({top:0});};
+  const fitH=()=>{i.style.height='auto';i.style.height=Math.min(i.scrollHeight,190)+'px';};
+  const open=v=>{i.value=DXQ=v.w;fitH();x.hidden=false;cur=v;res(v);window.scrollTo({top:0});};
   const res=v=>{r.innerHTML='<div class="dx-pg dx-m" id="dxPg"></div><div id="dxSg"></div>';const p=$('#dxPg');let n=0;dxBind(p,open,()=>v);dxDraw(p,v,()=>{if(!n++)dxLogView(v);});};
-  const list=o=>o.s.length?`<h3 class="dx-l">${o.near?'Возможно, ты искал':'Ещё слова'}</h3><div class="dx-r">${o.s.map(w=>`<div><button type="button" data-sg="${esc(w)}"><b ${/[a-z]/.test(w)?'lang="en"':''}>${esc(w)}</b><span>${esc(dxFirst(w))}</span></button></div>`).join('')}</div>`:'';
-  const recent=()=>{const a=dxRecent().slice(0,12);r.innerHTML=a.length?`<h3 class="dx-l">Недавние</h3><div class="dx-cs">${a.map(y=>`<button class="dx-c" type="button" data-sg="${esc(y[0])}" ${/[a-z]/i.test(y[0])?'lang="en"':''}>${esc(y[0])}</button>`).join('')}</div>`:'<p class="muted small dx-tip">Работает и прямо в уроках: удерживай любое слово, даже на кнопке. Проведи дальше, чтобы захватить фразу.</p>';};
-  const run=enter=>{const q=DXQ.trim();x.hidden=!q;if(!q){cur=null;return recent();}
+  const list=o=>o.s.length?`<h3 class="dx-l">${o.near?'Возможно, ты искал':'Ещё слова'}</h3><div class="dx-r">${o.s.map(w=>`<div><button type="button" data-sg="${esc(w)}"><b ${/[a-z]/.test(w)?'lang="en"':''}>${esc(dxCap(w))}</b><span>${esc(dxFirst(w))}</span></button></div>`).join('')}</div>`:'';
+  const recent=()=>{const a=dxRecent().slice(0,12);r.innerHTML=a.length?`<h3 class="dx-l">Недавние</h3><div class="dx-cs">${a.map(y=>`<button class="dx-c" type="button" data-sg="${esc(y[0])}" ${/[a-z]/i.test(y[0])?'lang="en"':''}>${esc(dxCap(y[0]))}</button>`).join('')}</div>`:'<p class="muted small dx-tip">Работает и прямо в уроках: удерживай любое слово, даже на кнопке. Проведи дальше, чтобы захватить фразу. Сюда можно вставить и целое предложение.</p>';};
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(i.isConnected)fitH();});
+  const run=enter=>{fitH();const q=DXQ.replace(/\s+/g,' ').trim(),many=/\s/.test(q);x.hidden=!q;if(!q){cur=null;return recent();}
     if(!DX.core){r.innerHTML='<p class="muted" role="status"><span class="spin"></span> Загружаю словарь…</p>';return;}
-    const o=dxSearch(q),w=o.hit||enter&&o.s[0]||(enter||DX.base&&DX.ru)&&!o.s.length&&q||'';
-    if(!w){cur=null;r.innerHTML=list(o);return;}
-    const v=dxView(w);if(!cur||cur.w!==v.w||enter){cur=v;res(v);}const sg=$('#dxSg');if(sg)sg.innerHTML=list(o);};
+    const o=dxSearch(q),all=DX.base&&DX.ru,w=o.hit||(enter?many&&q||o.s[0]||q:'');
+    if(!w){cur=null;r.innerHTML=(!many&&all&&!o.s.length?'<p class="dx-nt">Этого слова нет в словаре.</p>':'')+(many||all&&!o.s.length?`<button class="btn pri dx-go" type="button" data-sg="${esc(q)}">${many?'Перевести':'Перевести онлайн'}</button>`:'')+list(o);return;}
+    const v=dxView(w);if(!cur||cur.w!==v.w||cur.k!==v.k){cur=v;res(v);}const sg=$('#dxSg');if(sg)sg.innerHTML=v.k==='ph'?'':list(o);};
   r.addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(b)open(dxView(b.dataset.sg));});
-  i.addEventListener('input',()=>{DXQ=i.value;clearTimeout(i.t);i.t=setTimeout(run,140);});
-  i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(i.t);run(1);if(matchMedia('(hover:none)').matches)i.blur();}});
-  x.addEventListener('click',()=>{i.value=DXQ='';cur=null;run();i.focus();});
-  run();Promise.all(['core','base','ru'].map(k=>dxLoad(k).then(()=>{if(i.isConnected&&DXQ.trim()&&(!cur||k!=='core'))run();}))).catch(()=>{if(i.isConnected&&!DX.core)r.innerHTML='<p class="muted">Словарь не загрузился. Проверь интернет и открой страницу ещё раз.</p>';});}
+  i.addEventListener('input',()=>{DXQ=i.value;fitH();clearTimeout(i.t);i.t=setTimeout(run,140);});
+  i.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();clearTimeout(i.t);run(1);if(matchMedia('(hover:none)').matches)i.blur();}});
+  x.addEventListener('click',()=>{i.value=DXQ='';cur=null;fitH();run();i.focus();});
+  fitH();run();Promise.all(['core','base','ru'].map(k=>dxLoad(k).then(()=>{if(i.isConnected&&DXQ.trim()&&(!cur||k!=='core'))run();}))).catch(()=>{if(i.isConnected&&!DX.core)r.innerHTML='<p class="muted">Словарь не загрузился. Проверь интернет и открой страницу ещё раз.</p>';});}

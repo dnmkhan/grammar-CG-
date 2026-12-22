@@ -233,7 +233,7 @@ thesis n: диссертация, дипломная работа
 tiger n: тигр
 tough a: жёсткий; трудный; выносливый = hard # easy
 undress v: раздеваться # dress
-union n: союз
+union n: союз, профсоюз
 unite v: объединять = join # divide
 unit n: раздел, юнит; единица (измерения)
 united a: объединённый

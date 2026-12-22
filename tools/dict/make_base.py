@@ -143,7 +143,7 @@ def main():
     ip = RP.ipa([e[0] for e in out if len(e[0].split()) < 3] + [e[0] for e in core['w']])
     for e in out: e[1] = ip.get(e[0], '')
     json.dump({'v': 1, 'w': out}, open(os.path.join(ROOT, 'data', 'dict-base.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    json.dump({w: ip[w] for w in sorted({e[0] for e in core['w']}) if w in ip}, open(os.path.join(ROOT, 'content', 'dict', 'ipa.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    # content/dict/ipa.json (the sounds of the checked words) is written by sounds.py
     print('base', len(out), os.path.getsize(os.path.join(ROOT, 'data', 'dict-base.json')) // 1024, 'KB')
     # ---- Russian -> English
     RE = collections.defaultdict(lambda: collections.Counter()); tr_of = collections.defaultdict(set)

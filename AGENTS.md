@@ -86,7 +86,7 @@ dist/               build output — never edit, never commit
   `45-talk` (`#talk`: task for a voice talk in the Claude app, its report → cards from own mistakes, `myAdd` in 21) ·
   `46-blocks` (`#blocks`: speech blocks, data in `content/blocks.txt`, parser `tools/blocks_parse.py`; state `P.m.bl`) ·
   `47-shell` (menu, home page, «Говорить», practice screen, the gap that fills itself) ·
-  `48-steps` (lesson step by step, verdict sheet, map of 145 topics, «Покрути время») · `49-dict` (dictionary: hold any word,
+  `48-steps` (lesson step by step, verdict sheet, map of 145 topics, «Покрути время») · `49-dict-online` (voice of the dictionary, translation of sentences) · `49-dict` (dictionary: hold any word,
   the card, search page; words in `content/dict/`, format and licences in its README) · `99-boot`.
 - Global state you will meet: `P` (all progress), `U` (units array), `UB` (units by id), `CARD` (cards by id),
   `VIEW` (route), `SESS` (card session), `QZ` (quiz), `SH` (listening), `VT` (verbs drill), `BZ` (blitz),

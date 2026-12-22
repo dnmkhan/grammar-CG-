@@ -43,6 +43,31 @@ def block(b, where):
     return [sen, ls(syn), ls(ant), uses]
 
 
+def fnv(s):
+    """the same key as audKey() of the trainer: a recording is found by its text"""
+    h = 0x811c9dc5
+    for b in re.sub(r'\s+', ' ', s).strip().encode('utf-8'): h = ((h ^ b) * 0x01000193) & 0xffffffff
+    return f'{h:08x}'
+
+
+def examples(W):
+    """ex-*.txt: «word 2: sentence — перевод», 2 = the number of the meaning → {word: [[1, en, ru]]} (counted from 0)"""
+    H = {w[0]: w[1] for w in W}; out = {}; seen = set()
+    for f in sorted(glob.glob(os.path.join(D, 'ex-*.txt'))):
+        for i, l in enumerate(open(f, encoding='utf-8'), 1):
+            l = l.strip(); where = f'{os.path.basename(f)}:{i}'
+            if not l or l[0] == '#': continue
+            m = re.match(r"([A-Za-z][A-Za-z' -]*?)(?: (\d+))?: (.+?) — (.*[А-Яа-яЁё].*)$", l)
+            if not m: sys.exit(f'{where}: «{l}» is not «word 2: sentence — перевод»')
+            w, k = m[1], int(m[2] or 1) - 1
+            if w not in H: sys.exit(f'{where}: «{w}» is not in the core')
+            if k >= sum(len(b[1]) for b in H[w]): sys.exit(f'{where}: «{w}» has no meaning {k + 1}')
+            if (w, k, m[3]) in seen: sys.exit(f'{where}: the sentence is there twice')
+            seen.add((w, k, m[3])); out.setdefault(w, []).append([k, m[3], m[4]])
+    for v in out.values(): v.sort(key=lambda x: x[0])
+    return out
+
+
 def parse():
     W, seen = [], {}
     for f in sorted(glob.glob(os.path.join(D, 'core-*.txt'))):
@@ -89,7 +114,7 @@ def parse():
     ipa = json.load(open(os.path.join(D, 'ipa.json'), encoding='utf-8'))
     # the big layer is loaded only when it is needed and is kept on the device: its version is part of the address
     bv = hashlib.sha1(b''.join(open(os.path.join(ROOT, 'data', f), 'rb').read() for f in ('dict-base.json', 'dict-ru.json'))).hexdigest()[:8]
-    return {'v': 1, 'bv': bv, 'ipa': {k: x for k, x in ipa.items() if k in seen}, 'w': W, 'al': al, 'ph': ph, 'ru': ru, 'inv': inv, 'vf': {k: [x['b'], x['f']] for k, x in verbs.items()}}
+    return {'v': 1, 'bv': bv, 'ex': examples(W), 'ipa': {k: x for k, x in ipa.items() if k in seen}, 'w': W, 'al': al, 'ph': ph, 'ru': ru, 'inv': inv, 'vf': {k: [x['b'], x['f']] for k, x in verbs.items()}}
 
 
 def write(path):

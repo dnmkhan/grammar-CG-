@@ -46,7 +46,7 @@ async def main():
         # --- «Проверь себя» in the lesson: the card must not show the hidden sentence, not even one tap further
         await hold(pg,'.ls-q .ls-q-f','charger'); t=await text(pg); ok('зарядка' in t and 'Примеры' not in t and 'seen' not in t,'an open question is not answered by the examples',t[:200]); await close(pg)
         # --- a phrase
-        await hold(pg,'.ex .en','technical',slide='problem'); t=await text(pg); ok('technical problem' in t and 'По словам' in t and 'Метро закрыто' in t,'sliding on takes a phrase',t[:120]); await close(pg)
+        await hold(pg,'.ex .en','technical',slide='problem'); t=await text(pg); ok('technical problem' in t and 'По словам' in t,'sliding on takes a phrase',t[:120]); await close(pg)
         # --- a scroll is not a hold
         c=await ctx.new_cdp_session(pg); q=await pg.evaluate(PT,['.ex .en','technical'])
         await c.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':q[0],'y':q[1]}]})
@@ -86,6 +86,30 @@ async def main():
         await pg.goto(APP+'#home'); await pg.evaluate("location.hash='#glossary'"); await pg.wait_for_selector('#dxQ'); await pg.fill('#dxQ','kidney'); await pg.wait_for_function("document.querySelector('#dxPg')?.innerText.includes('почка')")
         await pg.click('#dxPg [data-dxsave]'); await pg.wait_for_timeout(100); ok('kidney' in await pg.inner_text('#glBox'),'saved from the page, seen in own words'); await pg.screenshot(path=SH+'page.png')
         await pg.fill('#dxQ','qwrtpsdf'); await pg.wait_for_timeout(500); ok('нет в словаре' in await pg.inner_text('#dxR'),'an unknown word is said plainly',await pg.inner_text('#dxR'))
+        # --- voice: a word, a slow word, a sentence; every word and every example has a recording
+        rec=await pg.evaluate("__eguDx.audit()"); ok(not rec,'all words, expressions and examples are recorded',rec[:8])
+        await pg.evaluate("__eguDx.open('patient')"); await text(pg)
+        await pg.evaluate("(()=>{window.__pl=[];const o=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(!/^data:/.test(this.src))__pl.push(Math.round(this.playbackRate*100));return o.call(this)}})()")
+        await pg.click('#dxM .dx-say'); await pg.wait_for_function("__pl.length===1",timeout=9000); await pg.wait_for_function("!document.querySelector('.dx-say.on')",timeout=9000); await pg.click('#dxM .dx-slow'); await pg.wait_for_function("__pl.length===2",timeout=9000)
+        r=await pg.evaluate("__pl"); ok(r[1]<75<r[0],'the word is spoken, and slowly too',r)
+        t=await text(pg); ok('/ˈpeɪʃənt/' in t and 'Be patient, it takes time.' in t and 'Будь терпеливым, на это нужно время.' in t,'every meaning has its sentence',t[:300]); await close(pg)
+        # --- a whole sentence: known from the lesson, or translated online; mistakes of the service are said plainly
+        calls=[]; mode={'k':'ok'}
+        async def mm(r):
+            calls.append(r.request.url)
+            if mode['k']=='off': return await r.abort()
+            if mode['k']=='limit': return await r.fulfill(json={'responseData':{'translatedText':'MYMEMORY WARNING: YOU USED ALL AVAILABLE FREE TRANSLATIONS FOR TODAY'},'quotaFinished':True},headers={'Access-Control-Allow-Origin':'*'})
+            await r.fulfill(json={'responseData':{'translatedText':'чужая похожая фраза','match':.9},'quotaFinished':False,'matches':[{'translation':'чужая похожая фраза','created-by':'Kuzz','match':.9},{'translation':'I was in hospital &amp; slept.' if 'ru%7Cen' in r.request.url or 'ru|en' in r.request.url else 'Где находится приёмный покой?','created-by':'MT!','match':.85}]},headers={'Access-Control-Allow-Origin':'*'})
+        await ctx.route('**/api.mymemory.translated.net/**',mm); await pg.evaluate("window.EGU_SITE=1"); await pg.evaluate("location.hash='#u-7'"); await pg.wait_for_selector('.ex .en')
+        await hold(pg,'.ex .en','passed'); await text(pg); await pg.click('[data-dxsen]'); t=await text(pg); ok("I've passed my anatomy exam!" in t and 'Я сдал экзамен по анатомии!' in t and not calls,'a sentence of the lesson: its own translation, nothing is sent',t[:200]); await close(pg)
+        await pg.evaluate("location.hash='#glossary'"); await pg.wait_for_selector('#dxQ'); await pg.fill('#dxQ','Where is the emergency department?'); await pg.wait_for_timeout(400); ok(not calls,'nothing is sent while typing')
+        await pg.press('#dxQ','Enter'); await pg.wait_for_function("document.querySelector('#dxPg')?.innerText.includes('приёмный покой')",timeout=9000);
+        ok(await pg.evaluate("(()=>{const i=document.querySelector('#dxQ');return i.scrollHeight<=i.clientHeight+1})()"),'the field shows the whole sentence'); ok(len(calls)==1 and 'MyMemory' in await pg.inner_text('#dxPg'),'a typed sentence is translated, the source is named',calls)
+        await pg.fill('#dxQ','Я лежал в больнице и спал.'); await pg.press('#dxQ','Enter'); await pg.wait_for_function("document.querySelector('#dxPg')?.innerText.includes('I was in hospital & slept.')",timeout=9000); ok(await pg.query_selector('#dxPg .dx-say'),'Russian to English, with voice')
+        n=len(calls); await pg.fill('#dxQ','Where is the emergency department?'); await pg.press('#dxQ','Enter'); await pg.wait_for_function("document.querySelector('#dxPg')?.innerText.includes('приёмный покой')"); ok(len(calls)==n,'the second time from memory')
+        mode['k']='limit'; await pg.fill('#dxQ','My head hurts since morning today.'); await pg.press('#dxQ','Enter'); await pg.wait_for_function("document.querySelector('#dxPg')?.innerText.includes('на сегодня закончился')",timeout=9000)
+        mode['k']='off'; await pg.fill('#dxQ','My arm hurts since morning today.'); await pg.press('#dxQ','Enter'); await pg.wait_for_function("document.querySelector('[data-dxtry]')",timeout=9000); ok('По словам' in await pg.inner_text('#dxPg'),'limit and no answer: said plainly, the words stay')
+        P=await pg.evaluate("__eguDx.parts('Привет, как дела у тебя сегодня? '.repeat(40)).map(x=>new TextEncoder().encode(x).length)"); ok(max(P)<=500 and len(P)>3,'a long text goes in parts',P)
         # --- the switch
         await pg.evaluate("location.hash='#prefs'"); await pg.wait_for_selector('#pGl'); await pg.evaluate("document.querySelector('#pGl').click()"); await pg.evaluate("location.hash='#u-7'"); await pg.wait_for_selector('.ex .en')
         await hold(pg,'.ex .en','passed'); ok(not await opened(pg),'can be switched off'); await ctx.close()

@@ -47,10 +47,10 @@ async function audPlayWA(key,e){
     try{src.start();}catch(_){fin(false);return;}
     tm=setTimeout(()=>fin(e[3]||1),(e[3]||4000)+4000);});
 }
-async function audPlay(text){
+async function audPlay(text,ns,rt){ // ns: 'gb' = the voice of the dictionary; rt: a speed of its own
   const g=AUD.gen=(AUD.gen||0)+1;
   if(!AUD.idx&&!(await audLoad()))return false;
-  const key=audKey(text);const e=AUD.idx[key];if(!e)return false;
+  const key=(ns||'')+audKey(text);const e=AUD.idx[key];if(!e)return false;
   if(AUD.mode==='wa')return audPlayWA(key,e);
   let url=AUD.urls.get(key);
   if(!url){let buf;try{buf=await audT(audPack(e[0]),12000);}catch(_){return false;}
@@ -60,7 +60,7 @@ async function audPlay(text){
     const fin=v=>{if(done)return;done=true;clearTimeout(tm);a.onended=null;a.onerror=null;if(AUD.cur===stop)AUD.cur=null;res(v);};
     const stop=()=>fin(0);AUD.cur=stop;
     a.onended=()=>fin(e[3]||1);a.onerror=()=>fin('err');
-    const rate=P.m.rate||1;
+    const rate=rt||P.m.rate||1;
     try{a.preservesPitch=true;a.webkitPreservesPitch=true;a.mozPreservesPitch=true;}catch(_){}
     try{a.defaultPlaybackRate=rate;}catch(_){}
     a.src=url;try{a.playbackRate=rate;}catch(_){}
