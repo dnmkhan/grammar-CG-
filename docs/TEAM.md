@@ -44,6 +44,8 @@ Mac спит — круг ждёт его и продолжается, когд�
 - **Чужие PR.** Репозиторий открытый, а часть работы идёт на твоём Mac. Settings → Actions → General → *Approval for running fork pull request
   workflows* → **Require approval for all external contributors**. Не одобряй запуск для PR от незнакомых людей.
 - **Пауза:** Settings → Secrets and variables → Actions → вкладка Variables → `TEAM_PAUSED` = `true`.
+- Владелец не нажимает Merge (его решение от 22.12). PR, которые меняют саму команду (`.github/`, `tools/team/`) или застряли с `needs-owner`,
+  проверяет и вливает Claude из чата владельца, когда тесты зелёные и рецензенты не против.
 - Не хочешь автоматического вливания: переменная `TEAM_AUTOMERGE` = `false` — тогда всё ждёт твоего Merge.
 
 ## Настройка (один раз)
