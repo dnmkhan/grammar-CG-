@@ -43,6 +43,8 @@ async def main():
         await pg.tap('.tabs button:has-text("Слушать")'); await pg.wait_for_timeout(200)
         ok(not await opened(pg) and 'Слушать' in await pg.evaluate("document.querySelector('.tabs .on').textContent"),'a tap on a button works as before')
         await pg.tap('.tabs button:has-text("Теория")'); await pg.wait_for_timeout(200)
+        # --- «Проверь себя» in the lesson: the card must not show the hidden sentence, not even one tap further
+        await hold(pg,'.ls-q .ls-q-f','charger'); t=await text(pg); ok('зарядка' in t and 'Примеры' not in t and 'seen' not in t,'an open question is not answered by the examples',t[:200]); await close(pg)
         # --- a phrase
         await hold(pg,'.ex .en','technical',slide='problem'); t=await text(pg); ok('technical problem' in t and 'По словам' in t and 'Метро закрыто' in t,'sliding on takes a phrase',t[:120]); await close(pg)
         # --- a scroll is not a hold

@@ -227,7 +227,7 @@ function dxBind(box,open,cur){box.addEventListener('click',e=>{const t=e.target.
 const dxView=(w,o)=>Object.assign({k:/[А-Яа-яЁё]/.test(w)?/\s/.test(w.trim())&&!(DX.core&&(DX.core.ru[dxYo(w)]||DX.core.inv[dxYo(w)]))?'ph':'ru':/\s/.test(w.trim())&&DX.core&&!dxFind(w).length?'ph':'en',w:w.trim()},o||{});
 function dxOpen(v,rect){const o=dxBox();if(o.hidden){dxOpen.ret=document.activeElement;DX.rect=rect||null;DX.st=[];}
   dxPush(v);}
-function dxPush(v){DX.st.push(v);if(DX.st.length>30)DX.st.shift();dxShow(1);}
+function dxPush(v){const l=DX.st[DX.st.length-1];if(l&&l.quiet)v.quiet=1;DX.st.push(v);if(DX.st.length>30)DX.st.shift();dxShow(1);}
 function dxShow(log){const o=dxBox(),v=DX.st[DX.st.length-1],m=$('#dxM');if(!v)return dxClose();const was=o.hidden;o.hidden=false;$('[data-dxback]',o).hidden=DX.st.length<2;
   let n=0;dxDraw(m,v,()=>{if(!n++&&log){dxLogView(v);}dxPlace();});m.scrollTop=0;dxPlace();
   if(was)try{$('#dxIn').focus({preventScroll:true});}catch(e){}}
@@ -241,7 +241,7 @@ document.addEventListener('keydown',e=>{const o=$('#dx');if(!o||o.hidden)return;
 window.addEventListener('hashchange',dxClose);window.addEventListener('resize',()=>{const o=$('#dx');if(o&&!o.hidden)dxPlace();});
 
 /* ---------- which word is under the finger ---------- */
-const DX_NO='input,textarea,select,[contenteditable],[data-nohold],[role=slider],canvas';
+const DX_NO='#twS,input,textarea,select,[contenteditable],[data-nohold],[role=slider],canvas';
 /* the line of text around a point: all text of the nearest block, with a map back to its nodes */
 function dxHit(x,y){const el=document.elementFromPoint(x,y);if(!el||el.closest(DX_NO))return null;
   const inR=(r,p)=>x>=r.left-p&&x<=r.right+p&&y>=r.top-p&&y<=r.bottom+p,rg=document.createRange();
@@ -263,9 +263,13 @@ function dxCtx(h){const {s,b}=h.box,ln=s.lastIndexOf('\n',h.a-1)+1,le=s.indexOf(
   if(!c.u){const card=SESS&&SESS.queue&&CARD[SESS.queue[SESS.pos]]||QZ&&QZ.items&&CARD[QZ.items[QZ.i]];c.u=VIEW.r==='unit'?VIEW.uid:card&&card.u||'';}
   if(!c.ru){const q=b.closest('.fc.flipped');const r=q&&$('.fr-ru',q);if(r)c.ru=r.textContent;}
   return c;}
+/* a task that still waits for an answer: forms and lesson examples could give it away */
+const dxTask=b=>!!(b.closest('.fc:not(.flipped)')||b.closest('.sit-t.cur')&&$('#sitIn')||b.closest('.tw-ru')&&!TW.open||[...$$('.ls-q-fb[hidden]')].some(f=>f.parentNode.contains(b))||b.closest('.lc:not([data-d])'));
+/* its Russian line that has to be said in English: not translated at once */
+const dxGate=b=>dxTask(b)&&!!b.closest('.fr,.sit-t,.tw-ru');
 function dxOpenHit(h){const t=h.box.s.slice(h.a,h.z).replace(/\s+/g,' ').trim(),r=h.box.range(h.a,h.z).getBoundingClientRect(),b=h.box.b;
-  const task=b.closest('.fc:not(.flipped)')||b.closest('.sit-t.cur')&&$('#sitIn'),ru=/[А-Яа-яЁё]/.test(t);
-  if(ru){const lab=h.box.s.replace(/\s+/g,' ').trim(),v={k:/\s/.test(t)?'ph':'ru',w:t,gate:task&&b.closest('.fr,.ruh,.sit-t')?1:0};
+  const task=dxTask(b),ru=/[А-Яа-яЁё]/.test(t);
+  if(ru){const lab=h.box.s.replace(/\s+/g,' ').trim(),v={k:/\s/.test(t)?'ph':'ru',w:t,quiet:task?1:0,gate:dxGate(b)?1:0};
     if(v.k==='ru'&&/\s/.test(lab)&&DX.core&&DX.core.ru[dxYo(lab)])Object.assign(v,{k:'ph',w:lab}); // a label of the interface is one expression: «Слабые места»
     return dxOpen(v,r);}
   if(/\s/.test(t)){return dxOpen(dxView(t,{quiet:task?1:0,ctx:task?null:dxCtx(h)}),r);}
@@ -286,7 +290,7 @@ function dxCalm(){const o=$('#dxHl');if(!o)return;if(matchMedia('(min-width:700p
     const q=s={x:e.clientX,y:e.clientY,id:e.pointerId,m:e.pointerType==='mouse'};
     q.t=setTimeout(()=>{if(s!==q)return;const h=dxHit(q.x,q.y);if(!h){s=null;return;}
       if(q.m&&String(window.getSelection()).trim()){s=null;return;} // a text is being selected with the mouse
-      const b=h.box.b;h.gate=/[А-Яа-яЁё]/.test(h.box.s.slice(h.a,h.z))&&(b.closest('.fc:not(.flipped)')||b.closest('.sit-t.cur')&&$('#sitIn'));q.h=h;q.a=h.a;q.z=h.z;dxMark(h);},HOLD);},true);
+      const b=h.box.b;h.gate=/[А-Яа-яЁё]/.test(h.box.s.slice(h.a,h.z))&&dxGate(b);q.h=h;q.a=h.a;q.z=h.z;dxMark(h);},HOLD);},true);
   document.addEventListener('pointermove',e=>{const q=s;if(!q||e.pointerId!==q.id)return;
     if(!q.h){if(Math.hypot(e.clientX-q.x,e.clientY-q.y)>(q.m?5:10))stop();return;}
     const h=dxHit(e.clientX,e.clientY);if(!h||h.box.b!==q.h.box.b)return;const a=Math.min(q.a,h.a),z=Math.max(q.z,h.z);if(a!==q.h.a||z!==q.h.z){q.h.a=a;q.h.z=z;dxMark(q.h);}},true);

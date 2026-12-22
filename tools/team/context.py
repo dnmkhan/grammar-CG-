@@ -109,8 +109,12 @@ def units_diff(limit=30000):
 def review(pr, rnd):
     p = api(f'repos/{REPO}/pulls/{pr}')
     git('fetch', '--depth', '50', 'origin', 'main')
-    diff = git('diff', '--stat', 'origin/main...HEAD') + '\n' + git('diff', 'origin/main...HEAD', '--', '.', ':(exclude)audio/*.mp3',
-                                                                    ':(exclude)audio/index.json', ':(exclude)data/units.json')
+    # code first: a big text or a generated file must not push it out of the limit. Long texts are shown part by part, round K = part K
+    gen = [':(exclude)audio/*.mp3', ':(exclude)audio/index.json', ':(exclude)data/*.json', ':(exclude)content/dict/ipa.json']
+    code = git('diff', 'origin/main...HEAD', '--', 'src', 'static', '.github', 'AGENTS.md') + git('diff', 'origin/main...HEAD', '--', '.', ':(exclude)src', ':(exclude)static', ':(exclude).github', ':(exclude)AGENTS.md', ':(exclude)content', *gen)
+    text = git('diff', 'origin/main...HEAD', '--', 'content', *gen)
+    room = max(22000, 68000 - len(code)); n = max(1, -(-len(text) // room)); k = (int(rnd) - 1) % n
+    diff = git('diff', '--stat', 'origin/main...HEAD') + '\n' + cut(code, 68000 - min(len(text), room)) + (f'\n\n### Texts of content/, part {k + 1} of {n}\n' + text[k * room:(k + 1) * room] if text else '')
     diff += units_diff()   # data/units.json is one 1.5 MB line: show changed fields readably instead of eating the whole limit
     tests = rd(os.path.join(OUT, 'tests.txt'))
     tests = tests[-6000:]
@@ -118,7 +122,7 @@ def review(pr, rnd):
     md = '\n'.join([f"# Pull request #{pr}: {p['title']} (review round {rnd})", f"author: {p['user']['login']} · branch: {p['head']['ref']}", '',
                     cut(p.get('body') or '', 4000), '', '## Test results (python tests/run_all.py)', tests or '(tests not run)', '',
                     '## Earlier review comments', '\n\n'.join(cut(c['body'], 2500) for c in prev) or '(none)', '',
-                    '## Diff', cut(diff, 70000)])
+                    '## Diff', cut(diff, 76000)])
     open(os.path.join(OUT, 'review.md'), 'w', encoding='utf-8').write(md)
     prompt = rd(os.path.join(P, 'review.md')).replace('{{WHO}}', 'Gemini') + '\n\n---\nAGENTS.md (project rules):\n' + rd(os.path.join(ROOT, 'AGENTS.md'), 11000) + '\n\n---\n' + md[:85000]
     open(os.path.join(OUT, 'gemini-prompt.md'), 'w', encoding='utf-8').write(prompt)

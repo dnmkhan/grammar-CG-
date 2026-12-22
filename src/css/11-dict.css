@@ -1,6 +1,6 @@
 /* ===== dictionary: hold a word, the card, the search page ===== */
 /* on a phone the hold belongs to the dictionary: no selection and no system menu of its own (fields stay as they were) */
-@media (hover:none){.dx-on body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.dx-on :is(input,textarea,[contenteditable]){-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}}
+@media (hover:none){.dx-on a{-webkit-user-drag:none}.dx-on body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.dx-on :is(input,textarea,[contenteditable]){-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}}
 .opt[disabled]{pointer-events:none}
 #dxHl{position:fixed;inset:0;z-index:70;pointer-events:none}
 #dxHl.bk{z-index:65}#dxHl i{position:fixed;border-radius:6px;background:var(--hl);opacity:.42}
