@@ -1,6 +1,10 @@
-"""Card audit for units 1–15 (issue #1): structural checks + the real judge() in the built app.
+"""Card audit for units 1–15 (issue #1) and 109–111 (issue #60): structural checks + the real judge() in the built app.
 
-Checks every card of units 1–15, including the ones generated from lesson examples:
+Every unit of the deck (issue #60): a gap card whose hint «(a / b / …)», read in the given order, IS the answer
+gives the answer away (the learner copies it left to right) → the test fails with the card id. «(do / make)» or
+«(not / eat)» → doesn't eat are fine: joined, they are not the answer.
+
+Checks every card of units 1–15 and 109–111, including the ones generated from lesson examples:
   * every listed answer is accepted by judge() (no broken alternatives);
   * a listed wrong answer (`w`) is never accepted; in «find the error» the original sentence is never accepted;
   * choice cards: k is valid, options are distinct, `ow` matches the options;
@@ -12,7 +16,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE);
 from common import CHROME, APP
 from playwright.async_api import async_playwright
 
-UNITS = [str(i) for i in range(1, 16)]
+UNITS = [str(i) for i in range(1, 16)] + ['109', '110', '111']
+ALL_UNITS = [u['id'] for u in json.load(open(os.path.join(ROOT, 'data', 'units.json'), encoding='utf-8'))]
 
 # correct answers that must be accepted (card id -> answers); found in the audit of units 1–15
 MUST_ACCEPT = {
@@ -32,6 +37,13 @@ MUST_ACCEPT = {
     'fcfce6bb': ['When we got to the clinic, the doctor had already gone.'],
     'be5e5846': ['When I woke up, everybody had left.'],
     '0aca4242': ["I've been learning English since January."],
+    # units 109–111 (issue #60)
+    '10d7351b': ['She can speak Kazakh very well.'],
+    '7df7b9a3': ['We were tired and we were hungry too.', 'We were tired and hungry as well.'],
+    'c2267f3e': ["Have you taken the patient's blood pressure already?"],
+    '713581ad': ['The nurse has measured his temperature already.', 'The nurse took his temperature already.'],
+    'b4389dc8': ['We are all tired.', 'We were all tired.'],
+    '7d202043': ['He is still asleep.', 'He is still sleeping.'],
 }
 # typical mistakes that must stay wrong
 MUST_REJECT = {
@@ -40,7 +52,19 @@ MUST_REJECT = {
     '7651ae91': ["I've studied English since four years."],
     'fcfce6bb': ['When we got to the clinic, the doctor already left.'],
     '4e6293f5': ["I can't find my phone. Have you saw it?"],
+    '7df7b9a3': ['We were tired and we were hungry also too.', 'We were tired and we also were hungry.'],
+    '10d7351b': ['She speaks very well Kazakh.'],
+    '713581ad': ['The nurse has yet taken his temperature.'],
 }
+
+# hint «(a / b / …)» joined in the given order = an answer → spoiler (all units, generated and medical cards too)
+SPOILERS = r"""(units)=>{const out=[];let n=0;
+  const N=s=>String(s||'').toLowerCase().replace(/\*\*/g,'').replace(/[’]/g,"'").replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
+  for(const u of units)for(const c of window.__eguCards(u)){if(c.y!=='g'||!Array.isArray(c.a))continue;n++;
+    for(const m of String(c.f).matchAll(/\(([^()]*\/[^()]*)\)/g)){const parts=m[1].split('/').map(s=>s.trim()).filter(Boolean);
+      if(parts.length<2)continue;const j=N(parts.join(' '));
+      for(const a of c.a)if(N(a)===j)out.push(u+' '+c.id+': «'+c.f+'» → «'+a+'»');}}
+  return{n,out};}"""
 
 JS = r"""(units)=>{const out={cards:0,gen:0,bad:[]};
   const N=s=>String(s||'').toLowerCase().replace(/\*\*/g,'').replace(/[’]/g,"'").replace(/\s+/g,' ').trim();
@@ -76,6 +100,11 @@ async def main():
         print('cards checked:', r['cards'], '| generated:', r['gen'])
         for m in r['bad']: print('  ', m)
         errs += r['bad']
+        s = await pg.evaluate(SPOILERS, ALL_UNITS)
+        print('spoiler check: gap cards', s['n'], 'in', len(ALL_UNITS), 'units | spoilers', len(s['out']))
+        for m in s['out']: print('   hint gives the answer:', m)
+        errs += ['hint gives the answer: ' + m for m in s['out']]
+        if s['n'] < 600: errs.append(f"spoiler check saw only {s['n']} gap cards")
         for cid, answers in MUST_ACCEPT.items():
             for a in answers or []:
                 j = await pg.evaluate('([i,v])=>window.__eguJudge(i,v)', [cid, a])
