@@ -122,9 +122,9 @@ def review(pr, rnd):
     md = '\n'.join([f"# Pull request #{pr}: {p['title']} (review round {rnd})", f"author: {p['user']['login']} · branch: {p['head']['ref']}", '',
                     cut(p.get('body') or '', 4000), '', '## Test results (python tests/run_all.py)', tests or '(tests not run)', '',
                     '## Earlier review comments', '\n\n'.join(cut(c['body'], 2500) for c in prev) or '(none)', '',
-                    '## Diff', cut(diff, 76000)])
+                    '## Diff', cut(diff, 74000)])
     open(os.path.join(OUT, 'review.md'), 'w', encoding='utf-8').write(md)
-    prompt = rd(os.path.join(P, 'review.md')).replace('{{WHO}}', 'Gemini') + '\n\n---\nAGENTS.md (project rules):\n' + rd(os.path.join(ROOT, 'AGENTS.md'), 11000) + '\n\n---\n' + md[:85000]
+    prompt = rd(os.path.join(P, 'review.md')).replace('{{WHO}}', 'Gemini') + '\n\n---\nAGENTS.md (project rules):\n' + rd(os.path.join(ROOT, 'AGENTS.md'), 11000) + '\n\n---\n' + md[:88000]
     open(os.path.join(OUT, 'gemini-prompt.md'), 'w', encoding='utf-8').write(prompt)
     set_output('gemini_prompt', prompt)
 
