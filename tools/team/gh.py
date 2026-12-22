@@ -1,6 +1,6 @@
 """Small helpers for the AI-team workflows: GitHub API through the `gh` CLI (GH_TOKEN in the environment),
 JSON extraction from model answers, GitHub Actions outputs. Used only inside .github/workflows."""
-import json, os, re, subprocess, sys
+import json, os, re, subprocess, sys, time
 
 REPO = os.environ.get('GITHUB_REPOSITORY', 'dnmkhan/grammar-CG-')
 OUT = os.path.join(os.getcwd(), '.ai-out')
@@ -14,13 +14,19 @@ LABELS = {  # name: (colour, description)
     'ready': ('0e8a16', 'Одобрено: можно делать'),
     'needs-owner': ('d93f0b', 'Ждёт решения владельца'),
     'in-progress': ('1d76db', 'Сейчас в работе'),
+    'round-theory': ('fef2c0', 'Круг «Теория»'), 'round-practice': ('fef2c0', 'Круг «Практика»'), 'round-design': ('fef2c0', 'Круг «Интерфейс»'),
     'ai': ('ededed', 'Сделано ИИ-командой'),
     'size-S': ('f9f9f9', 'Маленькая задача'), 'size-M': ('f9f9f9', 'Средняя задача'), 'size-L': ('f9f9f9', 'Большая задача'),
 }
 
 
 def gh(*args, input=None, check=True):
-    r = subprocess.run(['gh', *args], input=input, capture_output=True, text=True)
+    read = args[0] == 'api' and (('-X' not in args) or args[args.index('-X') + 1] == 'GET')
+    for wait in (5, 20, 60, 0):      # GitHub answers 5xx now and then: ask again, but only for reading (a write could be done twice)
+        r = subprocess.run(['gh', *args], input=input, capture_output=True, text=True)
+        if not r.returncode or not read or not wait or not re.search(r'HTTP 5\d\d|timeout|connection reset|EOF', r.stderr, re.I):
+            break
+        time.sleep(wait)
     if check and r.returncode:
         sys.stderr.write(f"gh {' '.join(args[:3])} failed: {r.stderr[-800:]}\n")
         raise SystemExit(1)
@@ -62,15 +68,26 @@ def open_issues():
     out = []
     for page in range(1, 4):
         batch = api(f'repos/{REPO}/issues?state=open&per_page=100&page={page}') or []
-        out += [i for i in batch if 'pull_request' not in i]
+        out += [i for i in batch if 'pull_request' not in i and trusted(i)]
         if len(batch) < 100:
             break
     return out
 
 
+def trusted(x):
+    """The repository is public: anyone may write an issue or a comment. The models read only the owner and the team itself."""
+    return x.get('author_association') == 'OWNER' or (x.get('user') or {}).get('login') in ('github-actions[bot]', 'claude[bot]')
+
+
+def team_pr(p):
+    """The team's own pull request: branch ai/… in THIS repository. A fork may name its branch ai/… too: never test, run or merge it."""
+    head = p.get('head') or {}
+    return str(head.get('ref', '')).startswith('ai/') and ((head.get('repo') or {}).get('full_name') or '').lower() == REPO.lower() and trusted(p)
+
+
 def issue_comments(num, last=6):
     cs = api(f'repos/{REPO}/issues/{num}/comments?per_page=100') or []
-    return cs[-last:]
+    return [c for c in cs if trusted(c)][-last:]
 
 
 def extract_json(text):

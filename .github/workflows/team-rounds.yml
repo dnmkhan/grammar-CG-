@@ -1,0 +1,420 @@
+# AI team · three rounds a day: theory, practice, interface (docs/TEAM.md).
+# One run = one round: Claude examines and researches → Gemini answers → Claude decides → Claude builds → a pull request.
+# team-review.yml then checks it (tests + Gemini), merges it and starts this workflow again for the next round of the day.
+# The times are the hours when the owner's Mac is on (15:00–23:00 in Almaty). tools/team/rounds.py decides which round starts;
+# the later times only pick the chain up if it broke. Pause: repository variable TEAM_PAUSED = true.
+name: Team · three rounds
+on:
+  schedule:
+    - cron: '7 10 * * *'           # 15:07 in Almaty
+    - cron: '37 11 * * *'          # 16:37
+    - cron: '7 13 * * *'           # 18:07
+    - cron: '37 14 * * *'          # 19:37
+    - cron: '47 15 * * *'          # 20:47
+  workflow_dispatch:
+    inputs:
+      round:
+        description: 'Какой круг (auto = следующий за сегодня)'
+        type: choice
+        options: [auto, theory, practice, design]
+        default: auto
+      force:
+        description: 'Запустить и вне 14:30–21:30'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  actions: write
+  id-token: write
+concurrency:
+  group: ai-team
+  cancel-in-progress: false
+env:
+  GH_TOKEN: ${{ github.token }}
+  GEMINI_CLI_TRUST_WORKSPACE: 'true'
+jobs:
+  gate:
+    if: vars.TEAM_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+      round: ${{ steps.gate.outputs.round }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/team
+      - id: gate
+        env:
+          ROUND: ${{ inputs.round }}
+          FORCE: ${{ inputs.force }}
+        run: python3 tools/team/rounds.py gate
+
+  # ---- 1. Claude examines today's material and researches. A model works only in jobs with a read-only token;
+  # ----    its answer is a file that the next job, with a fresh copy of the scripts, turns into issues and comments.
+  research:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:                     # the model reads text from the web and from Gemini: nothing here may write
+      contents: read
+      issues: read
+      pull-requests: read
+    env:
+      ROUND: ${{ needs.gate.outputs.round }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        if: env.ROUND == 'design'
+      - name: Pictures of the pages
+        if: env.ROUND == 'design'
+        continue-on-error: true
+        run: python3 tools/build.py && python3 tools/team/shots.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          include-hidden-files: true
+          if-no-files-found: ignore
+          path: .ai-out/shots
+      - run: python3 tools/team/context.py round $ROUND claude
+      - continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}      # this job's read-only token, not the app's
+          allowed_bots: '*'
+          prompt: |
+            Follow the instructions in tools/team/prompts/claude_research.md exactly.
+          claude_args: |
+            --model claude-opus-5-5
+            --permission-mode default
+            --allowedTools "Read,Glob,Grep,Write,WebSearch,WebFetch(domain:pubmed.ncbi.nlm.nih.gov),WebFetch(domain:pmc.ncbi.nlm.nih.gov),WebFetch(domain:www.ncbi.nlm.nih.gov),WebFetch(domain:eric.ed.gov),WebFetch(domain:doi.org),WebFetch(domain:www.cambridge.org),WebFetch(domain:dictionary.cambridge.org),WebFetch(domain:learnenglish.britishcouncil.org),WebFetch(domain:www.teachingenglish.org.uk),WebFetch(domain:www.frontiersin.org),WebFetch(domain:journals.plos.org),WebFetch(domain:link.springer.com),WebFetch(domain:www.nature.com),WebFetch(domain:www.sciencedirect.com),WebFetch(domain:onlinelibrary.wiley.com),WebFetch(domain:en.wikipedia.org),WebFetch(domain:blog.duolingo.com),WebFetch(domain:docs.ankiweb.net),WebFetch(domain:www.nngroup.com),WebFetch(domain:www.w3.org),WebFetch(domain:web.dev),WebFetch(domain:developer.mozilla.org),WebFetch(domain:developer.apple.com),WebFetch(domain:m3.material.io)"
+            --max-turns 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-out
+          include-hidden-files: true
+          if-no-files-found: ignore
+          path: .ai-out/claude-plan.json
+
+  research_apply:
+    needs: [gate, research]
+    if: needs.research.result == 'success'
+    runs-on: ubuntu-latest
+    env:
+      ROUND: ${{ needs.gate.outputs.round }}
+      STAGE: research
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: research-out
+          path: .ai-out
+      - run: python3 tools/team/apply.py claude
+      - name: Diary
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          sys.path.insert(0, 'tools/team')
+          from gh import diary
+          f = '.ai-out/claude-summary.md'
+          if os.path.exists(f): diary('🔎 **Claude: разбор и поиск**\n\n' + open(f, encoding='utf-8').read().strip())
+          PY
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: shots
+          path: .ai-out/shots
+      - run: python3 tools/team/context.py round $ROUND gemini
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gemini-in
+          include-hidden-files: true
+          if-no-files-found: ignore
+          path: |
+            .ai-out/gemini-prompt.md
+            .ai-out/shots
+
+  # ---- 2. Gemini argues
+  gemini_mac:
+    needs: [gate, research_apply]
+    if: needs.research_apply.result == 'success' && vars.GEMINI_MAC == 'true'
+    runs-on: [self-hosted, gemini-mac]
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/team
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: gemini-in
+          path: .ai-out
+      - env:
+          AGY_MODEL: ${{ vars.AGY_MODEL }}
+          AGY_NEED: json
+        run: python3 tools/team/agy_run.py .ai-out/gemini-prompt.md .ai-out/gemini-out.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gemini-out
+          include-hidden-files: true
+          path: .ai-out/gemini-out.txt
+
+  # The Mac fell asleep in the middle of the answer (GitHub: "runner lost communication"): ask once more when it is awake.
+  gemini_retry:
+    needs: [gate, research_apply, gemini_mac]
+    if: ${{ !cancelled() && needs.gemini_mac.result == 'failure' }}
+    runs-on: [self-hosted, gemini-mac]
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/team
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: gemini-in
+          path: .ai-out
+      - env:
+          AGY_MODEL: ${{ vars.AGY_MODEL }}
+          AGY_NEED: json
+        run: python3 tools/team/agy_run.py .ai-out/gemini-prompt.md .ai-out/gemini-out.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gemini-out
+          include-hidden-files: true
+          path: .ai-out/gemini-out.txt
+
+  gemini_api:
+    needs: [gate, research_apply]
+    if: ${{ !cancelled() && needs.research_apply.result == 'success' && vars.GEMINI_MAC != 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/team
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: gemini-in
+          path: .ai-out
+      - id: prompt
+        run: |
+          { echo 'text<<__P__'; cat .ai-out/gemini-prompt.md; echo; echo '__P__'; } >> "$GITHUB_OUTPUT"
+      - id: pro
+        continue-on-error: true
+        timeout-minutes: 8
+        uses: google-github-actions/run-gemini-cli@v0
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          gemini_model: ${{ vars.GEMINI_MODEL || 'gemini-pro-latest' }}
+          prompt: ${{ steps.prompt.outputs.text }}
+      - id: flash
+        if: steps.pro.outcome != 'success'
+        continue-on-error: true
+        timeout-minutes: 6
+        uses: google-github-actions/run-gemini-cli@v0
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          gemini_model: ${{ vars.GEMINI_FALLBACK_MODEL || 'gemini-flash-latest' }}
+          prompt: ${{ steps.prompt.outputs.text }}
+      - env:
+          OUT: ${{ steps.pro.outputs.summary || steps.flash.outputs.summary }}
+        run: printf '%s' "$OUT" > .ai-out/gemini-out.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gemini-out
+          include-hidden-files: true
+          path: .ai-out/gemini-out.txt
+
+  gemini_apply:
+    needs: [gate, research_apply, gemini_mac, gemini_retry, gemini_api]
+    if: ${{ !cancelled() && needs.research_apply.result == 'success' }}
+    runs-on: ubuntu-latest
+    env:
+      ROUND: ${{ needs.gate.outputs.round }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: gemini-out
+          path: .ai-out
+      - run: |
+          export MODEL_OUT="$(cat .ai-out/gemini-out.txt 2>/dev/null || true)"
+          python3 tools/team/apply.py gemini
+      - name: Diary
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          sys.path.insert(0, 'tools/team')
+          from gh import diary
+          f = '.ai-out/gemini-summary.md'
+          if os.path.exists(f): diary('💬 **Gemini: ответ**\n\n' + open(f, encoding='utf-8').read().strip())
+          PY
+
+  # ---- 3. Claude decides
+  decide:
+    needs: [gate, gemini_apply]
+    if: ${{ !cancelled() && needs.gemini_apply.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:                     # the model reads text from the web and from Gemini: nothing here may write
+      contents: read
+      issues: read
+      pull-requests: read
+    env:
+      ROUND: ${{ needs.gate.outputs.round }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
+          persist-credentials: false
+      - uses: actions/download-artifact@v4      # the pictures and measurements of the design round
+        continue-on-error: true
+        with:
+          name: shots
+          path: .ai-out/shots
+      - run: python3 tools/team/context.py round $ROUND claude
+      - continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}      # this job's read-only token, not the app's
+          allowed_bots: '*'
+          prompt: |
+            Follow the instructions in tools/team/prompts/claude_decide.md exactly.
+          claude_args: |
+            --model claude-opus-5-5
+            --permission-mode default
+            --allowedTools "Read,Glob,Grep,Write"
+            --max-turns 50
+      - uses: actions/upload-artifact@v4
+        with:
+          name: decide-out
+          include-hidden-files: true
+          if-no-files-found: ignore
+          path: .ai-out/claude-plan.json
+
+  decide_apply:
+    needs: [gate, decide]
+    if: ${{ !cancelled() && needs.decide.result == 'success' }}
+    runs-on: ubuntu-latest
+    outputs:
+      task: ${{ steps.claude.outputs.task }}
+    env:
+      ROUND: ${{ needs.gate.outputs.round }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: decide-out
+          path: .ai-out
+      - id: claude
+        run: python3 tools/team/apply.py claude
+      - name: Diary
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          sys.path.insert(0, 'tools/team')
+          from gh import diary
+          f = '.ai-out/claude-summary.md'
+          if os.path.exists(f): diary('✅ **Решение круга**\n\n' + open(f, encoding='utf-8').read().strip())
+          PY
+      - name: Nothing to build, go to the next round
+        if: ${{ !cancelled() && steps.claude.outputs.task == '' }}
+        run: python3 tools/team/rounds.py next
+
+  # ---- 4. Claude builds (no web here) and opens a pull request
+  build:
+    needs: [gate, decide_apply]
+    if: ${{ !cancelled() && needs.decide_apply.result == 'success' && needs.decide_apply.outputs.task != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    permissions:                     # the model runs code here: nothing in this job may write to GitHub
+      contents: read
+      issues: read
+      pull-requests: read
+    env:
+      ROUND: ${{ needs.gate.outputs.round }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: python3 tools/team/context.py task ${{ needs.decide_apply.outputs.task }}
+      - continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          allowed_bots: '*'
+          prompt: |
+            Follow the instructions in tools/team/prompts/claude_build.md exactly.
+          claude_args: |
+            --model claude-opus-5-5
+            --permission-mode default
+            --allowedTools "Read,Glob,Grep,Edit,Write,Bash(python3 tools/build.py:*),Bash(python3 tools/team/shots.py:*),Bash(python3 tests/run_all.py:*),Bash(python3 tests/*),Bash(python3 tools/extra_parse.py:*),Bash(python3 tools/audio/missing.py:*),Bash(node --check:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(ls:*),Bash(grep:*),Bash(find:*),Bash(wc:*),Bash(head:*),Bash(tail:*),Bash(cat:*),Bash(python3 -c:*)"
+            --max-turns 200
+      - name: The change as a patch
+        if: ${{ !cancelled() }}
+        run: git add -A && git diff --cached --binary --no-renames > .ai-out/change.patch && wc -c .ai-out/change.patch
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: build-out
+          include-hidden-files: true
+          path: |
+            .ai-out/change.patch
+            .ai-out/pr.md
+            .ai-out/pr-note.md
+
+  build_pr:
+    needs: [gate, decide_apply, build]
+    if: ${{ !cancelled() && needs.build.result != 'skipped' && needs.decide_apply.outputs.task != '' }}
+    runs-on: ubuntu-latest
+    env:
+      ROUND: ${{ needs.gate.outputs.round }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: build-out
+          path: .ai-out
+      - name: Take the change, never the team's own rules and scripts
+        run: if [ -s .ai-out/change.patch ]; then git apply --binary --exclude='.github/*' --exclude='tools/team/*' .ai-out/change.patch; fi
+      - name: Open pull request
+        id: pr
+        run: python3 tools/team/pr.py open ${{ needs.decide_apply.outputs.task }}
+      - name: No pull request, go to the next round
+        if: ${{ !cancelled() && steps.pr.outputs.pr == '' }}
+        run: python3 tools/team/rounds.py next

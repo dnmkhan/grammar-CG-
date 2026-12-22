@@ -29,9 +29,13 @@ env:
   ROUND: ${{ inputs.round || '1' }}
 jobs:
   tests:
-    if: vars.TEAM_PAUSED != 'true' && (github.event_name == 'workflow_dispatch' || (!github.event.pull_request.draft && !startsWith(github.head_ref, 'ai/')))
+    if: vars.TEAM_PAUSED != 'true' && (github.event_name == 'workflow_dispatch' || (!github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository && !startsWith(github.head_ref, 'ai/')))
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    permissions:                     # runs the code of the pull request: read only
+      contents: read
+      issues: read
+      pull-requests: read
     outputs:
       ref: ${{ steps.meta.outputs.ref }}
       ai: ${{ steps.meta.outputs.ai }}
@@ -45,6 +49,7 @@ jobs:
         with:
           ref: ${{ steps.meta.outputs.ref }}
           fetch-depth: 50
+          persist-credentials: false
       - uses: ./.github/actions/setup
       - id: tests
         continue-on-error: true
@@ -65,17 +70,47 @@ jobs:
     needs: tests
     if: vars.GEMINI_MAC == 'true'
     runs-on: [self-hosted, gemini-mac]
-    timeout-minutes: 20
+    timeout-minutes: 35
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: tools/team
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           name: review-in
           path: .ai-out
       - env:
           AGY_MODEL: ${{ vars.AGY_MODEL }}
+          AGY_NEED: 'VERDICT:'
+        run: python3 tools/team/agy_run.py .ai-out/gemini-prompt.md .ai-out/gemini-out.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gemini-out
+          path: .ai-out/gemini-out.txt
+
+  # The Mac fell asleep in the middle of the answer (GitHub: "runner lost communication"): ask once more when it is awake.
+  gemini_retry:
+    needs: [tests, gemini_mac]
+    if: ${{ !cancelled() && needs.gemini_mac.result == 'failure' }}
+    runs-on: [self-hosted, gemini-mac]
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/team
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: review-in
+          path: .ai-out
+      - env:
+          AGY_MODEL: ${{ vars.AGY_MODEL }}
+          AGY_NEED: 'VERDICT:'
         run: python3 tools/team/agy_run.py .ai-out/gemini-prompt.md .ai-out/gemini-out.txt
       - uses: actions/upload-artifact@v4
         with:
@@ -86,10 +121,13 @@ jobs:
     needs: tests
     if: vars.GEMINI_MAC != 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: tools/team
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           name: review-in
@@ -122,16 +160,21 @@ jobs:
           name: gemini-out
           path: .ai-out/gemini-out.txt
 
-  decide:
-    needs: [tests, gemini_mac, gemini_api]
-    if: always() && needs.tests.result == 'success'
+  claude_review:
+    needs: [tests, gemini_mac, gemini_retry, gemini_api]
+    if: ${{ !cancelled() && needs.tests.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 40
+    permissions:                     # the model reads other people's text: nothing in this job may write to GitHub
+      contents: read
+      issues: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ needs.tests.outputs.ref }}
           fetch-depth: 50
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           name: review-in
@@ -150,6 +193,7 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
           allowed_bots: '*'
           prompt: |
             Read tools/team/prompts/review.md (you are Claude) and review the pull request described in .ai-out/review.md.
@@ -159,20 +203,84 @@ jobs:
             --permission-mode default
             --allowedTools "Read,Glob,Grep,Write"
             --max-turns 40
+      - uses: actions/upload-artifact@v4
+        with:
+          name: claude-review
+          include-hidden-files: true
+          if-no-files-found: ignore
+          path: .ai-out/claude-review.md
+
+  decide:
+    needs: [tests, gemini_mac, gemini_retry, gemini_api, claude_review]
+    if: ${{ !cancelled() && needs.tests.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      action: ${{ steps.decide.outputs.action }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.tests.outputs.ref }}
+          fetch-depth: 50
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: review-in
+          path: .ai-out
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: gemini-out
+          path: .ai-out
+      - id: g
+        run: |
+          if grep -qE 'VERDICT:\s*(APPROVE|CHANGES)' .ai-out/gemini-out.txt 2>/dev/null; then echo "ok=true" >> $GITHUB_OUTPUT; else echo "ok=false" >> $GITHUB_OUTPUT; fi
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: claude-review
+          path: .ai-out
       - id: decide
         env:
           TESTS: ${{ needs.tests.outputs.result }}
         run: |
           if [ "${{ steps.g.outputs.ok }}" = "true" ]; then export GEMINI_OUT="$(cat .ai-out/gemini-out.txt)"; fi
           python3 tools/team/pr.py decide $PR $ROUND
+      - uses: actions/upload-artifact@v4
+        if: steps.decide.outputs.action == 'fix'
+        with:
+          name: fix-in
+          include-hidden-files: true
+          path: |
+            .ai-out/feedback.md
+            .ai-out/review.md
+
+  fix:
+    needs: [tests, decide]
+    if: ${{ !cancelled() && needs.decide.outputs.action == 'fix' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:                     # the model runs code here: nothing in this job may write to GitHub
+      contents: read
+      issues: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.tests.outputs.ref }}
+          fetch-depth: 50
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: fix-in
+          path: .ai-out
       - uses: ./.github/actions/setup
-        if: steps.decide.outputs.action == 'fix'
       - name: Claude fixes the review points
-        if: steps.decide.outputs.action == 'fix'
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
           allowed_bots: '*'
           prompt: |
             Follow the instructions in tools/team/prompts/claude_fix.md exactly.
@@ -181,8 +289,36 @@ jobs:
             --permission-mode default
             --allowedTools "Read,Glob,Grep,Edit,Write,Bash(python3 tools/build.py:*),Bash(python3 tests/run_all.py:*),Bash(python3 tests/*),Bash(python3 tools/extra_parse.py:*),Bash(python3 tools/audio/missing.py:*),Bash(node --check:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(ls:*),Bash(grep:*),Bash(find:*),Bash(wc:*),Bash(head:*),Bash(tail:*),Bash(cat:*),Bash(python3 -c:*)"
             --max-turns 100
+      - name: The change as a patch
+        if: ${{ !cancelled() }}
+        run: git add -A && git diff --cached --binary --no-renames > .ai-out/change.patch && wc -c .ai-out/change.patch
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: fix-out
+          include-hidden-files: true
+          path: |
+            .ai-out/change.patch
+            .ai-out/pr.md
+            .ai-out/pr-note.md
+
+  fix_push:
+    needs: [tests, decide, fix]
+    if: ${{ !cancelled() && needs.decide.outputs.action == 'fix' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.tests.outputs.ref }}
+          fetch-depth: 50
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: fix-out
+          path: .ai-out
+      - name: Take the change, never the team's own rules and scripts
+        run: if [ -s .ai-out/change.patch ]; then git apply --binary --exclude='.github/*' --exclude='tools/team/*' .ai-out/change.patch; fi
       - name: Push the fixes and start the next round
-        if: steps.decide.outputs.action == 'fix'
         run: |
           if [ -f .ai-out/pr-note.md ]; then gh pr comment $PR -R $GITHUB_REPOSITORY -F .ai-out/pr-note.md; fi
           python3 tools/team/pr.py push $PR $ROUND

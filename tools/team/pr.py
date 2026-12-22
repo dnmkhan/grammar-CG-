@@ -7,7 +7,7 @@
 """
 import json, os, re, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gh import REPO, OUT, api, gh, comment, add_labels, remove_label, set_output, var, diary, extract_json
+from gh import REPO, OUT, api, gh, comment, add_labels, remove_label, set_output, var, diary, extract_json, team_pr
 
 PROTECTED = ('.github/', 'tools/team/')        # the team may not change its own rules / automation
 MAX_ROUNDS = int(var('TEAM_MAX_ROUNDS', '3'))
@@ -40,7 +40,7 @@ def pr_text(issue):
         t = f'Задача #{issue}\n\nИзменения по задаче #{issue}.'
     title, _, body = t.partition('\n')
     title = title.lstrip('# ').strip()[:100] or f'Задача #{issue}'
-    if f'#{issue}' not in body:
+    if not re.search(rf'(close[sd]?|fix(es|ed)?|resolve[sd]?) #{issue}\b', body, re.I):
         body += f'\n\nCloses #{issue}'
     return title, body.strip() + '\n\n_Сделано автоматически ИИ-командой. Проверку проводит второй ИИ, тесты запускаются сами._'
 
@@ -70,7 +70,7 @@ def cmd_open(issue):
     num = r.get('number')
     if not num:
         raise SystemExit('PR was not created: enable «Allow GitHub Actions to create and approve pull requests»')
-    add_labels(num, ['ai', 'from-claude'])
+    add_labels(num, ['ai', 'from-claude'] + ([f"round-{os.environ['ROUND']}"] if os.environ.get('ROUND') else []))
     comment(issue, f'🤖 **Claude**: сделал — #{num}. Сейчас его проверит Gemini и тесты.')
     set_output('pr', num)
     dispatch(num, 1)
@@ -80,7 +80,8 @@ def cmd_push(pr, rnd):
     files = changed_files()
     if not files:
         add_labels(pr, ['needs-owner'])
-        comment(pr, '🤖 **Claude**: не смог исправить замечания автоматически. Нужен взгляд владельца.'); return
+        comment(pr, '🤖 **Claude**: не смог исправить замечания автоматически. Нужен взгляд владельца.')
+        gh('workflow', 'run', 'team-rounds.yml', check=False); return
     bad = [f for f in files if f.startswith(PROTECTED)]
     if bad:
         sh('git', 'reset', '-q', '--', *bad); sh('git', 'checkout', '--', *bad, check=False)
@@ -99,7 +100,7 @@ def cmd_decide(pr, rnd):
     if p.get('state') != 'open':
         set_output('action', 'none'); return
     labels = [l['name'] for l in p.get('labels', [])]
-    ai_pr = p['head']['ref'].startswith('ai/')
+    ai_pr = team_pr(p)
     tests_ok = os.environ.get('TESTS') == 'success'
     reviews = []
     for who, src in (('Gemini', os.environ.get('GEMINI_OUT', '')), ('Claude', os.path.join(OUT, 'claude-review.md'))):
@@ -119,7 +120,15 @@ def cmd_decide(pr, rnd):
                      '⚠️ Есть замечания или упавшие тесты — посмотри комментарии выше.'))
     elif approved and tests_ok and not touches_protected and 'needs-owner' not in labels and var('TEAM_AUTOMERGE', 'true') == 'true':
         gh('pr', 'merge', str(pr), '--squash', '--delete-branch', check=False)
+        if not (api(f'repos/{REPO}/pulls/{pr}') or {}).get('merged'):      # a conflict or a GitHub refusal: say so, never report a merge that did not happen
+            add_labels(pr, ['needs-owner'])
+            comment(pr, '🙋 Проверка пройдена, но GitHub не дал влить автоматически (скорее всего, конфликт с новым main). Нужен владелец.')
+            diary(f"🙋 #{pr} «{p['title']}» проверен, но не влился сам: ждёт тебя.")
+            set_output('action', 'owner'); gh('workflow', 'run', 'team-rounds.yml', check=False); return
         action = 'merged'
+        m = re.match(r'ai/issue-(\d+)-', p['head']['ref'])
+        if m:      # the task is done even when the PR text forgot «Closes #N»
+            remove_label(int(m[1]), 'in-progress'); api(f'repos/{REPO}/issues/{m[1]}', 'PATCH', {'state': 'closed', 'state_reason': 'completed'}, check=False)
         diary(f"✅ Влито #{pr} «{p['title']}» после {rnd} раунд(а) проверки. Сайт обновится через 1–2 минуты.")
     elif rnd < MAX_ROUNDS and 'needs-owner' not in labels and not touches_protected:
         action = 'fix'
@@ -134,6 +143,8 @@ def cmd_decide(pr, rnd):
         diary(f"🙋 #{pr} «{p['title']}» ждёт твоего решения.")
         action = 'owner'
     set_output('action', action)
+    if ai_pr and action in ('merged', 'owner'):
+        gh('workflow', 'run', 'team-rounds.yml', check=False)   # this round is over: the gate starts the next one of the day
 
 
 if __name__ == '__main__':

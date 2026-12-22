@@ -1,0 +1,3 @@
+**Round 1 · Theory.** Question: does the learner understand the rule quickly and correctly, and can he use it right after reading?
+
+Look at: errors or half-truths in the rules; explanations that a A2–B1 learner would not understand; missing contrast with Russian (where Russian logic causes the mistake); examples that do not show the rule, sound unnatural or repeat each other; diagrams that do not help; too much text before the first try; a lesson step that can be cut. The units of the day are below: check every sentence of them. Then think whether the same flaw lives in other units and fix the class of flaws, not one line.

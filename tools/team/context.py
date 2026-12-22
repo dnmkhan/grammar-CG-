@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Prepare what the models read. Writes files into .ai-out/ and the Gemini prompt into a step output.
 
-  context.py daily            -> .ai-out/context.md, output gemini_prompt (ideas + critique of Claude's ideas)
+  context.py round NAME WHO   -> .ai-out/context.md (round charter, today's material, issues); WHO=gemini also gemini-prompt.md
   context.py task ISSUE       -> .ai-out/task.md (the issue Claude implements)
   context.py review PR ROUND  -> .ai-out/review.md (PR, diff, test result), output gemini_prompt (review)
 """
-import json, os, subprocess, sys
+import datetime, json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gh import REPO, OUT, api, open_issues, issue_comments, set_output, ensure_labels
+from gh import trusted, REPO, OUT, api, open_issues, issue_comments, set_output
 
 ROOT = os.getcwd()
 P = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prompts')
@@ -34,25 +34,42 @@ def git(*a):
     return subprocess.run(['git', *a], capture_output=True, text=True).stdout
 
 
-def daily():
-    ensure_labels()
+def round_units():
+    """Three units a day in book order: the whole book is checked again every 51 days. Theory and practice of one day look at the same units."""
+    units = json.load(open(os.path.join(ROOT, 'data', 'units.json'), encoding='utf-8'))
+    day = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5)).date().toordinal()
+    return [units[(day * 3 + k) % len(units)] for k in range(3)]
+
+
+def material(name):
+    """What this round must look at with its own eyes."""
+    if name == 'design':
+        return '## Measurements of the pages (tools/team/shots.py)\n' + (rd(os.path.join(OUT, 'shots', 'pages.md')) or '(no screenshots this time)')
+    keep = (lambda k: k != 'c') if name == 'theory' else (lambda k: k in ('id', 't', 'r', 'lv', 'c', 'cq'))
+    out = ['## Units of the day (from data/units.json; `c` = cards, `p` = points, `m` = mistakes, `x` = explanation)']
+    for u in round_units():
+        out.append(f"### Unit {u['id']} — {u['t']}\n" + json.dumps({k: v for k, v in u.items() if keep(k)}, ensure_ascii=False))
+    return '\n\n'.join(out)
+
+
+def round_(name, who):
     iss = [i for i in open_issues() if not i['title'].startswith('📓')]
-    closed = api(f'repos/{REPO}/issues?state=closed&per_page=15') or []
+    iss.sort(key=lambda i: ('from-owner' not in labels(i), f'round-{name}' not in labels(i), -i['number']))
+    closed = api(f'repos/{REPO}/issues?state=closed&per_page=40') or []
+    ideas = [i for i in iss if 'idea' in labels(i)]
     ctx = '\n'.join([
-        '# Context for today', '',
-        '## Open issues (tasks, ideas, owner requests)', issues_md(iss) or '(none)', '',
-        '## Recently closed', '\n'.join(f"- #{i['number']} {i['title']}" for i in closed if 'pull_request' not in i) or '(none)', '',
+        f'# Round «{name}»', '', rd(os.path.join(P, f'round_{name}.md')), '', material(name), '',
+        f'## Open issues ({len(ideas)} ideas wait)', issues_md(iss) or '(none)', '',
+        '## Recently closed or rejected (do not propose again)', '\n'.join(f"- #{i['number']} {i['title']}" for i in closed if 'pull_request' not in i and trusted(i)) or '(none)', '',
         '## Recent commits', git('log', '--oneline', '-25'), '',
-        '## ROADMAP.md', rd(os.path.join(ROOT, 'ROADMAP.md'), 15000) or '(no ROADMAP.md yet)', '',
-        '## CHANGELOG.md (top)', rd(os.path.join(ROOT, 'CHANGELOG.md'), 6000),
+        '## CHANGELOG.md (top)', rd(os.path.join(ROOT, 'CHANGELOG.md'), 7000),
     ])
     open(os.path.join(OUT, 'context.md'), 'w', encoding='utf-8').write(ctx)
-    claude_ideas = [i for i in iss if 'idea' in labels(i) and 'from-claude' in labels(i)]
-    todo = [i['number'] for i in claude_ideas if not any('Gemini' in c['body'][:40] for c in issue_comments(i['number'], 20))]
-    prompt = rd(os.path.join(P, 'gemini_daily.md')).replace('{{CRITIQUE}}', ', '.join(f'#{n}' for n in todo) or 'none')
-    prompt += '\n\n---\nAGENTS.md (project rules):\n' + rd(os.path.join(ROOT, 'AGENTS.md'), 11000) + '\n\n---\n' + ctx[:60000]
-    open(os.path.join(OUT, 'gemini-prompt.md'), 'w', encoding='utf-8').write(prompt)
-    set_output('gemini_prompt', prompt)
+    if who == 'gemini':
+        todo = [i['number'] for i in iss if 'from-claude' in labels(i) and not any('Gemini' in c['body'][:40] for c in issue_comments(i['number'], 20))]
+        prompt = rd(os.path.join(P, 'gemini_round.md')).replace('{{CRITIQUE}}', ', '.join(f'#{n}' for n in todo) or 'none')
+        prompt += '\n\n---\n' + rd(os.path.join(P, 'quality.md')) + '\n\n---\nAGENTS.md (project rules):\n' + rd(os.path.join(ROOT, 'AGENTS.md'), 14000) + '\n\n---\n' + ctx[:150000]
+        open(os.path.join(OUT, 'gemini-prompt.md'), 'w', encoding='utf-8').write(prompt)
 
 
 def task(num):
@@ -97,7 +114,7 @@ def review(pr, rnd):
     diff += units_diff()   # data/units.json is one 1.5 MB line: show changed fields readably instead of eating the whole limit
     tests = rd(os.path.join(OUT, 'tests.txt'))
     tests = tests[-6000:]
-    prev = [c for c in (api(f'repos/{REPO}/issues/{pr}/comments?per_page=100') or []) if c['body'].startswith('🤖')][-4:]
+    prev = [c for c in (api(f'repos/{REPO}/issues/{pr}/comments?per_page=100') or []) if trusted(c) and c['body'].startswith('🤖')][-4:]
     md = '\n'.join([f"# Pull request #{pr}: {p['title']} (review round {rnd})", f"author: {p['user']['login']} · branch: {p['head']['ref']}", '',
                     cut(p.get('body') or '', 4000), '', '## Test results (python tests/run_all.py)', tests or '(tests not run)', '',
                     '## Earlier review comments', '\n\n'.join(cut(c['body'], 2500) for c in prev) or '(none)', '',
@@ -110,8 +127,8 @@ def review(pr, rnd):
 
 if __name__ == '__main__':
     mode = sys.argv[1]
-    if mode == 'daily':
-        daily()
+    if mode == 'round':
+        round_(sys.argv[2], sys.argv[3])
     elif mode == 'task':
         task(int(sys.argv[2]))
     elif mode == 'review':

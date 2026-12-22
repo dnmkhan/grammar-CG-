@@ -88,4 +88,4 @@ async def main():
     print('screens',seen[0]); print('errors',errs)
     if bad or errs: sys.exit(1)
     print('LAYOUT OK')
-asyncio.run(main())
+if __name__=='__main__': asyncio.run(main())
