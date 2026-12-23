@@ -83,8 +83,11 @@ async def main():
         await pg.wait_for_timeout(500)
         st=json.loads(await pg.evaluate("localStorage.getItem('egu5.progress.v1')"))
         check('card scheduling untouched',st['c']=={},len(st['c']))
+        # the mistake can go to the learner's own cards, only by his tap
         check('AI replies not stored in progress','без -s' not in json.dumps(st,ensure_ascii=False))
         check('dialogue remembered',(st['m'].get('sit') or {}).get('seminar')==T)
+        await pg.click('.sit-mine [data-myb]'); await pg.wait_for_timeout(1700); st=json.loads(await pg.evaluate("localStorage.getItem('egu5.progress.v1')")); my=[(u,m) for u,x in st['us'].items() for m in x.get('my',[])]
+        check('the mistake became a card for tomorrow',len(my)==1 and my[0][0] in ('1','2','5') and my[0][1]['a']==['We meet in the library every Tuesday.'] and st['c'][my[0][1]['id']][0]==T+1,my)
         await ctx.close()
         # AI error → step 1; «Сказал про себя» → no call
         ctx=await mk(b); pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
