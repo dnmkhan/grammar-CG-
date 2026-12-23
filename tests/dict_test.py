@@ -45,6 +45,11 @@ async def main():
         await pg.tap('.tabs button:has-text("Теория")'); await pg.wait_for_timeout(200)
         # --- «Проверь себя» in the lesson: the card must not show the hidden sentence, not even one tap further
         await hold(pg,'.ls-q .ls-q-f','charger'); t=await text(pg); ok('зарядка' in t and 'Примеры' not in t and 'seen' not in t,'an open question is not answered by the examples',t[:200]); await close(pg)
+        # --- every open task of a lesson is a task: warm-up, worked examples; the Russian line of a gap is not translated at once
+        T=await pg.evaluate("""async()=>{const o=[],sl=ms=>new Promise(r=>setTimeout(r,ms));for(const u of ['5','35','38']){location.hash='#u-'+u;await sl(500);
+          for(const el of document.querySelectorAll('.pre-q,.we[data-we]')){const m=/\\(([a-z]+)\\)/.exec(el.textContent);if(m)o.push([u,el.className,!!__eguDx.task(el)]);const r=el.querySelector('.ruh');if(r)o.push([u,'ruh',__eguDx.gate(r)]);}}
+          location.hash='#u-7';await sl(500);const q=document.querySelector('.ls-q .ruh');o.push(['7','ls-q ruh',__eguDx.gate(q)]);return o}""")
+        ok(len(T)>3 and all(x[2] for x in T),'open tasks do not give their answers away',T); await pg.wait_for_selector('.ex .en')
         # --- a phrase
         await hold(pg,'.ex .en','technical',slide='problem'); t=await text(pg); ok('technical problem' in t and 'По словам' in t,'sliding on takes a phrase',t[:120]); await close(pg)
         # --- a scroll is not a hold
@@ -108,6 +113,8 @@ async def main():
         await pg.press('#dxQ','Enter'); await pg.wait_for_function("document.querySelector('#dxPg')?.innerText.includes('приёмный покой')",timeout=9000);
         ok(await pg.evaluate("(()=>{const i=document.querySelector('#dxQ');return i.scrollHeight<=i.clientHeight+1})()"),'the field shows the whole sentence'); ok(len(calls)==1 and 'MyMemory' in await pg.inner_text('#dxPg'),'a typed sentence is translated, the source is named',calls)
         await pg.fill('#dxQ','Я лежал в больнице и спал.'); await pg.press('#dxQ','Enter'); await pg.wait_for_function("document.querySelector('#dxPg')?.innerText.includes('I was in hospital & slept.')",timeout=9000); ok(await pg.query_selector('#dxPg .dx-say'),'Russian to English, with voice')
+        n=len(calls); await pg.fill('#dxQ','кашель и'); await pg.wait_for_timeout(500); ok(len(calls)==n and await pg.query_selector('.dx-go'),'Russian words are not sent while typing either',calls[n:])
+        await pg.fill('#dxQ','constructor'); await pg.wait_for_timeout(400); ok(not errs,'a word that is also a method of the language',errs)
         n=len(calls); await pg.fill('#dxQ','Where is the emergency department?'); await pg.press('#dxQ','Enter'); await pg.wait_for_function("document.querySelector('#dxPg')?.innerText.includes('приёмный покой')"); ok(len(calls)==n,'the second time from memory')
         mode['k']='limit'; await pg.fill('#dxQ','My head hurts since morning today.'); await pg.press('#dxQ','Enter'); await pg.wait_for_function("document.querySelector('#dxPg')?.innerText.includes('на сегодня закончился')",timeout=9000)
         mode['k']='off'; await pg.fill('#dxQ','My arm hurts since morning today.'); await pg.press('#dxQ','Enter'); await pg.wait_for_function("document.querySelector('[data-dxtry]')",timeout=9000); ok('По словам' in await pg.inner_text('#dxPg'),'limit and no answer: said plainly, the words stay')

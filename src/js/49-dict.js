@@ -11,9 +11,10 @@ const dxLow=s=>String(s||'').toLowerCase().replace(/’/g,"'").trim();
 function dxLoad(k){if(DX.p[k])return DX.p[k];
   const url={core:'data/dict.json',base:'data/dict-base.json',ru:'data/dict-ru.json'}[k];
   const pr=(k==='core'?Promise.resolve():dxLoad('core')).then(()=>fetchJSON(url+(k!=='core'&&window.EGU_SITE?'?v='+DX.core.bv:''))).then(j=>{
-    if(k==='ru'){DX.ru=j;return;}
+    if(k==='ru'){for(const f in j)if(j[f]&&typeof j[f]==='object')Object.setPrototypeOf(j[f],null);DX.ru=j;return;}
     j.m=new Map();for(const e of j.w)if(!j.m.has(e[0].toLowerCase()))j.m.set(e[0].toLowerCase(),e);
     if(k==='core'){j.phs=j.ph.map(p=>({p,t:p[0].split(' ')}));j.bv2={};for(const [f,[b]] of Object.entries(j.vf))(j.bv2[b]||(j.bv2[b]=[])).push(f);}
+    for(const f of ['ru','inv','vf','al','ex','ipa','bv2'])if(j[f])Object.setPrototypeOf(j[f],null); // «constructor» is a word, not a method
     DX[k]=j;});
   DX.p[k]=pr;pr.catch(()=>{delete DX.p[k];});return pr;}
 
@@ -45,6 +46,7 @@ function dxNote(n,e){const has=p=>e[1].some(b=>b[0]===p);
   if(n==='-ed')return has('v')?'2-я и 3-я форма':null;if(n==='-ing')return has('v')?'форма на -ing':null;
   if(n==='ly')return has('a')?'наречие':null;if(/степень/.test(n))return has('a')||has('r')?n:null;return n;}
 const dxNorm=(e,src)=>src==='b'?[e[0],e[2]]:e;
+for(const o of [DX_IRR,DX_NT,DX_CL])Object.setPrototypeOf(o,null);
 /* [{w, e:[word, blocks], src, note, form}], the best one first. ctx = {prev} helps with found / left / wound */
 function dxFind(raw,prev){const w=dxLow(raw).normalize('NFD').replace(/[\u0300-\u036f]/g,''),C=DX.core,B=DX.base,o=[];if(!C||!w)return o;
   const push=(e,src,note)=>{if(e&&!o.some(x=>x.e[0]===e[0]))o.push({w:e[0],e:dxNorm(e,src),src,note:note||'',ipa:src==='b'?e[1]:C.ipa[e[0]]||''});};
@@ -108,7 +110,7 @@ function dxExamples(w,sep,skip,n=3){if(!DX.ex){DX.ex=[];const seen=new Set(),put
 /* ---------- Russian -> English ---------- */
 function dxRuLemma(w){const C=DX.core,R=DX.ru,has=x=>C.ru[x]||C.inv[x]||R&&R.r[x];if(has(w))return w;
   if(R&&R.f[w])return R.f[w];
-  if(w.length<4||!R)return'';let b='',bs=99; // «пациентами» -> «пациент»: the nearest word with the same beginning
+  if(w.length<4||!R||/\s/.test(w))return'';let b='',bs=99; // «пациентами» -> «пациент»: the nearest word with the same beginning
   for(const S of [C.inv,R.r])for(const k in S){if(k.includes(' ')||k[0]!==w[0]||k[1]!==w[1]||k[2]!==w[2]||Math.abs(k.length-w.length)>3)continue;let i=3;while(i<k.length&&k[i]===w[i])i++;
     if(i<4||w.length-i>4||k.length-i>2||i<w.length*.55)continue;const s=(w.length-i)+(k.length-i)*1.2;if(s<bs){bs=s;b=k;}}
   return b;}
@@ -240,8 +242,8 @@ function dxBind(box,open,cur){box.addEventListener('click',e=>{const t=e.target.
   else if('dxre' in d)dxDraw(box,v);
   else if(d.dxai!=null)dxAsk(box,v,d.dxai);
   else if(d.dxcp!=null){(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(d.dxcp):Promise.reject()).then(()=>{t.textContent='Скопировано';},()=>{t.textContent='Не получилось';});}
-  else if(d.dxsave!=null){const w=d.dxsave;if(glFind(w)){dxClose();if(location.hash!=='#glossary')location.hash='#glossary';return;}
-    glSave({w,tr:d.tr,ctx:d.ctx,u:d.u});t.classList.remove('pri');t.innerHTML=IC.ok+'В твоих словах';const n=t.parentNode.querySelector('p');if(n)n.remove();const l=$('#srLive');if(l)l.textContent=`«${w}» сохранено`;if(VIEW.r==='glossary'&&!GD)glDraw();}});}
+  else if(d.dxsave!=null){const w=d.dxsave;if(glFind(w)){if(Date.now()-(+d.at||0)<900||busyNow())return;dxClose(); /* the second tap of a double tap, or a running task: stay here */ if(location.hash!=='#glossary')location.hash='#glossary';return;}
+    d.at=Date.now();glSave({w,tr:d.tr,ctx:d.ctx,u:d.u});t.classList.remove('pri');t.innerHTML=IC.ok+'В твоих словах';const n=t.parentNode.querySelector('p');if(n)n.remove();const l=$('#srLive');if(l)l.textContent=`«${w}» сохранено`;if(VIEW.r==='glossary'&&!GD)glDraw();}});}
 const dxView=(w,o)=>Object.assign({k:/[А-Яа-яЁё]/.test(w)?/\s/.test(w.trim())&&!(DX.core&&(DX.core.ru[dxYo(w)]||DX.core.inv[dxYo(w)]))?'ph':'ru':/\s/.test(w.trim())&&DX.core&&!dxFind(w).length?'ph':'en',w:w.trim()},o||{});
 function dxOpen(v,rect){const o=dxBox();if(o.hidden){dxOpen.ret=document.activeElement;DX.rect=rect||null;DX.st=[];}
   dxPush(v);}
@@ -282,9 +284,9 @@ function dxCtx(h){const {s,b}=h.box,ln=s.lastIndexOf('\n',h.a-1)+1,le=s.indexOf(
   if(!c.ru){const q=b.closest('.fc.flipped');const r=q&&$('.fr-ru',q);if(r)c.ru=r.textContent;}
   return c;}
 /* a task that still waits for an answer: forms and lesson examples could give it away */
-const dxTask=b=>!!(b.closest('.fc:not(.flipped)')||b.closest('.sit-t.cur')&&$('#sitIn')||b.closest('.tw-ru')&&!TW.open||[...$$('.ls-q-fb[hidden]')].some(f=>f.parentNode.contains(b))||b.closest('.lc:not([data-d])'));
+const dxTask=b=>!!(b.closest('.fc:not(.flipped)')||b.closest('.sit-t.cur')&&$('#sitIn')||b.closest('.tw-ru')&&!TW.open||[...$$('.ls-q-fb[hidden]')].some(f=>f.parentNode.contains(b))||b.closest('.lc:not([data-d]),.we[data-we]:not([data-d]),.pre-q:not([data-d])'));
 /* its Russian line that has to be said in English: not translated at once */
-const dxGate=b=>dxTask(b)&&!!b.closest('.fr,.sit-t,.tw-ru');
+const dxGate=b=>dxTask(b)&&!!b.closest('.fr,.ruh,.sit-t,.tw-ru');
 function dxOpenHit(h){const t=h.box.s.slice(h.a,h.z).replace(/\s+/g,' ').trim(),r=h.box.range(h.a,h.z).getBoundingClientRect(),b=h.box.b;
   const task=dxTask(b),ru=/[А-Яа-яЁё]/.test(t);
   if(ru){const lab=h.box.s.replace(/\s+/g,' ').trim(),v={k:/\s/.test(t)?'ph':'ru',w:t,quiet:task?1:0,gate:dxGate(b)?1:0};
@@ -330,7 +332,7 @@ function dxCalm(){const o=$('#dxHl');if(!o)return;if(matchMedia('(min-width:700p
 /* while the finger can hold a word, the phone must not start its own selection */
 function dxSync(){document.documentElement.classList.toggle('dx-on',dxOn());}
 function dxInit(){dxSync();const f=()=>dxLoad('core').catch(()=>{});(window.requestIdleCallback||(g=>setTimeout(g,2500)))(f,{timeout:6000});
-  window.__eguDx={say:t=>dxSay(t),audit:async()=>{await dxAud();const h=t=>AUD.idx['gb'+audKey(sayText(t))],C=DX.core;return[...C.w.map(w=>w[0]),...C.ph.map(p=>p[0]),...Object.values(C.ex).flat().map(x=>x[1])].filter(t=>!h(t));},bare:()=>{const o=[];for(const [w,ps] of DX.core.w){const d=document.createElement('div');d.innerHTML=dxEnHTML({k:'en',w});if(d.querySelector('#dxT').textContent.toLowerCase()!==w.toLowerCase())continue;const n=d.querySelectorAll('.dx-ss li').length;if(n)d.querySelectorAll('.dx-ss li').forEach((l,i)=>{if(!l.querySelector('.dx-e'))o.push(w+' '+(i+1)+' '+l.querySelector('b').textContent);});else if(!d.querySelector('.dx-e'))o.push(w);}return o;},tr:t=>dxTr(t),parts:t=>dxParts(t),aud:()=>dxAud(),open:w=>dxOpen(dxView(w)),find:(w,p)=>dxFind(w,p).map(x=>({w:x.w,t:x.e[1][0][1][0][0],note:x.note,src:x.src})),expr:(s,a)=>dxExpr(s,a).map(x=>x.p[0]),ru:w=>dxRuList(w),load:k=>dxLoad(k),search:q=>dxSearch(q),fit:(w,ru)=>{const f=dxFind(w)[0],k=f&&dxFit(f.e[1],ru);return k&&k.t;},ex:w=>dxExamples(w,0,'').map(x=>x.t)};} // test hooks
+  window.__eguDx={task:dxTask,gate:dxGate,say:t=>dxSay(t),audit:async()=>{await dxAud();const h=t=>AUD.idx['gb'+audKey(sayText(t))],C=DX.core;return[...C.w.map(w=>w[0]),...C.ph.map(p=>p[0]),...Object.values(C.ex).flat().map(x=>x[1])].filter(t=>!h(t));},bare:()=>{const o=[];for(const [w,ps] of DX.core.w){const d=document.createElement('div');d.innerHTML=dxEnHTML({k:'en',w});if(d.querySelector('#dxT').textContent.toLowerCase()!==w.toLowerCase())continue;const n=d.querySelectorAll('.dx-ss li').length;if(n)d.querySelectorAll('.dx-ss li').forEach((l,i)=>{if(!l.querySelector('.dx-e'))o.push(w+' '+(i+1)+' '+l.querySelector('b').textContent);});else if(!d.querySelector('.dx-e'))o.push(w);}return o;},tr:t=>dxTr(t),parts:t=>dxParts(t),aud:()=>dxAud(),open:w=>dxOpen(dxView(w)),find:(w,p)=>dxFind(w,p).map(x=>({w:x.w,t:x.e[1][0][1][0][0],note:x.note,src:x.src})),expr:(s,a)=>dxExpr(s,a).map(x=>x.p[0]),ru:w=>dxRuList(w),load:k=>dxLoad(k),search:q=>dxSearch(q),fit:(w,ru)=>{const f=dxFind(w)[0],k=f&&dxFit(f.e[1],ru);return k&&k.t;},ex:w=>dxExamples(w,0,'').map(x=>x.t)};} // test hooks
 /* told once, in a lesson, where the words are */
 function dxHint(){if(!dxOn()||VIEW.r!=='unit'&&VIEW.r!=='glossary')return;try{if(localStorage.getItem('egu5.dict.hint'))return;localStorage.setItem('egu5.dict.hint','1');}catch(e){return;}if(VIEW.r==='unit')setTimeout(()=>toast('Удерживай любое слово, чтобы увидеть перевод',5000),900);}
 
@@ -345,20 +347,21 @@ function dxSearch(q,re){q=dxLow(q).replace(/\s+/g,' ');const o={q,hit:'',s:[],fi
     if(/^[a-z' -]+$/.test(q)&&q.length>3){const A=q.split(''),D=[],srt=w=>w.split('').sort().join(''),qs=srt(q);for(const [S,p] of [[C.m,0],[B&&B.m,.5]])if(S)for(const w of S.keys()){if(Math.abs(w.length-q.length)>1||w[0]!==q[0])continue;const d=lev(A,w.split(''));if(d<=(q.length>6?2:1)&&!D.some(x=>x[1]===w))D.push([d+p-(w.length===q.length&&srt(w)===qs?1.5:0),w]);}
       o.s=D.sort((a,b)=>a[0]-b[0]).slice(0,5).map(x=>x[1]);o.near=1;}}
   return o;}
-let DXQ='';
+let DXQ='',DXASK=''; // what is in the field, and what was asked for with Enter or a button: only that may go online
 function dxFirst(w){if(/[а-яё]/i.test(w)){const x=dxRuList(w).o[0];return x?dxCap(x.w):'';}const f=dxFind(w)[0];return f?f.e[1][0][1][0][0]:'';}
 function dxPage(app){const i=$('#dxQ',app),r=$('#dxR',app),x=$('#dxQx',app);let cur=null;
   const fitH=()=>{i.style.height='auto';i.style.height=Math.min(i.scrollHeight,190)+'px';};
-  const open=v=>{i.value=DXQ=v.w;fitH();x.hidden=false;cur=v;res(v);window.scrollTo({top:0});};
+  const open=v=>{i.value=DXQ=DXASK=v.w;fitH();x.hidden=false;cur=v;res(v);window.scrollTo({top:0});};
   const res=v=>{r.innerHTML='<div class="dx-pg dx-m" id="dxPg"></div><div id="dxSg"></div>';const p=$('#dxPg');let n=0;dxBind(p,open,()=>v);dxDraw(p,v,()=>{if(!n++)dxLogView(v);});};
   const list=o=>o.s.length?`<h3 class="dx-l">${o.near?'Возможно, ты искал':'Ещё слова'}</h3><div class="dx-r">${o.s.map(w=>`<div><button type="button" data-sg="${esc(w)}"><b ${/[a-z]/.test(w)?'lang="en"':''}>${esc(dxCap(w))}</b><span>${esc(dxFirst(w))}</span></button></div>`).join('')}</div>`:'';
   const recent=()=>{const a=dxRecent().slice(0,12);r.innerHTML=a.length?`<h3 class="dx-l">Недавние</h3><div class="dx-cs">${a.map(y=>`<button class="dx-c" type="button" data-sg="${esc(y[0])}" ${/[a-z]/i.test(y[0])?'lang="en"':''}>${esc(dxCap(y[0]))}</button>`).join('')}</div>`:'<p class="muted small dx-tip">Работает и прямо в уроках: удерживай любое слово, даже на кнопке. Проведи дальше, чтобы захватить фразу. Сюда можно вставить и целое предложение.</p>';};
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(i.isConnected)fitH();});
-  const run=enter=>{fitH();const q=DXQ.replace(/\s+/g,' ').trim(),many=/\s/.test(q);x.hidden=!q;if(!q){cur=null;return recent();}
+  const run=enter=>{fitH();const q=DXQ.replace(/\s+/g,' ').trim(),many=/\s/.test(q);if(enter)DXASK=q;else enter=!!q&&DXASK===q;x.hidden=!q;if(!q){cur=null;return recent();}
     if(!DX.core){r.innerHTML='<p class="muted" role="status"><span class="spin"></span> Загружаю словарь…</p>';return;}
     const o=dxSearch(q),all=DX.base&&DX.ru,w=o.hit||(enter?many&&q||o.s[0]||q:'');
     if(!w){cur=null;r.innerHTML=(!many&&all&&!o.s.length?'<p class="dx-nt">Этого слова нет в словаре.</p>':'')+(many||all&&!o.s.length?`<button class="btn pri dx-go" type="button" data-sg="${esc(q)}">${many?'Перевести':'Перевести онлайн'}</button>`:'')+list(o);return;}
-    const v=dxView(w);if(!cur||cur.w!==v.w||cur.k!==v.k){cur=v;res(v);}const sg=$('#dxSg');if(sg)sg.innerHTML=v.k==='ph'?'':list(o);};
+    const v=dxView(w);if(v.k==='ph'&&!enter){cur=null;r.innerHTML=`<button class="btn pri dx-go" type="button" data-sg="${esc(q)}">Перевести</button>`+list(o);return;}
+    if(!cur||cur.w!==v.w||cur.k!==v.k){cur=v;res(v);}const sg=$('#dxSg');if(sg)sg.innerHTML=v.k==='ph'?'':list(o);};
   r.addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(b)open(dxView(b.dataset.sg));});
   i.addEventListener('input',()=>{DXQ=i.value;fitH();clearTimeout(i.t);i.t=setTimeout(run,140);});
   i.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();clearTimeout(i.t);run(1);if(matchMedia('(hover:none)').matches)i.blur();}});
