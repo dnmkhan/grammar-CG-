@@ -46,7 +46,7 @@ function dxNote(n,e){const has=p=>e[1].some(b=>b[0]===p);
   if(n==='-ed')return has('v')?'2-я и 3-я форма':null;if(n==='-ing')return has('v')?'форма на -ing':null;
   if(n==='ly')return has('a')?'наречие':null;if(/степень/.test(n))return has('a')||has('r')?n:null;return n;}
 const dxNorm=(e,src)=>src==='b'?[e[0],e[2]]:e;
-for(const o of [DX_IRR,DX_NT,DX_CL,DX_T1])Object.setPrototypeOf(o,null);
+for(const o of [DX_IRR,DX_NT,DX_CL])Object.setPrototypeOf(o,null);
 /* [{w, e:[word, blocks], src, note, form}], the best one first. ctx = {prev} helps with found / left / wound */
 function dxFind(raw,prev){const w=dxLow(raw).normalize('NFD').replace(/[\u0300-\u036f]/g,''),C=DX.core,B=DX.base,o=[];if(!C||!w)return o;
   const push=(e,src,note)=>{if(e&&!o.some(x=>x.e[0]===e[0]))o.push({w:e[0],e:dxNorm(e,src),src,note:note||'',ipa:src==='b'?e[1]:C.ipa[e[0]]||''});};
@@ -126,7 +126,7 @@ function dxRuList(raw){const w=dxYo(raw),l=dxRuLemma(w),C=DX.core,o=[];if(!l)ret
 
 /* ---------- the card ---------- */
 /* names are kept in small letters inside, and shown as they are written */
-const DX_CAP=new Set('i monday tuesday wednesday thursday friday saturday sunday january february march april may_ june july august september october november december english russian kazakh kazakhstani american french german italian spanish chinese japanese korean turkish dutch british canadian arab european englishman frenchman kazakhstan russia britain england america france germany italy spain china japan korea netherlands kyrgyzstan uzbekistan canada mexico egypt europe asia africa london paris moscow almaty astana shymkent istanbul everest himalayas sahara pacific celsius nauryz christmas'.split(' ')),DX_UP=new Set('ecg mri ct cbc dna uv tv pc id usa uk uae'.split(' ')),DX_T1={mr:'Mr',mrs:'Mrs',dr:'Dr'};
+const DX_CAP=new Set('i monday tuesday wednesday thursday friday saturday sunday january february march april may_ june july august september october november december english russian kazakh kazakhstani american french german italian spanish chinese japanese korean turkish dutch british canadian arab european englishman frenchman kazakhstan russia britain england america france germany italy spain china japan korea netherlands kyrgyzstan uzbekistan canada mexico egypt europe asia africa london paris moscow almaty astana shymkent istanbul everest himalayas sahara pacific celsius nauryz christmas'.split(' ')),DX_UP=new Set('ecg mri ct cbc dna uv tv pc id usa uk uae'.split(' ')),DX_T1={__proto__:null,mr:'Mr',mrs:'Mrs',dr:'Dr'};
 const dxCap=w=>DX_UP.has(w)?w.toUpperCase():DX_T1[w]||(DX_CAP.has(w)?w[0].toUpperCase()+w.slice(1):w);
 const dxLen=w=>{const n=Math.max(...w.split(' ').map(x=>x.length));return n>17?'xl':n>12?'l':'';}; // a long word stays on one line
 const dxHi=(t,m)=>esc(t.slice(0,m.index))+'<mark>'+esc(m[0])+'</mark>'+esc(t.slice(m.index+m[0].length));
