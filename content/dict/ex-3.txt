@@ -149,7 +149,7 @@ sense 1: This sentence makes no sense. — В этом предложении н
 sense 2: Dogs have a good sense of smell. — У собак хорошее обоняние (чувство запаха).
 sentence 2: He got a five-year sentence. — Он получил приговор: пять лет.
 separate 1: They sleep in separate rooms. — Они спят в отдельных комнатах.
-separate 2: Separate the eggs from the shells. — Отделите яйца от скорлупы.
+separate 2: Separate the egg whites from the yolks. — Отделите белки от желтков.
 seriously 1: Are you speaking seriously? — Ты говоришь серьёзно?
 seriously 2: He was seriously injured. — Он был тяжело ранен.
 service 2: The lift is serviced every month. — Лифт обслуживают каждый месяц.

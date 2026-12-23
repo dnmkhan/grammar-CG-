@@ -246,7 +246,7 @@ handwriting: Nobody can read the doctor's handwriting. — Почерк врач
 hang: Hang your coat on the hook. — Повесь пальто на крючок.
 happily: The children were playing happily. — Дети радостно играли.
 harmful: Too much sun is harmful to your skin. — Слишком много солнца вредно для кожи.
-headphones: I listen to podcasts in headphones. — Я слушаю подкасты в наушниках.
+headphones: I listen to podcasts on headphones. — Я слушаю подкасты в наушниках.
 heal: The wound is healing well. — Рана хорошо заживает.
 heating: The heating is off and it's cold. — Отопление выключено, и холодно.
 heavily: It was raining heavily. — Шёл сильный дождь.
@@ -353,7 +353,7 @@ negative: The test was negative. — Тест был отрицательный.
 neurology: He works in the neurology department. — Он работает в отделении неврологии.
 neurosurgeon: The neurosurgeon operated for ten hours. — Нейрохирург оперировал десять часов.
 newspaper: Dad reads the newspaper at breakfast. — Папа читает газету за завтраком.
-normally: Breathe normally. — Дышите нормально.
+normally: I normally walk to work. — Обычно я хожу на работу пешком.
 noun: «House» is a noun. — «Дом» — существительное.
 nut: I'm allergic to nuts. — У меня аллергия на орехи.
 observe: The students observed the operation. — Студенты наблюдали за операцией.

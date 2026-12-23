@@ -588,7 +588,7 @@ loan n: кредит, заём
 local a: местный
 lock v: запирать # unlock|n: замок (дверной)
 log v: записывать + log in — войти в систему # log out
-lonely a: одинокий (грустно без людей) # popular
+lonely a: одинокий (грустно без людей)
 long a: длинный, долгий # short|r: долго + as long as — при условии что / How long...? — Как долго...?
 look v: смотреть; выглядеть = watch, seem + look at — смотреть на / look for — искать / look after — ухаживать за / look up — посмотреть (в словаре)|n: взгляд
 lorry n: грузовик (брит.) = truck

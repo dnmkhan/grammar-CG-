@@ -188,7 +188,7 @@ state n: состояние; государство, штат = condition|v: з�
 station n: станция, вокзал
 statistics n: статистика
 stay v: оставаться; останавливаться (в гостинице) = remain # leave + stay at a hotel — жить в отеле / stay up — не ложиться спать|n: пребывание
-steal v: красть, воровать = rob + steal sth from sb — украсть что-то у кого-то
+steal v: красть, воровать + steal sth from sb — украсть что-то у кого-то
 step n: шаг; ступенька + step by step — шаг за шагом
 stethoscope n: стетоскоп
 stick v: приклеивать, застревать + stick to — придерживаться|n: палка
@@ -229,7 +229,7 @@ suffer v: страдать + suffer from — страдать от (болезн
 sugar n: сахар
 suggest v: предлагать (идею) = recommend, propose + suggest doing — предложить сделать
 suggestion n: предложение, совет = idea
-suit n: костюм|v: подходить, идти (кому-то) = fit
+suit n: костюм|v: подходить, идти (кому-то)
 suitable a: подходящий = right # unsuitable
 suitcase n: чемодан
 summer n: лето # winter
@@ -287,7 +287,7 @@ technical a: технический
 telephone n: телефон = phone
 television n: телевидение, телевизор = TV + on television — по телевизору
 tell v: говорить, рассказывать (кому-то: tell sb) = inform + tell the truth — говорить правду / tell sb to do — велеть кому-то сделать / tell the difference — различать
-temperature n: температура = fever + have a temperature — иметь температуру
+temperature n: температура + have a temperature — иметь температуру
 tense n: время (глагола)|a: напряжённый # relaxed
 term n: термин; семестр, срок = semester
 terrible a: ужасный = awful, horrible # wonderful
@@ -302,7 +302,7 @@ thanks i: спасибо = thank you + thanks to — благодаря
 that d: то, тот, та # this|c: что (вводит мысль); который + I think that — Я думаю, что
 the d: (определённый артикль: именно этот, известный предмет) + the ... the ... — чем ..., тем ...
 theatre n: театр; операционная (operating theatre)
-theft n: кража = robbery
+theft n: кража
 their d: их (принадлежит им)
 theirs d: их (без существительного)
 them d: их, им
@@ -377,7 +377,7 @@ transplant n: пересадка, трансплантация
 transport n: транспорт
 trash n: мусор (амер.) = rubbish
 travel v: путешествовать, ездить|n: путешествия, поездки
-treat v: лечить; обращаться с = cure + treat sb for — лечить кого-то от / treat sb like — обращаться с кем-то как с
+treat v: лечить; обращаться с + treat sb for — лечить кого-то от / treat sb like — обращаться с кем-то как с
 treatment n: лечение = therapy + treatment for — лечение от
 tree n: дерево
 trip n: поездка = journey + go on a trip — поехать в поездку|v: споткнуться
@@ -514,7 +514,7 @@ widow n: вдова
 wife n: жена # husband
 will m: (будущее время: решение, обещание, прогноз) + I'll help you — Я помогу тебе|n: воля; завещание
 willing a: готовый, согласный = ready # unwilling + willing to do — готовый сделать
-win v: выигрывать, побеждать = beat # lose|n: победа = victory # defeat
+win v: выигрывать, побеждать # lose|n: победа = victory # defeat
 wind n: ветер
 window n: окно
 windy a: ветреный

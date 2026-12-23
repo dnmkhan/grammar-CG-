@@ -1,7 +1,8 @@
 earn 1: Nurses should earn more. — Медсёстры должны зарабатывать больше.
 earn 2: You've earned a rest. — Ты заслужил отдых.
 earth 2: The seeds were covered with earth. — Семена засыпали землёй.
-effect 2: The medicine had no effect at first. — Сначала лекарство не дало эффекта.
+effect 1: The medicine had no effect at first. — Сначала лекарство не дало эффекта.
+effect 2: Headache is one effect of stress. — Головная боль — одно из следствий стресса.
 either 2: I don't like tea. – I don't either. — Я не люблю чай. — Я тоже.
 email 2: I'll email you the documents. — Я пришлю тебе документы по электронной почте.
 empty 2: He emptied his pockets on the table. — Он выложил всё из карманов на стол.
@@ -10,7 +11,7 @@ engaged 2: The line is engaged. Call back later. — Линия занята. П
 enter 1: Knock before you enter the room. — Постучи, прежде чем войти в комнату.
 enter 3: Enter your password here. — Введите пароль здесь.
 escape 1: Two men escaped from prison. — Двое мужчин сбежали из тюрьмы.
-escape 2: It was a lucky escape. — Это было счастливое спасение.
+escape 2: The prisoners planned their escape for months. — Заключённые планировали побег несколько месяцев.
 even 2: You need an even surface for this table. — Для этого стола нужна ровная поверхность.
 even 3: Two, four and six are even numbers. — Два, четыре и шесть — чётные числа.
 examination 1: The examination showed nothing serious. — Осмотр не выявил ничего серьёзного.
@@ -69,7 +70,7 @@ follow 2: I follow several doctors online. — Я слежу за несколь
 follow 3: Sorry, I don't follow you. Say it again. — Извини, я тебя не понимаю. Повтори.
 foot 2: He is six feet tall. — Его рост шесть футов.
 for 1: This letter is for you. — Это письмо для тебя.
-for 2: I've lived here for ten years. — Я живу здесь (в течение) десяти лет.
+for 2: I've lived here for ten years. — Я живу здесь уже десять лет.
 for 3: We bought food for three days. — Мы купили еды на три дня.
 force 1: Nobody can force you to go. — Никто не может заставить тебя идти.
 force 2: The force of the wind broke the window. — Сила ветра разбила окно.
@@ -113,7 +114,7 @@ healthy 2: Let's cook something healthy. — Давай приготовим ч�
 heat 2: Heat the soup, but don't boil it. — Подогрей суп, но не кипяти.
 heavy 2: Heavy rain stopped the match. — Сильный дождь остановил матч.
 herself 2: She cut herself with a knife. — Она порезалась ножом (порезала себя).
-hike 1: We hiked in the mountains all day. — Мы весь день ходили в походе по горам.
+hike 1: We hiked in the mountains all day. — Мы весь день ходили по горам.
 himself 1: He built this house himself. — Он сам построил этот дом.
 himself 2: He looked at himself in the mirror. — Он посмотрел на себя в зеркало.
 hire 1: The clinic hired two new nurses. — Клиника наняла двух новых медсестёр.
@@ -172,7 +173,7 @@ late 2: I went to bed late last night. — Вчера я поздно лёг с�
 law 2: She's studying law at university. — Она изучает право в университете.
 lead 1: She leads a team of ten doctors. — Она руководит командой из десяти врачей.
 lead 2: Stress can lead to illness. — Стресс может привести к болезни.
-leave 3: She's on maternity leave. — Она в отпуске по уходу за ребёнком.
+leave 3: She's on maternity leave. — Она в отпуске по беременности и родам.
 left 1: Raise your left hand. — Поднимите левую руку.
 letter 2: There are 26 letters in the English alphabet. — В английском алфавите 26 букв.
 lie 1: Lie on your back, please. — Лягте на спину, пожалуйста.

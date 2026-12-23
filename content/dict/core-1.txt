@@ -196,7 +196,7 @@ birthday n: день рождения
 biscuit n: печенье (брит.) = cookie
 bit n: кусочек, немного = piece # lot + a bit — немного
 bite v: кусать|n: укус; кусочек
-bitter a: горький = sour # sweet
+bitter a: горький # sweet
 black a: чёрный # white
 blame v: винить, обвинять = accuse|n: вина = fault + be to blame — быть виноватым
 block n: квартал; блок, кусок|v: блокировать, загораживать = obstruct
@@ -312,7 +312,7 @@ chart n: таблица, график, диаграмма
 chat v: болтать, переписываться = talk|n: беседа, чат
 cheap a: дешёвый, недорогой = inexpensive # expensive
 cheat v: обманывать, жульничать, списывать + cheat in an exam — списывать на экзамене
-check v: проверять = examine + check in — зарегистрироваться / check out — выехать из гостиницы; посмотреть|n: проверка; чек (амер.)
+check v: проверять = examine + check in — зарегистрироваться / check out — выехать из гостиницы; посмотреть|n: проверка; счёт в кафе (амер.)
 cheer v: подбадривать, болеть за + cheer up — взбодриться
 cheese n: сыр
 chemist n: аптекарь; химик + the chemist's — аптека (брит.)

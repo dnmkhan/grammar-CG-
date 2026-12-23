@@ -510,7 +510,7 @@ histology: In histology we study tissues. — На гистологии мы и�
 biochemistry: Biochemistry is my hardest exam. — Биохимия — мой самый трудный экзамен.
 microbiology: Microbiology studies bacteria and viruses. — Микробиология изучает бактерии и вирусы.
 gynaecology: She's on the gynaecology ward. — Она лежит в отделении гинекологии.
-dermatology: The dermatology clinic is on the second floor. — Кабинет дерматологии на втором этаже.
+dermatology: The dermatology clinic is on the second floor. — Кабинет дерматологии на третьем этаже (в Британии second floor — третий).
 epidemiology: Epidemiology studies how diseases spread. — Эпидемиология изучает, как распространяются болезни.
 nose: He broke his nose in a fight. — Он сломал нос в драке.
 tuesday: The clinic is closed on Tuesday. — Во вторник клиника закрыта.
@@ -534,7 +534,7 @@ uzbekistan: Samarkand is in Uzbekistan. — Самарканд находитс�
 canada: Winters are long in Canada. — Зимы в Канаде долгие.
 egypt: We saw the pyramids in Egypt. — В Египте мы видели пирамиды.
 africa: Lions live in Africa. — Львы живут в Африке.
-relativity: Einstein wrote the theory of relativity. — Эйнштейн создал теорию относительности.
+relativity: Einstein developed the theory of relativity. — Эйнштейн создал теорию относительности.
 residence: This is the president's official residence. — Это официальная резиденция президента.
 union: The workers joined a union. — Рабочие вступили в профсоюз.
 tire 1: Long walks tire my grandmother. — Долгие прогулки утомляют мою бабушку.

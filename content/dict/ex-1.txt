@@ -159,7 +159,7 @@ charge 4: There's no charge for delivery. — Платы за доставку �
 charge 6: He denies all the charges. — Он отрицает все обвинения.
 chat 2: We had a nice chat over coffee. — Мы мило поболтали за кофе.
 check 2: Your car needs a safety check. — Вашей машине нужна проверка безопасности.
-check 3: Could we have the check, please? — Можно нам чек, пожалуйста?
+check 3: Could we have the check, please? — Можно нам счёт, пожалуйста?
 chemist 1: Ask the chemist about this medicine. — Спросите аптекаря об этом лекарстве.
 chemist 2: Mendeleev was a famous chemist. — Менделеев был известным химиком.
 chest 1: He has a pain in his chest. — У него боль в груди.

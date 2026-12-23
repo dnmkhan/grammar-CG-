@@ -50,7 +50,7 @@ wheelchair n: инвалидная коляска, кресло-коляска
 stretcher n: носилки
 gauze n: марля
 splint n: шина (для фиксации перелома)
-ointment n: мазь = cream
+ointment n: мазь
 capsule n: капсула
 antiseptic n: антисептик|a: антисептический
 placebo n: плацебо

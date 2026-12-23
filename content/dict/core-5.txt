@@ -253,7 +253,7 @@ eg r: например = for example
 adj n: прилагательное (сокращение adjective)
 adv n: наречие (сокращение adverb)
 cardiac a: сердечный (мед.)
-swelling n: отёк, опухоль
+swelling n: отёк, припухлость
 rash n: сыпь
 bleed v: кровоточить (идёт кровь)
 bleeding n: кровотечение
