@@ -20,6 +20,7 @@
     window.__eguGlDel=w=>glDel(w); // test hook
     window.__eguSoft=()=>softRender(); // test hook: what a background sync (db / Gist) triggers
     window.__eguHint=id=>{const c=CARD[id];return c?{hint:workedHint(c),words:workedAnsWords(c),x:plain(c.x||'')}:null;};
+    window.__eguWhy=(c,v)=>dgWhy(c,v);
     window.__eguJudge=(id,v)=>{const c=CARD[id];if(!c)return null;const r=judge(c,v);return{ok:r.ok,mid:!!r.mid,why:whyWrong(c,r)};};
     window.__eguCards=uid=>Object.values(CARD).filter(c=>c.u===uid&&!/^(d|tn|w):/.test(c.id)).map(c=>({id:c.id,y:c.y,gen:c.gen||0,f:c.f,a:c.a||null,o:c.o||null,k:c.k,full:c.full||null,w:c.w||null}));
     window.__eguQueue=()=>SESS&&SESS.queue?{mode:SESS.mode,ids:SESS.queue.slice()}:null; // test hook: the current card session

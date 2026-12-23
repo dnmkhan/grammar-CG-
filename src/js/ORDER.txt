@@ -2,6 +2,7 @@
 02-storage-srs.js
 02b-merge.js
 03-answer-check.js
+03b-diagnose.js
 04-speech.js
 05-router.js
 06-home-units.js
@@ -48,4 +49,5 @@
 48-steps.js
 49-dict-online.js
 49-dict.js
+50-typing.js
 99-boot.js

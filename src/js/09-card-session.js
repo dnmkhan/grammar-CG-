@@ -4,7 +4,7 @@ const sayAns=()=>P.m.sayAns!==false;
 const fullOf=c=>c.full||(c.y==='t'||c.y==='e'?c.a[0]:null);
 const ansOf=c=>c.y==='b'?c.full:c.y==='c'?c.o[c.k]:c.y==='q'?plain(c.b):(isEmptyAns(c.a[0])?'— (ничего не нужно)':plain(c.a[0]));
 const isWrite=c=>c.y==='t'||c.y==='e';
-function typeLabel(c){return c.lbl?c.lbl:c.rt?'Теперь без вариантов — впиши ответ сам':c.y==='b'?'Собери фразу по-английски':c.gen?'Вставь пропуск · пример из урока':c.my?(c.y==='t'?'Моя фраза — скажи по-английски':'Моя ошибка — исправь'):TYPE[c.y];}
+function typeLabel(c){return c.lbl?c.lbl:c.rt===2?'Ты это помнишь: впиши ответ сам':c.rt?'Теперь без вариантов — впиши ответ сам':c.y==='b'?'Собери фразу по-английски':c.gen?'Вставь пропуск · пример из урока':c.my?(c.y==='t'?'Моя фраза — скажи по-английски':'Моя ошибка — исправь'):TYPE[c.y];}
 function gapWords(c){if(c.y!=='g')return 0;const a=c.a.find(x=>!isEmptyAns(x));return a?plain(a).trim().split(/\s+/).filter(w=>w&&!/^(\.\.\.|…|\/)$/.test(w)).length:0;}
 function chLev(a,b){if(Math.abs(a.length-b.length)>3)return 9;return lev(a.split(''),b.split(''));}
 /* Is a one-letter difference a wrong FORM and not a typo? rise / rises, begin / began, a / an, in / on, a lost article.
@@ -39,8 +39,10 @@ function judge(c,val){
   const form=fd<99&&fd<=td;let typo=td<fd;
   const knownW='get'.includes(c.y)&&Array.isArray(c.w)&&c.w.some(w=>Array.isArray(w)&&normBase(String(w[0]))===ng);
   if(knownW)typo=false;
-  const mid=!knownW&&(typo||(isWrite(c)&&r.score>=0.6));
-  return{ok:false,mid,typo,form,best:r.best,given,score:r.score};
+  // a mistake that can be named is a mistake: it is explained, not offered as «your answer may be right too»
+  const dg=knownW||typo?null:dgWhy(c,given);
+  const mid=!knownW&&(typo||(isWrite(c)&&r.score>=0.6&&!(dg&&!(c.y==='t'&&dgSoft(dg.k)))));
+  return{ok:false,mid,typo,form,dg,best:r.best,given,score:r.score};
 }
 function inputHTML(c,id){
   if(isWrite(c)){const pf=c.y==='e'?plain(c.f):'';
@@ -72,10 +74,11 @@ function whyWrong(c,r){
   if(!r||r.ok||r.ov)return null;
   if(c.y==='c'){const i=r.pick;if(i==null||i<0||!c.ow||!c.ow[i])return null;return{lab:'Почему не «'+c.o[i]+'»',t:c.ow[i]};}
   const fm=r.form?{lab:'Проверь форму',t:'Похоже, дело не в опечатке. Посмотри на окончание слова, форму глагола и маленькие слова вроде a, the, in.'}:null;
-  if(!'get'.includes(c.y)||!Array.isArray(c.w)||!c.w.length||!Array.isArray(c.w[0])||!String(r.given||'').trim())return fm;
+  const dg=r.dg?{lab:r.dg.lab,t:r.dg.t}:fm;
+  if(!'get'.includes(c.y)||!Array.isArray(c.w)||!c.w.length||!Array.isArray(c.w[0])||!String(r.given||'').trim())return dg;
   const ng=normBase(r.given);let best=null,bd=9;
   for(const [wa,why] of c.w){const vs=variants(wa);if(vs.includes(ng))return{lab:'Типичная ошибка',t:why};const d=chLev(ng,normBase(wa));const L=Math.max(ng.length,4);if(d<bd&&d<=Math.max(1,Math.floor(L/14))){bd=d;best=why;}}
-  return best?{lab:'Типичная ошибка',t:best}:fm;
+  return best?{lab:'Типичная ошибка',t:best}:dg;
 }
 function whyHTML(c,r){const w=whyWrong(c,r);return w?`<div class="whyw"><b>${esc(w.lab)}:</b> ${md(w.t)}</div>`:'';}
 function backHTML(c,r,ai){
@@ -85,6 +88,7 @@ function backHTML(c,r,ai){
   else if(c.y!=='c'&&c.y!=='b'){const [a0,...rest]=c.a;h+=`<div class="ans">${isEmptyAns(a0)?'— (ничего не нужно)':md(a0)}</div>${rest.length?`<div class="alt">Также верно: ${rest.slice(0,3).map(x=>isEmptyAns(x)?'—':esc(plain(x))).join(' · ')}${rest.length>3?` и ещё ${plural(rest.length-3,'вариант','варианта','вариантов')}`:''}</div>`:''}`;}
   const full=fullOf(c);
   if(full)h+=`<div class="full"><span>${md(full)}</span>${spkBtn(full)}</div>`;
+  h+=irrHTML(c,r);
   if(c.x)h+=`<div class="xpl">${md(c.x)}</div>`;
   if(ai)h+=aiHTML(ai);
   h+=ruleBtnHTML(c);
@@ -135,18 +139,23 @@ function mixIns(u,n){const ids=new Set();contrastOf(u.id).forEach(([,xs])=>xs.fo
   for(const c of cand)if(out.length<n&&!us.has(c.u)){out.push(c.id);us.add(c.u);}
   for(const c of cand)if(out.length<n&&!out.includes(c.id))out.push(c.id);return out;}
 function unitQueue(u){const q=tierOrder(u.c.filter(c=>!isSusp(c.id)).map(c=>c.id)),L=q.length,mx=mixIns(u,3);mx.forEach((id,i)=>q.splice(Math.floor(L*(0.4+0.5*(i+1)/(mx.length+1)))+i,0,id));return q;}
-/* a choice card answered wrong earlier in this session returns as a typed gap */
-function sessCard(s,c){c=twinOf(s,c);if(!c||c.y!=='c'||!s||!s.first||!(c.id in s.first)||s.first[c.id])return c;const a=c.o[c.k];
+/* a choice card returns as a typed gap in two cases: it was answered wrong earlier in this session (rt 1), or it is well remembered (rt 2):
+   to recognise the right option is easier than to say it, so a strong card asks for the word itself. The options are one tap away, and an answer that
+   is not among them is not graded: it may be good English too, so the options are shown instead. */
+const rtStrong=c=>{const st=P.c[c.id];return !!(st&&st[3]>=3&&st[6]>=10);};
+function sessCard(s,c){c=twinOf(s,c);if(!c||c.y!=='c'||!s||!s.first)return c;const rt=c.id in s.first?(s.first[c.id]?0:1):s.mode!=='unit'&&!(s.op&&s.op[c.id])&&rtStrong(c)?2:0;if(!rt)return c;const a=c.o[c.k];
   if((String(c.f).match(/___/g)||[]).length!==1||!a||isEmptyAns(a)||!/[A-Za-z]/.test(a)||/[\/…]|\.\.\./.test(a)||a.trim().split(/\s+/).length>3||c.o.some((o,i)=>i!==c.k&&o!=null&&check(String(o),[a],null,null).ok))return c;
-  return Object.assign({},c,{y:'g',rt:1,a:[a],w:c.o.map((o,i)=>i!==c.k&&c.ow&&c.ow[i]?[o,c.ow[i]]:null).filter(Boolean)});}
+  return Object.assign({},c,{y:'g',rt,a:[a],w:c.o.map((o,i)=>i!==c.k&&c.ow&&c.ow[i]?[o,c.ow[i]]:null).filter(Boolean)});}
 function maskAns(t,c){let s=String(t||'');for(const a of c.a||[]){const p=plain(a).trim();if(p.length<2||isEmptyAns(a))continue;s=s.replace(new RegExp('(^|[^A-Za-z\'’])'+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z])','gi'),'$1…');}return s;}
 function practiceOnly(c){const st=P.c[c.id];return !!(st&&st[0]>today());}
 function sessTag(s,c){if(c.id in s.first)return['ещё раз','again'];const st=P.c[c.id];if(!st)return['новая','new'];if(practiceOnly(c))return['тренировка','pr'];return c.tw?['новое предложение','rev']:['повторение','rev'];}
+/* a typo is most often a typo; another wording has to be compared first, so Enter there means «I was wrong» and not a free point */
+const midBtns=(r,yes,no)=>r.typo?`<button class="btn pri" ${yes} data-primary>Да, засчитать</button><button class="btn" ${no}>Нет, ошибся</button>`:`<button class="btn pri" ${no} data-primary>Нет, ошибся</button><button class="btn" ${yes}>Да, тоже верно</button>`;
 function actHTML(c,s){
   const st=P.c[c.id],po=practiceOnly(c);const iv=g=>po&&g>1?'без изменений':g===1?'в этом занятии':fmtIvl(schedule(st,g)[1]);
   if(c.y==='q'&&!s.res)return `<div class="rate3">${[[1,'Не вспомнил'],[2,'С трудом'],[3,'Вспомнил'],[4,'Легко']].map(([g,l])=>`<button class="rb r${g} ${g===3?'pri':''}" data-g="${g}" ${g===3?'data-primary':''}><b>${l}</b><small>${iv(g)}</small></button>`).join('')}</div><div class="kbd">Клавиши 1–4 · Enter — «Вспомнил»</div>`;
   const r=s.res;const ai=s.ai;const aib=aiCan(c,r)&&!ai?`<button class="btn ghost" id="aiChk">Спросить Claude</button>`:exCan(c)&&!s.ex&&!ai?`<button class="btn ghost" id="exBtn">Почему?</button>`:'';
-  if(r&&r.mid&&!r.ov&&!(ai&&!ai.busy&&!ai.err))return `<div class="ask"><div class="ask-q">${r.typo?'Это просто опечатка, а грамматика верная?':'Твой вариант тоже правильный?'}</div><div class="act"><button class="btn pri" data-ov="1" data-primary>Да, засчитать</button><button class="btn" data-g="1">Нет, ошибся</button>${aib}</div></div>`;
+  if(r&&r.mid&&!r.ov&&!(ai&&!ai.busy&&!ai.err))return `<div class="ask"><div class="ask-q">${r.typo?'Это просто опечатка, а грамматика верная?':'Сравни: твой вариант тоже правильный?'}</div><div class="act">${midBtns(r,'data-ov="1"','data-g="1"')}${aib}</div></div>`;
   if(r&&r.fix&&(r.ok||r.ov))return `<div class="act"><button class="btn pri big" data-g="1" data-primary>Дальше <kbd>Enter</kbd></button>${aib}</div><div class="nx small muted">Исправил сам — так правило запоминается лучше. Карточка вернётся через пару карточек, чтобы закрепить.</div>`;
   const ok=r&&(r.ok||r.ov);
   if(ok)return okActHTML(c,s,po,iv,aib);
@@ -168,7 +177,7 @@ function renderSession(box){
     else if(c.y==='q')h+=`<div class="qhint">Ответь в уме или вслух, потом открой ответ и честно оцени себя.</div><div class="act"><button class="btn pri big" id="flip" data-primary>Показать ответ <kbd>Пробел</kbd></button></div>`;
     else if(c.y==='b'){if(!s.bt||s.bt.k!==s.pos+':'+c.id)s.bt={k:s.pos+':'+c.id,pool:btShuffle(c.w.length),ans:[]};const B=s.bt;
       h+=`<div class="bt-ans ${B.ans.length?'':'empty'}">${B.ans.length?B.ans.map((i,k)=>`<button class="tile" data-ba="${k}">${esc(c.w[i])}</button>`).join(''):'<span class="muted small">Нажимай на слова по порядку</span>'}${B.ans.length===c.w.length&&c.end?`<span class="bt-end">${esc(c.end)}</span>`:''}</div><div class="bt-pool">${B.pool.map(i=>B.ans.includes(i)?`<span class="tile ghost">${esc(c.w[i])}</span>`:`<button class="tile" data-bp="${i}">${esc(c.w[i])}</button>`).join('')}</div><div class="act"><button class="btn pri big" id="btChk" data-primary ${B.ans.length===c.w.length?'':'disabled'}>Проверить <kbd>Enter</kbd></button><button class="lnk" id="btClr">сбросить</button><button class="btn ghost" id="flip">Не знаю</button></div>`;}
-    else h+=(s.hint?`<div class="whyw fixh" role="status"><b>Не совсем.</b> ${esc(s.hint.lab)}: ${md(s.hint.t)}<div class="small muted" style="margin-top:4px">Исправь свой ответ и нажми «Проверить» ещё раз.</div></div>`:'')+inputHTML(c,'inp')+`<div class="miclive" id="mlive"></div><div class="act"><button class="btn pri big" id="chk" data-primary>Проверить <kbd>Enter</kbd></button>${D.api&&isWrite(c)?`<button class="ico mic" id="mic" title="Сказать вслух" aria-label="Сказать вслух">${IC.mic}</button>`:''}<button class="btn ghost" id="flip">${s.hint?'Показать ответ':'Не знаю'}</button></div>`;
+    else h+=(s.hint?`<div class="whyw fixh" role="status"><b>Не совсем.</b> ${esc(s.hint.lab)}: ${md(s.hint.t)}<div class="small muted" style="margin-top:4px">Исправь свой ответ и нажми «Проверить» ещё раз.</div></div>`:'')+inputHTML(c,'inp')+(c.rt===2&&!s.hint?'<button class="lnk sh-opt" id="shOpt">Показать варианты</button>':'')+`<div class="miclive" id="mlive"></div><div class="act"><button class="btn pri big" id="chk" data-primary>Проверить <kbd>Enter</kbd></button>${D.api&&isWrite(c)?`<button class="ico mic" id="mic" title="Сказать вслух" aria-label="Сказать вслух">${IC.mic}</button>`:''}<button class="btn ghost" id="flip">${s.hint?'Показать ответ':'Не знаю'}</button></div>`;
   }else{
     if(c.y==='c')h+=optsHTML(c,s.order,s.res);
     h+=backHTML(c,s.res,s.ai)+exHTML(s.ex)+(s.res&&!(s.res.ok||s.res.ov)||!s.res&&c.y!=='q'?leechHTML(c,s):'')+actHTML(c,s);
@@ -177,7 +186,10 @@ function renderSession(box){
   box.innerHTML=h;if(s.flipped)sheetWrap(box,c,s.res);
   {const un=$('#sUndo',box);if(un)un.addEventListener('click',()=>sessUndo(box));}
   const inp=$('#inp',box);
-  const doCheck=()=>{const val=inp?inp.value:'';if(!val.trim()&&!c.a.some(isEmptyAns)){s.flipped=true;s.res=s.hint?s.hint.r:null;s.hint=null;renderSession(box);return;}const r=judge(c,val);
+  const showOpts=msg=>{(s.op||(s.op={}))[c.id]=1;s.orderFor=null;s.shown=null;if(msg)toast(msg,3200);renderSession(box);};
+  {const so=$('#shOpt',box);if(so)so.addEventListener('click',()=>showOpts());}
+  const doCheck=()=>{const val=inp?inp.value:'';if(kbRuAnswer(inp,val))return;if(!val.trim()&&!c.a.some(isEmptyAns)){s.flipped=true;s.res=s.hint?s.hint.r:null;s.hint=null;renderSession(box);return;}const r=judge(c,val);
+    if(c.rt===2&&!r.ok&&!r.typo&&!s.hint&&!c.o.some(o=>o!=null&&variants(String(o)).some(x=>variants(val).includes(x)))){showOpts('Такого варианта здесь нет. Выбери из списка.');return;}
     if(s.hint){r.fix=1;s.hint=null;}else if(!r.ok&&!r.mid&&!r.same&&val.trim()){const fx=s.fx||(s.fx={});const w=!fx[c.id]&&whyWrong(c,r);if(w){fx[c.id]=1;s.hint={lab:w.lab,t:maskAns(w.t,c),r,v:val};renderSession(box);return;}}
     s.res=r;s.flipped=true;renderSession(box);};
   if(inp){if(s.hint)inp.value=s.hint.v;focusInput(inp,c.y==='e'||!!s.hint);inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();doCheck();}});}
@@ -209,7 +221,8 @@ function gradeCard(g,box){
   if(c.y!=='q'&&ok&&g===1)g=3;
   if(!po||g===1)P.c[c.id]=schedule(st,g);
   const us=P.us[c.u]||(P.us[c.u]={});if(!us.on&&!c.gen&&(s.mode==='unit'||(s.mode==='plan'&&s.uid===c.u))){us.on=1;}
-  if(!c.duel)statAdd(c.u,'c',ok?g:1,c.id in s.first?0:msWeight(c));touchUnit(c.u);logDay(wasNew?'nw':'n');
+  if(!c.duel)statAdd(c.u,'c',ok?g:1,c.id in s.first?0:msWeight(sessCard(s,c)));touchUnit(c.u);logDay(wasNew?'nw':'n');
+  if(!ok)irrMiss(sessCard(s,c),s.res);
   if(!ok)mxAdd(c.id);else if(s.mode==='mist'&&(c.id in s.first))mxDel(c.id);else if(s.mode==='mist')mxDel(c.id);
   twinSeen(s,c);if(!(c.id in s.first))s.first[c.id]=ok;
   s.stats[g]++;s.done++;
