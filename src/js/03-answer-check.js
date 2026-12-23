@@ -22,6 +22,14 @@ function frontRetry(c,given){if(!isWrite(c))return null;const g=normBase(given),
   for(let k=1;k<=4&&k<W.length;k++){if(!TADV.test(W.slice(0,k).join(' ')))continue;const r=check(W.slice(k).join(' ')+' '+W.slice(0,k).join(' '),c.a,null,null);if(!r.ok)continue;const na=normBase(plain(r.best)).replace(/\b(going|have|has|had|need|needs|want|wants|like|able|got|ought|used|supposed) to\b/g,'$1').replace(/\bto (?=(?:the|a|an|my|your|his|her|our|their|school|work|bed|sleep|university)\b)/g,'');
     if(/^(i|you|he|she|it|we|they|my|your|his|her|our|their|the|this|these|those|there)\b/.test(na)&&!/\b(to|that|said|says|say|told|tell|think|thought|hope|if|when|because|unless|until|before|after|while|as|provided|providing|so|but|and|or)\b/.test(na))return{ok:true,best:r.best,score:1};}
   return null;}
+/* the same two clauses in the other order: «If it rains, I'll go» for «I'll go if it rains», «when I arrive» first or last. Only the order is
+   different and all the words are those of an accepted answer, so nothing wrong gets through. «so», «but», «that» do not move. */
+const CLAUSE=/^(?:if|when|because|although|though|unless|until|while|as soon as|before|after|even if|even though|since|whenever|as long as|in case|every time|by the time)\b/;
+function clauseRetry(c,given){if(!isWrite(c)||/\?/.test(plain(c.a[0]||'')))return null;const g=normBase(given),W=g.split(' ');
+  if((c.w||[]).some(w=>Array.isArray(w)&&normBase(String(w[0]))===g)||(c.y==='e'&&normBase(plain(c.f))===g))return null;
+  const sorted=x=>x.split(' ').sort().join(' '),sg=variants(g).map(sorted),near=c.a.filter(a=>variants(a).some(v=>sg.includes(sorted(v))));if(!near.length)return null;
+  for(let k=2;k<W.length-1;k++){const A=W.slice(0,k).join(' '),B=W.slice(k).join(' ');if(CLAUSE.test(A)===CLAUSE.test(B))continue;const r=check(B+' '+A,near,null,null);if(r.ok)return{ok:true,best:r.best,score:1};}
+  return null;}
 const CONTR=[[/\bwilln't\b/g,'willnt'],[/\bwon't\b/g,'will not'],[/\bcan't\b/g,'cannot'],[/\bshan't\b/g,'shall not'],[/n't\b/g,' not'],[/'m\b/g,' am'],[/'re\b/g,' are'],[/'ve\b/g,' have'],[/'ll\b/g,' will']];
 function normBase(s){s=String(s||'').toLowerCase().replace(/(\d),(\d{3})(?!\d)/g,'$1$2').replace(/(\d)[:.](\d)/g,'$1h$2').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘`´ʼ′]/g,"'").replace(/&/g,' and ').replace(/(\d)\s*([ap])\.?\s?m\b\.?/g,'$1 $2m').replace(/(^|[^\da-z:.,])(\d{1,2})(st|nd|rd|th)?(?![\da-z])(?![:.,]\d)/g,numWord).replace(/[“”«»"]/g,' ').replace(/\.\.\.|…/g,' ').replace(/\s*\/\s*/g,' ').replace(/[.,!?;:()\[\]—–]/g,' ').replace(/\s-\s/g,' ').replace(/\s+/g,' ').trim();
   for(const [r,t] of NORM2)s=s.replace(r,t);for(const [r,t] of CONTR)s=s.replace(r,t);s=s.replace(/\bcan not\b/g,'cannot');return s.replace(/\s+/g,' ').trim();}

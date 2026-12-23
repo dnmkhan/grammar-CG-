@@ -39,6 +39,8 @@ async def main():
         J=lambda y,a,v:pg.evaluate("([y,a,v])=>__eguJudgeCard({y,f:'',a},v)",[y,a,v])
         r=await J('t',['I agree with you.'],'I am agree with you.'); ok(not r['ok'] and not r['mid'],'a named mistake is a mistake, not «almost»',r)
         r=await J('t',["I'm so glad to see you."],"I'm very glad to see you."); ok(r['mid'],'another wording is still compared by the learner',r)
+        for a,v,good in (("I'll call you when I arrive.","When I arrive, I'll call you.",1),("If it rains, we'll stay at home.","We'll stay at home if it rains.",1),("I'll go even if it rains.","Even if it rains, I'll go.",1),("I was tired, so I went to bed.","So I went to bed, I was tired.",0),("I'll call you when I arrive.","When I'll call you, I arrive.",0)):
+            r=await J('t',[a],v); ok(r['ok']==bool(good),f'order of clauses: {v}',r)
         # on all pairs of the units: the reason never tells the right word, and accepted answers have no «mistake»
         R=await pg.evaluate("""async()=>{const U=await(await fetch('data/units.json')).json(),W=s=>new Set((String(s).toLowerCase().match(/[a-z']+/g)||[])),out={n:0,hit:0,leak:[],wrong:[]};
           const one=(c,v)=>{out.n++;const d=__eguWhy(c,v);if(!d)return;out.hit++;const g=W(v+' '+c.f),r=new Set(c.a.flatMap(a=>[...W(a)]).filter(w=>!g.has(w)));for(const w of W((d.t.match(/\\*\\*.+?\\*\\*/g)||[]).join(' ')))if(r.has(w)&&!['ing','to','ed','er','est','s','ly','have'].includes(w))out.leak.push([d.k,w,v,c.a[0]]);};

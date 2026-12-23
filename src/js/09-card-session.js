@@ -30,7 +30,7 @@ function formSlip(given,ans){const A=given.split(' ').filter(Boolean),B=ans.spli
 function judge(c,val){
   const given=String(val||'');
   if(c.y==='e'&&normBase(given)===normBase(plain(c.f)))return{ok:false,same:1,best:c.a[0],given,score:0};
-  let r=check(given,c.a,c.full,c.y==='g'?c.f:null);if(!r.ok)r=spellRetry(c,given)||frontRetry(c,given)||r;
+  let r=check(given,c.a,c.full,c.y==='g'?c.f:null);if(!r.ok)r=spellRetry(c,given)||frontRetry(c,given)||clauseRetry(c,given)||r;
   if(r.ok)return{ok:true,best:r.best,given,score:1};
   const ng=normBase(given),nb=normBase(r.best||'');
   let td=99,fd=99; // the nearest answer decides: a typo in one variant is not a wrong form of another one
