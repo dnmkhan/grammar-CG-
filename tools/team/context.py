@@ -5,7 +5,7 @@
   context.py task ISSUE       -> .ai-out/task.md (the issue Claude implements)
   context.py review PR ROUND  -> .ai-out/review.md (PR, diff, test result), output gemini_prompt (review)
 """
-import datetime, json, os, subprocess, sys
+import datetime, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gh import trusted, REPO, OUT, api, open_issues, issue_comments, set_output
 
@@ -110,11 +110,20 @@ def review(pr, rnd):
     p = api(f'repos/{REPO}/pulls/{pr}')
     git('fetch', '--depth', '50', 'origin', 'main')
     # code first: a big text or a generated file must not push it out of the limit. Long texts are shown part by part, round K = part K
-    gen = [':(exclude)audio/*.mp3', ':(exclude)audio/index.json', ':(exclude)data/*.json', ':(exclude)content/dict/ipa.json']
+    gen = [':(exclude)audio/*.mp3', ':(exclude)audio/index.json', ':(exclude)audio/dict.json', ':(exclude)data/units.json', ':(exclude)data/dict-base.json', ':(exclude)data/dict-ru.json', ':(exclude)content/dict/ipa.json']
     code = git('diff', 'origin/main...HEAD', '--', 'src', 'static', '.github', 'AGENTS.md') + git('diff', 'origin/main...HEAD', '--', '.', ':(exclude)src', ':(exclude)static', ':(exclude).github', ':(exclude)AGENTS.md', ':(exclude)content', *gen)
     text = git('diff', 'origin/main...HEAD', '--', 'content', *gen)
     room = max(22000, 68000 - len(code)); n = max(1, -(-len(text) // room)); k = (int(rnd) - 1) % n
-    diff = git('diff', '--stat', 'origin/main...HEAD', '--', '.', ':(exclude)audio/*.mp3') + '\n' + cut(code, 68000 - min(len(text), room)) + (f'\n\n### Texts of content/, part {k + 1} of {n}\n' + text[k * room:(k + 1) * room] if text else '')
+    # code that does not fit goes part by part too, whole files where possible, and the reviewer is told what is not shown
+    limit = 68000 - min(len(text), room); files = ['diff --git ' + x for x in re.split(r'^diff --git ', code, flags=re.M)[1:]]; parts = [[]]
+    for f in files:
+        for piece in [f[i:i + limit] for i in range(0, len(f), limit)]:
+            if parts[-1] and sum(map(len, parts[-1])) + len(piece) > limit: parts.append([])
+            parts[-1].append(piece)
+    c = (int(rnd) - 1) % len(parts); name = lambda x: (re.match(r'diff --git a/(\S+)', x) or [0, '(continued)'])[1]
+    diff = git('diff', '--stat', 'origin/main...HEAD', '--', '.', ':(exclude)audio/*.mp3') + '\n' + ''.join(parts[c])
+    if len(parts) > 1: diff += f'\n\n### Code: part {c + 1} of {len(parts)}. Not shown in this round: ' + ', '.join(sorted({name(x) for i, p in enumerate(parts) if i != c for x in p}))
+    if text: diff += f'\n\n### Texts of content/, part {k + 1} of {n}\n' + text[k * room:(k + 1) * room]
     diff += units_diff()   # data/units.json is one 1.5 MB line: show changed fields readably instead of eating the whole limit
     tests = rd(os.path.join(OUT, 'tests.txt'))
     tests = tests[-6000:]

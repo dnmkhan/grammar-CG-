@@ -22,7 +22,7 @@ function lsTo(i){const x=LSX;if(!x||i<0)return;stopAll();x.i=i;const n=x.S.lengt
   const h=$('.ls-k,h3,.ls-q-h',cur.c[cur.c.length>1?1:0]);if(h){h.tabIndex=-1;h.focus({preventScroll:true});}
   const a=$('.ls-model .spk,.ls-ex .spk',cur.c[cur.c.length>1?1:0]);if(i===n-1){const us=P.us[x.u.id]||(P.us[x.u.id]={});us.th=today();touchUnit(x.u.id);}return a;}
 function lsEnd(){const e=LSX&&LSX.end;lsStop();if(e)e();window.scrollTo(0,0);}
-document.addEventListener('keydown',e=>{if(!LSX||e.target.closest&&e.target.closest('input,textarea,button,a,[contenteditable]')||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();$('#lsNx').click();}else if(e.key==='ArrowLeft'&&LSX.i)lsTo(LSX.i-1);});
+document.addEventListener('keydown',e=>{if(!LSX||document.querySelector('.modal:not([hidden])')||e.target.closest&&e.target.closest('input,textarea,button,a,[contenteditable]')||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();$('#lsNx').click();}else if(e.key==='ArrowLeft'&&LSX.i)lsTo(LSX.i-1);});
 
 /* ---------- the verdict stands in one sheet at the bottom, under the thumb; the question above does not move ---------- */
 function sheetWrap(box,c,r){const f=$('.sess .fc.flipped',box);if(!f||$('.sheet',f))return;const keep=['ty','fr','ruh','opts','ehint'];const rest=[...f.children].filter(e=>!keep.some(k=>e.classList.contains(k)));if(!rest.length)return;
