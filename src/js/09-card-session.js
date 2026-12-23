@@ -40,7 +40,7 @@ function judge(c,val){
   const knownW='get'.includes(c.y)&&Array.isArray(c.w)&&c.w.some(w=>Array.isArray(w)&&normBase(String(w[0]))===ng);
   if(knownW)typo=false;
   // a mistake that can be named is a mistake: it is explained, not offered as «your answer may be right too»
-  const dg=typo?null:dgWhy(c,given),soft=!!dg&&dgSoft(dg.k)&&(c.y==='t'||c.y==='e'&&dgMended(c,given)); // soft: may be his own correct wording
+  const dg=typo?null:dgWhy(c,given),soft=!!dg&&dgSoft(dg.k)&&(c.y==='t'||c.y==='e'&&!/^(?:order|x-prep|x-to|prep|vform|ing)$/.test(dg.k)&&dgMended(c,given)); // soft: may be his own correct wording
   const mid=!knownW&&(typo||(isWrite(c)&&r.score>=0.6&&!(dg&&!soft)));
   return{ok:false,mid,typo,form,dg,soft,best:r.best,given,score:r.score};
 }
@@ -76,7 +76,7 @@ function whyWrong(c,r){
   const fm=r.form?{lab:'Проверь форму',t:'Похоже, дело не в опечатке. Посмотри на окончание слова, форму глагола и маленькие слова вроде a, the, in.'}:null;
   const dg=r.dg?r.soft?{lab:'Сравни с образцом',t:'отличие здесь: '+r.dg.lab[0].toLowerCase()+r.dg.lab.slice(1)+'.'}:{lab:r.dg.lab,t:r.dg.t}:fm;
   if(!'get'.includes(c.y)||!Array.isArray(c.w)||!c.w.length||!Array.isArray(c.w[0])||!String(r.given||'').trim())return dg;
-  const ng=normBase(r.given);let best=null,bd=9;
+  const ng=normBase(r.given);if(!ng){const e=c.w.find(w=>isEmptyAns(String(w[0])));return e?{lab:'Типичная ошибка',t:e[1]}:dg;}let best=null,bd=9;
   for(const [wa,why] of c.w){const vs=variants(wa);if(vs.includes(ng))return{lab:'Типичная ошибка',t:why};const d=chLev(ng,normBase(wa));const L=Math.max(ng.length,4);if(d<bd&&d<=Math.max(1,Math.floor(L/14))){bd=d;best=why;}}
   return best?{lab:'Типичная ошибка',t:best}:dg;
 }
@@ -177,7 +177,7 @@ function renderSession(box){
     else if(c.y==='q')h+=`<div class="qhint">Ответь в уме или вслух, потом открой ответ и честно оцени себя.</div><div class="act"><button class="btn pri big" id="flip" data-primary>Показать ответ <kbd>Пробел</kbd></button></div>`;
     else if(c.y==='b'){if(!s.bt||s.bt.k!==s.pos+':'+c.id)s.bt={k:s.pos+':'+c.id,pool:btShuffle(c.w.length),ans:[]};const B=s.bt;
       h+=`<div class="bt-ans ${B.ans.length?'':'empty'}">${B.ans.length?B.ans.map((i,k)=>`<button class="tile" data-ba="${k}">${esc(c.w[i])}</button>`).join(''):'<span class="muted small">Нажимай на слова по порядку</span>'}${B.ans.length===c.w.length&&c.end?`<span class="bt-end">${esc(c.end)}</span>`:''}</div><div class="bt-pool">${B.pool.map(i=>B.ans.includes(i)?`<span class="tile ghost">${esc(c.w[i])}</span>`:`<button class="tile" data-bp="${i}">${esc(c.w[i])}</button>`).join('')}</div><div class="act"><button class="btn pri big" id="btChk" data-primary ${B.ans.length===c.w.length?'':'disabled'}>Проверить <kbd>Enter</kbd></button><button class="lnk" id="btClr">сбросить</button><button class="btn ghost" id="flip">Не знаю</button></div>`;}
-    else h+=(s.hint?`<div class="whyw fixh" role="status"><b>Не совсем.</b> ${esc(s.hint.lab)}: ${md(s.hint.t)}<div class="small muted" style="margin-top:4px">Исправь свой ответ и нажми «Проверить» ещё раз. <button class="lnk" type="button" id="hOv">Мой ответ тоже верный</button></div></div>`:'')+inputHTML(c,'inp')+(c.rt===2&&!s.hint?'<button class="lnk sh-opt" id="shOpt">Показать варианты</button>':'')+`<div class="miclive" id="mlive"></div><div class="act"><button class="btn pri big" id="chk" data-primary>Проверить <kbd>Enter</kbd></button>${D.api&&isWrite(c)?`<button class="ico mic" id="mic" title="Сказать вслух" aria-label="Сказать вслух">${IC.mic}</button>`:''}<button class="btn ghost" id="flip">${s.hint?'Показать ответ':'Не знаю'}</button></div>`;
+    else h+=(s.hint?`<div class="whyw fixh" role="status"><b>Не совсем.</b> ${esc(s.hint.lab)}: ${md(s.hint.t)}<div class="small muted" style="margin-top:4px">Исправь свой ответ и нажми «Проверить» ещё раз. ${(c.w||[]).some(w=>Array.isArray(w)&&variants(String(w[0])).includes(normBase(s.hint.v)))?'':'<button class="lnk" type="button" id="hOv">Мой ответ тоже верный</button>'}</div></div>`:'')+inputHTML(c,'inp')+(c.rt===2&&!s.hint?'<button class="lnk sh-opt" id="shOpt">Показать варианты</button>':'')+`<div class="miclive" id="mlive"></div><div class="act"><button class="btn pri big" id="chk" data-primary>Проверить <kbd>Enter</kbd></button>${D.api&&isWrite(c)?`<button class="ico mic" id="mic" title="Сказать вслух" aria-label="Сказать вслух">${IC.mic}</button>`:''}<button class="btn ghost" id="flip">${s.hint?'Показать ответ':'Не знаю'}</button></div>`;
   }else{
     if(c.y==='c')h+=optsHTML(c,s.order,s.res);
     h+=backHTML(c,s.res,s.ai)+exHTML(s.ex)+(s.res&&!(s.res.ok||s.res.ov)||!s.res&&c.y!=='q'?leechHTML(c,s):'')+actHTML(c,s);
@@ -190,7 +190,7 @@ function renderSession(box){
   {const so=$('#shOpt',box);if(so)so.addEventListener('click',()=>showOpts());}
   const doCheck=()=>{const val=inp?inp.value:'';if(kbRuAnswer(inp,val))return;if(!val.trim()&&!c.a.some(isEmptyAns)){s.flipped=true;s.res=s.hint?s.hint.r:null;s.hint=null;renderSession(box);return;}const r=judge(c,val);
     if(c.rt===2&&!r.ok&&!r.typo&&!s.hint&&!c.o.some(o=>o!=null&&variants(String(o)).some(x=>variants(val).includes(x)))){showOpts('Такого варианта здесь нет. Выбери из списка.');return;}
-    if(s.hint){r.dg0=s.hint.r.dg;if(normBase(val)!==normBase(s.hint.v))r.fix=1;s.hint=null;}else if(!r.ok&&!r.mid&&!r.same&&val.trim()){const fx=s.fx||(s.fx={});const w=!fx[c.id]&&whyWrong(c,r);if(w){fx[c.id]=1;s.hint={lab:w.lab,t:maskAns(w.t,c),r,v:val};renderSession(box);return;}}
+    if(s.hint){r.dg0=s.hint.r.dg;r.r0=s.hint.r;if(normBase(val)!==normBase(s.hint.v))r.fix=1;s.hint=null;}else if(!r.ok&&!r.mid&&!r.same&&val.trim()){const fx=s.fx||(s.fx={});const w=!fx[c.id]&&whyWrong(c,r);if(w){fx[c.id]=1;s.hint={lab:w.lab,t:maskAns(w.t,c),r,v:val};renderSession(box);return;}}
     s.res=r;s.flipped=true;renderSession(box);};
   if(inp){if(s.hint)inp.value=s.hint.v;focusInput(inp,c.y==='e'||!!s.hint);inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();doCheck();}});}
   const b=$('#chk',box);if(b)b.addEventListener('click',doCheck);
@@ -224,7 +224,7 @@ function gradeCard(g,box){
   if(!po||g===1)P.c[c.id]=schedule(st,g);
   const us=P.us[c.u]||(P.us[c.u]={});if(!us.on&&!c.gen&&(s.mode==='unit'||(s.mode==='plan'&&s.uid===c.u))){us.on=1;}
   if(!c.duel)statAdd(c.u,'c',ok?g:1,c.id in s.first?0:msWeight(sc));touchUnit(c.u);logDay(wasNew?'nw':'n');
-  if(!ok&&s.res&&!(c.id in s.first)){irrMiss(sc,s.res);dkAdd(c,s.res);}
+  if(!ok&&s.res&&!(c.id in s.first)){irrMiss(sc,s.res.fix&&s.res.r0||s.res);dkAdd(c,s.res);}
   if(!ok)mxAdd(c.id);else if(s.mode==='mist'&&(c.id in s.first))mxDel(c.id);else if(s.mode==='mist')mxDel(c.id);
   twinSeen(s,c);if(!(c.id in s.first))s.first[c.id]=ok;
   s.stats[g]++;s.done++;
