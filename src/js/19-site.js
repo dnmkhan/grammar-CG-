@@ -89,7 +89,8 @@ async function siteOffline(onP){
     const work=async()=>{while(q.length){const u=q.shift();try{if(!(await c.match(u))){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw 0;await c.put(u,r);}}catch(e){fail++;}done++;onP&&onP(done,urls.length);}};
     await Promise.all([work(),work(),work()]);
     try{for(const u of ['./','index.html','data/units.json','data/verbs.json','data/twins.json','data/blocks.json','data/dict.json','audio/dict.json','audio/index.json']){const r=await fetch(u,{cache:'no-store'});if(r.ok)await (await caches.open('egu-shell-rt')).put(u,r);}}catch(e){}
-    try{await dxLoad('base');await dxLoad('ru');}catch(e){} // the service worker keeps the big dictionary
+    // the big dictionary goes to the cache of the service worker under the same address with its version, without being read into memory
+    try{const bv=(await (await fetch('data/dict.json')).json()).bv,d=await caches.open('egu-dict-v1');for(const f of ['base','ru']){const u='data/dict-'+f+'.json?v='+bv;if(await d.match(u))continue;const r=await fetch(u);if(!r.ok)continue;for(const k of await d.keys())if(k.url.includes('dict-'+f+'.json'))await d.delete(k);await d.put(u,r);}}catch(e){}
     return {done,fail,total:urls.length};
   })();
   try{return await SITE_DL;}finally{SITE_DL=null;}

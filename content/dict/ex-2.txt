@@ -142,7 +142,7 @@ increase 1: Smoking increases the risk of cancer. — Курение увели�
 increase 2: There was an increase in prices. — Произошёл рост цен.
 inside 1: What's inside the box? — Что внутри коробки?
 inside 2: It's cold. Let's go inside. — Холодно. Пойдём внутрь.
-interest 2: The bank pays 10% interest. — Банк платит 10 % (проценты по вкладу).
+interest 2: The bank pays 10% interest. — Банк платит 10 % годовых.
 interest 3: History has always interested me. — История меня всегда интересовала.
 interview 2: The actor gave an interview to a newspaper. — Актёр дал интервью газете.
 interview 3: They interviewed ten people for the job. — На эту должность провели собеседование с десятью людьми.
@@ -154,7 +154,7 @@ iron 1: The gate is made of iron. — Ворота сделаны из желе�
 iron 2: Don't touch the iron, it's hot. — Не трогай утюг, он горячий.
 iron 3: I need to iron my shirt. — Мне нужно погладить рубашку.
 irregular 1: «Go» is an irregular verb. — «Go» — неправильный глагол.
-irregular 2: His heartbeat is irregular. — У него нерегулярное сердцебиение.
+irregular 2: His heartbeat is irregular. — У него неритмичное сердцебиение.
 issue 2: I read it in the last issue of the magazine. — Я прочитал это в последнем выпуске журнала.
 it 1: Where's my phone? – It's on the table. — Где мой телефон? — Он на столе.
 it 2: It's late. It's getting dark. — Поздно. Темнеет.

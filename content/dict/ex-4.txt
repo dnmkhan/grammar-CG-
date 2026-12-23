@@ -165,7 +165,7 @@ drown: He nearly drowned in the lake. — Он чуть не утонул в о�
 drugstore: You can buy plasters at the drugstore. — Пластыри можно купить в аптеке.
 due: The rent is due on Monday. — Аренду нужно заплатить в понедельник.
 eager: She's eager to learn. — Она очень хочет учиться.
-ear: Pull my ear, I'm dreaming! — Дёрни меня за ухо, мне это снится!
+ear: My left ear hurts. — У меня болит левое ухо.
 east: The sun rises in the east. — Солнце встаёт на востоке.
 edge: Don't stand near the edge. — Не стой близко к краю.
 education: Education is free here. — Образование здесь бесплатное.

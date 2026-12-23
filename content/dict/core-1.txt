@@ -283,7 +283,7 @@ carefully r: осторожно, внимательно = cautiously # carelessl
 careless a: небрежный, невнимательный # careful
 carpet n: ковёр = rug
 carry v: нести, носить; перевозить = transport + carry on — продолжать / carry out — выполнять
-carsick a: укачиваемый в машине (меня укачало)
+carsick a: которого укачивает в машине + feel carsick — чувствовать тошноту в машине
 case n: случай; чемодан, футляр; дело (в суде) + in case — на случай, если / in that case — в таком случае
 cash n: наличные (деньги) + pay in cash — платить наличными
 castle n: замок (крепость)
