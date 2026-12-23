@@ -7,3 +7,5 @@
 /* own mistakes of a dialogue */
 .sit-mine{margin:16px 0}.sit-mine h3{font-size:19px;margin:0 0 2px}.sit-my{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-family:var(--fe)}.sit-my>div{flex:1;min-width:0;overflow-wrap:anywhere}.sit-my del{color:var(--mute)}.sit-my .btn{font-family:var(--fh);flex:none}
 .dk{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.dk>div{flex:1;min-width:0}.dk .btn{flex:none}
+/* «Слышу сокращения» */
+.hr-p{justify-content:center;margin:24px 0}.hr-p~.opts:last-child{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}.sheet .hr-p{margin:0 0 12px}.hr-r{margin:0;padding-left:20px;line-height:1.7}.hr-r b{font-family:var(--fe)}

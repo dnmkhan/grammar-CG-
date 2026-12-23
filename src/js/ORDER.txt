@@ -28,6 +28,7 @@
 29-extra-data.js
 29b-situations-data.js
 29c-med-data.js
+29d-hear-data.js
 30-duels.js
 31-tense-map.js
 32-blitz.js
@@ -50,4 +51,5 @@
 49-dict-online.js
 49-dict.js
 50-typing.js
+51-hear.js
 99-boot.js

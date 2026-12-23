@@ -35,6 +35,7 @@ function mergeMeta(A,B,fresh){
   if(A.wj||B.wj)o.wj=joinBy(A.wj,B.wj,x=>sjson([x&&x.ts,x&&x.w,x&&x.r])).sort((x,y)=>num(y&&y.ts)-num(x&&x.ts)).slice(0,150);
   /* mistakes: a solved one leaves the list, so join only when one side has never synced */
   if(fresh&&(A.mx||B.mx)){const l=[...(A.mx||[]),...(B.mx||[])].sort((x,y)=>y[1]-x[1]);o.mx=joinBy(l,[],x=>x[0]).slice(0,80);}
+  if(A.hr||B.hr)o.hr=Object.assign({},B.hr,A.hr); // «Слышу сокращения»: the last result of every phrase, the newer side wins
   if(A.dk||B.dk){o.dk={};for(const g of new Set([...Object.keys(A.dk||{}),...Object.keys(B.dk||{})])){const x=(A.dk||{})[g]||[0,0,[]],y=(B.dk||{})[g]||[0,0,[]],n=num(x[1])>=num(y[1])?[x,y]:[y,x]; // habits of mistakes: the larger count, the latest cards
     o.dk[g]=[Math.max(num(x[0]),num(y[0])),num(n[0][1]),[...new Set([...(n[0][2]||[]),...(n[1][2]||[])])].slice(0,12)];}}
   if(A.tk||B.tk)o.tk=joinBy(A.tk,B.tk,x=>x&&x.h).sort((x,y)=>num(y&&y.ts)-num(x&&x.ts)).slice(0,40); // talks
