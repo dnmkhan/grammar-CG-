@@ -5,10 +5,10 @@
 1 | **She's** looking for her keys. | She is // She has | После 's идёт looking, форма на -ing → is.
 7 | **He's** just finished his shift. | He has // He is | just и третья форма finished → has finished.
 1 | **He's** finishing his shift now. | He is // He has | finishing — форма на -ing → is.
-8 | **It's** been a long day. | It has // It is | been бывает только после have / has → has.
+8 | **It's** been a long day. | It has // It is | been бывает только после форм have, а не после is → has.
 84 | **It's** a long way to the hospital. | It is // It has | После 's сразу существительное: «это далеко» → is.
 9 | **She's** been waiting since nine. | She has // She is | been waiting → has been waiting.
-42 | **He's** paid every Friday. | He is // He has | «Ему платят» каждую пятницу, пассив → is paid.
+42 | **He's** paid by the hospital, not by the patients. | He is // He has | «Ему платит больница»: пассив, после paid идёт by → is paid.
 7 | **He's** already paid the bill. | He has // He is | already и дополнение (the bill): он заплатил → has.
 17 | **She's** got a temperature. | She has // She is | 's got = has got («у неё есть»).
 4 | **He's** being very kind today. | He is // He has | being бывает после be: is being.
@@ -30,7 +30,7 @@
 58 | **She'd** like a glass of water. | She would // She had | 'd like = would like: вежливое «хотела бы».
 16 | **He'd** been working all night. | He had // He would | been working → had been working.
 36 | **He'd** be happy to help. | He would // He had | be — начальная форма → would.
-39 | If **I'd** known, I would have called. | I had // I would | После if и перед третьей формой known → had.
+40 | If **I'd** known, I would have called. | I had // I would | После if и перед третьей формой known → had.
 36 | **It'd** be great to see you. | It would // It had | be — начальная форма → would.
 47 | He told me **he'd** lost my number. | he had // he would | lost — третья форма → had.
 21 | **I'll** call the nurse. | I'll call // I call | Между I и call слышно короткое /l/: I'll → решение прямо сейчас.
@@ -38,6 +38,6 @@
 26 | I **can't** hear you very well. | can't // can | can't звучит полно и сильно, can перед глаголом — коротко и слабо.
 26 | I **can** hear you very well. | can // can't | can перед глаголом почти проглатывается, ударение на hear.
 22 | We **won't** be late. | won't // want | won't /wəʊnt/, звук «оу»: «не опоздаем».
-31 | They **want** to be on time. | want // won't | want /wɒnt/, короткое «о», и дальше to.
+54 | They **want** to be on time. | want // won't | want /wɒnt/, короткое «о», и дальше to.
 13 | **We've** met before. | We've met // We met | Слышно /v/ между we и met: we've met — опыт до сейчас.
 13 | **We met** last year. | We met // We've met | /v/ не слышно, и есть last year: простое прошедшее.
