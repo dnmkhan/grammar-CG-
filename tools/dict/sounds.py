@@ -23,18 +23,24 @@ HOMO = [(r'\bread(?= (before bed|in my spare|books))', 'ɹˈiːd'), (r'(?<=thing
 K = dict_parse.fnv
 
 
-def main():
-    g = en.G2P(trf=False, british=True, fallback=espeak.EspeakFallback(british=True))
-    core = dict_parse.parse(); ipa = {}; items = []; seen = set()
-    def put(text, ph, pack):
-        k = K(text)
-        if k not in seen: seen.add(k); items.append({'k': k, 'text': text, 'ph': ph, 'pack': pack})
+def liner(g):
+    """the phonemes of a whole sentence, with our own sounds for names and for words with two readings"""
     def line(t):
         s = t.replace('«', '"').replace('»', '"').replace(' – ', ' ')
         s = speakable(s).replace('jˈust/', 'jˈuːst/')          # first the general rules, then our own sounds: the rules would eat the brackets
         for a, b in HOMO: s = re.sub(r'(?<!\[)' + a, lambda m: f'[{m[0]}](/{b}/)', s)
         for a, b in LEX.items(): s = re.sub(rf"(?<![\w\[]){re.escape(a)}(?![\w\]])", f'[{a}](/{b}/)', s)
         return g(s)[0]
+    return line
+
+
+def main():
+    g = en.G2P(trf=False, british=True, fallback=espeak.EspeakFallback(british=True))
+    core = dict_parse.parse(); ipa = {}; items = []; seen = set()
+    def put(text, ph, pack):
+        k = K(text)
+        if k not in seen: seen.add(k); items.append({'k': k, 'text': text, 'ph': ph, 'pack': pack})
+    line = liner(g)
     out = []
     for i, (w, _) in enumerate(core['w']):
         ph = PH.get(w.lower()) or g(w)[0]

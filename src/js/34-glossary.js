@@ -21,7 +21,7 @@ function vGlossary(app){
   dxPage(app);glDraw();dxHint();
 }
 /* the learner's own words */
-function glDraw(){const box=$('#glBox');if(!box)return;const re=glDraw,L=glList(),due=glDue().length,q=GQ.trim().toLowerCase();
+function glDraw(){const box=$('#glBox');if(!box)return;const re=glDraw,L=glList(),due=glDue().length;if(L.length<=7)GQ='';const q=GQ.trim().toLowerCase();
   const f=L.filter(x=>!q||(x.w+' '+x.tr+' '+x.ctx).toLowerCase().includes(q));
   box.innerHTML=`<div class="gl-h"><h2>Мои слова${L.length?` <span>${L.length}</span>`:''}</h2>${L.length?`<button class="btn pri" id="glGo">${due?'Повторить · '+due:'Повторить все'}</button>`:''}</div>
   ${L.length>7?`<input class="inp" id="glQ" placeholder="Найти среди своих" aria-label="Найти среди своих слов" value="${esc(GQ)}">`:''}

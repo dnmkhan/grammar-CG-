@@ -121,8 +121,9 @@ body.lsm .lsm-c{animation:lsin .2s ease-out}@keyframes lsin{from{opacity:.2}}
 .ulist{background:var(--card);border-radius:var(--r2);overflow:hidden}.ulist>.muted{padding:0 16px}.us{margin:0;border-radius:0}.us+.us{border-top:1px solid var(--line)}.us summary{min-height:60px;padding:11px 16px}
 /* ===== progress ===== */
 .st-grid{background:var(--card);border-radius:var(--r2);gap:0!important;margin-top:14px;padding:6px 0}.st-grid .panel{background:none;padding:12px 16px}.st-k b{font-size:34px!important;color:var(--ink)!important;letter-spacing:-.04em}
-.bmap h2{font-size:23px;margin:0 0 14px}.bm-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(27px,1fr));gap:4px}.bm-g button{appearance:none;border:0;border-radius:8px;aspect-ratio:1;min-height:27px;font:600 13px/1 var(--fh);padding:0;cursor:pointer;background:var(--soft);color:var(--mute)}.bm-g .m{background:var(--ok);color:var(--card)}.bm-g .y{background:var(--okbg);color:var(--ok)}.bm-g .l{background:var(--hl);color:#10173a}.bm-g .k{background:var(--line);color:var(--ink)}.bm-g .sel{outline:3px solid var(--blue2);outline-offset:1px}.bm-g button:focus-visible{outline:3px solid var(--blue2)}
-.bm-c{min-height:74px;display:flex;align-items:center;margin:8px 0}.bm-c .rw{flex:1;grid-template-columns:minmax(0,1fr) 20px;padding:8px 0}
+.bmap h2{font-size:23px;margin:0 0 10px}.bmap .st-leg{margin:0 0 12px}.bmap .st-leg i{width:12px;height:12px;border-radius:3px}.bm-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(27px,1fr));gap:4px}.bm-g span{display:flex;align-items:center;justify-content:center;border-radius:8px;aspect-ratio:1;min-height:27px;font:600 13px/1 var(--fh);background:var(--soft);color:var(--mute)}
+/* the legend square has the same colour as the square of the map */
+.bm-g .m,.bmap .st-leg .m{background:var(--ok);color:var(--card)}.bm-g .y,.bmap .st-leg .y{background:var(--okbg);color:var(--ok)}.bm-g .l,.bmap .st-leg .l{background:var(--hl);color:#10173a}.bm-g .k,.bmap .st-leg .k{background:var(--line);color:var(--ink)}.bmap .st-leg .n{background:var(--soft)}
 /* ===== blocks: the same calm surface, the colour stays only in the icon ===== */
 .bl-j{border:0;background:var(--card);padding:16px}.bl-j .bar{border:0;height:6px;background:var(--soft)}
 /* ===== today’s sentence ===== */

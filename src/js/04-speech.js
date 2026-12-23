@@ -11,7 +11,7 @@ const AUD_SILENT='data:audio/wav;base64,UklGRuwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAf
 function fnv32(s){const b=new TextEncoder().encode(s);let h=0x811c9dc5;for(let i=0;i<b.length;i++){h^=b[i];h=Math.imul(h,0x01000193)>>>0;}return h.toString(16).padStart(8,'0');}
 function audKey(t){return fnv32(String(t).replace(/\s+/g,' ').trim());}
 function audT(p,ms){return Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),ms))]);}
-function audLoad(){if(!AUD.ld)AUD.ld=fetch('audio/index.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(j=>{AUD.packs=j.p||[];AUD.idx=j.k||{};return true;}).catch(()=>{AUD.ld=null;return false;});return AUD.ld;}
+function audLoad(){if(!AUD.ld)AUD.ld=fetch('audio/index.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(j=>{AUD.packs=j.p||[];AUD.nl=AUD.packs.length;AUD.idx=j.k||{};return true;}).catch(()=>{AUD.ld=null;return false;});return AUD.ld;}
 function audPackLen(pi){if(!AUD.len){AUD.len=[];for(const k in AUD.idx||{}){const e=AUD.idx[k];AUD.len[e[0]]=Math.max(AUD.len[e[0]]||0,e[1]+e[2]);}}return AUD.len[pi]||0;}
 function audPack(pi){let p=AUD.pk.get(pi);if(p){AUD.pk.delete(pi);AUD.pk.set(pi,p);return p;}
   // new phrases are appended to a pack: an older cached copy is too short for the index, so it is fetched again past the caches
@@ -32,7 +32,7 @@ function audUnlock(){
 }
 ['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,audUnlock,{capture:true,passive:true}));
 function audStop(){const c=AUD.cur;AUD.cur=null;if(c)c();if(AUD.el){try{AUD.el.pause();}catch(_){}}}
-async function audPlayWA(key,e){
+async function audPlayWA(key,e,rt){
   const g=AUD.gen;const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;
   if(!AUD.ctx){try{AUD.ctx=new C();}catch(_){return false;}}
   try{if(AUD.ctx.state!=='running')await audT(AUD.ctx.resume(),1500);}catch(_){}
@@ -41,17 +41,17 @@ async function audPlayWA(key,e){
     try{ab=await new Promise((ok,no)=>{const p=AUD.ctx.decodeAudioData(buf.slice(e[1],e[1]+e[2]),ok,no);if(p&&p.then)p.then(ok,no);});}catch(_){return false;}
     AUD.dec.set(key,ab);while(AUD.dec.size>60)AUD.dec.delete(AUD.dec.keys().next().value);}
   if(AUD.gen!==g)return 0;audStop();
-  return new Promise(res=>{let done=false,tm=0;const src=AUD.ctx.createBufferSource();src.buffer=ab;src.connect(AUD.ctx.destination);
+  return new Promise(res=>{let done=false,tm=0;const src=AUD.ctx.createBufferSource();src.buffer=ab;const rate=rt||P.m.rate||1;src.playbackRate.value=rate;src.connect(AUD.ctx.destination);
     const fin=v=>{if(done)return;done=true;clearTimeout(tm);src.onended=null;try{src.stop();}catch(_){}if(AUD.cur===stop)AUD.cur=null;res(v);};
     const stop=()=>fin(0);AUD.cur=stop;src.onended=()=>fin(e[3]||1);
     try{src.start();}catch(_){fin(false);return;}
-    tm=setTimeout(()=>fin(e[3]||1),(e[3]||4000)+4000);});
+    tm=setTimeout(()=>fin(e[3]||1),(e[3]||4000)/rate+4000);});
 }
 async function audPlay(text,ns,rt){ // ns: 'gb' = the voice of the dictionary; rt: a speed of its own
   const g=AUD.gen=(AUD.gen||0)+1;
   if(!AUD.idx&&!(await audLoad()))return false;
   const key=(ns||'')+audKey(text);const e=AUD.idx[key];if(!e)return false;
-  if(AUD.mode==='wa')return audPlayWA(key,e);
+  if(AUD.mode==='wa')return audPlayWA(key,e,rt);
   let url=AUD.urls.get(key);
   if(!url){let buf;try{buf=await audT(audPack(e[0]),12000);}catch(_){return false;}
     url=URL.createObjectURL(new Blob([new Uint8Array(buf,e[1],e[2])],{type:'audio/mpeg'}));AUD.urls.set(key,url);}
@@ -68,7 +68,7 @@ async function audPlay(text,ns,rt){ // ns: 'gb' = the voice of the dictionary; r
     if(p&&p.catch)p.catch(err=>{const n=err&&err.name;fin(n==='NotAllowedError'?false:n==='AbortError'?0:'err');});
     tm=setTimeout(()=>fin(e[3]||1),(e[3]||4000)/rate+5000);
   });
-  if(r==='err'){AUD.mode='wa';return audPlayWA(key,e);}
+  if(r==='err'){AUD.mode='wa';return audPlayWA(key,e,rt);}
   return r;
 }
 function sayText(t){return plain(t).replace(/\s*\((?:not|BrE|AmE)[^)]*\)\s*/g,' ').trim();}

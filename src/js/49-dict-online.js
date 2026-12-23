@@ -5,10 +5,11 @@
    characters a day). The text goes to that service, so nothing is sent until the learner asks for the translation. */
 let dxAudP=null;
 function dxAud(){if(!dxAudP)dxAudP=audLoad().then(ok=>ok?fetch('audio/dict.json'):null).then(r=>{if(!r||!r.ok)throw 0;return r.json();}).then(j=>{
-    const n=AUD.packs.length;AUD.packs=AUD.packs.concat(j.p);for(const k in j.k){const e=j.k[k];AUD.idx['gb'+k]=[n+e[0],e[1],e[2],e[3]];}AUD.len=null;return true;}).catch(()=>{dxAudP=null;return false;});
+    const n=AUD.packs.length;AUD.packs=AUD.packs.concat(j.p); /* the first AUD.nl packs are the lessons: only they count as «вся озвучка» */ for(const k in j.k){const e=j.k[k];AUD.idx['gb'+k]=[n+e[0],e[1],e[2],e[3]];}AUD.len=null;return true;}).catch(()=>{dxAudP=null;return false;});
   return dxAudP;}
-async function dxSay(text,slow){ttsPrime();const t=sayText(text),g=AUD.gen;
-  if(P.m.rec!==false&&t&&await dxAud()&&AUD.idx['gb'+audKey(t)]){if((AUD.gen||0)!==(g||0))return 0;const r=await audPlay(t,'gb',slow?.68:0);if(r!==false)return r;}
+async function dxSay(text,slow){ttsPrime();const t=sayText(text),g=AUD.gen=(AUD.gen||0)+1; // the newest tap wins, also while the index is loading
+  if(P.m.rec!==false&&t&&await dxAud()&&AUD.gen===g&&AUD.idx['gb'+audKey(t)]){const r=await audPlay(t,'gb',slow?.68:0);if(r!==false)return r;if(AUD.gen!==g+1)return 0;}
+  else if(AUD.gen!==g)return 0;
   return slow?saySlow(t):say(t);}
 const dxSpk=t=>`<button class="ico spk" type="button" data-dxs="${esc(t)}" aria-label="Озвучить: ${esc(t)}">${IC.spk}</button>`;
 const dxVoice=(t,ipa)=>`<div class="dx-v"><button class="dx-say${ipa&&ipa.length>18?' dx-lng':''}" type="button" data-dxs="${esc(t)}" aria-label="Послушать">${IC.spk}<span class="dx-ipa">${ipa?'/'+esc(ipa)+'/':'Послушать'}</span></button><button class="dx-slow" type="button" data-dxsl="${esc(t)}">медленно</button></div>`;

@@ -14,7 +14,7 @@ passive 1: Don't be so passive, say something! — Не будь таким па
 passive 2: «It was made» is a passive form. — «It was made» — форма страдательного залога.
 past 2: She walked past me without a word. — Она прошла мимо меня, не сказав ни слова.
 past 3: It's ten past six. — Сейчас десять минут седьмого (десять после шести).
-past 4: I've been ill for the past week. — Всю прошлую неделю я болею.
+past 4: I've been ill for the past week. — Я болею уже неделю.
 patient 2: Be patient, it takes time. — Будь терпеливым, на это нужно время.
 pause 1: After a short pause she went on. — После короткой паузы она продолжила.
 pay 2: The work is hard and the pay is low. — Работа тяжёлая, а зарплата низкая.

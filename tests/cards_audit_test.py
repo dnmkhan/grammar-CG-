@@ -1,18 +1,26 @@
-"""Card audit for units 1–15 (issue #1): structural checks + the real judge() in the built app.
+"""Card audit for units 1–15 (issue #1) and 109–111 (issue #60): structural checks + the real judge() in the built app.
 
-Checks every card of units 1–15, including the ones generated from lesson examples:
+Every unit of the deck (issue #60): a gap card whose hint «(a / b / …)», read in the given order, IS the answer
+gives the answer away (the learner copies it left to right) → the test fails with the card id. «(do / make)» or
+«(not / eat)» → doesn't eat are fine: joined, they are not the answer.
+
+Checks every card of units 1–15 and 109–111, including the ones generated from lesson examples:
   * every listed answer is accepted by judge() (no broken alternatives);
   * a listed wrong answer (`w`) is never accepted; in «find the error» the original sentence is never accepted;
   * choice cards: k is valid, options are distinct, `ow` matches the options;
   * gap cards: `full` = the task with the first answer filled in, `...` parts = number of gaps;
   * regression lists: correct variants found in the audit are accepted, typical mistakes stay wrong.
+
+Every unit (issue #65): the card agrees with itself (AGREE below): choice `full` = task with o[k], no stray a / w,
+gap `full` = task with the first answer.
 """
 import os, sys, re, json, asyncio
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 from common import CHROME, APP
 from playwright.async_api import async_playwright
 
-UNITS = [str(i) for i in range(1, 16)]
+UNITS = [str(i) for i in range(1, 16)] + ['109', '110', '111']
+ALL_UNITS = [u['id'] for u in json.load(open(os.path.join(ROOT, 'data', 'units.json'), encoding='utf-8'))]
 
 # correct answers that must be accepted (card id -> answers); found in the audit of units 1–15
 MUST_ACCEPT = {
@@ -32,6 +40,13 @@ MUST_ACCEPT = {
     'fcfce6bb': ['When we got to the clinic, the doctor had already gone.'],
     'be5e5846': ['When I woke up, everybody had left.'],
     '0aca4242': ["I've been learning English since January."],
+    # units 109–111 (issue #60)
+    '10d7351b': ['She can speak Kazakh very well.'],
+    '7df7b9a3': ['We were tired and we were hungry too.', 'We were tired and hungry as well.'],
+    'c2267f3e': ["Have you taken the patient's blood pressure already?"],
+    '713581ad': ['The nurse has measured his temperature already.', 'The nurse took his temperature already.'],
+    'b4389dc8': ['We are all tired.', 'We were all tired.'],
+    '7d202043': ['He is still asleep.', 'He is still sleeping.'],
 }
 # typical mistakes that must stay wrong
 MUST_REJECT = {
@@ -40,7 +55,19 @@ MUST_REJECT = {
     '7651ae91': ["I've studied English since four years."],
     'fcfce6bb': ['When we got to the clinic, the doctor already left.'],
     '4e6293f5': ["I can't find my phone. Have you saw it?"],
+    '7df7b9a3': ['We were tired and we were hungry also too.', 'We were tired and we also were hungry.'],
+    '10d7351b': ['She speaks very well Kazakh.'],
+    '713581ad': ['The nurse has yet taken his temperature.'],
 }
+
+# hint «(a / b / …)» joined in the given order = an answer → spoiler (all units, generated and medical cards too)
+SPOILERS = r"""(units)=>{const out=[];let n=0;
+  const N=s=>String(s||'').toLowerCase().replace(/\*\*/g,'').replace(/[’]/g,"'").replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
+  for(const u of units)for(const c of window.__eguCards(u)){if(c.y!=='g'||!Array.isArray(c.a))continue;n++;
+    for(const m of String(c.f).matchAll(/\(([^()]*\/[^()]*)\)/g)){const parts=m[1].split('/').map(s=>s.trim()).filter(Boolean);
+      if(parts.length<2)continue;const j=N(parts.join(' '));
+      for(const a of c.a)if(N(a)===j)out.push(u+' '+c.id+': «'+c.f+'» → «'+a+'»');}}
+  return{n,out};}"""
 
 JS = r"""(units)=>{const out={cards:0,gen:0,bad:[]};
   const N=s=>String(s||'').toLowerCase().replace(/\*\*/g,'').replace(/[’]/g,"'").replace(/\s+/g,' ').trim();
@@ -65,6 +92,32 @@ JS = r"""(units)=>{const out={cards:0,gen:0,bad:[]};
   }
   return out;}"""
 
+# every unit (issue #65): the card agrees with itself.
+#  * choice with ___: full = the task with o[k] filled in («—» = nothing goes in the gap; (BrE)/(AmE) labels ignored);
+#  * choice without ___ (e.g. «Выбери верный порядок…»): if full is given, it is o[k];
+#  * choice has no a / w (only g/t/e read them: on a choice card they are always left over from another card);
+#  * gap: full = the task with the first answer filled in.
+# The function takes the cards themselves, so the test also feeds it the old broken e4d8ee5b as a regression.
+AGREE = r"""(cards)=>{const out=[];let nc=0,ng=0;
+  const N=s=>String(s||'').toLowerCase().replace(/\*\*/g,'').replace(/[’]/g,"'").replace(/\s*\([^)]*\)/g,'').replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
+  const blank=s=>/^\s*[—-]/.test(String(s));
+  const fill=(f,a)=>{const parts=String(a).split(/\s*(?:\.\.\.|…)\s*/);let i=0;return f.replace(/___/g,()=>parts[i++]||'').replace(/\s+'/g,"'");};
+  for(const [u,c] of cards){const bad=m=>out.push(u+' '+c.id+' ('+c.y+'): '+m);
+    if(c.y==='c'&&Array.isArray(c.o)){nc++;
+      if(c.a||c.w)bad('choice card has fields a / w (left over from another card)');
+      const right=c.o[c.k];if(right==null)continue;
+      const gaps=(String(c.f).match(/___/g)||[]).length;
+      if(gaps&&c.full){const exp=fill(c.f,blank(right)?'':right);if(N(exp)!==N(c.full))bad('full ≠ task with o[k]: «'+c.full+'» vs «'+exp+'»');}
+      else if(!gaps&&c.full&&N(right)!==N(c.full))bad('no gap, and full ≠ o[k]: «'+c.full+'» vs «'+right+'»');}
+    else if(c.y==='g'&&Array.isArray(c.a)&&c.a.length&&!c.gen&&c.full){const a0=c.a[0];
+      if(!/___/.test(c.f)||blank(a0))continue;ng++;
+      const exp=fill(c.f,a0);if(N(exp)!==N(c.full))bad('full ≠ task with answer: «'+c.full+'» vs «'+exp+'»');}}
+  return{nc,ng,out};}"""
+# e4d8ee5b as it was before issue #65: the task of another card glued onto a choice about unless
+GLUED = {'id': 'e4d8ee5b', 'y': 'c', 'gen': 0, 'f': "Here's my number in case of you need anything.", 'o': ['if', 'unless', 'as long as'], 'k': 1,
+         'full': "We'll go to the beach unless it rains.", 'a': ["Here's my number in case you need anything."],
+         'w': [["Here's my number in case of you will need anything.", 'Убери of и will: in case you need anything.']]}
+
 async def main():
     errs = []
     async with async_playwright() as p:
@@ -76,6 +129,19 @@ async def main():
         print('cards checked:', r['cards'], '| generated:', r['gen'])
         for m in r['bad']: print('  ', m)
         errs += r['bad']
+        s = await pg.evaluate(SPOILERS, ALL_UNITS)
+        print('spoiler check: gap cards', s['n'], 'in', len(ALL_UNITS), 'units | spoilers', len(s['out']))
+        for m in s['out']: print('   hint gives the answer:', m)
+        errs += ['hint gives the answer: ' + m for m in s['out']]
+        if s['n'] < 600: errs.append(f"spoiler check saw only {s['n']} gap cards")
+        cards = await pg.evaluate('(units)=>units.flatMap(u=>window.__eguCards(u).map(c=>[u,c]))', ALL_UNITS)
+        g = await pg.evaluate(AGREE, cards)
+        print('card agrees with itself: choice cards', g['nc'], '| gap cards', g['ng'], '| mismatches', len(g['out']))
+        for m in g['out']: print('  ', m)
+        errs += g['out']
+        if g['nc'] < 500 or g['ng'] < 600: errs.append(f"agreement check saw only {g['nc']} choice / {g['ng']} gap cards")
+        reg = await pg.evaluate(AGREE, [['115', GLUED]])
+        if len(reg['out']) < 2: errs.append('agreement check misses the old glued e4d8ee5b: ' + repr(reg['out']))
         for cid, answers in MUST_ACCEPT.items():
             for a in answers or []:
                 j = await pg.evaluate('([i,v])=>window.__eguJudge(i,v)', [cid, a])

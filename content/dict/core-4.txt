@@ -600,3 +600,5 @@ review v: повторять, просматривать = revise|n: обзор,
 gerund n: герундий (форма -ing как существительное: Swimming is fun)
 infinitive n: инфинитив (to do)
 conditional n: условное предложение (if ...)
+tire v: утомлять, уставать|n: шина (амер.; в британском tyre)
+spectacle n: зрелище (это не «очки»: очки — spectacles или glasses)

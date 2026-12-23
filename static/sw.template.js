@@ -19,7 +19,7 @@ async function audio(req){const c=await caches.open(AC);const key=new Request(re
 async function cacheFirst(req,name){
   const c=await caches.open(name);const m=await c.match(req,{ignoreSearch:true});if(m)return m;
   const r=await fetch(req);if(r&&(r.ok||r.type==='opaque'))put(name,req,r.clone());return r;}
-/* the big dictionary: 3 MB that change rarely, so it is kept until its own version (?v=) changes, not until the next release */
+/* the big dictionary: about 8 MB that change rarely, so it is kept until its own version (?v=) changes, not until the next release */
 async function dict(req,u){const c=await caches.open(DC),m=await c.match(req);if(m)return m;
   try{const r=await fetch(req);if(r&&r.ok){for(const k of await c.keys())if(new URL(k.url).pathname===u.pathname)await c.delete(k);put(DC,req,r.clone());}return r;}
   catch(e){const old=await c.match(req,{ignoreSearch:true});if(old)return old;throw e;}}

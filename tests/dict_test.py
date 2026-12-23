@@ -66,6 +66,8 @@ async def main():
         ok(R['angina']=='стенокардия' and R['ru']==['patient','if','already','tonsillitis'],'Russian to English, false friends',[R['angina'],R['ru']]); ok(R['s']==['привет','hello','receive','appointment'],'wrong keyboard, typo, beginning of a word',R['s'])
         # --- every word of the units is in the dictionary
         miss=await pg.evaluate("""async()=>{const U=await(await fetch('data/units.json')).json(),m={};for(const u of U)for(const p of u.p)for(const [en] of p.e||[])for(const w of en.replace(/\\*\\*/g,'').match(/[A-Za-zÀ-ɏ]+(?:['’-][A-Za-zÀ-ɏ]+)*/g)||[])if(/^[a-z]/.test(w)&&w.length>1&&!__eguDx.find(w).length)m[w]=1;return Object.keys(m)}""")
+        S=await pg.evaluate("['tire','spectacle','paediatric','license','tyre'].map(w=>{const e=__eguDx.find(w)[0];return[e.w,e.t]})")
+        ok([x[0] for x in S]==['tire','spectacle','paediatric','license','tyre'] and all(w in S[i][1] for i,w in enumerate(['утомлять','зрелище','детский','выдавать лицензию','шина'])),'a word with a meaning of its own is not sent to another word',S)
         ok(len(miss)<=8,'words of all lesson examples are known',miss); print('    not found:',miss)
         # --- a task waits for an answer: Russian is not translated at once, forms are hidden
         cards=await pg.evaluate("__eguCards('7')"); seed=[c for c in cards if c['y']=='t'][:1]+[c for c in cards if c['y']=='g' and '(' in c['f']][:1]
@@ -118,10 +120,18 @@ async def main():
         q=await pg.evaluate(PT,['.ex .en','passed']); await pg.mouse.click(q[0],q[1]); t=await text(pg); await pg.wait_for_timeout(100); r=await pg.evaluate("(()=>{const r=document.querySelector('#dxIn').getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]})()")
         ok('сдать' in t and r[0]>=0 and r[1]>=0 and r[2]<=1280 and r[3]<=800 and not(r[0]<q[0]<r[2] and r[1]<q[1]<r[3]),'the window stands beside the word',r); await pg.screenshot(path=SH+'desktop.png'); await close(pg); ok(not await opened(pg),'Escape closes')
         await ctx.close()
+        # --- two quick taps while the index of the voice is still loading: the last word sounds, not the first
+        ctx=await b.new_context(viewport={'width':390,'height':844}); pg=await ctx.new_page()
+        async def slow(r): await asyncio.sleep(.6); await r.continue_()
+        await ctx.route('**/audio/dict.json',slow); await pg.goto(APP+'#glossary'); await pg.wait_for_selector('#dxQ')
+        R=await pg.evaluate("async()=>{const a=__eguDx.say('kidney'),b=__eguDx.say('patient');return Promise.all([a,b])}"); ok(R[0]==0 and R[1]!=0,'the newest tap is spoken',R); await ctx.close()
         # --- the site: the big dictionary is there without the internet
         ctx=await b.new_context(viewport={'width':390,'height':844}); pg=await ctx.new_page(); await pg.goto(SITE+'#glossary'); await pg.wait_for_function("navigator.serviceWorker.controller",timeout=30000); await pg.reload(); await pg.wait_for_selector('#dxQ')
         await pg.evaluate("Promise.all(['core','base','ru'].map(__eguDx.load))"); await pg.wait_for_function("caches.open('egu-dict-v1').then(c=>c.keys()).then(k=>k.length===2)"); await ctx.set_offline(True); await pg.reload(); await pg.wait_for_selector('#dxQ')
-        await pg.fill('#dxQ','reluctant'); await pg.wait_for_function("document.querySelector('#dxPg')?.innerText.includes('неохотный')",timeout=15000); ok(True,'works offline'); await b.close()
+        await pg.fill('#dxQ','reluctant'); await pg.wait_for_function("document.querySelector('#dxPg')?.innerText.includes('неохотный')",timeout=15000); ok(True,'works offline')
+        # --- the voice of the dictionary does not change the counter of the lessons' voice
+        await ctx.set_offline(False); n=len(json.load(open(os.path.join(HERE,'..','audio','index.json')))['p']); await pg.evaluate("__eguDx.say('patient')"); await pg.evaluate("location.hash='#prefs'"); await pg.wait_for_function("/\\d/.test(document.querySelector('#offSt')?.textContent||'')")
+        t=await pg.inner_text('#offSt'); ok(f'из {n}' in t,'offline counter: lessons only',t); await b.close()
     print('errors',errs); 
     if bad or errs: sys.exit(1)
     print('DICT OK')

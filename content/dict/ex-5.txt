@@ -314,7 +314,7 @@ fasting: Take a fasting blood test in the morning. — Утром сдайте �
 dosage: Never change the dosage yourself. — Никогда не меняйте дозировку сами.
 nauseous: The smell made me nauseous. — От этого запаха меня затошнило.
 angina: He gets angina when he climbs the stairs. — Когда он поднимается по лестнице, у него приступы стенокардии.
-tonsillitis: The child has tonsillitis and can't swallow. — У ребёнка ангина, ему больно глотать.
+tonsillitis: The child has tonsillitis and can't swallow. — У ребёнка ангина, он не может глотать.
 concussion: He hit his head and got a concussion. — Он ударился головой и получил сотрясение мозга.
 gut: Food stays in the gut for hours. — Пища часами находится в кишечнике.
 bladder: Your bladder must be full for this scan. — Для этого УЗИ мочевой пузырь должен быть полным.
@@ -537,3 +537,9 @@ africa: Lions live in Africa. — Львы живут в Африке.
 relativity: Einstein wrote the theory of relativity. — Эйнштейн создал теорию относительности.
 residence: This is the president's official residence. — Это официальная резиденция президента.
 union: The workers joined a union. — Рабочие вступили в профсоюз.
+tire 1: Long walks tire my grandmother. — Долгие прогулки утомляют мою бабушку.
+tire 2: He changed the front tire of his car. — Он поменял переднюю шину своей машины.
+spectacle: The opening ceremony was an amazing spectacle. — Церемония открытия была потрясающим зрелищем.
+paediatric: She works in the paediatric department. — Она работает в детском отделении.
+license 1: The clinic is licensed to give vaccinations. — У клиники есть лицензия на прививки.
+license 2: In the US, you can get a driver's license at sixteen. — В США права можно получить в шестнадцать лет.

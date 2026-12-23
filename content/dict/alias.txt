@@ -11,7 +11,6 @@ color>colour
 criticize>criticise
 defense>defence
 favorite>favourite
-license>licence
 liter>litre
 math>maths
 memorize>memorise
@@ -25,7 +24,6 @@ realize>realise
 recognize>recognise
 specialize>specialise
 theater>theatre
-tire>tyre
 tumor>tumour
 cosmonaut>astronaut
 bicycle>bike
@@ -48,7 +46,6 @@ scissor>scissors
 headphone>headphones
 parent>parents
 crossroad>crossroads
-spectacle>spectacles
 physic>physics
 statistic>statistics
 congratulation>congratulations
@@ -58,7 +55,7 @@ hemoglobin>haemoglobin
 hematology>haematology
 pediatrics>paediatrics
 sterilize>sterilise
-paediatric>paediatrics
+pediatric>paediatric
 taxis>taxi
 dorm>dormitory
 grandad>grandfather

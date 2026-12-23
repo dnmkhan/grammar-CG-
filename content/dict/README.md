@@ -48,6 +48,9 @@ FreeDict 2024.11.01 и каталог `wordnet` (файлы `data.*`, `index.*` 
     python tools/audio/record_dict.py 0 1           # запись (нужны kokoro-onnx и ffmpeg)
     python tools/audio/record_dict.py join          # пакеты и указатель
 
+Несколько новых слов проще дописать: `python tools/audio/record_dict.py new` записывает только то, чего нет в указателе
+(транскрипцию нового слова добавь в `ipa.json`).
+
 Без записи слово читает голос устройства. `dict_test` печатает, чего не хватает.
 
 ## Перевод предложений

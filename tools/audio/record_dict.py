@@ -3,13 +3,14 @@
     python tools/dict/sounds.py                          # phonemes → /tmp/dxa/items.json
     python tools/audio/record_dict.py 0 2 & python tools/audio/record_dict.py 1 2     # two processes, each its own packs
     python tools/audio/record_dict.py join               # packs and the index
+    python tools/audio/record_dict.py new                # a few new words: records only what audio/dict.json lacks, nothing else changes
 
 A clip that is already recorded with the same sounds is taken from /tmp/dxa/clips. Loudness and encoding as in record_missing.py."""
 import hashlib, json, os, subprocess, sys, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 T = '/tmp/dxa'; C = f'{T}/clips'; os.makedirs(C, exist_ok=True)
-items = json.load(open(f'{T}/items.json', encoding='utf-8'))
+items = json.load(open(f'{T}/items.json', encoding='utf-8')) if sys.argv[1:] != ['new'] else []
 VOICE = 'bf_emma'
 word = lambda o: ' ' not in o['ph'].strip()
 clip = lambda o: f"{C}/{hashlib.sha1((VOICE + o['ph']).encode()).hexdigest()[:16]}"
@@ -57,4 +58,22 @@ def join():
     print(len(names), 'packs', len(ix), 'clips', sum(os.path.getsize(f'{ROOT}/audio/{p}.mp3') for p in names) // 10**6, 'MB')
 
 
-if __name__ == '__main__': join() if sys.argv[1] == 'join' else record(int(sys.argv[1]), int(sys.argv[2]))
+def new():
+    """Appends to the last pack: old offsets stay, a device with an older copy of the pack fetches it again (audPackLen in 04-speech.js)."""
+    sys.path[:0] = [f'{ROOT}/tools/dict', f'{ROOT}/tools']
+    import dict_parse, sounds
+    from misaki import en, espeak
+    from kokoro_onnx import Kokoro
+    D = dict_parse.parse(); F = f'{ROOT}/audio/dict.json'; ix = json.load(open(F)); g = en.G2P(trf=False, british=True, fallback=espeak.EspeakFallback(british=True)); line = sounds.liner(g)
+    todo = [(w, (sounds.PH.get(w.lower()) or g(w)[0]) + '.') for w, _ in D['w']] + [(p[0], line(p[0]) + '.') for p in D['ph'] if sounds.K(p[0]) not in ix['k']] + [(e, line(e)) for v in D['ex'].values() for _, e, _ in v if sounds.K(e) not in ix['k']]
+    todo = [(t, ph) for t, ph in dict(todo).items() if sounds.K(t) not in ix['k']]
+    KD = os.environ.get('KOKORO_DIR', '/tmp/kok'); k = Kokoro(f'{KD}/kokoro-fp32.onnx', f'{KD}/voices.bin'); n = len(ix['p']) - 1; fn = f"{ROOT}/audio/{ix['p'][n]}.mp3"
+    for t, ph in todo:
+        s, sr = k.create(ph, voice=VOICE, speed=0.85 if word({'ph': ph}) else 0.92, is_phonemes=True)
+        mp3, ms = encode(np.asarray(s, np.float32).reshape(-1).copy(), sr); ix['k'][sounds.K(t)] = [n, os.path.getsize(fn), len(mp3), ms]
+        with open(fn, 'ab') as h: h.write(mp3)
+        print(t, ph, ms)
+    json.dump(ix, open(F, 'w'), separators=(',', ':'))
+
+
+if __name__ == '__main__': new() if sys.argv[1] == 'new' else join() if sys.argv[1] == 'join' else record(int(sys.argv[1]), int(sys.argv[2]))
