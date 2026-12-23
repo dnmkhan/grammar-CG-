@@ -46,7 +46,7 @@ function dxNote(n,e){const has=p=>e[1].some(b=>b[0]===p);
   if(n==='-ed')return has('v')?'2-я и 3-я форма':null;if(n==='-ing')return has('v')?'форма на -ing':null;
   if(n==='ly')return has('a')?'наречие':null;if(/степень/.test(n))return has('a')||has('r')?n:null;return n;}
 const dxNorm=(e,src)=>src==='b'?[e[0],e[2]]:e;
-for(const o of [DX_IRR,DX_NT,DX_CL])Object.setPrototypeOf(o,null);
+for(const o of [DX_IRR,DX_NT,DX_CL,DX_T1])Object.setPrototypeOf(o,null);
 /* [{w, e:[word, blocks], src, note, form}], the best one first. ctx = {prev} helps with found / left / wound */
 function dxFind(raw,prev){const w=dxLow(raw).normalize('NFD').replace(/[\u0300-\u036f]/g,''),C=DX.core,B=DX.base,o=[];if(!C||!w)return o;
   const push=(e,src,note)=>{if(e&&!o.some(x=>x.e[0]===e[0]))o.push({w:e[0],e:dxNorm(e,src),src,note:note||'',ipa:src==='b'?e[1]:C.ipa[e[0]]||''});};
@@ -242,7 +242,7 @@ function dxBind(box,open,cur){box.addEventListener('click',e=>{const t=e.target.
   else if('dxre' in d)dxDraw(box,v);
   else if(d.dxai!=null)dxAsk(box,v,d.dxai);
   else if(d.dxcp!=null){(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(d.dxcp):Promise.reject()).then(()=>{t.textContent='Скопировано';},()=>{t.textContent='Не получилось';});}
-  else if(d.dxsave!=null){const w=d.dxsave;if(glFind(w)){if(Date.now()-(+d.at||0)<900||busyNow())return;dxClose(); /* the second tap of a double tap, or a running task: stay here */ if(location.hash!=='#glossary')location.hash='#glossary';return;}
+  else if(d.dxsave!=null){const w=d.dxsave;if(glFind(w)){if(Date.now()-(+d.at||0)<900)return;if(busyNow()){toast('Уже в твоих словах');return;}dxClose(); /* the second tap of a double tap, or a running task: stay here */ if(location.hash!=='#glossary')location.hash='#glossary';return;}
     d.at=Date.now();glSave({w,tr:d.tr,ctx:d.ctx,u:d.u});t.classList.remove('pri');t.innerHTML=IC.ok+'В твоих словах';const n=t.parentNode.querySelector('p');if(n)n.remove();const l=$('#srLive');if(l)l.textContent=`«${w}» сохранено`;if(VIEW.r==='glossary'&&!GD)glDraw();}});}
 const dxView=(w,o)=>Object.assign({k:/[А-Яа-яЁё]/.test(w)?/\s/.test(w.trim())&&!(DX.core&&(DX.core.ru[dxYo(w)]||DX.core.inv[dxYo(w)]))?'ph':'ru':/\s/.test(w.trim())&&DX.core&&!dxFind(w).length?'ph':'en',w:w.trim()},o||{});
 function dxOpen(v,rect){const o=dxBox();if(o.hidden){dxOpen.ret=document.activeElement;DX.rect=rect||null;DX.st=[];}
@@ -284,7 +284,7 @@ function dxCtx(h){const {s,b}=h.box,ln=s.lastIndexOf('\n',h.a-1)+1,le=s.indexOf(
   if(!c.ru){const q=b.closest('.fc.flipped');const r=q&&$('.fr-ru',q);if(r)c.ru=r.textContent;}
   return c;}
 /* a task that still waits for an answer: forms and lesson examples could give it away */
-const dxTask=b=>!!(b.closest('.fc:not(.flipped)')||b.closest('.sit-t.cur')&&$('#sitIn')||b.closest('.tw-ru')&&!TW.open||[...$$('.ls-q-fb[hidden]')].some(f=>f.parentNode.contains(b))||b.closest('.lc:not([data-d]),.we[data-we]:not([data-d]),.pre-q:not([data-d])'));
+const dxTask=b=>!!(b.closest('.fc:not(.flipped)')&&!$('.ap-en:not(.ap-hid)',b.closest('.fc'))||b.closest('.sit-t.cur')&&$('#sitIn')||b.closest('.tw-ru')&&!TW.open||[...$$('.ls-q-fb[hidden]')].some(f=>f.parentNode.contains(b))||b.closest('.lc:not([data-d]),.we[data-we]:not([data-d]),.pre-q:not([data-d])'));
 /* its Russian line that has to be said in English: not translated at once */
 const dxGate=b=>dxTask(b)&&!!b.closest('.fr,.ruh,.sit-t,.tw-ru');
 function dxOpenHit(h){const t=h.box.s.slice(h.a,h.z).replace(/\s+/g,' ').trim(),r=h.box.range(h.a,h.z).getBoundingClientRect(),b=h.box.b;

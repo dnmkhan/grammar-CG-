@@ -46,5 +46,5 @@ const DX_TE={off:'Нет интернета. Перевод предложени
 function dxTrFill(box,v,asked){const o=$('#dxTr',box);if(!o||'ask' in o.dataset&&!asked)return;const text=v.w;o.innerHTML='<span class="spin"></span> Перевожу…';
   dxTr(text).then(r=>{if(!o.isConnected)return;const en=!dxIsRu(r.t);o.className='dx-top tr';if(en)o.setAttribute('lang','en');o.textContent=r.t;
     o.insertAdjacentHTML('afterend',`${en?dxVoice(r.t):''}<p class="dx-by">${r.by==='MyMemory'?'Машинный перевод, MyMemory. Возможны неточности':'Перевёл '+esc(r.by)}</p>`);
-    const s=$('[data-dxsave]',box);if(s&&!s.dataset.tr){s.dataset.tr=r.t.slice(0,200);const g=glFind(text);if(g&&!g.tr){g.tr=s.dataset.tr;touchMeta();}} // saved before the translation camedxPlace();
+    const s=$('[data-dxsave]',box);if(s&&!s.dataset.tr){s.dataset.tr=r.t.slice(0,200);const g=glFind(text);if(g&&!g.tr){g.tr=s.dataset.tr;touchMeta();if(VIEW.r==='glossary'&&!GD)glDraw();}} // saved before the translation camedxPlace();
   }).catch(e=>{if(!o.isConnected)return;const k=e&&DX_TE[e.dx]?e.dx:'net';o.className='dx-nt';o.innerHTML=`${DX_TE[k]}${k==='net'||k==='off'?' <button class="lnk" type="button" data-dxtry>Повторить</button>':''}`;});}
