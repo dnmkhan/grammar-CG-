@@ -190,6 +190,7 @@ function renderSession(box){
   {const so=$('#shOpt',box);if(so)so.addEventListener('click',()=>showOpts());}
   const doCheck=()=>{const val=inp?inp.value:'';if(kbRuAnswer(inp,val))return;if(!val.trim()&&!c.a.some(isEmptyAns)){s.flipped=true;s.res=s.hint?s.hint.r:null;s.hint=null;renderSession(box);return;}const r=judge(c,val);
     if(c.rt===2&&!r.ok&&!r.typo&&!s.hint&&!c.o.some(o=>o!=null&&variants(String(o)).some(x=>variants(val).includes(x)))){showOpts('Такого варианта здесь нет. Выбери из списка.');return;}
+    if(!s.hint&&!(c.id in s.first))dkAdd(c,r);
     if(s.hint){r.fix=1;s.hint=null;}else if(!r.ok&&!r.mid&&!r.same&&val.trim()){const fx=s.fx||(s.fx={});const w=!fx[c.id]&&whyWrong(c,r);if(w){fx[c.id]=1;s.hint={lab:w.lab,t:maskAns(w.t,c),r,v:val};renderSession(box);return;}}
     s.res=r;s.flipped=true;renderSession(box);};
   if(inp){if(s.hint)inp.value=s.hint.v;focusInput(inp,c.y==='e'||!!s.hint);inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();doCheck();}});}

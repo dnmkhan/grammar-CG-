@@ -53,7 +53,7 @@ function renderQuiz(box){
   $$('.opt:not([disabled])',box).forEach(o=>o.addEventListener('click',()=>{const i=+o.dataset.o;fin({ok:i===c.k,given:c.o[i],pick:i});}));
   const inp=$('#qin',box);
   if(inp){focusInput(inp,c.y==='e');
-    const sub=()=>{const v=inp.value;if(kbRuAnswer(inp,v))return;if(!v.trim()&&!c.a.some(isEmptyAns)){fin({ok:false,given:'',best:c.a[0]});return;}fin(judge(c,v));};
+    const sub=()=>{const v=inp.value;if(kbRuAnswer(inp,v))return;if(!v.trim()&&!c.a.some(isEmptyAns)){fin({ok:false,given:'',best:c.a[0]});return;}const r=judge(c,v);dkAdd(c,r);fin(r);};
     inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();sub();}});$('#qchk',box).addEventListener('click',sub);
     $('#qskip',box).addEventListener('click',()=>fin({ok:false,given:'',best:c.a[0]}));
     const m=$('#qmic',box);if(m)m.addEventListener('click',()=>micClick(m,inp));}

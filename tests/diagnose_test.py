@@ -21,10 +21,10 @@ T=[('t','',["I agree with you."],'I am agree with you.','be-base'),('t','',["She
  ('t','',["I have to go."],'I had to go home early.',None),('t','',["He used to smoke."],'He ought to stop it.',None),('t','',["Don't be late."],"Please don't be late today.",None),('t','',["I didn't know him. I had never met him."],"I didn't know him. I had never met him before.",None),
  ('t','',["She got married in 2010."],'She got married in 2010 I think.',None),('t','',["I need more water."],'I need more water please.',None),('t','',["Who is most interested?"],'Who is the most honest person?',None),('t','',["The people who live here are kind."],'The people that live here are nice.',None)]
 async def fresh(b,seed=None,**kw):
-    ctx=await b.new_context(viewport={'width':390,'height':844},**kw); pg=await ctx.new_page(); pg.errs=[]; pg.on('pageerror',lambda e:pg.errs.append(str(e)))
-    await pg.goto(APP+'#home'); await pg.wait_for_selector('.plan-home')
-    if seed: await pg.evaluate("""s=>{const k='egu5.progress.v1',P=JSON.parse(localStorage.getItem(k)||'{}'),t=Math.floor(Date.now()/864e5);P.c={};for(const [id,g,reps,S] of s.c)P.c[id]=[t-g,5,250,reps,0,t-5-g,S,5];P.us=s.us||Object.fromEntries(Array.from({length:145},(_,i)=>[String(i+1),{on:1}]));P.m=Object.assign(P.m||{},{newPerDay:0,ts:Date.now(),tw:false,sayAns:false},s.m||{});localStorage.setItem(k,JSON.stringify(P));}""",seed); e=pg.errs; pg=await ctx.new_page(); pg.errs=e; pg.on('pageerror',lambda x:e.append(str(x))); await pg.goto(APP+'#home'); await pg.wait_for_selector('.plan-home')
-    return pg
+    ctx=await b.new_context(viewport={'width':390,'height':844},**kw)
+    if seed: await ctx.add_init_script("""(s=>{const k='egu5.progress.v1';if(localStorage.getItem(k))return;const t=Math.floor(Date.now()/864e5),P={ut:{},vb:{},vts:0,c:{}};for(const [id,g,reps,S] of s.c)P.c[id]=[t-g,5,250,reps,0,t-5-g,S,5];
+      P.us=s.us||Object.fromEntries(Array.from({length:145},(_,i)=>[String(i+1),{on:1}]));P.m=Object.assign({newPerDay:0,ts:1,tw:false,sayAns:false,days:{}},s.m||{});localStorage.setItem(k,JSON.stringify(P));})("""+json.dumps(seed)+")")
+    pg=await ctx.new_page(); pg.errs=[]; pg.on('pageerror',lambda e:pg.errs.append(str(e))); await pg.goto(APP+'#home'); await pg.wait_for_selector('.plan-home'); return pg
 prog=lambda pg:pg.evaluate("window.__eguFlush&&window.__eguFlush(),JSON.parse(localStorage.getItem('egu5.progress.v1'))")
 async def review(pg):
     await pg.evaluate("location.hash='#review'"); await pg.wait_for_selector('main .btn')
@@ -74,6 +74,18 @@ async def main():
         pg=await fresh(b,{'c':[[c['id'],1,4,20]]}); await review(pg); ok(await pg.query_selector('#inp') and not await pg.query_selector('.opt'),'a strong card asks to write'); ok(await pg.evaluate("[...document.querySelectorAll('.fc button')].every(b=>b.scrollWidth<=b.clientWidth+1)"),'no button is squeezed'); await pg.screenshot(path=SH+'strong.png')
         await pg.fill('#inp','zebra'); await pg.press('#inp','Enter'); await pg.wait_for_selector('.opt'); ok(not await pg.query_selector('.res'),'an unlisted word opens the options, no grade'); await pg.context.close()
         pg=await fresh(b,{'c':[[c['id'],1,4,20]]}); await review(pg); await pg.fill('#inp',c['o'][c['k']]); await pg.press('#inp','Enter'); await pg.wait_for_selector('.res.ok'); ok(True,'the right word is right'); errs+=pg.errs; await pg.context.close()
+        # --- habits: the same kind of mistake in different cards is counted, shown and trained
+        gs=[c for c in C.values() if c['y']=='t' and re.search(r"\bdidn't \w+",c['a'][0]) and len(c['a'][0])<70][:3]
+        pg=await fresh(b,{'c':[[c['id'],1,2,5] for c in gs],'us':{**{str(i):{'on':1} for i in range(1,146)},'1':{'on':1,'e':{'ca':30,'cw':3}}}}); await review(pg); todo={c['f'] for c in gs}
+        while todo:
+            cur=await pg.evaluate("__eguCur()")
+            if cur['f'] not in todo:
+                await pg.click('#sdk,#flip'); await pg.wait_for_selector('.flipped'); await pg.click('.fc [data-primary]'); await pg.wait_for_timeout(120); continue
+            w=re.sub(r"didn't (\w+)",r"didn't to \1",cur['a'][0]); await pg.fill('#inp',w); await pg.press('#inp','Enter'); await pg.wait_for_selector('.fixh'); await pg.click('#flip'); await pg.wait_for_selector('.res'); await pg.click('[data-g="1"]'); await pg.wait_for_timeout(150); todo.discard(cur['f'])
+        await pg.wait_for_timeout(500); dk=(await prog(pg))['m'].get('dk'); ok(dk and dk.get('aux',[0])[0]==3 and len(dk['aux'][2])==3,'habits are counted',dk)
+        await pg.evaluate("location.hash='#weak'"); await pg.wait_for_selector('[data-dk]')
+        await pg.screenshot(path=SH+'habits.png',full_page=True); await pg.click('[data-dk]'); await pg.wait_for_selector('.fc'); ok(True,'and trained from «Слабые места»')
+        errs+=pg.errs; await pg.context.close()
         # --- one main button of a topic by what it needs now
         day=await b.new_page(); d=await day.evaluate("Math.floor(Date.now()/864e5)"); await day.close()
         for us,k,txt in (({}, None,'Пройти урок'),({'th':1,'on':1},'cards','К карточкам'),({'th':1,'on':1,'md':[[d-20,8,8],[d-19,8,8]],'mc':{'c':1,'n':0,'d':d-1,'l':0}},'check','Проверить')):
