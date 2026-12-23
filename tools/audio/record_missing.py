@@ -44,9 +44,9 @@ for o in miss:
     ph, _ = g2p(say)
     s, sr = k.create(ph, voice='af_heart', speed=0.9, is_phonemes=True)
     mp3, ms = encode(np.asarray(s, np.float32), sr)
-    pack = o['pack'] if o['pack'] in ix['p'] else None
-    if pack is None: sys.exit(f"unknown pack {o['pack']!r} for {o['text']!r}")
-    fn = os.path.join(ROOT, 'audio', pack + '.mp3'); off = os.path.getsize(fn)
+    pack = o['pack']   # a new theme gets a pack of its own: the phone loads a whole pack for one phrase
+    if pack not in ix['p']: ix['p'].append(pack)
+    fn = os.path.join(ROOT, 'audio', pack + '.mp3'); off = os.path.getsize(fn) if os.path.exists(fn) else 0
     with open(fn, 'ab') as fh: fh.write(mp3)
     ix['k'][o['k']] = [ix['p'].index(pack), off, len(mp3), ms]
     print(f"recorded {o['k']} {ms} ms → {pack}.mp3: {o['text']}")
