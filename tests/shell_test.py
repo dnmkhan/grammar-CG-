@@ -69,8 +69,18 @@ async def main():
             for c in range(4):
                 await pg.click(f'[data-tc="{c}"]'); early+=bool(await pg.query_selector('.tw-en')); await pg.click('#twO'); seen.add(await pg.inner_text('#twA p b'))
         ok('12 tenses, the answer only after the try',len(seen)==12 and not early,(seen,early))
-        await pg.evaluate("location.hash='#stats'"); await pg.wait_for_selector('.bmap'); ok('145 topics on the map',len(await pg.query_selector_all('[data-mu]'))==145)
-        await pg.click('[data-mu="100"]'); await pg.click('#bmC a'); await pg.wait_for_selector('.tabs'); ok('the map opens a topic','u-100' in pg.url)
+        # the map of 145 topics: a picture, not 145 tiny buttons; the legend stands above it in the same colours
+        await pg.evaluate("location.hash='#stats'"); await pg.wait_for_selector('.bmap')
+        ok('145 topics on the map',len(await pg.query_selector_all('.bmap .bm-g > span'))==145)
+        ok('no buttons inside the map',not await pg.query_selector('.bmap button, .bmap [data-mu]'))
+        ok('the legend comes before the map',await pg.evaluate("(()=>{const l=document.querySelector('.bmap .st-leg'),g=document.querySelector('.bmap .bm-g');return !!(l&&g&&(l.compareDocumentPosition(g)&Node.DOCUMENT_POSITION_FOLLOWING))})()"))
+        ok('the map tells its counts to a screen reader',await pg.evaluate("(()=>{const g=document.querySelector('.bmap .bm-g');return g.getAttribute('role')==='img'&&/в работе 1/.test(g.getAttribute('aria-label'))})()"))
+        same="""(()=>{const g=document.querySelector('.bmap .bm-g'),l=document.querySelector('.bmap .st-leg'),bad=[];
+          for(const k of ['m','y','l','k','n']){const c=document.createElement('span'),i=document.createElement('i');c.className=k;i.className=k;g.appendChild(c);l.appendChild(i);
+            const a=getComputedStyle(c).backgroundColor,b=getComputedStyle(i).backgroundColor;if(a!==b)bad.push([k,a,b]);c.remove();i.remove();}return bad;})()"""
+        for th in ['light','dark']:
+            await pg.evaluate(f"document.documentElement.setAttribute('data-theme','{th}')"); r=await pg.evaluate(same); ok(f'legend colours = map colours ({th})',not r,r)
+        await pg.evaluate("document.documentElement.removeAttribute('data-theme')")
         await b.close()
     print('errors',errs); sys.exit(1 if errs or bad else 0)
 asyncio.run(main())
