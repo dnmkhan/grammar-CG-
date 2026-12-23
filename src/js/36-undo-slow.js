@@ -1,10 +1,10 @@
 /* ===== undo last answer in a card session ===== */
-function sessSnap(s,c){s.undo={pos:s.pos,queue:s.queue.slice(),cid:c.id,st:P.c[c.id]?P.c[c.id].slice():null,had:c.id in P.c,us:JSON.stringify(P.us[c.u]||null),day:JSON.stringify(P.m.days[dayKey(today())]||null),mx:JSON.stringify(P.m.mx||[]),first:JSON.stringify(s.first),stats:s.stats.slice(),done:s.done,again:s.again,res:s.res,ai:s.ai,ex:s.ex,order:s.order,lat:s.lat,hid:s.hid};}
+function sessSnap(s,c){s.undo={pos:s.pos,queue:s.queue.slice(),cid:c.id,st:P.c[c.id]?P.c[c.id].slice():null,had:c.id in P.c,us:JSON.stringify(P.us[c.u]||null),day:JSON.stringify(P.m.days[dayKey(today())]||null),mx:JSON.stringify(P.m.mx||[]),dk:JSON.stringify(P.m.dk||{}),vb:JSON.stringify(P.vb),first:JSON.stringify(s.first),stats:s.stats.slice(),done:s.done,again:s.again,res:s.res,ai:s.ai,ex:s.ex,order:s.order,lat:s.lat,hid:s.hid};}
 function sessUndo(box){const s=SESS;const u=s&&s.undo;if(!u)return;const c=CARD[u.cid];
   if(u.had)P.c[u.cid]=u.st;else delete P.c[u.cid];
   const us=JSON.parse(u.us);if(us)P.us[c.u]=us;else delete P.us[c.u];
   const dd=JSON.parse(u.day);const k=dayKey(today());if(dd)P.m.days[k]=dd;else delete P.m.days[k];
-  P.m.mx=JSON.parse(u.mx);s.first=JSON.parse(u.first);s.stats=u.stats;s.done=u.done;s.again=u.again;s.queue=u.queue;s.pos=u.pos;
+  P.m.mx=JSON.parse(u.mx);P.m.dk=JSON.parse(u.dk);if(JSON.stringify(P.vb)!==u.vb){P.vb=JSON.parse(u.vb);touchVerbs();}s.first=JSON.parse(u.first);s.stats=u.stats;s.done=u.done;s.again=u.again;s.queue=u.queue;s.pos=u.pos;
   s.flipped=true;s.res=u.res;s.ai=u.ai;s.ex=u.ex;s.order=u.order;s.orderFor=u.cid;s.lat=u.lat;s.hid=u.hid;s.said=true;s.undo=null;s.sayr=null;
   touchUnit(c.u);touchMeta();renderSession(box);toast('Ответ отменён — оцени карточку заново',1600);}
 /* ===== slow but correct → «было трудно» ===== */

@@ -19,6 +19,7 @@ T=[('t','',["I agree with you."],'I am agree with you.','be-base'),('t','',["She
  ('t','',["Do you know where the clinic is?"],'Do you know where is the clinic?','order'),('t','',["You should have gone."],'You should went.','modal-v2'),('g','She ___ (work) in a clinic.',['works'],'work','agr'),('g','I was ___ (bore) at the lecture.',['bored'],'boring','ed-ing'),
  # correct English that only looks like a mistake
  ('t','',["I have to go."],'I had to go home early.',None),('t','',["He used to smoke."],'He ought to stop it.',None),('t','',["Don't be late."],"Please don't be late today.",None),('t','',["I didn't know him. I had never met him."],"I didn't know him. I had never met him before.",None),
+ ('t','',["I'll call you when I arrive."],"I'll call when I arrive.",None),('t','',['The doctor will call you back after lunch.'],'The doctor will call back after lunch.',None),('t','',['You look tired.'],'You do look tired.',None),('t','',['I exercise every morning.'],'I do exercise every morning.',None),('t','',['He is such a child.'],'He is like a child.',None),('t','',['We are almost the same age.'],'We are close in age.',None),('t','',['Nobody knew the answer to the question.'],'Almost no one knew the answer to the question.',None),('t','',['I got a reply to my letter.'],'I got an answer to my letter yesterday.',None),('t','',['There was a lot of traffic.'],'There was a traffic jam.',None),('t','',['There were so many people that we left.'],'The number of people was so high that we left.',None),('t','',["I'll do everything I can to help you."],'I will do what I can to help you.',None),('t','',["I've decided to apply."],'I have made up my mind to apply.',None),('t','',['They have been married for years.'],'They have been married for ten years.',None),('t','',['My headache went away.'],'The headache I had went away.',None),('t','',['I was surprised by what he did.'],'What he did surprised me.',None),('t','',["I don't know when he's coming back."],"I don't know when he will come back.",None),('t','',['See you at the meeting on Monday.'],"See you at Monday's meeting.",None),('t','',['I was born on the 21st of June.'],'I was born on June 21st.',None),('t','',['We need more cancer specialists.'],'We see more cancer patients now.',None),('t','',["I'm keen on travelling."],"I'm interested in travel.",None),('t','',["I don't smoke and I never will."],'I do not smoke and never will.',None),('t','',['Can you repeat her name?'],'Can you say her name again?',None),('t','',['One man is a doctor.'],'One of the men is a doctor.',None),('t','',['The government has to help them.'],'The government have to help them.',None),('t','',["It's near the station."],'It is close to the station.',None),('t','',['It works until nine.'],'It is open until nine.',None),
  ('t','',["She got married in 2010."],'She got married in 2010 I think.',None),('t','',["I need more water."],'I need more water please.',None),('t','',["Who is most interested?"],'Who is the most honest person?',None),('t','',["The people who live here are kind."],'The people that live here are nice.',None)]
 async def fresh(b,seed=None,**kw):
     ctx=await b.new_context(viewport={'width':390,'height':844},**kw)
@@ -27,19 +28,25 @@ async def fresh(b,seed=None,**kw):
     pg=await ctx.new_page(); pg.errs=[]; pg.on('pageerror',lambda e:pg.errs.append(str(e))); await pg.goto(APP+'#home'); await pg.wait_for_selector('.plan-home'); return pg
 prog=lambda pg:pg.evaluate("window.__eguFlush&&window.__eguFlush(),JSON.parse(localStorage.getItem('egu5.progress.v1'))")
 async def review(pg):
+    """opens the review and passes over other cards (new ones may come first) up to one of the seeded cards"""
+    want=set(await pg.evaluate("Object.keys(JSON.parse(localStorage.getItem('egu5.progress.v1')).c)")); F={c['f'] for c in CARDS if c['id'] in want}
     await pg.evaluate("location.hash='#review'"); await pg.wait_for_selector('main .btn')
     if not await pg.query_selector('.fc'): await pg.evaluate("(document.querySelector('#app [data-primary]')||document.querySelector('#app .btn.pri')).click()")
     await pg.wait_for_selector('.fc')
+    for _ in range(20):
+        if (await pg.evaluate("__eguCur()"))['f'] in F: return
+        await pg.click('#sdk,#flip'); await pg.wait_for_selector('.flipped'); await pg.click('.fc [data-primary]'); await pg.wait_for_timeout(120)
+CARDS=[c for u in json.load(open(os.path.join(HERE,'..','data','units.json'),encoding='utf-8')) for c in u['c']]
 async def main():
     errs=[]
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path=CHROME,args=['--no-sandbox']); pg=await fresh(b)
         for y,f,a,v,k in T:
-            r=await pg.evaluate("([y,f,a,v])=>__eguWhy({y,f,a},v)",[y,f,a,v]); ok((r or {}).get('k')==k,f'{v!r} → {k}',r)
+            r=await pg.evaluate("([y,f,a,v])=>__eguWhy({y,f,a},v)",[y,f,a,v]); ok((r or {}).get('k')==k if k else not r or await pg.evaluate("k=>__eguSoft(k)",r['k']),f'{v!r} → {k}',r)
         J=lambda y,a,v:pg.evaluate("([y,a,v])=>__eguJudgeCard({y,f:'',a},v)",[y,a,v])
         r=await J('t',['I agree with you.'],'I am agree with you.'); ok(not r['ok'] and not r['mid'],'a named mistake is a mistake, not «almost»',r)
         r=await J('t',["I'm so glad to see you."],"I'm very glad to see you."); ok(r['mid'],'another wording is still compared by the learner',r)
-        for a,v,good in (("I'll call you when I arrive.","When I arrive, I'll call you.",1),("If it rains, we'll stay at home.","We'll stay at home if it rains.",1),("I'll go even if it rains.","Even if it rains, I'll go.",1),("I was tired, so I went to bed.","So I went to bed, I was tired.",0),("I'll call you when I arrive.","When I'll call you, I arrive.",0)):
+        for a,v,good in (("I'll call you when I arrive.","When I arrive, I'll call you.",1),("If it rains, we'll stay at home.","We'll stay at home if it rains.",1),("I'll go even if it rains.","Even if it rains, I'll go.",1),("I was tired, so I went to bed.","So I went to bed, I was tired.",0),("I'll call you when I arrive.","When I'll call you, I arrive.",0),("I'll go even if it rains.","If it rains I'll go even.",0),("I don't know if he will come.","If he will come I don't know.",0),("The doctor asked me if I smoked.","If I smoked, the doctor asked me.",0),("He talks as if he was the boss.","If he was the boss he talks as.",0),("I took some medicine just in case.","In case I took some medicine just.",0),("I'll call you when I arrive.","Arrive, I'll call you when I.",0),("He can't have heard the alarm. He slept until ten.","Until ten he can't have heard the alarm. He slept.",0),("If you had come earlier, you would have seen him.","You would have seen him if you had come earlier.",1),("As soon as I get home, I'll call you.","I'll call you as soon as I get home.",1)):
             r=await J('t',[a],v); ok(r['ok']==bool(good),f'order of clauses: {v}',r)
         # on all pairs of the units: the reason never tells the right word, and accepted answers have no «mistake»
         R=await pg.evaluate("""async()=>{const U=await(await fetch('data/units.json')).json(),W=s=>new Set((String(s).toLowerCase().match(/[a-z']+/g)||[])),out={n:0,hit:0,leak:[],wrong:[]};
@@ -55,6 +62,11 @@ async def main():
         pg=await fresh(b,{'c':[[t['id'],1,2,5]]}); await review(pg); await pg.fill('#inp',wrong); await pg.press('#inp','Enter'); await pg.wait_for_selector('.fixh'); h=await pg.inner_text('.fixh')
         ok(t['a'][0] not in h,'the reason first, the answer later',h); await pg.screenshot(path=SH+'hint.png')
         await pg.fill('#inp',t['a'][0]); await pg.press('#inp','Enter'); await pg.wait_for_selector('.res'); ok('со второй попытки' in await pg.inner_text('.res'),'mended by himself'); errs+=pg.errs; await pg.context.close()
+        # --- «find the error» with a Russian note: the note is not in the field; an honest «mine is right too» costs nothing; the same answer twice is not «mended»
+        pg=await fresh(b,{'c':[['8a28cadb',1,2,5]]}); await review(pg); ok(await pg.input_value('#inp')=='I was very boring at the party.','no Russian note in the field',await pg.input_value('#inp'))
+        await pg.fill('#inp','I was very bored at the party.'); await pg.press('#inp','Enter'); await pg.wait_for_selector('.res.ok'); ok(True,'and it can be answered'); errs+=pg.errs; await pg.context.close()
+        pg=await fresh(b,{'c':[[t['id'],1,2,5]]}); await review(pg); await pg.fill('#inp',wrong); await pg.press('#inp','Enter'); await pg.wait_for_selector('#hOv'); await pg.press('#inp','Enter'); await pg.wait_for_selector('.res'); ok('второй попытки' not in await pg.inner_text('.res'),'the same answer twice is not mended',await pg.inner_text('.res')); await pg.context.close()
+        pg=await fresh(b,{'c':[[t['id'],1,2,5]]}); await review(pg); await pg.fill('#inp',wrong); await pg.press('#inp','Enter'); await pg.click('#hOv'); await pg.wait_for_selector('.res.ok'); await pg.click('.fc [data-primary]'); await pg.wait_for_timeout(500); P=await prog(pg); ok(P['c'][t['id']][3]==3 and P['c'][t['id']][4]==0 and not P['m'].get('dk'),'«mine is right too» is a full answer, no habit',(P['c'][t['id']],P['m'].get('dk'))); errs+=pg.errs; await pg.context.close()
         # --- Russian layout: letters of the same keys; Russian words are not graded
         g=next(c for c in C.values() if c['y']=='g' and re.fullmatch('[a-z]{4,8}',c['a'][0]) and not c['f'].count('___')>1); inv=dict(zip("qwertyuiop[]asdfghjkl;'zxcvbnm,.",'йцукенгшщзхъфывапролджэячсмитьбю'))
         pg=await fresh(b,{'c':[[g['id'],1,2,5]]}); await review(pg); await pg.click('#inp')
@@ -64,10 +76,13 @@ async def main():
         # --- an irregular verb: three forms and the verb is due in «Глаголы»
         V={v['v1']:v for v in json.load(open(os.path.join(HERE,'..','data','verbs.json'),encoding='utf-8'))}
         v,c=next((v,c) for c in C.values() if c['y']=='g' and c['f'].count('___')==1 for v in V.values() if v['v1'] not in('be','have','do') and c['a'][0]==v['v2'] and v['v2']!=v['v1'] and '('+v['v1']+')' in c['f'])
-        pg=await fresh(b,{'c':[[c['id'],1,2,5]]}); await review(pg); await pg.fill('#inp',v['v1']); await pg.press('#inp','Enter'); await pg.wait_for_selector('.fixh,.res')
+        pg=await fresh(b,{'c':[[c['id'],1,2,5]]}); await review(pg); await pg.fill('#inp',v['v1']+'ed'); await pg.press('#inp','Enter'); await pg.wait_for_selector('.fixh,.res')
         if await pg.query_selector('.fixh'): ok(v['v2'] not in (await pg.inner_text('.fixh')).split(),'no forms before the second try'); await pg.press('#inp','Enter')
         await pg.wait_for_selector('.res'); ok(v['v3'] in await pg.inner_text('.irr'),'the three forms after the answer'); await pg.screenshot(path=SH+'irregular.png')
         await pg.click('[data-g="1"]'); await pg.wait_for_timeout(500); s=(await prog(pg))['vb'].get(v['v1']); ok(s and s[1]==1 and s[2]==0,'the verb goes to the drill',s); errs+=pg.errs; await pg.context.close()
+        c3=next(c for c in C.values() if c['y']=='t' and re.search(r'\bI saw (him|her)\b',c['a'][0])); pg=await fresh(b,{'c':[[c3['id'],1,2,5]]}); await review(pg); await pg.fill('#inp',c3['a'][0].replace('I saw','I have seen')); await pg.press('#inp','Enter'); await pg.wait_for_selector('.fixh,.res')
+        if await pg.query_selector('.fixh'): await pg.click('#flip'); await pg.wait_for_selector('.res')
+        await pg.click('[data-g="1"]'); await pg.wait_for_timeout(500); ok(not (await prog(pg))['vb'].get('see'),'a right form in another tense is not a verb mistake'); await pg.context.close()
         # --- a well remembered choice card asks for the word; the options are one tap away; an unlisted word is not graded
         c=next(c for c in C.values() if c['y']=='c' and c['f'].count('___')==1 and re.fullmatch('[a-z]{3,9}',c['o'][c['k']]) and all(re.fullmatch('[a-z ]{2,14}',o) for o in c['o']))
         pg=await fresh(b,{'c':[[c['id'],1,2,5]]}); await review(pg); ok(await pg.query_selector('.opt'),'a young card shows the options'); await pg.context.close()

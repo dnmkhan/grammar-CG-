@@ -191,7 +191,7 @@ A: The bus is **cheaper**, but a taxi is **quicker**.
 L: You're twenty minutes late. What happened? = Ты опоздал на двадцать минут. Что случилось?
 G: Извинись и скажи, что, когда ты пришёл на остановку, автобус уже уехал. | Past Perfect — раньше другого события
 A: I'm sorry. When I got to the bus stop, the bus **had already left**.
-A: Sorry, I'm late. The bus **had already left** when I got to the bus stop.
+A: Sorry I'm late. The bus **had already left** when I got to the bus stop.
 L: Why didn't you call? = Почему ты не позвонил?
 G: Скажи, что ты забыл телефон дома. | Past Simple
 A: I **left** my phone at home.

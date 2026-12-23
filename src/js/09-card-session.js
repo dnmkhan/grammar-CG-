@@ -29,7 +29,7 @@ function formSlip(given,ans){const A=given.split(' ').filter(Boolean),B=ans.spli
 /* answer checking with typo / near-miss detection */
 function judge(c,val){
   const given=String(val||'');
-  if(c.y==='e'&&normBase(given)===normBase(plain(c.f)))return{ok:false,same:1,best:c.a[0],given,score:0};
+  if(c.y==='e'&&(normBase(given)===normBase(eText(c))||normBase(given)===normBase(plain(c.f))))return{ok:false,same:1,best:c.a[0],given,score:0};
   let r=check(given,c.a,c.full,c.y==='g'?c.f:null);if(!r.ok)r=spellRetry(c,given)||frontRetry(c,given)||clauseRetry(c,given)||r;
   if(r.ok)return{ok:true,best:r.best,given,score:1};
   const ng=normBase(given),nb=normBase(r.best||'');
@@ -40,12 +40,12 @@ function judge(c,val){
   const knownW='get'.includes(c.y)&&Array.isArray(c.w)&&c.w.some(w=>Array.isArray(w)&&normBase(String(w[0]))===ng);
   if(knownW)typo=false;
   // a mistake that can be named is a mistake: it is explained, not offered as «your answer may be right too»
-  const dg=knownW||typo?null:dgWhy(c,given);
-  const mid=!knownW&&(typo||(isWrite(c)&&r.score>=0.6&&!(dg&&!(c.y==='t'&&dgSoft(dg.k)))));
-  return{ok:false,mid,typo,form,dg,best:r.best,given,score:r.score};
+  const dg=typo?null:dgWhy(c,given),soft=!!dg&&dgSoft(dg.k)&&(c.y==='t'||c.y==='e'&&dgMended(c,given)); // soft: may be his own correct wording
+  const mid=!knownW&&(typo||(isWrite(c)&&r.score>=0.6&&!(dg&&!soft)));
+  return{ok:false,mid,typo,form,dg,soft,best:r.best,given,score:r.score};
 }
 function inputHTML(c,id){
-  if(isWrite(c)){const pf=c.y==='e'?plain(c.f):'';
+  if(isWrite(c)){const pf=c.y==='e'?eText(c):'';
     return `<textarea id="${id}" class="pin" rows="2" placeholder="${c.y==='t'?'Напиши по-английски…':'Исправь предложение…'}" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done">${esc(pf)}</textarea>`;}
   const n=gapWords(c);
   return `<input type="text" id="${id}" class="pin" placeholder="${c.a.some(isEmptyAns)?'Ответ (если ничего не нужно — поставь «-»)':n>1?'Ответ: '+plural(n,'слово','слова','слов'):'Твой ответ…'}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">`;
@@ -74,7 +74,7 @@ function whyWrong(c,r){
   if(!r||r.ok||r.ov)return null;
   if(c.y==='c'){const i=r.pick;if(i==null||i<0||!c.ow||!c.ow[i])return null;return{lab:'Почему не «'+c.o[i]+'»',t:c.ow[i]};}
   const fm=r.form?{lab:'Проверь форму',t:'Похоже, дело не в опечатке. Посмотри на окончание слова, форму глагола и маленькие слова вроде a, the, in.'}:null;
-  const dg=r.dg?{lab:r.dg.lab,t:r.dg.t}:fm;
+  const dg=r.dg?r.soft?{lab:'Сравни с образцом',t:'отличие здесь: '+r.dg.lab[0].toLowerCase()+r.dg.lab.slice(1)+'.'}:{lab:r.dg.lab,t:r.dg.t}:fm;
   if(!'get'.includes(c.y)||!Array.isArray(c.w)||!c.w.length||!Array.isArray(c.w[0])||!String(r.given||'').trim())return dg;
   const ng=normBase(r.given);let best=null,bd=9;
   for(const [wa,why] of c.w){const vs=variants(wa);if(vs.includes(ng))return{lab:'Типичная ошибка',t:why};const d=chLev(ng,normBase(wa));const L=Math.max(ng.length,4);if(d<bd&&d<=Math.max(1,Math.floor(L/14))){bd=d;best=why;}}
@@ -177,7 +177,7 @@ function renderSession(box){
     else if(c.y==='q')h+=`<div class="qhint">Ответь в уме или вслух, потом открой ответ и честно оцени себя.</div><div class="act"><button class="btn pri big" id="flip" data-primary>Показать ответ <kbd>Пробел</kbd></button></div>`;
     else if(c.y==='b'){if(!s.bt||s.bt.k!==s.pos+':'+c.id)s.bt={k:s.pos+':'+c.id,pool:btShuffle(c.w.length),ans:[]};const B=s.bt;
       h+=`<div class="bt-ans ${B.ans.length?'':'empty'}">${B.ans.length?B.ans.map((i,k)=>`<button class="tile" data-ba="${k}">${esc(c.w[i])}</button>`).join(''):'<span class="muted small">Нажимай на слова по порядку</span>'}${B.ans.length===c.w.length&&c.end?`<span class="bt-end">${esc(c.end)}</span>`:''}</div><div class="bt-pool">${B.pool.map(i=>B.ans.includes(i)?`<span class="tile ghost">${esc(c.w[i])}</span>`:`<button class="tile" data-bp="${i}">${esc(c.w[i])}</button>`).join('')}</div><div class="act"><button class="btn pri big" id="btChk" data-primary ${B.ans.length===c.w.length?'':'disabled'}>Проверить <kbd>Enter</kbd></button><button class="lnk" id="btClr">сбросить</button><button class="btn ghost" id="flip">Не знаю</button></div>`;}
-    else h+=(s.hint?`<div class="whyw fixh" role="status"><b>Не совсем.</b> ${esc(s.hint.lab)}: ${md(s.hint.t)}<div class="small muted" style="margin-top:4px">Исправь свой ответ и нажми «Проверить» ещё раз.</div></div>`:'')+inputHTML(c,'inp')+(c.rt===2&&!s.hint?'<button class="lnk sh-opt" id="shOpt">Показать варианты</button>':'')+`<div class="miclive" id="mlive"></div><div class="act"><button class="btn pri big" id="chk" data-primary>Проверить <kbd>Enter</kbd></button>${D.api&&isWrite(c)?`<button class="ico mic" id="mic" title="Сказать вслух" aria-label="Сказать вслух">${IC.mic}</button>`:''}<button class="btn ghost" id="flip">${s.hint?'Показать ответ':'Не знаю'}</button></div>`;
+    else h+=(s.hint?`<div class="whyw fixh" role="status"><b>Не совсем.</b> ${esc(s.hint.lab)}: ${md(s.hint.t)}<div class="small muted" style="margin-top:4px">Исправь свой ответ и нажми «Проверить» ещё раз. <button class="lnk" type="button" id="hOv">Мой ответ тоже верный</button></div></div>`:'')+inputHTML(c,'inp')+(c.rt===2&&!s.hint?'<button class="lnk sh-opt" id="shOpt">Показать варианты</button>':'')+`<div class="miclive" id="mlive"></div><div class="act"><button class="btn pri big" id="chk" data-primary>Проверить <kbd>Enter</kbd></button>${D.api&&isWrite(c)?`<button class="ico mic" id="mic" title="Сказать вслух" aria-label="Сказать вслух">${IC.mic}</button>`:''}<button class="btn ghost" id="flip">${s.hint?'Показать ответ':'Не знаю'}</button></div>`;
   }else{
     if(c.y==='c')h+=optsHTML(c,s.order,s.res);
     h+=backHTML(c,s.res,s.ai)+exHTML(s.ex)+(s.res&&!(s.res.ok||s.res.ov)||!s.res&&c.y!=='q'?leechHTML(c,s):'')+actHTML(c,s);
@@ -190,11 +190,11 @@ function renderSession(box){
   {const so=$('#shOpt',box);if(so)so.addEventListener('click',()=>showOpts());}
   const doCheck=()=>{const val=inp?inp.value:'';if(kbRuAnswer(inp,val))return;if(!val.trim()&&!c.a.some(isEmptyAns)){s.flipped=true;s.res=s.hint?s.hint.r:null;s.hint=null;renderSession(box);return;}const r=judge(c,val);
     if(c.rt===2&&!r.ok&&!r.typo&&!s.hint&&!c.o.some(o=>o!=null&&variants(String(o)).some(x=>variants(val).includes(x)))){showOpts('Такого варианта здесь нет. Выбери из списка.');return;}
-    if(!s.hint&&!(c.id in s.first))dkAdd(c,r);
-    if(s.hint){r.fix=1;s.hint=null;}else if(!r.ok&&!r.mid&&!r.same&&val.trim()){const fx=s.fx||(s.fx={});const w=!fx[c.id]&&whyWrong(c,r);if(w){fx[c.id]=1;s.hint={lab:w.lab,t:maskAns(w.t,c),r,v:val};renderSession(box);return;}}
+    if(s.hint){r.dg0=s.hint.r.dg;if(normBase(val)!==normBase(s.hint.v))r.fix=1;s.hint=null;}else if(!r.ok&&!r.mid&&!r.same&&val.trim()){const fx=s.fx||(s.fx={});const w=!fx[c.id]&&whyWrong(c,r);if(w){fx[c.id]=1;s.hint={lab:w.lab,t:maskAns(w.t,c),r,v:val};renderSession(box);return;}}
     s.res=r;s.flipped=true;renderSession(box);};
   if(inp){if(s.hint)inp.value=s.hint.v;focusInput(inp,c.y==='e'||!!s.hint);inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();doCheck();}});}
   const b=$('#chk',box);if(b)b.addEventListener('click',doCheck);
+  const ho=$('#hOv',box);if(ho)ho.addEventListener('click',()=>{s.res=Object.assign({},s.hint.r,{ov:true,mid:false});s.flipped=true;s.hint=null;renderSession(box);});
   const fl=$('#flip',box);if(fl)fl.addEventListener('click',()=>{s.flipped=true;s.res=s.hint?s.hint.r:null;s.hint=null;renderSession(box);});
   if(c.y==='b'&&!s.flipped&&s.bt){const B=s.bt;$$('[data-bp]',box).forEach(t=>t.addEventListener('click',()=>{B.ans.push(+t.dataset.bp);renderSession(box);}));
     $$('[data-ba]',box).forEach(t=>t.addEventListener('click',()=>{B.ans.splice(+t.dataset.ba,1);renderSession(box);}));
@@ -216,14 +216,15 @@ function renderSession(box){
 }
 function gradeCard(g,box){
   const s=SESS;if(!s)return;const c=CARD[s.queue[s.pos]];if(!c)return;
+  const sc=sessCard(s,c); // as it was shown: before the schedule changes
   sessSnap(s,c);const st=P.c[c.id];const wasNew=!st;const po=practiceOnly(c);
   const ok=c.y==='q'?g>=2:!!(s.res&&(s.res.ok||s.res.ov)&&!s.res.fix);
   if(c.y!=='q'&&!ok)g=1;
   if(c.y!=='q'&&ok&&g===1)g=3;
   if(!po||g===1)P.c[c.id]=schedule(st,g);
   const us=P.us[c.u]||(P.us[c.u]={});if(!us.on&&!c.gen&&(s.mode==='unit'||(s.mode==='plan'&&s.uid===c.u))){us.on=1;}
-  if(!c.duel)statAdd(c.u,'c',ok?g:1,c.id in s.first?0:msWeight(sessCard(s,c)));touchUnit(c.u);logDay(wasNew?'nw':'n');
-  if(!ok)irrMiss(sessCard(s,c),s.res);
+  if(!c.duel)statAdd(c.u,'c',ok?g:1,c.id in s.first?0:msWeight(sc));touchUnit(c.u);logDay(wasNew?'nw':'n');
+  if(!ok&&s.res&&!(c.id in s.first)){irrMiss(sc,s.res);dkAdd(c,s.res);}
   if(!ok)mxAdd(c.id);else if(s.mode==='mist'&&(c.id in s.first))mxDel(c.id);else if(s.mode==='mist')mxDel(c.id);
   twinSeen(s,c);if(!(c.id in s.first))s.first[c.id]=ok;
   s.stats[g]++;s.done++;
