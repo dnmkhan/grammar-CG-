@@ -117,7 +117,8 @@ def review(pr, rnd):
     # code that does not fit goes part by part too, whole files where possible, and the reviewer is told what is not shown
     limit = 68000 - min(len(text), room); files = ['diff --git ' + x for x in re.split(r'^diff --git ', code, flags=re.M)[1:]]; parts = [[]]
     for f in files:
-        for piece in [f[i:i + limit] for i in range(0, len(f), limit)]:
+        head = f.split('\n', 1)[0] + ' (continued)\n'
+        for piece in [(head if i else '') + f[i:i + limit] for i in range(0, len(f), limit)]:
             if parts[-1] and sum(map(len, parts[-1])) + len(piece) > limit: parts.append([])
             parts[-1].append(piece)
     c = (int(rnd) - 1) % len(parts); name = lambda x: (re.match(r'diff --git a/(\S+)', x) or [0, '(continued)'])[1]

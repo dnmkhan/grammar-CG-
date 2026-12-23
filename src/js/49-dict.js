@@ -126,7 +126,7 @@ function dxRuList(raw){const w=dxYo(raw),l=dxRuLemma(w),C=DX.core,o=[];if(!l)ret
 
 /* ---------- the card ---------- */
 /* names are kept in small letters inside, and shown as they are written */
-const DX_CAP=new Set('i monday tuesday wednesday thursday friday saturday sunday january february march april may_ june july august september october november december english russian kazakh kazakhstani american french german italian spanish chinese japanese korean turkish dutch british canadian arab european englishman frenchman kazakhstan russia britain england america france germany italy spain china japan korea netherlands kyrgyzstan uzbekistan canada mexico egypt europe asia africa london paris moscow almaty astana shymkent istanbul everest himalayas sahara pacific celsius nauryz christmas'.split(' ')),DX_UP=new Set('ecg mri ct cbc dna uv tv pc id usa uk uae'.split(' ')),DX_T1={mr:'Mr',mrs:'Mrs',dr:'Dr'};
+const DX_CAP=new Set('i monday tuesday wednesday thursday friday saturday sunday january february march april may_ june july august september october november december english russian kazakh kazakhstani american french german italian spanish chinese japanese korean turkish dutch british canadian arab european englishman frenchman kazakhstan russia britain england america france germany italy spain china japan korea netherlands kyrgyzstan uzbekistan canada mexico egypt europe asia africa london paris moscow almaty astana shymkent istanbul everest himalayas sahara pacific celsius nauryz christmas'.split(' ')),DX_UP=new Set('ecg mri ct cbc dna uv tv pc id usa uk uae'.split(' ')),DX_T1={__proto__:null,mr:'Mr',mrs:'Mrs',dr:'Dr'};
 const dxCap=w=>DX_UP.has(w)?w.toUpperCase():DX_T1[w]||(DX_CAP.has(w)?w[0].toUpperCase()+w.slice(1):w);
 const dxLen=w=>{const n=Math.max(...w.split(' ').map(x=>x.length));return n>17?'xl':n>12?'l':'';}; // a long word stays on one line
 const dxHi=(t,m)=>esc(t.slice(0,m.index))+'<mark>'+esc(m[0])+'</mark>'+esc(t.slice(m.index+m[0].length));
@@ -242,7 +242,7 @@ function dxBind(box,open,cur){box.addEventListener('click',e=>{const t=e.target.
   else if('dxre' in d)dxDraw(box,v);
   else if(d.dxai!=null)dxAsk(box,v,d.dxai);
   else if(d.dxcp!=null){(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(d.dxcp):Promise.reject()).then(()=>{t.textContent='Скопировано';},()=>{t.textContent='Не получилось';});}
-  else if(d.dxsave!=null){const w=d.dxsave;if(glFind(w)){if(Date.now()-(+d.at||0)<900||busyNow())return;dxClose(); /* the second tap of a double tap, or a running task: stay here */ if(location.hash!=='#glossary')location.hash='#glossary';return;}
+  else if(d.dxsave!=null){const w=d.dxsave;if(glFind(w)){if(Date.now()-(+d.at||0)<900)return;if(busyNow()){toast('Уже в твоих словах');return;}dxClose(); /* the second tap of a double tap, or a running task: stay here */ if(location.hash!=='#glossary')location.hash='#glossary';return;}
     d.at=Date.now();glSave({w,tr:d.tr,ctx:d.ctx,u:d.u});t.classList.remove('pri');t.innerHTML=IC.ok+'В твоих словах';const n=t.parentNode.querySelector('p');if(n)n.remove();const l=$('#srLive');if(l)l.textContent=`«${w}» сохранено`;if(VIEW.r==='glossary'&&!GD)glDraw();}});}
 const dxView=(w,o)=>Object.assign({k:/[А-Яа-яЁё]/.test(w)?/\s/.test(w.trim())&&!(DX.core&&(DX.core.ru[dxYo(w)]||DX.core.inv[dxYo(w)]))?'ph':'ru':/\s/.test(w.trim())&&DX.core&&!dxFind(w).length?'ph':'en',w:w.trim()},o||{});
 function dxOpen(v,rect){const o=dxBox();if(o.hidden){dxOpen.ret=document.activeElement;DX.rect=rect||null;DX.st=[];}
@@ -284,7 +284,7 @@ function dxCtx(h){const {s,b}=h.box,ln=s.lastIndexOf('\n',h.a-1)+1,le=s.indexOf(
   if(!c.ru){const q=b.closest('.fc.flipped');const r=q&&$('.fr-ru',q);if(r)c.ru=r.textContent;}
   return c;}
 /* a task that still waits for an answer: forms and lesson examples could give it away */
-const dxTask=b=>!!(b.closest('.fc:not(.flipped)')||b.closest('.sit-t.cur')&&$('#sitIn')||b.closest('.tw-ru')&&!TW.open||[...$$('.ls-q-fb[hidden]')].some(f=>f.parentNode.contains(b))||b.closest('.lc:not([data-d]),.we[data-we]:not([data-d]),.pre-q:not([data-d])'));
+const dxTask=b=>!!(b.closest('.fc:not(.flipped)')&&!$('.ap-en:not(.ap-hid)',b.closest('.fc'))||b.closest('.sit-t.cur')&&$('#sitIn')||b.closest('.tw-ru')&&!TW.open||[...$$('.ls-q-fb[hidden]')].some(f=>f.parentNode.contains(b))||b.closest('.lc:not([data-d]),.we[data-we]:not([data-d]),.pre-q:not([data-d])'));
 /* its Russian line that has to be said in English: not translated at once */
 const dxGate=b=>dxTask(b)&&!!b.closest('.fr,.ruh,.sit-t,.tw-ru');
 function dxOpenHit(h){const t=h.box.s.slice(h.a,h.z).replace(/\s+/g,' ').trim(),r=h.box.range(h.a,h.z).getBoundingClientRect(),b=h.box.b;
