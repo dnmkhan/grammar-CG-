@@ -114,7 +114,7 @@ def review(pr, rnd):
     code = git('diff', 'origin/main...HEAD', '--', 'src', 'static', '.github', 'AGENTS.md') + git('diff', 'origin/main...HEAD', '--', '.', ':(exclude)src', ':(exclude)static', ':(exclude).github', ':(exclude)AGENTS.md', ':(exclude)content', *gen)
     text = git('diff', 'origin/main...HEAD', '--', 'content', *gen)
     room = max(22000, 68000 - len(code)); n = max(1, -(-len(text) // room)); k = (int(rnd) - 1) % n
-    diff = git('diff', '--stat', 'origin/main...HEAD') + '\n' + cut(code, 68000 - min(len(text), room)) + (f'\n\n### Texts of content/, part {k + 1} of {n}\n' + text[k * room:(k + 1) * room] if text else '')
+    diff = git('diff', '--stat', 'origin/main...HEAD', '--', '.', ':(exclude)audio/*.mp3') + '\n' + cut(code, 68000 - min(len(text), room)) + (f'\n\n### Texts of content/, part {k + 1} of {n}\n' + text[k * room:(k + 1) * room] if text else '')
     diff += units_diff()   # data/units.json is one 1.5 MB line: show changed fields readably instead of eating the whole limit
     tests = rd(os.path.join(OUT, 'tests.txt'))
     tests = tests[-6000:]
