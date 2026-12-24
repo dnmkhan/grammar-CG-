@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE);
 from common import CHROME, APP
 from playwright.async_api import async_playwright
 
-UNITS = [str(i) for i in range(1, 16)] + ['109', '110', '111']
+UNITS = [str(i) for i in range(1, 16)] + ['109', '110', '111', '115', '116', '117']
 ALL_UNITS = [u['id'] for u in json.load(open(os.path.join(ROOT, 'data', 'units.json'), encoding='utf-8'))]
 
 # correct answers that must be accepted (card id -> answers); found in the audit of units 1–15
@@ -47,6 +47,23 @@ MUST_ACCEPT = {
     '713581ad': ['The nurse has measured his temperature already.', 'The nurse took his temperature already.'],
     'b4389dc8': ['We are all tired.', 'We were all tired.'],
     '7d202043': ['He is still asleep.', 'He is still sleeping.'],
+    # units 115–117 (issue #74)
+    '4e700141': ['You can take my book provided you return it tomorrow.', 'You can borrow my book provided you give it back tomorrow.',
+                 'You can take my book provided that you give it back tomorrow.',
+                 'You can take my book provided you give it back tomorrow.'],
+    '728a8ce8': ["I'm not going if you don't come with me.", "I'm not going unless you go with me."],
+    '9d57ca08': ["I'm not coming if I'm not invited.", "I'm not coming if they don't invite me."],
+    '5bdec802': ["Don't take this medicine if the doctor doesn't tell you to.", "Don't take this medicine if your doctor doesn't say so."],
+    '7dd24c84': ['He fell as he got off the bus.', 'He fell down as he was getting off the bus.'],
+    '00a65584': ['Just as'],
+    '91658af4': ['Because it was late, we got a taxi.', 'It was late, so we got a taxi.'],
+    '99b1b212': ['Just as I came in, everyone stopped talking.', 'As soon as I came in, everybody went quiet.',
+                 'As soon as I came in, everyone stopped talking.', 'As soon as I walked in, everybody stopped talking.'],
+    '616310e7': ['As soon as I got to the station, I bought a ticket.'],
+    '5173e04a': ['As I was leaving the hospital, a new patient arrived.'],
+    'bc93a444': ["As I've already said, everything is OK.", 'As I already said, everything is OK.'],
+    '6379cd9e': ['He acts like a kid.', "He's behaving like a kid."],
+    '917fcd86': ['I work as a volunteer in a hospital.', 'I volunteer in a hospital.'],
 }
 # typical mistakes that must stay wrong
 MUST_REJECT = {
@@ -58,6 +75,12 @@ MUST_REJECT = {
     '7df7b9a3': ['We were tired and we were hungry also too.', 'We were tired and we also were hungry.'],
     '10d7351b': ['She speaks very well Kazakh.'],
     '713581ad': ['The nurse has yet taken his temperature.'],
+    '728a8ce8': ["I'm not going unless you don't come with me."],
+    '7dd24c84': ['He fell while he got off the bus.'],
+    '00a65584': ['Just like'],
+    '5bdec802': ["Don't take this medicine unless the doctor tells you.", "Don't take this medicine if the doctor doesn't tell you."],
+    '91658af4': ['Because it was late, so we got a taxi.'],
+    '6379cd9e': ['He acts as a kid.'],
 }
 
 # hint «(a / b / …)» joined in the given order = an answer → spoiler (all units, generated and medical cards too)
