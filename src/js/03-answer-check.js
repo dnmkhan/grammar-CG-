@@ -31,7 +31,7 @@ const CLAUSE='(?:if|when|because|although|though|unless|until|while|as soon as|b
 const CL_NO=/\b(?:even|as|just|only|not|or|and|but|so|than|that|what|ever)$/i,CL_SAY=/\b(?:know|knows|knew|wonder|wondered|ask|asks|asked|sure|see|tell|tells|told|remember|say|says|said|understand|matter|find out|check|decide|depends?|time|talks?|looks?|looked|feels?|felt|sounds?)(?: (?:me|him|her|us|them|you))?$/i;
 function clauseSwap(a){const s=plain(a).replace(/[.!]+\s*$/,'').trim();if(/[?!.;:—–"“]/.test(s))return'';
   let m=s.match(new RegExp('^('+CLAUSE+'\\b[^,]+), ([^,]+)$','i'));if(m)return CL_NO.test(m[2])?'':m[2]+' '+m[1];
-  m=s.match(new RegExp('^(.+?),? \\b('+CLAUSE+' .+)$','i'));if(!m||m[1].split(' ').length<2||m[2].split(' ').length<3||m[1].includes(',')||CL_NO.test(m[1])||CL_SAY.test(m[1])||!/^(?:as soon as|even if|even though|as long as|in case|every time|by the time|\w+) (?:i|you|he|she|it|we|they|my|your|his|her|our|their|the|a|an|there|this|that|[A-Z])/i.test(m[2]))return'';
+  m=s.match(new RegExp('^(.+?),? \\b('+CLAUSE+' .+)$','i'));if(!m||m[1].split(' ').length<2||m[2].split(' ').length<3||m[1].includes(',')||CL_NO.test(m[1])||CL_SAY.test(m[1])||!/^(?:as soon as|even if|even though|as long as|in case|every time|by the time|\w+) (?:(?:I|you|he|she|it|we|they|my|your|his|her|our|their|the|a|an|there|this|that|everyone|everybody|someone|somebody|nobody|no one|people)\b|[A-Z])/.test(m[2]))return'';
   return m[2]+' '+m[1];}
 function clauseRetry(c,given){if(!isWrite(c))return null;const g=normBase(given);if((c.w||[]).some(w=>Array.isArray(w)&&normBase(String(w[0]))===g)||(c.y==='e'&&normBase(eText(c))===g))return null;
   for(const a of c.a){const b=clauseSwap(a);if(b&&check(given,[b],null,null).ok)return{ok:true,best:a,score:1};}return null;}
