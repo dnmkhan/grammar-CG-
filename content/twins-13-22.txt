@@ -2,7 +2,7 @@
 
 ## 13
 a31e2b20 | Mozart ___ (be) a composer. He ___ (write) his first music at the age of five. | was ... wrote | Человек из прошлого, его жизнь закончилась → Past simple: was, wrote.
-9e67bd81 | Oh no! I ___ (spill) coffee on my laptop. | have spilt // have spilled // 've spilt // 've spilled // spilt // spilled | Свежая новость с результатом сейчас → have spilt; в американском и spilled.
+9e67bd81 | Oh no! I ___ (spill) coffee on my laptop. | have spilt // have spilled // 've spilt // 've spilled // spilt // spilled | Свежая новость с результатом сейчас → have spilt. В американском возможно и Past simple: spilled.
 f20f1c9a | "Dana has broken her arm." — "Oh no! When ___ she ___ (do) that?" | did ... do | Новость сообщают в Present perfect, а подробности спрашивают в Past simple → did she do.
 fd4486c2 | ___ this song? | Who sang // Who did sing // Who has sing | Вопрос к подлежащему о прошлом → Who + Past simple, без did.
 65d7dabd | Look, the bus ___. We can get on. | has arrived // arrives // was arriving | Результат сейчас: автобус уже здесь → has arrived.
@@ -154,7 +154,7 @@ eeb6268a | Пообедаем вместе? (предложи с shall) | Shall 
 b533a1ee | The baby doesn't eat. (никак не хочет, отказывается) | The baby won't eat. // The baby will not eat. | Отказывается → won't.
 62430c93 | "I'm cold." — "Here, I ___ you my jacket." | will give // give // gave | Предлагаешь прямо сейчас → I will give.
 79af436b | "The bin is full." — "OK, I ___ (take) it out." | will take // 'll take | Решение прямо сейчас → I'll take.
-a6726cd4 | Мне позвонить врачу? | {Shall|Should} I {call|phone|ring} {the|a} doctor? // Do you want me to {call|phone|ring} {the|a} doctor? // Would you like me to {call|phone|ring} {the|a} doctor? // Do I need to {call|phone|ring} {the|a} doctor? | Предлагаешь или спрашиваешь совета → Shall I…?
+a6726cd4 | Мне позвонить врачу? | {Shall|Should} I {call|phone|ring} {the|a} doctor? // Do you want me to {call|phone|ring} {the|a} doctor? // Would you like me to {call|phone|ring} {the|a} doctor? | Предлагаешь или спрашиваешь совета → Shall I…?
 f7437c3f | You look cold. ___ I close the window? | Shall // Will // Do | Предлагаешь помощь → Shall I…?
 885d8135 | "This box is too heavy for me." — "Leave it, I carry it for you." | "This box is too heavy for me." — "Leave it, I'll carry it for you." // "This box is too heavy for me." — "Leave it, I will carry it for you." | Предлагаешь прямо сейчас → I'll carry.
 
