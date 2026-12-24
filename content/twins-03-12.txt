@@ -1,0 +1,177 @@
+# «Близнецы» юнитов 3–12. Формат — в начале twins.txt.
+
+## 3
+b7cc00d6 | Excuse me, ___ this bus ___ (go) to the hospital? | does ... go | Спрашиваем о маршруте вообще, а не о движении сейчас → does this bus go.
+35eaf188 | Hurry up! The film ___ (start). | is starting // 's starting | Hurry up! — фильм начинается прямо сейчас → is starting.
+f836e6c3 | My cousin ___ (work) as a nurse in Karaganda. | works | Постоянная работа → Present simple; my cousin = he / she → works.
+0c48a032 | I ___ (use) my brother's laptop until mine is repaired. | am using // 'm using // will use // 'll use // am going to use // 'm going to use | until mine is repaired — временно → am using.
+d6d939a2 | My neighbour ___ loud music at night! I can't sleep. | is always playing // always is playing // is always play | Раздражение («вечно он…») → always + continuous; always стоит после is.
+7d5fea9f | Most students ___ in the library before exams. | study // are studying // studies | Так бывает вообще → Present simple; students = they → study.
+521aa15e | Она вечно опаздывает! | She's {always|constantly|forever} {coming|being|arriving|running} late! // She's {always|constantly|forever} late! | «Вечно» с раздражением → is always + -ing: She's always coming late.
+8de86b44 | Обычно я езжу на автобусе, но на этой неделе хожу пешком. | {I usually|Usually I} {go by bus|take the bus|take a bus|travel by bus|get the bus}, but this week I'm {walking|going on foot}. // {I usually|Usually I} {go by bus|take the bus|take a bus|travel by bus|get the bus}, but I'm {walking|going on foot} this week. | usually → привычка (Present simple); this week → временно (continuous).
+78f94deb | Look! Why do those people run? | Look! Why are those people running? | Look! — они бегут прямо сейчас → are … running.
+a76dcb38 | Wood is floating on water. | Wood floats on water. | Свойство, верное всегда → Present simple: floats.
+27b8c508 | We ___ in the canteen, but today we're having lunch in the park. | usually eat // are usually eating // usually are eating | usually — привычка → Present simple; today — исключение → continuous.
+9d3db8df | Listen! Why ___ your phone ___ (make) that strange noise? | is ... making | Listen! — звук слышен прямо сейчас → is … making.
+027d21af | Обычно мы ужинаем дома, но сегодня едим в кафе. | {We usually|Usually we} {have dinner|eat dinner|eat} at home, but {today|tonight} we're {eating|having dinner} {in|at} a café. // {We usually|Usually we} {have dinner|eat dinner|eat} at home, but we're {eating|having dinner} {in|at} a café {today|tonight}. | usually → привычка; сегодня, в отличие от обычного, → continuous.
+e5189261 | Aliya usually studies medicine in Almaty, but this semester she ___ in Prague. | is studying // studies // study | this semester — временно → is studying.
+bcc5a733 | Он обычно носит очки, но сегодня он в линзах. | {He usually|Usually he} wears glasses, but today he's wearing {contact lenses|lenses|contacts}. // {He usually|Usually he} wears glasses, but he's wearing {contact lenses|lenses|contacts} today. | Обычно → wears; сегодня, прямо сейчас → is wearing.
+
+## 4
+360553db | I ___ (not / understand) this question. Can you explain it? | don't understand // do not understand | understand — глагол состояния → don't understand, без -ing.
+52423818 | Quiet, please. The doctor ___ (think) about your question. | is thinking // 's thinking | think about = обдумывать, это процесс → is thinking.
+5ad1e4aa | Milk ___ (contain) a lot of calcium. | contains | contain — глагол состояния → Present simple; milk = it → contains.
+a1e00657 | ___ these gloves belong to anyone? | Do // Are // Does | belong — глагол состояния → Present simple; these gloves = they → Do.
+7d008106 | Why ___ so quiet tonight? You usually talk a lot. | are you being // you are being // do you be | Сегодня ты ведёшь себя не как обычно, это временно → are you being.
+c7939ef8 | We ___ it's a good idea to see a doctor. | think // 're thinking // are think | think = «считать» → только Present simple.
+18f65d17 | Мне холодно. | I'm cold. // I am cold. // I feel cold. // I'm feeling cold. | «Мне холодно» = I'm cold: be + прилагательное, и подлежащее я сам.
+7e39a27c | Он выглядит счастливым. | He looks happy. // He's looking happy. // He is looking happy. | look = «выглядеть»: о том, как сейчас, можно и looks, и is looking.
+686151dd | These flowers are smelling wonderful. | These flowers smell wonderful. | smell = «пахнуть» — состояние → Present simple: smell.
+1f2b087d | She's wanting a new phone. | She wants a new phone. | want — глагол состояния → wants.
+e9cc8485 | These gloves ___ to the surgeon. | belong // are belonging // belongs | belong — глагол состояния → Present simple; gloves = they → belong.
+e5ef29df | She ___ (not / know) the answer, so ask someone else. | doesn't know // does not know | know — глагол состояния → doesn't know.
+f492a6a8 | My parents are thinking that I study too much. | My parents think that I study too much. // My parents think I study too much. | think = «считать» → Present simple: think.
+52530ca8 | This soup is containing nuts, so I can't eat it. | This soup contains nuts, so I can't eat it. | contain в continuous не ставят → contains.
+f9d60fdb | "Take one tablet a day." — "Sorry, I ___ you. Could you repeat that?" | don't understand // am not understanding // doesn't understand | understand — глагол состояния → I don't understand.
+
+## 5
+c6729ec2 | She ___ (find) her passport under the bed last night. | found | last night — законченное время → Past simple; find — неправильный глагол: found.
+6f44aed2 | ___ they ___ (win) the game last Saturday? | Did ... win | Вопрос в Past simple: Did + подлежащее + начальная форма (win).
+f89ecfe1 | He ___ (not / do) his homework last night. | didn't do // did not do | Отрицание: didn't + начальная форма, и do здесь тоже нужен → didn't do.
+c727f596 | The exams ___ (be) really difficult last year. | were | Прошедшее от be: the exams = they → were.
+63e6ac6f | Why ___ she angry with you yesterday? | was // did // were | be в вопросе о прошлом: Why + was + she; did не нужен.
+242ffb6f | We ___ a lot of photos on holiday last year. | took // take // were take | last year — законченное время → Past simple: took.
+5614adcd | Она позвонила мне час назад. | She {called|phoned|rang} me an hour ago. // She gave me a call an hour ago. | ago — законченное прошлое → Past simple.
+ccdc0115 | Куда вы ходили в субботу? | Where did you go on Saturday? | Вопрос в Past simple: Where + did + you + go.
+540c9f61 | Её не было дома. | She wasn't at home. // She was not at home. // She wasn't home. // She wasn't in. | Прошедшее от be: she → was; в отрицании did не нужен.
+d8d34db9 | She didn't came to the seminar. | She didn't come to the seminar. | Прошлое уже показано в didn't, глагол — в начальной форме: come.
+b73622be | Did he took his medicine? | Did he take his medicine? | did уже показывает прошлое → take.
+c71f988a | My brother ___ to Turkey two years ago. | moved // moves // has moved | two years ago — законченное время → moved.
+3be49c3e | When we were children, we ___ (not / have) a computer. | didn't have // did not have | When we were children — законченный период → didn't have.
+c774db01 | На прошлой неделе я прочитал две книги. | I read two books last week. // Last week I read two books. | last week → Past simple; read пишется так же, а читается /red/.
+4835a9c4 | Last night my grandmother ___ (feel) ill and called an ambulance. | felt | last night → Past simple; feel — неправильный глагол: felt.
+e60ccb19 | Когда вы сломали руку? | When did you break your arm? // When did you break your hand? | Вопрос о моменте в прошлом → When + did + you + начальная форма.
+
+## 6
+e00bb817 | At six this morning it ___ (still / rain). | was still raining | At six this morning — точка в прошлом, дождь шёл → was still raining.
+a5ef6fb9 | While I ___ (cook), a glass fell on the floor. | was cooking | While + длительный фон, на котором что-то случилось → was cooking.
+3d965c1e | We ___ (meet) our teacher while we were shopping. | met | Короткое событие на фоне длительного (were shopping) → Past simple: met.
+9066c975 | Where ___ she ___ (go) when you saw her? | was ... going | Спрашиваем о процессе в тот момент → was she going.
+c5b008ff | My phone rang while I ___ an exam. | was taking // took // were taking | После while — фон, а звонок его прервал → was taking.
+b99cd371 | When the lesson finished, everyone ___ up and left. | stood // was standing // stand | Сначала закончился урок, потом все встали → действия по порядку, Past simple.
+35eaf2f3 | Когда я пришёл домой, мама готовила ужин. | When I {came|got|arrived|returned|came back} home, {my mum|my mother|mum|my mom} was {cooking|making|preparing} dinner. // {My mum|My mother|Mum|My mom} was {cooking|making|preparing} dinner when I {came|got|arrived|returned|came back} home. | В момент прихода готовка уже шла → was cooking.
+b60df629 | Он упал, когда катался на лыжах. | He {fell|fell down|fell over} {while he was|when he was|while} skiing. | Упал — короткое событие посреди катания → fell + was skiing.
+473b456c | Что ты делал вчера в восемь вечера? | What were you doing at {eight|8 p.m.|eight o'clock} {yesterday|yesterday evening|last night|in the evening yesterday}? // What were you doing yesterday at {eight|8 p.m.|eight o'clock}{| in the evening}? // What were you doing {yesterday evening|last night} at {eight|8 p.m.|eight o'clock}? | Точка в прошлом, спрашиваем о процессе → were you doing.
+2e24d7b5 | We were knowing the way, so we didn't use a map. | We knew the way, so we didn't use a map. | know — глагол состояния → knew.
+b1a4e6a0 | While she had a shower, someone knocked on the door. | While she was having a shower, someone knocked on the door. | После while — фон, а стук его прервал → was having.
+a50a38ec | I ___ my leg while I was playing football. | broke // was breaking // break | Сломал — короткое событие на фоне игры → Past simple: broke.
+4ce03862 | At midnight the nurses ___ (still / look) after the patients. | were still looking | At midnight — точка в прошлом, процесс ещё шёл → were still looking.
+d9da255a | Когда учитель вошёл, все разговаривали. | When the teacher {came in|walked in|entered|entered the room|came into the room|entered the classroom|came into the classroom}, {everyone|everybody} was talking. // {Everyone|Everybody} was talking when the teacher {came in|walked in|entered|entered the room|came into the room|entered the classroom|came into the classroom}. | Вошёл — короткое событие; разговор уже шёл → was talking.
+26f054e6 | The lights ___ while the surgeon was finishing the operation. | went out // were going out // go out | Свет погас — короткое событие на фоне операции → went out.
+a090292b | Что ты делал, когда я позвонил? | What were you doing when I {called|phoned|rang}{| you}? | Какой процесс шёл в момент звонка → were you doing.
+
+## 7
+d7ad235d | I can't pay. I ___ (forget) my wallet. | have forgotten // 've forgotten // forgot | Важен результат сейчас (кошелька нет) → have forgotten; в американском — и forgot.
+651ed33a | "Where are the children?" — "They ___ (go) to bed." | have gone // 've gone // went | Они ушли спать и сейчас там → have gone.
+808faa5d | We ___ (just / arrive) at the station. Where are you? | have just arrived // 've just arrived // just arrived | just = только что: have + just + V3.
+63c3f78d | ___ the doctor ___ (call) you yet? | Has ... called // Did ... call | yet в вопросе «уже?» → Has the doctor called…? В американском возможно и Did … call.
+15b74764 | Look, somebody ___ the window! There's glass on the floor. | has broken // has broke // have broken | Результат виден сейчас → Present perfect; somebody → has + V3: broken.
+78dc7fb7 | "Can I speak to Dana?" — "Sorry, she ___ to the bank. Call back in an hour." | has gone // has been // gone | Она ещё в банке → has gone.
+843e3e42 | Мы ещё не закончили проект. | We haven't {finished|completed} {the|our|this} project yet. // We still haven't {finished|completed} {the|our|this} project. | «Ещё не» → haven't + V3 + yet.
+e0a964cd | Ты уже сделал домашнее задание? | Have you {done|finished} your homework {yet|already}? // Have you already {done|finished} your homework? // Did you {do|finish} your homework {yet|already}? // Did you already {do|finish} your homework? | «Уже?» в вопросе → Have you … yet?
+39e8172e | Она только что ушла. | She's just left. // She has just left. // She's just gone. // She has just gone. // She just left. | just = только что → has just left.
+eb68e065 | We have moved to Almaty in 2019. | We moved to Almaty in 2019. | in 2019 — законченное время → Past simple: moved.
+211c7cc2 | I haven't ate lunch yet. | I haven't eaten lunch yet. | После have — третья форма: eat – ate – eaten.
+7e1feb2c | Guess what! My sister ___ a baby! | has had // has have // had yet | Свежая новость, время не названо → has had.
+0fb82c18 | "Is the bus still here?" — "No, it ___ (just / leave)." | has just left // 's just left // just left | Только что уехал, и сейчас его нет → has just left.
+4e6293f5 | My bag isn't here. Has somebody took it? | My bag isn't here. Has somebody taken it? // My bag isn't here. Did somebody take it? | После has — третья форма: take – took – taken.
+163e4b0f | The nurse ___ just ___ (give) him an injection. He'll feel better soon. | has ... given | Только что случилось, результат важен сейчас → has just given.
+2bff597d | Bad news — my laptop has break again. | Bad news — my laptop has broken again. // Bad news — my laptop broke again. | Новость с результатом сейчас → has + V3: broken.
+
+## 8
+001b3cea | ___ you ever ___ (ride) a horse? | Have ... ridden | Опыт за всю жизнь → Have you ever + V3: ridden.
+4396c684 | It's the most boring lecture I ___ ever ___ (hear). | have ... heard // 've ... heard | the most boring + ever → have ever heard.
+b2166f4f | It's the third time you ___ (ask) me this question. | have asked // 've asked | It's the third time … → Present perfect: have asked.
+0b7154ae | My parents ___ (not / call) me recently. I hope they're OK. | haven't called // have not called | recently — период до сейчас → haven't called.
+34150eb4 | She ___ to Paris twice, and she wants to go again. | has been // has went // has gone | Опыт (twice): была и вернулась → has been to.
+6d33f884 | Is this the first time you ___ blood? | have given // give // gave | Is this the first time … → Present perfect: have given.
+9e56b004 | Она никогда не ела суши. | She's never eaten sushi. // She has never eaten sushi. // She's never had sushi. // She's never tried sushi. // She has never tried sushi. | Опыт за всю жизнь → has never + V3.
+4cc47b51 | Сколько пациентов ты сегодня видел? | How many patients have you seen today? // How many patients have you seen so far today? | Сегодня ещё не закончилось → have you seen.
+307a7e25 | Это лучший фильм, который я когда-либо видел. | {This is|It's} the best {film|movie} {I've|that I've} ever {seen|watched}. | the best + ever → I've ever seen.
+0b554003 | Have you ever ate horse meat? | Have you ever eaten horse meat? | После have нужна третья форма: eaten.
+b113ef37 | It's the second time he misses the bus. | It's the second time he's missed the bus. // It's the second time he has missed the bus. | После It's the second time — Present perfect: has missed.
+ca8a359d | She's the kindest nurse I ___. | have ever met // have never met // ever meet | the kindest + ever → have ever met.
+40fa82fa | My grandfather ___ never ___ (fly) in a plane. | has ... flown | Опыт за всю жизнь: has never + V3 → flown.
+04e85f45 | Ты когда-нибудь ломал ногу? | Have you ever broken your leg? // Have you ever broken a leg? | Опыт за всю жизнь → Have you ever + V3: broken.
+cc128bf3 | Have you ever ___ blood? | given // give // giving | Вопрос об опыте → Have you ever + V3: given.
+ab1ac499 | Our teacher ___ (write) three books about the brain so far. | has written // 's written | so far — сколько сделано до сейчас → has written.
+
+## 9
+c32dcdda | Your eyes are red. ___ you ___ (cry)? | Have ... been crying // Were ... crying | Видны следы недавнего процесса → Have you been crying?
+29a193d4 | She ___ (study) in the library since lunch. | has been studying // 's been studying // has studied | since lunch — с тех пор и до сейчас → has been studying.
+434fe5d4 | The baby is still crying! How long ___ she ___ (cry)? | has ... been crying | How long + процесс, который ещё идёт → has she been crying.
+41365e9a | I ___ (not / feel) well lately. | haven't been feeling // have not been feeling // haven't felt // have not felt | lately — период до сейчас → haven't been feeling (можно и haven't felt).
+35bc731e | They ___ for two hours, and they're still on the road. | have been driving // drive // are driving | for two hours — сколько длится до сейчас → have been driving.
+de86b45f | You smell of smoke. ___? | Have you been smoking // Have you been smoke // You have been smoking | Запах — след недавнего процесса → Have you been smoking?
+a7bcde8a | Она учит английский уже пять лет. | She's been {learning|studying} English for five years{| now| already}. // She's already been {learning|studying} English for five years. // She has {studied|learned} English for five years. | «Уже пять лет», и продолжает → has been learning.
+a3c4bc46 | Как долго ты учишь английский? | How long have you been {learning|studying} English{| for}? // How long have you {studied|learned} English? | «Как долго» до сейчас → have you been learning.
+9bfdf015 | Мой брат работает здесь с мая. | My brother has been working here since May. // My brother has worked here since May. // My brother's been working here since May. | since May — началось в прошлом и идёт до сейчас → has been working.
+ddcd5c8e | He is playing the guitar since he was ten. | He has been playing the guitar since he was ten. // He's been playing the guitar since he was ten. // He has played the guitar since he was ten. | since he was ten, и играет до сих пор → has been playing.
+3eb4f095 | My back hurts because I sit at the computer since 8 a.m. | My back hurts because I've been sitting at the computer since 8 a.m. // My back hurts because I have been sitting at the computer since 8 a.m. | since 8 a.m. — процесс шёл до сейчас, боль — его след → have been sitting.
+0007808e | She's hungry. She ___ since early morning without a break. | has been working // is working // works | since early morning — процесс до сейчас → has been working.
+80af8f8b | We ___ (look) for a flat for three weeks. | have been looking // 've been looking | for three weeks, и ещё ищем → have been looking.
+8a309d14 | Мы ждём автобус уже сорок минут! | We've been waiting for {the|a} bus for forty minutes{| already| now}! // We've already been waiting for {the|a} bus for forty minutes! | «Уже + время», ждём до сих пор → have been waiting.
+5fcddf86 | Как давно вы курите? | How long have you been smoking? // How long have you smoked? | Началось в прошлом и продолжается → How long have you been smoking?
+3541818f | The nurses are tired. They have been walked all day. | The nurses are tired. They have been walking all day. // The nurses are tired. They have walked all day. | Процесс шёл до сейчас → have been + -ing: walking.
+
+## 10
+2ab01bbc | We ___ (paint) the kitchen all day, and it's still not finished. | have been painting // 've been painting | all day, и дело не закончено — важен процесс → have been painting.
+d9d601e5 | She ___ (read) three articles so far today. | has read // 's read | three articles so far — сколько сделано → has read.
+144edeb0 | How long ___ she ___ (have) this cough? | has ... had | have = «иметь» — состояние → has she had.
+aec79ade | Good news: I ___ my essay! I can go out now. | have finished // have been finishing // am finishing | Дело закончено, важен результат → have finished.
+6e453d12 | He ___ tennis all afternoon. He's exhausted. | has been playing // has played // plays | all afternoon + усталость — важен длительный процесс и его следы → has been playing.
+33486c08 | Я читаю эту книгу весь день, но ещё не дочитал. | I've been reading this book all day, but I {haven't|still haven't} finished{| it| reading it}{| yet}. | Процесс весь день (have been reading), а результата ещё нет (haven't finished).
+cef352db | Сколько писем ты написал? | How many {emails|letters} have you written{| so far}? // How many {emails|letters} did you write? | «Сколько» — количество, результат → have you written.
+d0276f18 | She's been knowing him since school. | She's known him since school. // She has known him since school. | know — глагол состояния, только simple → has known.
+21656195 | I've been calling the clinic three times today. | I've called the clinic three times today. // I have called the clinic three times today. | three times — сколько раз → I've called.
+edfa9bcd | The surgeon ___ four operations so far this week. | has done // has been doing // is doing | four … so far — количество → has done.
+58c89e37 | We ___ (know) each other since kindergarten. | have known // 've known | know — глагол состояния → have known.
+3ee05817 | He's been drinking three cups of coffee this morning. | He's drunk three cups of coffee this morning. // He has drunk three cups of coffee this morning. // He's had three cups of coffee this morning. | three cups — количество → has drunk.
+e2ff6856 | I ___ to call the lab all morning, but nobody's answering. | have been trying // have tried twice // am trying | Важна длительность (all morning), дело не закончено → have been trying.
+ac8cc02e | She's been seeing ten patients so far today. | She's seen ten patients so far today. // She has seen ten patients so far today. | ten … so far — сколько уже → has seen.
+
+## 11
+8c87fc89 | How long ___ your brother ___ (be) a doctor? | has ... been | how long + be до сейчас → has your brother been.
+488a92c4 | This café ___ (be) here for ten years. | has been // 's been | for ten years, и сейчас здесь → has been.
+ef78943e | She ___ (not / eat) meat since January. | hasn't eaten // has not eaten // hasn't been eating | Отрицание + since: сколько уже этого нет → hasn't eaten.
+6649fea8 | He ___ always ___ (want) to be a surgeon. | has ... wanted | always до сейчас; want — глагол состояния → has always wanted.
+44cdd188 | ___ this headache? | How long have you had // How long do you have // How long are you having | Боль началась раньше и есть сейчас → How long have you had…?
+79ccede5 | They ___ friends for ten years. | have been // are // are being | for ten years — до сейчас → have been.
+0aca4242 | Он водит машину с восемнадцати лет. | He has {been driving|driven}{| a car} since {he was eighteen|he was eighteen years old|the age of eighteen}. | Начал в прошлом и водит до сих пор → has been driving since.
+1ae67608 | Как давно у тебя эта собака? | How long have you had this dog? // How long have you had that dog? // How long have you had the dog? | have = «иметь», с прошлого до сейчас → have you had.
+142e2dc4 | Я не ел мяса уже месяц. | I haven't {eaten|had} {meat|any meat} {for|in} a month. // It's been a month since {I|I last} ate meat. | Отрицание + for: сколько прошло с последнего раза → haven't eaten.
+5be9bc34 | How long does he know your sister? | How long has he known your sister? | Как долго до сейчас; know — состояние → has he known.
+23ea4bbb | She is ill since Friday. | She has been ill since Friday. // She's been ill since Friday. | since Friday, и болеет до сих пор → has been.
+781cd182 | How long ___ a problem with your knee? | have you had // do you have // did you having | Проблема есть и сейчас; спрашиваем, как долго → have you had.
+4da5306e | We ___ (not / see) the sun since Monday. | haven't seen // have not seen | since + отрицание: солнца не было до сейчас → haven't seen.
+20c98327 | Они женаты два года. | They've been married for two years. // They have been married for two years. | Началось в прошлом и продолжается → have been married.
+01848327 | Как давно у него температура? | How long has he had {a temperature|a fever|a high temperature}? // How long has he been running {a temperature|a fever}? | Температура есть и сейчас → How long has he had…?
+5f50cf1a | I ___ (have) a bad back since the accident. | have had // 've had | since the accident, и до сих пор → have had.
+
+## 12
+bd5e1c66 | We've lived here ___ 2015. | since | 2015 — точка начала → since.
+2e946a1f | He's been asleep ___ ten hours. | for | ten hours — сколько времени → for.
+df1f71f8 | ___ did you start learning English? — In 2015. | When // What year // In what year // In which year | Ответ — момент в прошлом → When + Past simple.
+7463139c | It's two months ___ I last saw my parents. | since | It's + период + since + Past simple: «прошло два месяца с тех пор, как…»
+f39bbe50 | My knee has hurt ___ days. | for // since // from | days — длительность («уже несколько дней») → for days.
+2fb9e29c | ___ have you had this rash? | How long // When // What time | Сколько это длится до сейчас (have you had) → How long.
+10c247c7 | Я ношу очки со школы. | I've {worn|been wearing} glasses since {school|I was at school|I was in school}. | Момент начала и до сейчас → Present perfect + since.
+58385a7c | Когда вы познакомились? | When did you {meet|first meet}{| each other}? // When did you get to know each other? | When…? — момент в прошлом → Past simple: did you meet.
+37050cc8 | Я не был в кино целую вечность! | I haven't been to {the cinema|the movies} {for|in} ages! // {It's been|It's} ages since {I|I last} went to {the cinema|the movies}! | Не был до сих пор → haven't been + for ages.
+7651ae91 | She has worked here since six months. | She has worked here for six months. // She's worked here for six months. // She has been working here for six months. // She's been working here for six months. | six months — период → for.
+f4a2940d | How long were you a student? (ты всё ещё студент) | How long have you been a student? | Ты и сейчас студент: «как долго до сейчас» → have you been.
+61605eb1 | He's felt much better ___ he stopped smoking. | since // for // from | После since может стоять целое предложение — точка начала.
+a63f2792 | The patient has been in this ward ___ three days. | for | three days — сколько времени → for.
+199b5446 | When have you had your last operation? | When did you have your last operation? | When…? — момент в прошлом → did you have.
+7fadef93 | I've known Aidar ___ we were at primary school. | since // for // during | since + момент начала (целое предложение).
+2c83fff2 | У меня болит голова уже два дня. | I've had a headache for two days{| now}. // My head has been {hurting|aching} for two days{| now}. // My head has {hurt|ached} for two days. | Сколько длится до сейчас → Present perfect + for.
