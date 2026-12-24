@@ -57,13 +57,13 @@ e00bb817 | At six this morning it ___ (still / rain). | was still raining | At s
 a5ef6fb9 | While I ___ (cook), a glass fell on the floor. | was cooking | While + длительный фон, на котором что-то случилось → was cooking.
 3d965c1e | We ___ (meet) our teacher while we were shopping. | met | Короткое событие на фоне длительного (were shopping) → Past simple: met.
 9066c975 | Where ___ she ___ (go) when you saw her? | was ... going | Спрашиваем о процессе в тот момент → was she going.
-c5b008ff | My phone rang while I ___ an exam. | was taking // took // were taking | После while — фон, который прервал звонок → was taking.
+c5b008ff | My phone rang while I ___ an exam. | was taking // took // were taking | После while — фон, а звонок его прервал → was taking.
 b99cd371 | When the lesson finished, everyone ___ up and left. | stood // was standing // stand | Сначала закончился урок, потом все встали → действия по порядку, Past simple.
 35eaf2f3 | Когда я пришёл домой, мама готовила ужин. | When I {came|got|arrived|returned|came back} home, {my mum|my mother|mum|my mom} was {cooking|making|preparing} dinner. // {My mum|My mother|Mum|My mom} was {cooking|making|preparing} dinner when I {came|got|arrived|returned|came back} home. | В момент прихода готовка уже шла → was cooking.
 b60df629 | Он упал, когда катался на лыжах. | He {fell|fell down|fell over} {while he was|when he was|while} skiing. | Упал — короткое событие посреди катания → fell + was skiing.
 473b456c | Что ты делал вчера в восемь вечера? | What were you doing at {eight|8 p.m.|eight o'clock} {yesterday|yesterday evening|last night|in the evening yesterday}? // What were you doing yesterday at {eight|8 p.m.|eight o'clock}{| in the evening}? // What were you doing {yesterday evening|last night} at {eight|8 p.m.|eight o'clock}? | Точка в прошлом, спрашиваем о процессе → were you doing.
 2e24d7b5 | We were knowing the way, so we didn't use a map. | We knew the way, so we didn't use a map. | know — глагол состояния → knew.
-b1a4e6a0 | While she had a shower, someone knocked on the door. | While she was having a shower, someone knocked on the door. | После while — фон, который прервал стук → was having.
+b1a4e6a0 | While she had a shower, someone knocked on the door. | While she was having a shower, someone knocked on the door. | После while — фон, а стук его прервал → was having.
 a50a38ec | I ___ my leg while I was playing football. | broke // was breaking // break | Сломал — короткое событие на фоне игры → Past simple: broke.
 4ce03862 | At midnight the nurses ___ (still / look) after the patients. | were still looking | At midnight — точка в прошлом, процесс ещё шёл → were still looking.
 d9da255a | Когда учитель вошёл, все разговаривали. | When the teacher {came in|walked in|entered|entered the room|came into the room|entered the classroom|came into the classroom}, {everyone|everybody} was talking. // {Everyone|Everybody} was talking when the teacher {came in|walked in|entered|entered the room|came into the room|entered the classroom|came into the classroom}. | Вошёл — короткое событие; разговор уже шёл → was talking.
@@ -129,7 +129,7 @@ ddcd5c8e | He is playing the guitar since he was ten. | He has been playing the 
 d9d601e5 | She ___ (read) three articles so far today. | has read // 's read | three articles so far — сколько сделано → has read.
 144edeb0 | How long ___ she ___ (have) this cough? | has ... had | have = «иметь» — состояние → has she had.
 aec79ade | Good news: I ___ my essay! I can go out now. | have finished // have been finishing // am finishing | Дело закончено, важен результат → have finished.
-6e453d12 | He ___ tennis for two hours. He needs some water. | has been playing // has played three sets // plays | for two hours + следы процесса → has been playing.
+6e453d12 | He ___ tennis all afternoon. He's exhausted. | has been playing // has played // plays | all afternoon + усталость — важен длительный процесс и его следы → has been playing.
 33486c08 | Я читаю эту книгу весь день, но ещё не дочитал. | I've been reading this book all day, but I {haven't|still haven't} finished{| it| reading it}{| yet}. | Процесс весь день (have been reading), а результата ещё нет (haven't finished).
 cef352db | Сколько писем ты написал? | How many {emails|letters} have you written{| so far}? // How many {emails|letters} did you write? | «Сколько» — количество, результат → have you written.
 d0276f18 | She's been knowing him since school. | She's known him since school. // She has known him since school. | know — глагол состояния, только simple → has known.
@@ -137,11 +137,11 @@ d0276f18 | She's been knowing him since school. | She's known him since school. 
 edfa9bcd | The surgeon ___ four operations so far this week. | has done // has been doing // is doing | four … so far — количество → has done.
 58c89e37 | We ___ (know) each other since kindergarten. | have known // 've known | know — глагол состояния → have known.
 3ee05817 | He's been drinking three cups of coffee this morning. | He's drunk three cups of coffee this morning. // He has drunk three cups of coffee this morning. // He's had three cups of coffee this morning. | three cups — количество → has drunk.
-e2ff6856 | I ___ to call the lab all morning, but nobody answers. | have been trying // have tried twice // am trying | Важна длительность (all morning), дело не закончено → have been trying.
+e2ff6856 | I ___ to call the lab all morning, but nobody's answering. | have been trying // have tried twice // am trying | Важна длительность (all morning), дело не закончено → have been trying.
 ac8cc02e | She's been seeing ten patients so far today. | She's seen ten patients so far today. // She has seen ten patients so far today. | ten … so far — сколько уже → has seen.
 
 ## 11
-8c87fc89 | How long ___ your brother ___ (be) a doctor? | has ... been | how long + be до сейчас → has he been.
+8c87fc89 | How long ___ your brother ___ (be) a doctor? | has ... been | how long + be до сейчас → has your brother been.
 488a92c4 | This café ___ (be) here for ten years. | has been // 's been | for ten years, и сейчас здесь → has been.
 ef78943e | She ___ (not / eat) meat since January. | hasn't eaten // has not eaten // hasn't been eating | Отрицание + since: сколько уже этого нет → hasn't eaten.
 6649fea8 | He ___ always ___ (want) to be a surgeon. | has ... wanted | always до сейчас; want — глагол состояния → has always wanted.
