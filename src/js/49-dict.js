@@ -50,7 +50,7 @@ for(const o of [DX_IRR,DX_NT,DX_CL])Object.setPrototypeOf(o,null);
 /* [{w, e:[word, blocks], src, note, form}], the best one first. ctx = {prev} helps with found / left / wound */
 function dxFind(raw,prev){const w=dxLow(raw).normalize('NFD').replace(/[\u0300-\u036f]/g,''),C=DX.core,B=DX.base,o=[];if(!C||!w)return o;
   const push=(e,src,note)=>{if(e&&!o.some(x=>x.e[0]===e[0]))o.push({w:e[0],e:dxNorm(e,src),src,note:note||'',ipa:src==='b'?e[1]:C.ipa[e[0]]||''});};
-  if(DX_NT[w]){const [f,t]=DX_NT[w];o.push({w,e:[w,[['x',[[t,'= '+f]],[],[],[]]]],src:'c',note:'сокращение: '+f,ipa:'',parts:f.replace('cannot','can').split(/ \/ | /)});return o;}
+  if(DX_NT[w]){const [f,t]=DX_NT[w];o.push({w,e:[w,[['x',[[t,'= '+f]],[],[],[]]]],src:'c',note:'сокращение: '+f,ipa:'',parts:f.replace('cannot','can not').split(/ \/ | /)});return o;}
   const cl=/^(.+?)('(?:m|re|ve|ll|d|s))$/.exec(w);
   if(cl&&DX_CL[cl[2]]&&(cl[2]!=="'s"||/^(it|he|she|that|there|here|what|who|where|how|let|this)$/.test(cl[1]))){const b=C.m.get(cl[1]);if(b){const f=cl[1]==='let'?'let us':cl[1]+' '+(cl[2]==="'s"?'is или has':DX_CL[cl[2]][0]);push(b,'c','сокращение: '+f.replace(/^i /,'I '));o[0].parts=[cl[1]==='i'?'I':cl[1],...(cl[1]==='let'?['us']:cl[2]==="'s"?['is','has']:DX_CL[cl[2]][0].split(' или '))];return o;}}
   const self=C.m.get(w),ph=C.ph.find(p=>p[0]===w),L=dxLemmas(w),noun=/^(a|an|the|my|your|his|her|its|our|their|this|that|some|no)$/.test(prev||'');
@@ -179,10 +179,10 @@ function dxRuHTML(v){const {l,o}=dxRuList(v.w);if(!o.length)return'';const w=dxY
   return `<div class="dx-h ${dxLen(l)}"><h2 id="dxT">${esc(l===w?v.w.toLowerCase():l)}</h2></div>${l!==w?`<p class="dx-nt"><b>${esc(v.w)}</b> — форма этого слова</p>`:''}
    <div class="dx-r">${o.map(x=>`<div><button type="button" data-dxw="${esc(x.w)}"><b lang="en">${esc(dxCap(x.w))}</b>${x.ipa?`<span class="dx-ipa">/${esc(x.ipa)}/</span>`:''}<span>${esc(x.t)}</span>${x.g&&!/^[ -~]+$/.test(x.g)?`<small>${esc(x.g)}</small>`:''}</button>${dxSpk(x.w)}</div>`).join('')}</div>`;}
 /* a phrase: a ready expression, else the known line of the lesson, else word by word */
-function dxPhHTML(v){const t=v.w,en=/[A-Za-z]/.test(t),k=dxYo(t),pr=en&&dxPairs().get(dxKey(t)),ui=!en&&DX.core.ru[k];
+function dxPhHTML(v){const t=v.w,en=/[A-Za-z]/.test(t),k=dxYo(t),pr=en&&!v.quiet&&dxPairs().get(dxKey(t)),ui=!en&&DX.core.ru[k];
   let h=`<div class="dx-h ph"><h2 id="dxT" ${en?'lang="en"':''}>${esc(t)}</h2></div>${en?dxVoice(t):''}`;
-  const good=pr?pr.ru:ui?ui.map(x=>x[0].join(', ')).join('; '):'';h+=good?`<p class="dx-top" ${ui?'lang="en"':''}>${esc(good)}</p>${ui?dxVoice(good):''}`:'<p class="dx-nt" id="dxTr" role="status"></p>';
-  if(!good&&v.ctx&&v.ctx.ru&&!dxIsRu(t))h+=`<p class="dx-nt">Всё предложение: ${esc(v.ctx.ru)}</p>`;
+  const good=pr?pr.ru:ui?ui.map(x=>x[0].join(', ')).join('; '):'';h+=good?`<p class="dx-top" ${ui?'lang="en"':''}>${esc(good)}</p>${ui?dxVoice(good):''}`:v.quiet?'<p class="dx-nt">Перевод всей фразы откроется после ответа на задание.</p>':'<p class="dx-nt" id="dxTr" role="status"></p>';
+  if(!good&&!v.quiet&&v.ctx&&v.ctx.ru&&!dxIsRu(t))h+=`<p class="dx-nt">Всё предложение: ${esc(v.ctx.ru)}</p>`;
   const W=[...new Set(((/\s/.test(t)?t:t.replace(/-/g,' ')).match(DX_W)||[]))].slice(0,12),R=W.map(w=>{if(/[A-Za-z]/.test(w)){const f=dxFind(w)[0];return[w,!f?'':f.parts?f.note.replace('сокращение: ','= '):f.e[1][0][1][0][0],f&&f.w];}const r=dxRuList(w).o[0];return[w,r?dxCap(r.w):'',r&&w];});
   h+=`<div class="dx-b"><h3>По словам</h3><div class="dx-r">${R.map(([w,tr])=>`<div><button type="button" data-dxw="${esc(w)}"><b ${/[A-Za-z]/.test(w)?'lang="en"':''}>${esc(w)}</b><span>${esc(tr||'нет в словаре')}</span></button></div>`).join('')}</div></div><div class="dx-ai" id="dxAi" hidden></div>
    <div class="dx-a">${en?dxSaved(t,good,v.ctx?v.ctx.en:'',v.ctx?v.ctx.u:''):''}<button class="btn" type="button" data-dxcp="${esc(t)}">Копировать</button></div>`;
@@ -190,7 +190,7 @@ function dxPhHTML(v){const t=v.w,en=/[A-Za-z]/.test(t),k=dxYo(t),pr=en&&dxPairs(
 /* the text of a view, or '' when the word is not there */
 function dxHTML(v){return v.k==='ph'?dxPhHTML(v):v.k==='ru'?dxRuHTML(v):dxEnHTML(v);}
 function dxNone(v){const cap=/^[A-Z][a-z]/.test(v.w);return `<div class="dx-h ${dxLen(v.w)}"><h2 id="dxT" ${v.k==='en'?'lang="en"':''}>${esc(v.w)}</h2></div>${v.k==='en'?dxVoice(v.w):''}${cap?'<p class="dx-nt">Похоже на имя или название.</p><p class="dx-nt" id="dxTr" role="status" data-ask><button class="lnk" type="button" data-dxtry>Перевести онлайн</button></p>':'<p class="dx-nt" id="dxTr" role="status"></p><p class="dx-nt">Этого слова нет в словаре, перевод сделан онлайн.</p>'}<div class="dx-ai" id="dxAi" hidden></div>
-  <div class="dx-a">${SMP.api?`<button class="btn pri" type="button" data-dxai="${esc(v.w)}">Спросить ${esc(aiName())}</button>`:''}${v.k==='en'?dxSaved(v.w,'','',''):''}</div>`;}
+  <div class="dx-a">${SMP.api&&!v.quiet?`<button class="btn pri" type="button" data-dxai="${esc(v.w)}">Спросить ${esc(aiName())}</button>`:''}${v.k==='en'?dxSaved(v.w,'','',''):''}</div>`;}
 /* draws a view into a box; the big dictionary is fetched only when the checked words are not enough */
 function dxDraw(box,v,done){const id=box.dxv=(box.dxv||0)+1,live=()=>box.dxv===id&&box.isConnected;
   const put=h=>{box.innerHTML=h;dxTrFill(box,v);if(done)done();};
@@ -271,7 +271,7 @@ function dxHit(x,y){const el=document.elementFromPoint(x,y);if(!el||el.closest(D
   let b=nd.parentNode;while(b.parentElement&&/^inline$/.test(getComputedStyle(b).display))b=b.parentElement;
   const map=[];let s='';const w2=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);let last=null;
   const blk=n=>{let q=n.parentNode;while(q!==b&&/^inline$/.test(getComputedStyle(q).display))q=q.parentElement;return q;};
-  while(w2.nextNode()){const t=w2.currentNode,q=blk(t);if(q.closest('.sr-only,del')&&t!==nd)continue;if(last&&q!==last)s+=q.classList.contains('gap')||last.classList.contains('gap')?' ':'\n';last=q;map.push([t,s.length]);s+=t.data;}
+  while(w2.nextNode()){const t=w2.currentNode,q=blk(t);if(t.parentNode.closest('.sr-only,del')&&t!==nd)continue;if(last&&q!==last)s+=q.classList.contains('gap')||last.classList.contains('gap')?' ':'\n';last=q;map.push([t,s.length]);s+=t.data;}
   const box={b,s,map},range=(a,z)=>{const r=document.createRange(),at=(i,end)=>{for(let j=map.length-1;j>=0;j--)if(end?i>map[j][1]:i>=map[j][1])return[map[j][0],Math.min(i-map[j][1],map[j][0].data.length)];return[map[0][0],0];};const [n1,o1]=at(a),[n2,o2]=at(z,1);r.setStart(n1,o1);r.setEnd(n2,o2);return r;};
   box.range=range;
   for(const m of s.matchAll(DX_W)){const R=[...range(m.index,m.index+m[0].length).getClientRects()].filter(r=>r.width);if(R.some(r=>inR(r,4)))return{box,a:m.index,z:m.index+m[0].length};}
@@ -332,7 +332,7 @@ function dxCalm(){const o=$('#dxHl');if(!o)return;if(matchMedia('(min-width:700p
 /* while the finger can hold a word, the phone must not start its own selection */
 function dxSync(){document.documentElement.classList.toggle('dx-on',dxOn());}
 function dxInit(){dxSync();const f=()=>dxLoad('core').catch(()=>{});(window.requestIdleCallback||(g=>setTimeout(g,2500)))(f,{timeout:6000});
-  window.__eguDx={openAt:(w,r)=>dxOpen(dxView(w),r),task:dxTask,gate:dxGate,say:t=>dxSay(t),audit:async()=>{await dxAud();const h=t=>AUD.idx['gb'+audKey(sayText(t))],C=DX.core;return[...C.w.map(w=>w[0]),...C.ph.map(p=>p[0]),...Object.values(C.ex).flat().map(x=>x[1])].filter(t=>!h(t));},bare:()=>{const o=[];for(const [w,ps] of DX.core.w){const d=document.createElement('div');d.innerHTML=dxEnHTML({k:'en',w});if(d.querySelector('#dxT').textContent.toLowerCase()!==w.toLowerCase())continue;const n=d.querySelectorAll('.dx-ss li').length;if(n)d.querySelectorAll('.dx-ss li').forEach((l,i)=>{if(!l.querySelector('.dx-e'))o.push(w+' '+(i+1)+' '+l.querySelector('b').textContent);});else if(!d.querySelector('.dx-e'))o.push(w);}return o;},tr:t=>dxTr(t),parts:t=>dxParts(t),aud:()=>dxAud(),open:w=>dxOpen(dxView(w)),find:(w,p)=>dxFind(w,p).map(x=>({w:x.w,t:x.e[1][0][1][0][0],note:x.note,src:x.src})),expr:(s,a)=>dxExpr(s,a).map(x=>x.p[0]),ru:w=>dxRuList(w),load:k=>dxLoad(k),search:q=>dxSearch(q),fit:(w,ru)=>{const f=dxFind(w)[0],k=f&&dxFit(f.e[1],ru);return k&&k.t;},ex:w=>dxExamples(w,0,'').map(x=>x.t)};} // test hooks
+  window.__eguDx={openAt:(w,r,o)=>dxOpen(dxView(w,o),r),hit:(x,y)=>{const h=dxHit(x,y);return h&&h.box.s;},task:dxTask,gate:dxGate,say:t=>dxSay(t),audit:async()=>{await dxAud();const h=t=>AUD.idx['gb'+audKey(sayText(t))],C=DX.core;return[...C.w.map(w=>w[0]),...C.ph.map(p=>p[0]),...Object.values(C.ex).flat().map(x=>x[1])].filter(t=>!h(t));},bare:()=>{const o=[];for(const [w,ps] of DX.core.w){const d=document.createElement('div');d.innerHTML=dxEnHTML({k:'en',w});if(d.querySelector('#dxT').textContent.toLowerCase()!==w.toLowerCase())continue;const n=d.querySelectorAll('.dx-ss li').length;if(n)d.querySelectorAll('.dx-ss li').forEach((l,i)=>{if(!l.querySelector('.dx-e'))o.push(w+' '+(i+1)+' '+l.querySelector('b').textContent);});else if(!d.querySelector('.dx-e'))o.push(w);}return o;},tr:t=>dxTr(t),parts:t=>dxParts(t),aud:()=>dxAud(),open:w=>dxOpen(dxView(w)),find:(w,p)=>dxFind(w,p).map(x=>({w:x.w,t:x.e[1][0][1][0][0],note:x.note,src:x.src})),expr:(s,a)=>dxExpr(s,a).map(x=>x.p[0]),ru:w=>dxRuList(w),load:k=>dxLoad(k),search:q=>dxSearch(q),fit:(w,ru)=>{const f=dxFind(w)[0],k=f&&dxFit(f.e[1],ru);return k&&k.t;},ex:w=>dxExamples(w,0,'').map(x=>x.t)};} // test hooks
 /* told once, in a lesson, where the words are */
 function dxHint(){if(!dxOn()||VIEW.r!=='unit'&&VIEW.r!=='glossary')return;try{if(localStorage.getItem('egu5.dict.hint'))return;localStorage.setItem('egu5.dict.hint','1');}catch(e){return;}if(VIEW.r==='unit')setTimeout(()=>toast('Удерживай любое слово, чтобы увидеть перевод',5000),900);}
 
