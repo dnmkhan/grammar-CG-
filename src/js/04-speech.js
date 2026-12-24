@@ -54,6 +54,7 @@ async function audPlay(text,ns,rt){ // ns: 'gb' = the voice of the dictionary; r
   if(AUD.mode==='wa')return audPlayWA(key,e,rt);
   let url=AUD.urls.get(key);
   if(!url){let buf;try{buf=await audT(audPack(e[0]),12000);}catch(_){return false;}
+    if(buf.byteLength<e[1]+e[2])return false; // an outdated pack and no network: the voice of the device reads it
     url=URL.createObjectURL(new Blob([new Uint8Array(buf,e[1],e[2])],{type:'audio/mpeg'}));AUD.urls.set(key,url);}
   if(AUD.gen!==g)return 0;audStop();const a=audEl();AUD.silent=false;
   const r=await new Promise(res=>{let done=false,tm=0;

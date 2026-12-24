@@ -1,6 +1,6 @@
 /* ===== undo last answer in a card session ===== */
 function sessSnap(s,c){s.undo={pos:s.pos,queue:s.queue.slice(),cid:c.id,st:P.c[c.id]?P.c[c.id].slice():null,had:c.id in P.c,us:JSON.stringify(P.us[c.u]||null),day:JSON.stringify(P.m.days[dayKey(today())]||null),mx:JSON.stringify(P.m.mx||[]),dk:JSON.stringify(P.m.dk||{}),vb:JSON.stringify(P.vb),first:JSON.stringify(s.first),stats:s.stats.slice(),done:s.done,again:s.again,res:s.res,ai:s.ai,ex:s.ex,order:s.order,lat:s.lat,hid:s.hid};}
-function sessUndo(box){const s=SESS;const u=s&&s.undo;if(!u)return;const c=CARD[u.cid];
+function sessUndo(box){const s=SESS;const u=s&&s.undo;if(!u)return;if(u.gone){s.undo=null;renderSession(box);toast('Отменить уже нельзя: пришёл прогресс с другого устройства',2500);return;}const c=CARD[u.cid];
   if(u.had)P.c[u.cid]=u.st;else delete P.c[u.cid];
   const us=JSON.parse(u.us);if(us)P.us[c.u]=us;else delete P.us[c.u];
   const dd=JSON.parse(u.day);const k=dayKey(today());if(dd)P.m.days[k]=dd;else delete P.m.days[k];

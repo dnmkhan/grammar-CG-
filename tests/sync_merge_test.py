@@ -1,7 +1,7 @@
 """Progress must never be lost when the trainer is opened in a new or cleaned browser.
 A fake account database (window.claude.use('db')) holds five days of history; each case opens the page with a
 different local state and checks what stays in the account and on the device."""
-import os, sys, json, time, datetime, asyncio
+import os, re, sys, json, time, datetime, asyncio
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
 sys.path.insert(0,HERE)
 from common import CHROME, APP, SITE
@@ -47,6 +47,16 @@ async def main():
         # habits of mistakes: the larger count, the later day, cards of both devices
         acc=account(); acc['meta']['m']['dk']={'art':[5,T-1,['a1','a2']]}; ctx,pg=await case(b,local({'dk':{'art':[3,T,['b1']],'prep':[2,T,['p1']]},'ts':NOW-H},{C1[0]:st(T+3,T-1)},{'1':{'on':1}},{'1':NOW-H},1),acc,errs); A,L=await state(pg)
         ok('habits of mistakes are joined',L['m'].get('dk')=={'art':[5,T,['b1','a1','a2']],'prep':[2,T,['p1']]}==A['meta']['m'].get('dk'),(L['m'].get('dk'),A['meta']['m'].get('dk'))); await ctx.close()
+        # progress of another device arrives between an answer and «undo»: verbs and habits stay
+        acc=account(); acc['verbs']={'k':'verbs','ts':NOW-H,'vb':{'go':[9,1,5,T+9],'see':[7,0,4,T+9]}}; acc['meta']['m']['dk']={'art':[5,T-1,['a1']]}
+        gid=[c['id'] for c in U[0]['c'] if c['y'] in 'get'][:3]; ctx=await b.new_context(viewport={'width':390,'height':844}); await ctx.add_init_script(MOCK%(json.dumps(acc),6000))
+        await ctx.add_init_script("if(!sessionStorage.getItem('__s')){sessionStorage.setItem('__s','1');localStorage.setItem('egu5.progress.v1',"+json.dumps(json.dumps(local({'ts':NOW-H,'newPerDay':0,'tw':False},{i:st(T-1,T-4,1) for i in gid},{'1':{'on':1}},{'1':NOW-H},1)))+");}")
+        pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e))); await pg.goto(APP+'#review'); await pg.wait_for_selector('main .btn')
+        if not await pg.query_selector('.fc'): await pg.click('#go')
+        await pg.wait_for_selector('.fc'); await pg.click('#sdk,#flip'); await pg.wait_for_selector('.flipped'); await pg.click('.fc [data-primary]'); await pg.wait_for_selector('#sUndo'); early=await pg.evaluate("document.querySelector('#sync').dataset.s")
+        await pg.wait_for_function("document.querySelector('#sync').dataset.s==='synced'",timeout=15000); await pg.wait_for_timeout(300)
+        await pg.evaluate("document.activeElement&&document.activeElement.blur();document.dispatchEvent(new KeyboardEvent('keydown',{key:'z',bubbles:true}))"); await pg.wait_for_timeout(2600); A,L=await state(pg)
+        ok('«undo» does not wipe what has just arrived',early!='synced' and set(L['vb'])=={'go','see'} and set(A['verbs']['vb'])=={'go','see'} and 'art' in L['m'].get('dk',{}),(early,L['vb'],A['verbs'],L['m'].get('dk'))); await ctx.close()
         # «Слышу сокращения»: the later answer to a phrase wins, even if that side is older as a whole
         acc=account(); acc['meta']['m']['hr']={'aa':NOW-2*H,'bb':-(NOW-60*H),'cc':NOW-70*H}; ctx,pg=await case(b,local({'hr':{'aa':-(NOW-90*H),'bb':NOW-3*H,'dd':NOW-4*H},'ts':NOW-H},{C1[0]:st(T+3,T-1)},{'1':{'on':1}},{'1':NOW-H},1),acc,errs); A,L=await state(pg)
         want={'aa':NOW-2*H,'bb':NOW-3*H,'cc':NOW-70*H,'dd':NOW-4*H}; ok('results of «Слышу сокращения» are joined by time',L['m'].get('hr')==want==A['meta']['m'].get('hr'),(L['m'].get('hr'),A['meta']['m'].get('hr'))); await ctx.close()
@@ -127,7 +137,15 @@ async def main():
         ok('gist: after «Заменить» later work of the other device is kept',sent and C1[10] in sent[0]['c'] and len(sent[0]['c'])==9,sent and list(sent[0]['c']))
         await ctx.unroute('https://api.github.com/**'); await ctx.route('https://api.github.com/**',lambda r:r.abort()); await pg.click('#gsPush'); await pg.wait_for_selector('#gsSt .bad-t'); await pg.wait_for_timeout(300)
         ok('gist: a failed sending is not reported as sent','отправлен' not in await pg.inner_text('#gsSt'),await pg.inner_text('#gsSt'))
-        # 7) an outdated cached audio pack is replaced when the index needs more bytes than it has
+        # 7) the offline copy: an outdated pack is not counted as saved, is downloaded again; without the network it does not break the voice
+        await pg.evaluate("navigator.serviceWorker.ready"); await pg.reload(); await pg.wait_for_timeout(800)
+        R=await pg.evaluate("""async()=>{const J=await(await fetch('audio/index.json')).json(),i=J.p.indexOf('u003'),e=Object.entries(J.k).filter(x=>x[1][0]===i).sort((a,b)=>b[1][1]-a[1][1])[0][1],u=new URL('audio/u003.mp3',location.href).href,c=await caches.open('egu-audio-v1'),b=await(await fetch(u)).arrayBuffer();
+          await c.put(new Request(u),new Response(b.slice(0,e[1]+10),{headers:{'content-type':'audio/mpeg'}}));return b.byteLength;}""")
+        ph=next(a for x in U if str(x['id'])=='3' for a in [y.get('full') for y in x['c']] if a)
+        await ctx.set_offline(True); r=await pg.evaluate("async t=>{const J=await caches.open('egu-audio-v1');const k=new URL('audio/u003.mp3',location.href).href;await J.put(new Request(k),new Response(new ArrayBuffer(10),{headers:{'content-type':'audio/mpeg'}}));try{return await __eguPlay(t)}catch(e){return 'ERR '+e}}",ph); ok('an outdated pack without the network: the voice of the device is used',r is False,r)
+        await ctx.set_offline(False); await pg.goto(SITE+'#home'); await pg.goto(SITE+'#prefs'); await pg.wait_for_function("/\\d+.*из/.test(document.querySelector('#offSt')?.textContent||'')"); n0=int(re.search(r'(\d+)',await pg.inner_text('#offSt'))[1]); await pg.click('#offDl')
+        await pg.wait_for_function("document.querySelector('#offSt').textContent.includes('Вся озвучка')",timeout=240000); n=await pg.evaluate("caches.open('egu-audio-v1').then(c=>c.match('audio/u003.mp3')).then(r=>r.arrayBuffer()).then(b=>b.byteLength)"); ok('an outdated pack is downloaded again for offline',n==R,(n0,n,R))
+        # 8) an outdated cached audio pack is replaced when the index needs more bytes than it has
         await pg.evaluate("navigator.serviceWorker.ready"); await pg.reload(); await pg.wait_for_timeout(800)
         n=await pg.evaluate("(async()=>{const u=new URL('audio/u001.mp3',location.href).href;const c=await caches.open('egu-audio-v1');const b=await(await fetch(u)).arrayBuffer();await c.put(new Request(u),new Response(b.slice(0,1000),{headers:{'content-type':'audio/mpeg'}}));const r=await window.__eguPack('u001');await new Promise(z=>setTimeout(z,700));return [r,b.byteLength,(await(await c.match(u)).arrayBuffer()).byteLength];})()")
         ok('outdated audio is fetched again and the cache is renewed',n[0]==n[1]==n[2],n); await ctx.close()
