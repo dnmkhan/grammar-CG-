@@ -1,0 +1,43 @@
+# «Слышу сокращения» (#hear): звучит фраза, ученик решает, что скрыто в 's, 'd, 'll. После правки: python3 tools/extra_parse.py && python3 tools/build.py
+# юнит | фраза с **сокращением** | верно // неверно (полная форма) | почему слышно именно это
+# Фраза должна решаться однозначно по тому, что идёт после сокращения. Исключение — пары, которые различаются только звуком (can / can't, I'll call / I call, we've met / we met). Фразы с двумя прочтениями («the shop's closed», «he's gone») не брать.
+7 | **She's** lost her keys again. | She has // She is | После 's идёт третья форма lost и дополнение (her keys): она что-то потеряла → has.
+1 | **She's** looking for her keys. | She is // She has | После 's идёт looking, форма на -ing → is.
+7 | **He's** just finished his shift. | He has // He is | just и третья форма finished → has finished.
+1 | **He's** finishing his shift now. | He is // He has | finishing — форма на -ing → is.
+8 | **It's** been a long day. | It has // It is | been бывает только после форм have, а не после is → has.
+84 | **It's** a long way to the hospital. | It is // It has | После 's сразу существительное: «это далеко» → is.
+9 | **She's** been waiting since nine. | She has // She is | been waiting → has been waiting.
+42 | **He's** paid by the hospital, not by the patients. | He is // He has | «Ему платит больница»: пассив, после paid идёт by → is paid.
+7 | **He's** already paid the bill. | He has // He is | already и дополнение (the bill): он заплатил → has.
+17 | **She's** got a temperature. | She has // She is | 's got = has got («у неё есть»).
+4 | **He's** being very kind today. | He is // He has | being бывает после be: is being.
+8 | **There's** been an accident. | There has // There is | been → has: «произошла авария».
+84 | **There's** a pharmacy on the corner. | There is // There has | После 's — предмет: «есть аптека» → is.
+7 | **The doctor's** left a message for you. | The doctor has // The doctor is | left и дополнение (a message): врач оставил → has.
+19 | **The doctor's** leaving in ten minutes. | The doctor is // The doctor has | leaving — форма на -ing → is.
+11 | **How long's** he been ill? | How long has // How long is | been → has: «как давно он болен».
+42 | **My name's** spelt with a K. | My name is // My name has | «Пишется» — пассив → is spelt.
+7 | **What's** happened to your hand? | What has // What is | happened — третья форма, результат виден сейчас → has.
+1 | **What's** happening over there? | What is // What has | happening — форма на -ing → is.
+15 | **I'd** never seen snow before. | I had // I would | never seen — третья форма: Past perfect → had.
+36 | **I'd** never eat that. | I would // I had | После 'd начальная форма eat → would.
+15 | When we arrived, **they'd** already left. | they had // they would | already left — третья форма → had.
+38 | **They'd** help you if you asked. | They would // They had | help — начальная форма, и дальше if you asked → would.
+35 | **You'd** better see a doctor. | You had // You would | You'd better — всегда had better.
+59 | **I'd** rather stay at home tonight. | I would // I had | I'd rather — всегда would rather.
+15 | **She'd** forgotten her passport. | She had // She would | forgotten — третья форма → had.
+58 | **She'd** like a glass of water. | She would // She had | 'd like = would like: вежливое «хотела бы».
+16 | **He'd** been working all night. | He had // He would | been working → had been working.
+36 | **He'd** be happy to help. | He would // He had | be — начальная форма → would.
+40 | If **I'd** known, I would have called. | I had // I would | После if и перед третьей формой known → had.
+36 | **It'd** be great to see you. | It would // It had | be — начальная форма → would.
+47 | He told me **he'd** lost my number. | he had // he would | lost — третья форма → had.
+21 | **I'll** call the nurse. | I'll call // I call | Между I и call слышно короткое /l/: I'll → решение прямо сейчас.
+5 | **I called** the nurse. | I called // I'll call | Слышно окончание -ed: called, прошедшее.
+26 | I **can't** hear you very well. | can't // can | can't звучит полно и сильно, can перед глаголом — коротко и слабо.
+26 | I **can** hear you very well. | can // can't | can перед глаголом почти проглатывается, ударение на hear.
+22 | We **won't** be late. | won't // want | won't /wəʊnt/, звук «оу»: «не опоздаем».
+54 | They **want** to be on time. | want // won't | want /wɒnt/, короткое «о», и дальше to.
+13 | **We've** met before. | We've met // We met | Слышно /v/ между we и met: we've met — опыт до сейчас.
+13 | **We met** last year. | We met // We've met | /v/ не слышно, и есть last year: простое прошедшее.

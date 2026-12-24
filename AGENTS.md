@@ -49,7 +49,7 @@ data/units.json     all units, lessons and cards (master copy — edit here)
 data/verbs.json     irregular verbs
 audio/*.mp3, audio/index.json   recorded phrases (Kokoro voice «Heart»), packed per unit
 content/twins*.txt  «twins» of cards; the build turns them into data/twins.json (tools/twins_parse.py, not kept in git)
-content/duels.txt, content/tenses.txt, content/situations.txt, content/med.txt   source text for «Не путай!», the tense map, «Ситуация дня», medical scenarios
+content/duels.txt, content/tenses.txt, content/situations.txt, content/med.txt, content/hear.txt   source text for «Не путай!», the tense map, «Ситуация дня», medical scenarios, «Слышу сокращения»
 static/             icons, favicon, service-worker template, _headers (site only)
 tools/build.py      builds dist/app and dist/site (stdlib only)
 tools/extra_parse.py  content/*.txt -> src/js/29-extra-data.js
@@ -87,7 +87,7 @@ dist/               build output — never edit, never commit
   `46-blocks` (`#blocks`: speech blocks, data in `content/blocks.txt`, parser `tools/blocks_parse.py`; state `P.m.bl`) ·
   `47-shell` (menu, home page, «Говорить», practice screen, the gap that fills itself) ·
   `48-steps` (lesson step by step, verdict sheet, map of 145 topics, «Покрути время») · `49-dict-online` (voice of the dictionary, translation of sentences) · `49-dict` (dictionary: hold any word,
-  the card, search page; words in `content/dict/`, format and licences in its README) · `50-typing` (Russian keyboard layout, irregular verb forms in the answer) · `99-boot`.
+  the card, search page; words in `content/dict/`, format and licences in its README) · `50-typing` (Russian keyboard layout, irregular verb forms in the answer) · `51-hear` (`#hear`: what hides in 's / 'd / 'll by ear, data in `content/hear.txt`; state `P.m.hr`) · `99-boot`.
 - Global state you will meet: `P` (all progress), `U` (units array), `UB` (units by id), `CARD` (cards by id),
   `VIEW` (route), `SESS` (card session), `QZ` (quiz), `SH` (listening), `VT` (verbs drill), `BZ` (blitz),
   `GD` (glossary drill), `PLC` (plan runner), `SMP` (AI access).

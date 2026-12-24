@@ -43,7 +43,7 @@ def learner(mode):
       'wj':[{'ts':now,'u':IDS[i] if i%3 else '','w':'I have been living in Almaty since five years','r':'I have been living in Almaty for five years','why':'С периодом нужен предлог for.'} for i in range(6)],
       'gl':[{'w':w,'tr':t,'ts':now,'d':T,'b':1} for w,t in (('gastroenterologist','гастроэнтеролог'),('to come down with something','заболеть чем-то'))]}
     return P
-PAGES=['home','plan','review','weak','test','units','tenses','compare','verbs','speak','talk','blocks','situation','med','med/anam','audio','stats','glossary','prefs','diag','search']
+PAGES=['home','plan','review','weak','test','units','tenses','compare','verbs','speak','talk','blocks','situation','med','med/anam','audio','hear','stats','glossary','prefs','diag','search']
 bad={}; seen=[0]
 async def look(pg,w,where):
     await pg.evaluate("document.querySelectorAll('#app details:not([open])').forEach(d=>d.open=true)"); seen[0]+=1
