@@ -77,7 +77,9 @@ function siteDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecogn
       rec.onend=()=>{h.s&&h.s({state:'idle'});rec=null;};
       rec.start();}catch(e){rej({code:'error'});}}),
     stop:()=>{try{rec&&rec.stop();}catch(e){}return Promise.resolve();}};}
-async function siteOfflineCount(){if(!('caches' in window))return -1;try{if(!AUD.idx)await audLoad();const c=await caches.open(SITE_AC);const ks=await c.keys();const have=new Set(ks.map(r=>new URL(r.url).pathname.split('/').pop()));return (AUD.packs||[]).slice(0,AUD.nl).filter(p=>have.has(p+'.mp3')).length;}catch(e){return -1;}}
+/* is the pack saved, and long enough for the index? New phrases are added to old packs */
+async function sitePackOK(c,i){const m=await c.match('audio/'+AUD.packs[i]+'.mp3');return !!m&&(+m.headers.get('content-length')||(await m.blob()).size)>=audPackLen(i);}
+async function siteOfflineCount(){if(!('caches' in window))return -1;try{if(!AUD.idx)await audLoad();const c=await caches.open(SITE_AC);return (await Promise.all((AUD.packs||[]).slice(0,AUD.nl).map((p,i)=>sitePackOK(c,i)))).filter(Boolean).length;}catch(e){return -1;}}
 let SITE_DL=null;
 async function siteOffline(onP){
   if(SITE_DL)return SITE_DL;
@@ -85,8 +87,8 @@ async function siteOffline(onP){
     if(!('caches' in window))throw new Error('nocache');
     try{navigator.storage&&navigator.storage.persist&&await navigator.storage.persist();}catch(e){}
     if(!AUD.idx&&!(await audLoad()))throw new Error('index');
-    const c=await caches.open(SITE_AC);const urls=AUD.packs.slice(0,AUD.nl).map(p=>'audio/'+p+'.mp3');let done=0,fail=0;const q=urls.slice();
-    const work=async()=>{while(q.length){const u=q.shift();try{if(!(await c.match(u))){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw 0;await c.put(u,r);}}catch(e){fail++;}done++;onP&&onP(done,urls.length);}};
+    const c=await caches.open(SITE_AC);const urls=AUD.packs.slice(0,AUD.nl).map(p=>'audio/'+p+'.mp3');let done=0,fail=0;const q=urls.map((u,i)=>i);
+    const work=async()=>{while(q.length){const i=q.shift(),u=urls[i];try{if(!(await sitePackOK(c,i))){const r=await fetch(u,{cache:'reload'}); /* reload: the service worker does not answer from its own copy */ if(!r.ok)throw 0;await c.put(u,r);}}catch(e){fail++;}done++;onP&&onP(done,urls.length);}};
     await Promise.all([work(),work(),work()]);
     try{for(const u of ['./','index.html','data/units.json','data/verbs.json','data/twins.json','data/blocks.json','data/dict.json','audio/dict.json','audio/index.json']){const r=await fetch(u,{cache:'no-store'});if(r.ok)await (await caches.open('egu-shell-rt')).put(u,r);}}catch(e){}
     // the big dictionary goes to the cache of the service worker under the same address with its version, without being read into memory

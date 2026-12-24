@@ -76,13 +76,13 @@ for u in units:
     if u.get('in'): add(u['in']['en'], 'intro', 'intro')
 for s in EXTRA.get('situations', []):   # «Ситуация дня»: the partner's lines and the sample answers (src/js/42-situation.js)
     for tr in s['turns']:
-        add(tr['l'], 'v6', 'sit')
-        for a in tr['a']: add(a, 'v6', 'sit')
-for x in EXTRA.get('hear', []): add(x['s'], 'v6', 'hear')   # src/js/51-hear.js
+        add(tr['l'], 'sit', 'sit')
+        for a in tr['a']: add(a, 'sit', 'sit')
+for x in EXTRA.get('hear', []): add(x['s'], 'hear', 'hear')   # src/js/51-hear.js
 for s in EXTRA.get('med', []):   # medical scenarios: the card's full sentence (= fullOf() in src/js/09-card-session.js)
     for c in s['it']:
         full = c.get('full') or (c['a'][0] if c['y'] in ('t', 'e') else None)
-        if full: add(full, 'v6', 'med')
+        if full: add(full, 'med', 'med')
 
 import blocks_parse
 for t in blocks_parse.texts(blocks_parse.parse()): add(t, 'blocks', 'block')   # «Блоки речи» (src/js/46-blocks.js)
