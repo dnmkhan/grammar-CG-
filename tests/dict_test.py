@@ -127,6 +127,14 @@ async def main():
         q=await pg.evaluate(PT,['.ex .en','passed']); await pg.mouse.click(q[0],q[1]); t=await text(pg); await pg.wait_for_timeout(100); r=await pg.evaluate("(()=>{const r=document.querySelector('#dxIn').getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]})()")
         ok('сдать' in t and r[0]>=0 and r[1]>=0 and r[2]<=1280 and r[3]<=800 and not(r[0]<q[0]<r[2] and r[1]<q[1]<r[3]),'the window stands beside the word',r); await pg.screenshot(path=SH+'desktop.png'); await close(pg); ok(not await opened(pg),'Escape closes')
         await ctx.close()
+        # --- a long translation arrives late: the window near the bottom edge moves up and stays on the screen
+        ctx=await b.new_context(viewport={'width':1280,'height':800}); pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
+        async def late(r): await asyncio.sleep(1); await r.fulfill(json={'responseData':{'translatedText':'Очень длинный перевод предложения. '*22,'match':1},'quotaFinished':False,'matches':[]},headers={'Access-Control-Allow-Origin':'*'})
+        await ctx.route('**/api.mymemory.translated.net/**',late); await pg.goto(APP+'#u-7'); await pg.wait_for_selector('.ex .en'); await pg.evaluate("window.EGU_SITE=1"); await pg.evaluate("Promise.all(['core','base','ru'].map(__eguDx.load))")
+        B="(()=>{const r=document.querySelector('#dxIn').getBoundingClientRect();return[Math.round(r.top),Math.round(r.bottom)]})()"; q="Zorbles wibbly"
+        await pg.evaluate("q=>__eguDx.openAt(q,{left:300,right:420,top:100,bottom:120})",q); r0=await pg.evaluate(B); y=800-8-10-(r0[1]-r0[0])-4 # just enough room under the word for the short window
+        await pg.evaluate("([q,y])=>{document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));__eguDx.openAt(q,{left:300,right:420,top:y-20,bottom:y})}",[q,y]); r0=await pg.evaluate(B)
+        await pg.wait_for_function("document.querySelector('#dxTr')?.textContent.includes('Очень длинный')",timeout=9000); await pg.wait_for_timeout(100); r=await pg.evaluate(B); print('   ',r0,r); ok(r[0]>=0 and r[1]<=800 and r[1]-r[0]>r0[1]-r0[0],'the window stays on the screen after a late translation',(r0,r)); await ctx.close()
         # --- two quick taps while the index of the voice is still loading: the last word sounds, not the first
         ctx=await b.new_context(viewport={'width':390,'height':844}); pg=await ctx.new_page()
         async def slow(r): await asyncio.sleep(.6); await r.continue_()
