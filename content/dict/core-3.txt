@@ -1,0 +1,484 @@
+machine n: машина, аппарат, станок
+mad a: сумасшедший; злой (амер.) = crazy, angry
+magazine n: журнал (это не «магазин»)
+main a: главный, основной = chief, principal # minor
+mainly r: в основном, главным образом = mostly
+make v: делать, создавать; заставлять = create + make a mistake — сделать ошибку / make sb do — заставить кого-то сделать / make up — придумать; помириться / made of — сделан из
+man n: мужчина; человек (мн. men) # woman
+manage v: управлять; суметь, справиться = succeed # fail + manage to do — суметь сделать
+manager n: менеджер, руководитель = boss
+manufacture v: производить = produce
+many d: много (для исчисляемых) = a lot of # few + How many? — Сколько?
+map n: карта (местности)
+marathon n: марафон
+mark n: оценка; отметка, след = grade|v: отмечать, проверять (работу)
+market n: рынок
+married a: женатый, замужняя # single + get married to — жениться на, выйти замуж за
+marry v: жениться, выходить замуж (без with) # divorce
+mask n: маска
+match n: матч; спичка|v: сочетаться, подходить = go with
+material n: материал; ткань
+maths n: математика
+matter n: дело, вопрос + What's the matter? — Что случилось? / no matter what — неважно что|v: иметь значение + It doesn't matter — Неважно
+may m: можно, может быть (разрешение или вероятность, около 50%) = might + May I come in? — Можно войти?
+maybe r: может быть, возможно = perhaps
+mayor n: мэр
+me d: меня, мне
+meal n: приём пищи, еда
+mean v: значить, означать; иметь в виду = signify + What does it mean? — Что это значит? / I didn't mean to — я не хотел|a: жадный; злой # generous, kind
+meaning n: значение, смысл = sense
+means n: средство, способ = method + by means of — посредством
+meanwhile r: тем временем
+measure v: измерять, мерить + measure blood pressure — измерять давление|n: мера
+meat n: мясо
+mechanic n: механик
+medical a: медицинский + medical student — студент-медик
+medication n: лекарство, медикаменты = medicine
+medicine n: лекарство; медицина = drug, medication + take medicine — принимать лекарство
+medium a: средний = average
+meet v: встречать(ся), знакомиться + Nice to meet you — Приятно познакомиться
+meeting n: встреча, собрание
+melt v: таять, плавить # freeze
+member n: член, участник
+membership n: членство
+memorise v: заучивать, запоминать = learn by heart
+memory n: память; воспоминание
+mention v: упоминать + Don't mention it — Не за что
+menu n: меню
+mess n: беспорядок, бардак = chaos # order
+message n: сообщение + leave a message — оставить сообщение
+metre n: метр
+middle n: середина = centre + in the middle of — посреди
+midnight n: полночь + at midnight — в полночь
+might m: может быть, возможно (вероятность, меньше чем may) = may
+mile n: миля (1,6 км)
+milk n: молоко
+mind n: ум, разум + change your mind — передумать / make up your mind — решиться|v: возражать, быть против + Would you mind doing...? — Не могли бы вы...? / Never mind — Ничего страшного / I don't mind — я не против
+mine d: мой (без существительного: It's mine)
+minute n: минута
+mirror n: зеркало
+miss v: скучать по; пропустить, опоздать на = long for + miss the bus — опоздать на автобус / I miss you — я скучаю по тебе
+missing a: отсутствующий, пропавший = lost
+mistake n: ошибка = error + make a mistake — сделать ошибку / by mistake — по ошибке
+mix v: смешивать, перемешивать + mix up — перепутать
+mobile n: мобильный телефон|a: мобильный
+modal a: модальный + modal verb — модальный глагол (can, must, should)
+model n: модель
+modern a: современный # old-fashioned
+moment n: момент, мгновение + at the moment — в данный момент
+money n: деньги (неисчисляемое: much money)
+monitor v: следить, наблюдать = observe|n: монитор
+month n: месяц
+mood n: настроение + in a good mood — в хорошем настроении
+moon n: луна
+more d: больше, более; ещё # less + more than — больше чем / no more — больше нет
+morning n: утро + in the morning — утром
+mosque n: мечеть
+most d: большинство; самый, больше всего # least + most people — большинство людей / most of them — большинство из них
+mostly r: в основном = mainly
+mother n: мать
+motorbike n: мотоцикл = motorcycle
+motorway n: автомагистраль (брит.) = highway
+mountain n: гора
+move v: двигаться; переезжать + move to — переехать в / move in — въехать
+movie n: фильм (амер.) = film
+much d: много (для неисчисляемых); намного = a lot of # little + How much? — Сколько? / much better — намного лучше
+mug n: кружка
+mum n: мама = mother
+muscle n: мышца
+museum n: музей
+mushroom n: гриб
+music n: музыка
+must m: должен, обязан (сам считаю нужным); должно быть (уверенный вывод) = have to # needn't + mustn't — нельзя / He must be tired — Он, наверное, устал
+my d: мой, моя, моё, мои
+myself d: я сам; себя, себе (обо мне) + by myself — один, сам
+mystery n: тайна, загадка
+nail n: ноготь; гвоздь
+name n: имя, название|v: называть = call
+narrow a: узкий # wide
+nation n: нация, народ, страна = country
+national a: национальный, государственный
+native a: родной, коренной # foreign + native speaker — носитель языка
+natural a: естественный, природный # artificial
+nausea n: тошнота
+near p: около, рядом с = close to # far from
+nearby r: поблизости, рядом = close
+nearly r: почти = almost
+necessary a: необходимый = essential # unnecessary
+neck n: шея
+need v: нуждаться, быть нужным = require + need to do — нужно сделать / needn't do — не обязательно делать|n: потребность, нужда
+needle n: игла
+negative a: отрицательный # positive
+neighbour n: сосед
+neither d: ни один (из двух); тоже не # both + neither ... nor — ни ..., ни ... / Neither do I — Я тоже нет
+nervous a: нервный, взволнованный = anxious # calm
+neurology n: неврология
+neurosurgeon n: нейрохирург
+never r: никогда (глагол без not) # always + never mind — ничего страшного
+new a: новый # old
+news n: новости, новость (неисчисляемое: the news is good)
+newspaper n: газета = paper
+next a: следующий, будущий # previous, last + next to — рядом с / next week — на следующей неделе
+nice a: приятный, хороший, милый = pleasant, kind # nasty
+night n: ночь, вечер # day + at night — ночью
+no d: нет; никакой = not any # yes + no longer — больше не
+nobody d: никто (глагол без not) = no one # everybody
+nod v: кивать
+noise n: шум # silence + make a noise — шуметь
+noisy a: шумный = loud # quiet
+none d: ни один, ничего (из) # all + none of them — никто из них
+noon n: полдень = midday
+nor c: и не, ни + Nor do I — И я нет
+normal a: обычный, нормальный = usual # unusual
+normally r: обычно = usually
+north n: север # south
+nose n: нос
+not r: не (отрицание) + not yet — ещё нет / not at all — совсем нет
+note n: заметка, записка + take notes — конспектировать|v: отмечать = notice
+notebook n: тетрадь, блокнот
+nothing d: ничего (глагол без not) # everything
+notice v: замечать = spot # ignore|n: объявление = sign
+noun n: имя существительное
+novel n: роман (книга)
+now r: сейчас, теперь + right now — прямо сейчас / now that — теперь, когда
+nowhere r: нигде, никуда # everywhere
+number n: число, номер; количество + a number of — ряд, несколько
+nurse n: медсестра, медбрат
+nut n: орех
+object n: предмет; дополнение (в грамматике)|v: возражать + object to doing — возражать против
+observe v: наблюдать, замечать = watch
+obvious a: очевидный = clear
+obviously r: очевидно = clearly
+ocean n: океан
+odd a: странный; нечётный = strange # normal, even
+of p: (чей? чего? — родительный падеж); из + a cup of tea — чашка чая / one of them — один из них
+off r: прочь; выключено # on + take off — снять; взлететь / a day off — выходной|p: с, со (вниз, прочь) # on + get off the bus — выйти из автобуса
+offer v: предлагать (дать или сделать) = propose # refuse + offer to do — предложить сделать|n: предложение
+office n: офис, кабинет
+officer n: офицер, служащий
+often r: часто = frequently # rarely + How often? — Как часто?
+oil n: масло; нефть
+OK a: нормальный, в порядке = fine, all right
+old a: старый # young, new + How old are you? — Сколько тебе лет?
+omit v: опускать, пропускать = leave out # include
+on p: на (поверхности); в (день недели, дата); о (тема) # off + on Monday — в понедельник / on time — вовремя, по расписанию / on the phone — по телефону|r: включено; дальше # off + turn on — включить
+once r: однажды, один раз = one time + once a week — раз в неделю / at once — сразу|c: как только = as soon as
+one u: один; (заменяет существительное: a blue one) + one another — друг друга
+online r: в интернете, онлайн # offline
+only r: только, лишь = just|a: единственный + an only child — единственный ребёнок
+onto p: на (движение на поверхность) # off
+open v: открывать # close|a: открытый # closed
+opera n: опера
+operate v: оперировать; управлять, работать + operate on sb — оперировать кого-то
+operation n: операция = surgery + have an operation — перенести операцию
+opinion n: мнение = view + in my opinion — по-моему
+opportunity n: возможность, шанс = chance
+opposite p: напротив|a: противоположный|n: противоположность
+option n: вариант, выбор = choice
+or c: или; иначе
+order v: заказывать; приказывать = command|n: заказ; порядок; приказ # chaos + in order to do — чтобы сделать / out of order — не работает
+ordinary a: обычный = normal # special
+organise v: организовывать = arrange
+organisation n: организация
+origin n: происхождение
+original a: первоначальный; оригинальный # copied
+other d: другой, другие = different + the other day — на днях / each other — друг друга
+otherwise r: иначе, в противном случае = or else
+ought m: следует (совет или долг; всегда с to) = should + ought to do — следует сделать
+our d: наш, наша, наши
+ours d: наш (без существительного)
+ourselves d: мы сами; себя, себе (о нас)
+out r: наружу, вне; не дома # in + go out — выходить|p: из # into + out of — из (движение) / out of date — устаревший
+outdoor a: на открытом воздухе # indoor
+outside r: снаружи, на улице # inside|p: за пределами # inside
+oven n: духовка
+over p: над; через; более (числа) = above # under + over 20 people — больше двадцати человек / all over — повсюду|a: оконченный = finished
+overseas r: за границей, за границу = abroad
+oversleep v: проспать
+owe v: быть должным (деньги)
+own a: собственный + my own room — моя собственная комната / on my own — один, самостоятельно|v: владеть = have, possess
+owner n: владелец, хозяин
+oxygen n: кислород
+pack v: упаковывать, собирать вещи # unpack|n: пачка
+packet n: пакет, пачка
+paediatrician n: педиатр, детский врач
+page n: страница
+pain n: боль = ache + have a pain in — испытывать боль в
+painful a: болезненный = sore # painless
+painkiller n: обезболивающее
+paint v: красить; рисовать красками|n: краска
+painting n: картина = picture
+pair n: пара (две одинаковые вещи) + a pair of jeans — джинсы
+palace n: дворец
+pale a: бледный
+pan n: сковорода, кастрюля
+panic n: паника|v: паниковать + Don't panic — Без паники
+paper n: бумага; газета; статья, работа
+paperwork n: бумажная работа, документы
+paramedic n: фельдшер скорой помощи
+paracetamol n: парацетамол
+parcel n: посылка
+parents n: родители
+park n: парк|v: парковать
+part n: часть; роль = piece # whole + take part in — участвовать в / part of — часть
+participle n: причастие (форма глагола: doing, done)
+particular a: определённый, конкретный = specific + in particular — в частности
+party n: вечеринка; партия + have a party — устроить вечеринку
+pass v: сдать (экзамен); проходить; передавать = succeed in # fail + pass out — потерять сознание / pass away — скончаться / pass the salt — передай соль
+passenger n: пассажир
+passive a: пассивный; страдательный залог # active
+passport n: паспорт
+password n: пароль
+past n: прошлое # future|p: мимо; после (о времени) + half past ten — половина одиннадцатого|a: прошлый # future
+pasta n: макароны, паста
+patience n: терпение # impatience
+patient n: пациент, больной|a: терпеливый # impatient + be patient — потерпи
+pause n: пауза = break|v: сделать паузу, поставить на паузу
+pavement n: тротуар (брит.) = sidewalk
+pay v: платить + pay for — платить за / pay attention to — обращать внимание на / pay back — вернуть долг|n: зарплата
+peace n: мир, покой # war
+pen n: ручка
+pencil n: карандаш
+penicillin n: пенициллин
+people n: люди (глагол во мн. числе: people are)
+per p: в, на (за каждый) + 100 km per hour — сто километров в час
+perfect a: идеальный, совершенный # imperfect
+perform v: выполнять; выступать = carry out + perform surgery — делать операцию
+performance n: выступление; результат работы
+perhaps r: возможно, может быть = maybe
+period n: период, срок; точка (амер.; в британском full stop)
+permission n: разрешение + ask for permission — просить разрешения
+person n: человек (мн. people)
+persuade v: убедить, уговорить = convince # discourage + persuade sb to do — уговорить кого-то сделать
+petrol n: бензин (брит.) = gas
+pharmacist n: фармацевт
+pharmacology n: фармакология
+pharmacy n: аптека; фармация = chemist's
+phone n: телефон|v: звонить = call
+photo n: фотография = picture + take a photo — сделать фото
+photographer n: фотограф
+photography n: фотография (искусство)
+phrasal a: фразовый + phrasal verb — фразовый глагол (get up, look after)
+phrase n: фраза, выражение = expression
+physics n: физика
+physiology n: физиология
+piano n: пианино + play the piano — играть на пианино
+pick v: выбирать; собирать = choose + pick up — поднять; забрать (на машине)
+picture n: картина, картинка, фото = image
+piece n: кусок, часть = bit + a piece of advice — совет
+pill n: таблетка = tablet + take a pill — принять таблетку
+pillow n: подушка
+pilot n: пилот, лётчик
+pity n: жалость + It's a pity (that) — жаль, что / What a pity! — Как жаль!
+place n: место = spot + take place — происходить, состояться|v: помещать = put
+plain a: простой; без рисунка
+plan n: план|v: планировать = intend + plan to do — планировать сделать
+plane n: самолёт
+planet n: планета
+plant n: растение; завод|v: сажать
+plaster n: пластырь (брит.); гипс + in plaster — в гипсе
+plate n: тарелка
+platform n: платформа
+play v: играть + play football — играть в футбол / play the guitar — играть на гитаре|n: пьеса; игра
+player n: игрок
+pleasant a: приятный = nice # unpleasant
+please i: пожалуйста (просьба)|v: радовать # annoy
+pleased a: довольный = glad, happy # annoyed + pleased with — доволен чем-то
+plenty d: много, более чем достаточно = a lot + plenty of time — полно времени
+plug n: вилка (электрическая), штекер|v: подключать + plug in — включить в розетку # unplug
+plural n: множественное число # singular
+pneumonia n: пневмония, воспаление лёгких
+pocket n: карман
+podcast n: подкаст
+poem n: стихотворение
+point n: смысл, суть; точка; очко + There's no point in doing — нет смысла делать / point of view — точка зрения|v: указывать + point at — указывать на / point out — отметить
+pointless a: бессмысленный = useless
+poisonous a: ядовитый = toxic
+police n: полиция (глагол во мн. числе)
+polite a: вежливый = courteous # rude, impolite
+politics n: политика
+pool n: бассейн (swimming pool)
+poor a: бедный; плохой # rich
+popular a: популярный # unpopular + popular with — популярен у
+population n: население
+position n: положение, позиция; должность
+possess v: обладать, владеть = own
+possession n: собственность, вещь; обладание = property
+possible a: возможный # impossible
+possibly r: возможно = perhaps
+post v: отправлять почтой; публиковать|n: почта; пост; должность
+poster n: плакат, постер
+postpone v: откладывать, переносить = put off, delay + postpone doing — отложить (дело)
+pot n: горшок, кастрюля
+potato n: картофель
+practise v: практиковать(ся), тренироваться + practise speaking — тренироваться говорить
+practice n: практика, тренировка + in practice — на практике
+prefer v: предпочитать + prefer tea to coffee — предпочитать чай кофе / would rather — предпочёл бы
+prepare v: готовить, подготавливать = get ready + prepare for — готовиться к
+preposition n: предлог (in, on, at)
+prescribe v: прописывать, выписывать (лекарство)
+prescription n: рецепт (врача) + on prescription — по рецепту
+present n: подарок; настоящее время = gift + at present — в настоящее время|a: присутствующий; нынешний # absent|v: представлять, вручать
+presentation n: презентация, доклад + give a presentation — выступить с презентацией
+president n: президент
+press v: нажимать, давить = push|n: пресса
+pressure n: давление = stress + blood pressure — артериальное давление / under pressure — под давлением
+pretend v: притворяться, делать вид
+pretty a: хорошенький, симпатичный = beautiful # ugly|r: довольно = quite, fairly
+prevent v: предотвращать = stop + prevent sb from doing — помешать кому-то сделать
+previous a: предыдущий = former # next
+price n: цена = cost
+print v: печатать (на принтере)
+printer n: принтер
+prison n: тюрьма = jail
+private a: частный, личный # public
+prize n: приз, премия = award
+probably r: вероятно, наверное = likely
+problem n: проблема, задача = issue # solution
+procedure n: процедура, порядок действий
+procrastinate v: откладывать дела на потом = put off
+produce v: производить = make
+product n: продукт, изделие
+profession n: профессия
+professional a: профессиональный # amateur
+professor n: профессор
+program n: программа (компьютерная)|v: программировать
+programme n: программа, передача (брит.) = show
+programmer n: программист = developer
+progress n: прогресс, успехи (неисчисляемое) + make progress — делать успехи
+project n: проект
+promise v: обещать + promise to do — обещать сделать|n: обещание + keep a promise — сдержать обещание
+pronoun n: местоимение (he, this, mine)
+pronounce v: произносить
+pronunciation n: произношение
+proper a: правильный, надлежащий = right
+properly r: как следует, правильно = correctly
+propose v: предлагать; делать предложение (руки) = suggest
+protect v: защищать = defend # attack + protect from — защищать от
+proud a: гордый # ashamed + proud of — гордиться чем-то
+provide v: обеспечивать, предоставлять = supply + provide sb with — снабдить кого-то чем-то / provided (that) — при условии, что
+public a: общественный, публичный # private + public transport — общественный транспорт / in public — на людях
+publish v: публиковать, издавать
+pull v: тянуть, тащить # push
+pulse n: пульс
+punctual a: пунктуальный = on time # late
+pupil n: ученик; зрачок
+purpose n: цель = aim + on purpose — нарочно # by accident
+push v: толкать, нажимать # pull
+put v: класть, ставить = place # take + put on — надеть / put off — отложить / put up with — мириться с / put out — потушить
+pyjamas n: пижама (мн. число)
+qualification n: квалификация, диплом
+qualified a: квалифицированный # unqualified
+quality n: качество
+queen n: королева # king
+question n: вопрос # answer + ask a question — задать вопрос / out of the question — исключено|v: расспрашивать, допрашивать; ставить под сомнение
+queue n: очередь (брит.) = line|v: стоять в очереди
+quick a: быстрый = fast # slow
+quickly r: быстро = fast # slowly
+quiet a: тихий, спокойный # loud, noisy
+quietly r: тихо # loudly
+quit v: бросать, прекращать, увольняться = give up, stop # start + quit smoking — бросить курить
+quite r: довольно, вполне; совершенно = fairly, pretty
+radio n: радио + on the radio — по радио
+rain n: дождь|v: идти (о дожде) + It's raining — Идёт дождь
+raise v: поднимать, повышать (что-то; raised) = lift # lower
+rare a: редкий # common
+rarely r: редко = seldom # often
+rate n: темп, частота, показатель; курс + heart rate — пульс / at any rate — во всяком случае
+rather r: довольно; скорее = quite, fairly + rather than — а не, вместо / I'd rather do — я бы лучше сделал
+reach v: достигать, добираться (без to); дотянуться = get to, arrive at
+react v: реагировать = respond + react to — реагировать на
+reaction n: реакция = response
+read v: читать
+ready a: готовый = prepared # not ready + get ready — готовиться
+real a: настоящий, реальный = genuine # fake
+realise v: осознавать, понимать = understand
+really r: действительно, правда; очень = truly, very
+reason n: причина (почему) = cause + the reason why — причина, по которой
+reasonable a: разумный; недорогой = sensible # unreasonable
+receive v: получать = get # send
+recent a: недавний = new # old
+recently r: недавно, в последнее время = lately
+reception n: стойка регистрации, приёмная
+receptionist n: администратор, регистратор
+recipe n: рецепт (блюда)
+recognise v: узнавать (знакомое); признавать = identify
+recommend v: рекомендовать = suggest, advise + recommend doing — рекомендовать сделать
+recommendation n: рекомендация
+record v: записывать (звук, данные)|n: запись; рекорд + medical record — медицинская карта
+recover v: выздоравливать, восстанавливаться = get better + recover from — оправиться от
+recovery n: выздоровление
+red a: красный
+reduce v: сокращать, снижать = cut, decrease # increase
+refer v: относиться; ссылаться; направлять (к врачу) + refer to — относиться к; ссылаться на
+refuse v: отказываться = decline # accept, agree + refuse to do — отказаться сделать
+region n: регион, область = area
+register v: регистрироваться = sign up
+regret v: сожалеть + regret doing — жалеть, что сделал|n: сожаление
+regular a: регулярный; правильный (о глаголе) # irregular
+regularly r: регулярно
+reject v: отвергать, отклонять = refuse # accept
+relationship n: отношения = connection
+relative n: родственник = relation|a: относительный + relative clause — придаточное с who, which, that
+relax v: расслабляться, отдыхать = rest # tense up
+relaxed a: расслабленный = calm # tense
+relaxing a: расслабляющий
+relieve v: облегчать, снимать (боль) = ease
+relieved a: чувствующий облегчение = glad # worried
+rely v: полагаться = depend, count + rely on — полагаться на
+remain v: оставаться = stay # leave
+remember v: помнить, вспоминать = recall # forget + remember to do — не забыть сделать / remember doing — помнить, как делал
+remind v: напоминать + remind sb to do — напомнить кому-то сделать / remind sb of — напоминать о
+remove v: удалять, убирать = take away # add
+rent v: снимать, арендовать; сдавать = hire|n: арендная плата
+repair v: чинить, ремонтировать = fix, mend # break|n: ремонт
+repeat v: повторять = say again
+replace v: заменять + replace sth with — заменить что-то на
+reply v: отвечать = answer + reply to — ответить на|n: ответ = answer # question
+report n: отчёт, доклад, репортаж|v: сообщать, докладывать
+reported a: косвенный (о речи) + reported speech — косвенная речь
+request n: просьба, запрос|v: просить, запрашивать = ask for
+require v: требовать = need
+research n: исследование (неисчисляемое) = study + do research — проводить исследование
+researcher n: исследователь
+resemble v: быть похожим на (без with) = look like
+residency n: резидентура, ординатура
+resident n: житель; врач-резидент
+resort n: курорт
+respect v: уважать|n: уважение
+respond v: отвечать, реагировать = reply, react
+responsible a: ответственный # irresponsible + responsible for — ответственный за
+rest n: отдых; остаток, остальные + have a rest — отдохнуть / the rest of — остальная часть|v: отдыхать = relax
+restaurant n: ресторан
+restart v: перезапускать
+result n: результат = outcome # cause + as a result — в результате / test results — результаты анализов
+retire v: уходить на пенсию
+return v: возвращать(ся) = come back, give back|n: возвращение + return ticket — билет туда и обратно
+revise v: повторять (перед экзаменом); исправлять = review
+rice n: рис
+rich a: богатый = wealthy # poor
+ride v: ездить (верхом, на велосипеде)|n: поездка
+right a: правильный; правый = correct # wrong, left + be right — быть правым / all right — хорошо, в порядке|r: прямо, сразу; направо + right now — прямо сейчас|n: право
+ring v: звонить, звенеть = call|n: кольцо
+rise v: подниматься, расти (само; rose, risen) = go up, increase # fall|n: рост, повышение # fall
+risk n: риск = danger|v: рисковать + risk doing — рисковать сделать
+river n: река
+road n: дорога
+robbery n: ограбление
+rock n: скала, камень
+roll v: катиться|n: рулон; булочка
+romantic a: романтичный
+roof n: крыша
+room n: комната; место (пространство) = space
+roommate n: сосед по комнате
+round a: круглый|p: вокруг = around
+row n: ряд + in a row — подряд
+rubbish n: мусор; чепуха (брит.) = garbage
+rucksack n: рюкзак = backpack
+rude a: грубый = impolite # polite + rude to — груб с
+ruin v: портить, разрушать = spoil # save|n: руины
+rule n: правило + as a rule — как правило / break a rule — нарушить правило
+run v: бежать, бегать; управлять; работать (о программе) = jog, manage + run out of — исчерпать (закончилось) / run a business — вести бизнес|n: пробежка
+runner n: бегун
+rural a: сельский # urban
+rush v: мчаться, спешить = hurry + rush hour — час пик

@@ -77,7 +77,7 @@ function siteDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecogn
       rec.onend=()=>{h.s&&h.s({state:'idle'});rec=null;};
       rec.start();}catch(e){rej({code:'error'});}}),
     stop:()=>{try{rec&&rec.stop();}catch(e){}return Promise.resolve();}};}
-async function siteOfflineCount(){if(!('caches' in window))return -1;try{if(!AUD.idx)await audLoad();const c=await caches.open(SITE_AC);const ks=await c.keys();const have=new Set(ks.map(r=>new URL(r.url).pathname.split('/').pop()));return (AUD.packs||[]).filter(p=>have.has(p+'.mp3')).length;}catch(e){return -1;}}
+async function siteOfflineCount(){if(!('caches' in window))return -1;try{if(!AUD.idx)await audLoad();const c=await caches.open(SITE_AC);const ks=await c.keys();const have=new Set(ks.map(r=>new URL(r.url).pathname.split('/').pop()));return (AUD.packs||[]).slice(0,AUD.nl).filter(p=>have.has(p+'.mp3')).length;}catch(e){return -1;}}
 let SITE_DL=null;
 async function siteOffline(onP){
   if(SITE_DL)return SITE_DL;
@@ -85,10 +85,12 @@ async function siteOffline(onP){
     if(!('caches' in window))throw new Error('nocache');
     try{navigator.storage&&navigator.storage.persist&&await navigator.storage.persist();}catch(e){}
     if(!AUD.idx&&!(await audLoad()))throw new Error('index');
-    const c=await caches.open(SITE_AC);const urls=AUD.packs.map(p=>'audio/'+p+'.mp3');let done=0,fail=0;const q=urls.slice();
+    const c=await caches.open(SITE_AC);const urls=AUD.packs.slice(0,AUD.nl).map(p=>'audio/'+p+'.mp3');let done=0,fail=0;const q=urls.slice();
     const work=async()=>{while(q.length){const u=q.shift();try{if(!(await c.match(u))){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw 0;await c.put(u,r);}}catch(e){fail++;}done++;onP&&onP(done,urls.length);}};
     await Promise.all([work(),work(),work()]);
-    try{for(const u of ['./','index.html','data/units.json','data/verbs.json','data/twins.json','data/blocks.json','audio/index.json']){const r=await fetch(u,{cache:'no-store'});if(r.ok)await (await caches.open('egu-shell-rt')).put(u,r);}}catch(e){}
+    try{for(const u of ['./','index.html','data/units.json','data/verbs.json','data/twins.json','data/blocks.json','data/dict.json','audio/dict.json','audio/index.json']){const r=await fetch(u,{cache:'no-store'});if(r.ok)await (await caches.open('egu-shell-rt')).put(u,r);}}catch(e){}
+    // the big dictionary goes to the cache of the service worker under the same address with its version, without being read into memory
+    try{const bv=(await (await fetch('data/dict.json')).json()).bv,d=await caches.open('egu-dict-v1');for(const f of ['base','ru']){const u='data/dict-'+f+'.json?v='+bv;if(await d.match(u))continue;const r=await fetch(u);if(!r.ok)continue;for(const k of await d.keys())if(k.url.includes('dict-'+f+'.json'))await d.delete(k);await d.put(u,r);}}catch(e){}
     return {done,fail,total:urls.length};
   })();
   try{return await SITE_DL;}finally{SITE_DL=null;}
@@ -138,7 +140,7 @@ function sitePrefsBind(app){
     try{const j=await siteSample().json('Reply with this JSON exactly: {"ok":true,"hello":"Ключ работает"}',{modelTier:'quick'});st.innerHTML='<span style="color:var(--ok)"><b>✓ Ключ работает</b></span> ('+esc(AIP[siteProv()].n)+', '+esc(siteModel(true))+').';}
     catch(e){st.innerHTML='<span class="bad-t">'+esc(smpErr(e))+'</span>';}tst.disabled=false;});
   const off=$('#offSt',app),btn=$('#offDl',app),bar=$('#offBar',app);
-  const show=n=>{if(!off)return;const T=(AUD.packs||[]).length||155;off.innerHTML=n<0?'Этот браузер не умеет сохранять файлы для офлайна.':n>=T?'<b style="color:var(--ok)">✓ Вся озвучка сохранена</b> — тренажёр работает без интернета.':`Сохранено для офлайна: <b>${n}</b> из ${T} наборов озвучки.`;if(n>=T&&btn)btn.textContent='Проверить и докачать';};
+  const show=n=>{if(!off)return;const T=AUD.nl||310;off.innerHTML=n<0?'Этот браузер не умеет сохранять файлы для офлайна.':n>=T?'<b style="color:var(--ok)">✓ Вся озвучка сохранена</b> — тренажёр работает без интернета.':`Сохранено для офлайна: <b>${n}</b> из ${T} наборов озвучки.`;if(n>=T&&btn)btn.textContent='Проверить и докачать';};
   siteOfflineCount().then(show);
   if(btn)btn.addEventListener('click',async()=>{btn.disabled=true;bar.hidden=false;const i=bar.firstElementChild;
     try{const r=await siteOffline((d,t)=>{i.style.width=(100*d/t).toFixed(1)+'%';if(off)off.textContent=`Скачиваю озвучку: ${d} из ${t}…`;});

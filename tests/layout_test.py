@@ -56,6 +56,10 @@ async def walk(b,w,h,mode,units,errs):
     await pg.goto(APP+'#home'); await pg.wait_for_selector('.plan-home'); await pg.evaluate('document.fonts.ready'); await pg.wait_for_timeout(300)
     if not await pg.evaluate("[...document.fonts].filter(f=>f.status==='loaded').length>=3") or ext: bad[('FONTS','own fonts')]=[(w,'home',ext)]
     for r in PAGES: await go(pg,r,200); await look(pg,w,r)
+    await go(pg,'glossary',200); await pg.evaluate("Promise.all(['core','base','ru'].map(__eguDx.load))") # the dictionary: page and card
+    for q in ('see','gastroenterologist','abandon','it\'s','look forward to','боль','проверить','resuscitation','straightforward'):
+        await pg.fill('#dxQ',q); await pg.wait_for_timeout(260); await look(pg,w,'dict '+q)
+    for q in ('appointment','feel','otolaryngologist','карточка'): await pg.evaluate("q=>__eguDx.open(q)",q); await pg.wait_for_timeout(120); await look(pg,w,'card '+q); await pg.keyboard.press('Escape')
     for n,u in enumerate(units):
         await go(pg,'u-'+u.lower()); await look(pg,w,'u-'+u)
         if n%6==0: await pg.click('[data-lm=sum]'); await look(pg,w,'u-'+u+' Шпаргалка'); await pg.click('[data-lm=full]')

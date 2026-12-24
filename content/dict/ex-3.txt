@@ -1,0 +1,494 @@
+pack 1: Have you packed your suitcase? — Ты собрал чемодан?
+pack 2: I bought a pack of paper. — Я купил пачку бумаги.
+paint 1: We painted the walls white. — Мы покрасили стены в белый цвет.
+paint 2: She paints flowers and mountains. — Она рисует красками цветы и горы.
+paint 3: The paint is still wet. — Краска ещё не высохла.
+panic 1: There was panic when the lights went out. — Когда погас свет, началась паника.
+paper 1: I need a sheet of paper. — Мне нужен лист бумаги.
+paper 2: I read about it in today's paper. — Я прочитал об этом в сегодняшней газете.
+paper 3: He published a paper on heart disease. — Он опубликовал статью о болезнях сердца.
+part 2: She played the main part in the film. — Она сыграла в фильме главную роль.
+party 2: He joined a political party. — Он вступил в политическую партию.
+pass 3: Pass me the salt, please. — Передай мне соль, пожалуйста.
+passive 1: Don't be so passive, say something! — Не будь таким пассивным, скажи что-нибудь!
+passive 2: «It was made» is a passive form. — «It was made» — форма страдательного залога.
+past 2: She walked past me without a word. — Она прошла мимо меня, не сказав ни слова.
+past 3: It's ten past six. — Сейчас десять минут седьмого (десять после шести).
+past 4: I've been ill for the past week. — Я болею уже неделю.
+patient 2: Be patient, it takes time. — Будь терпеливым, на это нужно время.
+pause 1: After a short pause she went on. — После короткой паузы она продолжила.
+pay 2: The work is hard and the pay is low. — Работа тяжёлая, а зарплата низкая.
+perform 1: The team performed a difficult operation. — Команда выполнила сложную операцию.
+perform 2: The band performs every Friday. — Группа выступает каждую пятницу.
+performance 1: The performance starts at seven. — Выступление начинается в семь.
+performance 2: The boss is happy with your performance. — Начальник доволен результатами твоей работы.
+period 1: It was a difficult period in my life. — Это был трудный период в моей жизни.
+period 2: Put a period at the end of the sentence. — Поставь точку в конце предложения.
+pharmacy 2: She teaches pharmacy at the university. — Она преподаёт фармацию в университете.
+phone 2: Phone me when you arrive. — Позвони мне, когда приедешь.
+pick 1: Pick any card you like. — Выбери любую карту.
+pick 2: We picked apples in the garden. — Мы собирали яблоки в саду.
+place 2: Place the thermometer under your arm. — Поместите градусник под мышку.
+plain 1: I like plain food. — Я люблю простую еду.
+plain 2: He wore a plain blue shirt. — На нём была синяя рубашка без рисунка.
+plant 1: This plant needs a lot of light. — Этому растению нужно много света.
+plant 2: He works at a car plant. — Он работает на автомобильном заводе.
+plant 3: We planted a tree in the yard. — Мы посадили дерево во дворе.
+plaster 2: His leg is in plaster. — У него нога в гипсе.
+play 2: We saw a play by Auezov. — Мы посмотрели пьесу Ауэзова.
+play 3: Children learn through play. — Дети учатся через игру.
+please 2: You can't please everyone. — Всем не угодишь (всех не порадуешь).
+plug 1: The plug doesn't fit this socket. — Вилка не подходит к этой розетке.
+plug 2: Plug the charger into the laptop. — Подключи зарядку к ноутбуку.
+point 2: Water boils at this point. — В этой точке вода закипает.
+point 3: She scored ten points. — Она набрала десять очков.
+point 4: Point to the place where it hurts. — Покажите (пальцем) место, где болит.
+poor 1: He grew up in a poor family. — Он вырос в бедной семье.
+poor 2: The patient is in poor health. — У пациента плохое здоровье.
+position 1: Sleep in a comfortable position. — Спите в удобном положении.
+position 2: She applied for the position of head nurse. — Она подала заявление на должность старшей медсестры.
+possession 1: They lost all their possessions in the fire. — В пожаре они потеряли все свои вещи.
+possession 2: The possession of a gun is illegal here. — Владение оружием здесь незаконно.
+post 1: I posted the letter yesterday. — Вчера я отправил письмо по почте.
+post 2: She posted a photo of her cat. — Она опубликовала фото своей кошки.
+post 3: The documents came by post. — Документы пришли по почте.
+post 4: Did you read my last post? — Ты прочитал мой последний пост?
+post 5: He left his post after ten years. — Он оставил свою должность через десять лет.
+present 2: Live in the present, not in the past. — Живи настоящим, а не прошлым.
+present 3: All the students were present. — Все студенты присутствовали.
+present 4: Her present job is boring. — Её нынешняя работа скучная.
+present 5: He presented his research at the conference. — Он представил своё исследование на конференции.
+press 1: Press the button twice. — Нажмите кнопку дважды.
+press 2: The press wrote a lot about the case. — Пресса много писала об этом деле.
+pretty 1: What a pretty girl! — Какая хорошенькая девочка!
+pretty 2: The exam was pretty difficult. — Экзамен был довольно трудный.
+program 1: I installed a new program. — Я установил новую программу.
+program 2: He programmed the robot to clean. — Он запрограммировал робота на уборку.
+promise 1: I promise to call you tonight. — Обещаю позвонить тебе вечером.
+propose 1: She proposed a new plan. — Она предложила новый план.
+propose 2: He proposed to her in Paris. — Он сделал ей предложение в Париже.
+pupil 1: There are thirty pupils in the class. — В классе тридцать учеников.
+pupil 2: The doctor checked his pupils with a light. — Врач проверил его зрачки фонариком.
+question 2: The police questioned two men. — Полиция допросила двух мужчин.
+question 3: Nobody questioned her honesty. — Никто не ставил под сомнение её честность.
+rain 2: It rained all day. — Весь день шёл дождь.
+rate 1: His heart rate is normal. — Частота его пульса нормальная.
+rate 2: The exchange rate changes every day. — Курс валют меняется каждый день.
+rather 2: He's shy rather than rude. — Он скорее застенчивый, чем грубый.
+reach 1: We reached the hotel at midnight. — Мы добрались до отеля в полночь.
+reach 2: I can't reach the top shelf. — Я не могу дотянуться до верхней полки.
+reasonable 2: The food is good and the prices are reasonable. — Еда хорошая, и цены невысокие.
+recognise 1: I didn't recognise you with short hair! — Я не узнал тебя с короткими волосами!
+recognise 2: The university recognises this certificate. — Университет признаёт этот сертификат.
+record 2: Keep a record of your blood pressure. — Ведите запись своего давления.
+record 3: She broke the world record. — Она побила мировой рекорд.
+refer 1: «They» refers to the parents here. — «They» здесь относится к родителям.
+refer 2: The author refers to three studies. — Автор ссылается на три исследования.
+refer 3: The GP referred me to a cardiologist. — Терапевт направил меня к кардиологу.
+regret 2: I have no regrets. — Я ни о чём не сожалею.
+regular 1: Regular check-ups are important. — Регулярные осмотры важны.
+regular 2: «Play» is a regular verb. — «Play» — правильный глагол.
+relative 1: We visit our relatives at Nauryz. — На Наурыз мы навещаем родственников.
+relative 2: Success is a relative thing. — Успех — вещь относительная.
+rent 2: They rent rooms to students. — Они сдают комнаты студентам.
+rent 3: The rent is too high here. — Арендная плата здесь слишком высокая.
+repair 1: He repaired my bike. — Он починил мой велосипед.
+repair 2: The road is closed for repairs. — Дорога закрыта на ремонт.
+reply 1: She never replies to my messages. — Она никогда не отвечает на мои сообщения.
+report 2: Report any side effects to your doctor. — Сообщайте врачу о любых побочных эффектах.
+request 1: They refused our request. — Они отклонили нашу просьбу.
+request 2: I requested a copy of the results. — Я запросил копию результатов.
+resident 1: Residents complained about the noise. — Жители жаловались на шум.
+resident 2: The resident examined me first. — Сначала меня осмотрел врач-резидент.
+respect 2: She has great respect for her teacher. — У неё огромное уважение к учителю.
+rest 2: I'll do the rest tomorrow. — Остальное я сделаю завтра.
+return 1: I must return this book to the library. — Мне нужно вернуть эту книгу в библиотеку.
+return 2: We celebrated his return from abroad. — Мы отпраздновали его возвращение из-за границы.
+revise 2: The author revised the text three times. — Автор трижды исправлял текст.
+ride 1: Can you ride a horse? — Ты умеешь ездить верхом?
+ride 2: We went for a bike ride. — Мы отправились на велосипедную прогулку.
+right 1: You gave the right answer. — Ты дал правильный ответ.
+right 3: I'll be right back. — Я сейчас (сразу) вернусь.
+right 5: Everyone has the right to education. — Каждый имеет право на образование.
+ring 1: The phone is ringing. — Телефон звонит.
+rise 2: We saw a rise in temperature. — Мы увидели повышение температуры.
+risk 2: Don't risk your life. — Не рискуй жизнью.
+roll 1: The ball rolled under the bed. — Мяч закатился под кровать.
+roll 2: We need a roll of bandage. — Нам нужен рулон бинта.
+roll 3: I had soup and a roll for lunch. — На обед я съел суп и булочку.
+room 2: There's no room in my bag. — В моей сумке нет места.
+round 1: The Earth is round. — Земля круглая.
+round 2: The Moon goes round the Earth. — Луна движется вокруг Земли.
+rubbish 1: Take out the rubbish, please. — Вынеси мусор, пожалуйста.
+rubbish 2: Don't talk rubbish! — Не говори чепуху!
+ruin 1: The rain ruined our picnic. — Дождь испортил наш пикник.
+ruin 2: We visited the ruins of an old city. — Мы посетили руины старого города.
+run 2: She runs a small clinic. — Она управляет небольшой клиникой.
+run 3: The engine is running. — Двигатель работает.
+run 4: I go for a run before breakfast. — Перед завтраком я выхожу на пробежку.
+sadly 1: Sadly, the patient died. — К сожалению, пациент умер.
+sadly 2: She smiled sadly. — Она грустно улыбнулась.
+safe 1: Is this area safe at night? — Этот район безопасен ночью?
+safe 2: The money is in the safe. — Деньги в сейфе.
+sale 2: I got these shoes in the sale. — Я купил эти туфли на распродаже.
+save 1: The surgeon saved his life. — Хирург спас ему жизнь.
+save 3: Save the file before you close it. — Сохрани файл, прежде чем закрыть.
+scale 1: Rate your pain on a scale from one to ten. — Оцените боль по шкале от одного до десяти.
+scale 2: They studied the problem on a large scale. — Проблему изучали в большом масштабе.
+scan 1: The scan showed a small tumour. — Снимок показал небольшую опухоль.
+scan 2: Scan the document and email it to me. — Отсканируй документ и пришли мне.
+scene 1: My favourite scene is at the end of the film. — Моя любимая сцена — в конце фильма.
+scene 2: The ambulance reached the scene in five minutes. — Скорая прибыла на место происшествия за пять минут.
+schedule 1: I have a busy schedule this week. — У меня на этой неделе плотный график.
+schedule 2: The operation is scheduled for Monday. — Операция назначена на понедельник.
+scratch 1: Don't scratch the wound. — Не чеши рану.
+scratch 2: It's just a scratch. — Это просто царапина.
+search 1: They searched the whole house. — Они обыскали весь дом.
+season 1: Spring is my favourite season. — Весна — моё любимое время года.
+sense 1: This sentence makes no sense. — В этом предложении нет смысла.
+sense 2: Dogs have a good sense of smell. — У собак хорошее обоняние (чувство запаха).
+sentence 2: He got a five-year sentence. — Он получил приговор: пять лет.
+separate 1: They sleep in separate rooms. — Они спят в отдельных комнатах.
+separate 2: Separate the egg whites from the yolks. — Отделите белки от желтков.
+seriously 1: Are you speaking seriously? — Ты говоришь серьёзно?
+seriously 2: He was seriously injured. — Он был тяжело ранен.
+service 2: The lift is serviced every month. — Лифт обслуживают каждый месяц.
+set 2: I bought a set of knives. — Я купил набор ножей.
+shame 1: He felt shame for his words. — Ему было стыдно за свои слова.
+shame 2: What a shame you can't come! — Как жаль, что ты не можешь прийти!
+share 1: She shared her lunch with me. — Она поделилась со мной обедом.
+share 2: I share a flat with two students. — Я живу в одной квартире с двумя студентами.
+share 3: Everyone got an equal share. — Каждый получил равную долю.
+shift 2: Help me shift this wardrobe. — Помоги мне сдвинуть этот шкаф.
+shock 1: The news was a terrible shock. — Новость была ужасным потрясением.
+shoot 1: Don't shoot! — Не стреляйте!
+shoot 2: They shot the film in Almaty. — Фильм сняли в Алматы.
+shop 2: We usually shop on Saturdays. — Мы обычно делаем покупки по субботам.
+short 2: My sister is short, but she plays basketball well. — Моя сестра невысокая, но хорошо играет в баскетбол.
+show 1: Show me your tongue, please. — Покажите мне язык, пожалуйста.
+show 2: It's my favourite TV show. — Это моя любимая телепередача.
+shut 1: Shut your eyes and relax. — Закрой глаза и расслабься.
+shut 2: The shop is shut on Sundays. — По воскресеньям магазин закрыт.
+sick 2: I feel sick. I think I ate something bad. — Меня тошнит. Кажется, я съел что-то плохое.
+sight 1: She's losing her sight. — Она теряет зрение.
+sight 2: The mountains were a beautiful sight. — Горы были прекрасным зрелищем.
+sight 3: We saw all the sights of London. — Мы посмотрели все достопримечательности Лондона.
+sign 1: The sign says «No parking». — На знаке написано «Парковка запрещена».
+sign 2: Fever is a sign of infection. — Температура — признак инфекции.
+sign 3: Sign here, please. — Подпишите здесь, пожалуйста.
+since 1: It's two years since we met. — Прошло два года с тех пор, как мы познакомились.
+since 2: Since you're here, help me. — Раз (так как) ты здесь, помоги мне.
+since 3: He's been in hospital since Monday. — Он в больнице с понедельника.
+since 4: She left in May and I haven't seen her since. — Она уехала в мае, и с тех пор я её не видел.
+single 1: There wasn't a single free seat. — Не было ни одного свободного места.
+single 2: Is he married or single? — Он женат или не женат?
+sink 1: Leave the cups in the sink. — Оставь чашки в раковине.
+sink 2: The ship sank in ten minutes. — Корабль утонул за десять минут.
+site 1: This is the site of the new hospital. — Это место (площадка) для новой больницы.
+site 2: You can find the form on our site. — Форму можно найти на нашем сайте.
+ski 2: I lost one ski in the snow. — Я потерял в снегу одну лыжу.
+sleep 2: You need more sleep. — Тебе нужно больше сна.
+smell 2: The soup smells delicious. — Суп вкусно пахнет.
+smoke 2: The room was full of smoke. — Комната была полна дыма.
+snow 2: It snowed all night. — Всю ночь шёл снег.
+so 1: Why are you so sad? — Почему ты такой грустный?
+so 2: I'm tired. – So am I. — Я устал. — Я тоже.
+so 3: It was late, so I took a taxi. — Было поздно, поэтому я взял такси.
+solution 2: Clean the wound with a salt solution. — Промойте рану солевым раствором.
+some 1: I bought some apples. — Я купил несколько яблок.
+some 2: Some man called you this morning. — Утром тебе звонил какой-то мужчина.
+sorry 1: I'm sorry about your loss. — Сочувствую вашей утрате.
+sort 1: What sort of books do you read? — Какого рода книги ты читаешь?
+sort 2: Sort the words into three groups. — Рассортируйте слова на три группы.
+sound 2: That sounds great! — Звучит отлично!
+space 1: There's enough space for two beds. — Места хватит для двух кроватей.
+space 2: The first man in space was Gagarin. — Первым человеком в космосе был Гагарин.
+speaker 1: The next speaker is Dr Aliyeva. — Следующий докладчик — доктор Алиева.
+speaker 2: I bought a wireless speaker. — Я купил беспроводную колонку.
+spend 2: We spent the weekend in the mountains. — Мы провели выходные в горах.
+spoil 1: Don't tell me the end, you'll spoil the film! — Не рассказывай конец, испортишь фильм!
+spoil 2: Grandparents often spoil children. — Бабушки и дедушки часто балуют детей.
+spread 1: The virus spread quickly. — Вирус быстро распространился.
+spread 2: Spread the butter on the bread. — Намажь масло на хлеб.
+spring 2: The old sofa has broken springs. — У старого дивана сломаны пружины.
+square 1: We met in the main square. — Мы встретились на главной площади.
+square 2: Draw a square and a circle. — Нарисуй квадрат и круг.
+stage 1: The disease is at an early stage. — Болезнь на ранней стадии.
+stage 2: She walked onto the stage and began to sing. — Она вышла на сцену и запела.
+state 1: He was in a state of shock. — Он был в состоянии шока.
+state 2: The state pays for this treatment. — За это лечение платит государство.
+state 3: Please state your name and age. — Назовите, пожалуйста, имя и возраст.
+stay 1: Stay in bed until you feel better. — Оставайся в постели, пока не станет лучше.
+stay 2: We stayed at a cheap hotel. — Мы остановились в дешёвом отеле.
+stay 3: Enjoy your stay in our city! — Приятного пребывания в нашем городе!
+step 1: The baby took her first steps. — Малышка сделала первые шаги.
+step 2: Mind the step! — Осторожно, ступенька!
+stick 1: Stick the photo here. — Приклейте фотографию сюда.
+stick 2: The old man walked with a stick. — Старик ходил с палкой.
+still 2: It was raining, but we still went out. — Шёл дождь, но мы всё же пошли гулять.
+still 3: Keep still while I take the X-ray. — Не двигайтесь, пока я делаю снимок.
+still 4: Still or sparkling water? — Воду без газа или с газом?
+store 1: The store closes at nine. — Магазин закрывается в девять.
+straight 1: Draw a straight line. — Начерти прямую линию.
+straight 2: Go straight on and then turn left. — Идите прямо, затем поверните налево.
+stress 1: Stress is bad for your health. — Стресс вреден для здоровья.
+stress 2: The stress falls on the second syllable. — Ударение падает на второй слог.
+strike 1: Lightning struck the tree. — Молния ударила в дерево.
+strike 2: The bus drivers are striking for better pay. — Водители автобусов бастуют, чтобы им больше платили.
+strike 3: The strike lasted a week. — Забастовка длилась неделю.
+stroke 1: After the stroke he couldn't speak. — После инсульта он не мог говорить.
+stroke 2: He cut the rope with one stroke. — Он перерезал верёвку одним ударом.
+study 2: A new study shows that walking helps. — Новое исследование показывает, что ходьба помогает.
+subject 2: Let's change the subject. — Давай сменим тему.
+subject 3: Every English sentence needs a subject. — В каждом английском предложении нужно подлежащее.
+suit 1: He wore a dark suit to the interview. — На собеседование он надел тёмный костюм.
+suit 2: Green really suits you. — Тебе очень идёт зелёный.
+support 1: My family always supports me. — Моя семья всегда меня поддерживает.
+support 2: Thank you for your support. — Спасибо за поддержку.
+surgery 2: The surgery opens at nine. — Кабинет врача открывается в девять.
+suspect 2: The police have two suspects. — У полиции двое подозреваемых.
+sweet 1: This tea is too sweet. — Этот чай слишком сладкий.
+sweet 2: What a sweet little puppy! — Какой милый щеночек!
+sweet 3: Don't give the child too many sweets. — Не давай ребёнку слишком много конфет.
+switch 1: Can you switch to another channel? — Можешь переключить на другой канал?
+switch 2: The light switch is by the door. — Выключатель у двери.
+table 2: Look at the table on page 12. — Посмотрите на таблицу на странице 12.
+tablet 2: She reads books on her tablet. — Она читает книги на планшете.
+take 1: Take an umbrella with you. — Возьми с собой зонт.
+talk 2: We had a long talk about the future. — У нас был долгий разговор о будущем.
+talk 3: She gave a talk on diabetes. — Она сделала доклад о диабете.
+taste 2: This cheese tastes strange. — У этого сыра странный вкус.
+taste 3: Taste the soup. Is there enough salt? — Попробуй суп. Соли достаточно?
+tear 1: Tears ran down his face. — По его лицу текли слёзы.
+tear 2: She tore the letter into pieces. — Она порвала письмо на кусочки.
+tense 1: Use the past tense here. — Здесь используйте прошедшее время.
+tense 2: Your shoulders are very tense. — У вас очень напряжены плечи.
+text 2: Text me when you get home. — Напиши мне сообщение, когда доберёшься домой.
+that 1: Who is that man over there? — Кто тот мужчина вон там?
+that 2: I know that you're busy. — Я знаю, что ты занят.
+theatre 1: We go to the theatre once a month. — Мы ходим в театр раз в месяц.
+theatre 2: The patient is already in theatre. — Пациент уже в операционной.
+themselves 1: The children cooked dinner themselves. — Дети сами приготовили ужин.
+then 1: First wash your hands, then sit down. — Сначала вымой руки, потом садись.
+then 2: I was a student then. — Тогда я был студентом.
+though 1: Though he was tired, he kept working. — Хотя он устал, он продолжал работать.
+though 2: It's expensive. It's very good, though. — Это дорого. Однако очень хорошо.
+tidy 1: Her room is always tidy. — Её комната всегда убрана.
+tidy 2: Tidy your room before dinner. — Уберись в комнате до ужина.
+tie 1: Do I have to wear a tie? — Мне обязательно надевать галстук?
+tie 2: Tie your shoelaces. — Завяжи шнурки.
+tip 1: Here are three tips for the exam. — Вот три совета к экзамену.
+tip 2: We left the waiter a tip. — Мы оставили официанту чаевые.
+tip 3: It's on the tip of my tongue. — Вертится на кончике языка.
+to 1: We're going to the station. — Мы едем на вокзал.
+to 2: I came here to learn. — Я пришёл сюда, чтобы учиться.
+touch 2: The skin was hot to the touch. — Кожа была горячей на ощупь.
+trainer 1: My trainer says I need more rest. — Мой тренер говорит, что мне нужно больше отдыхать.
+trainer 2: I need new trainers for running. — Мне нужны новые кроссовки для бега.
+travel 1: She travels a lot for work. — Она много ездит по работе.
+treat 1: Doctors treated him for pneumonia. — Врачи лечили его от пневмонии.
+treat 2: Treat people the way you want to be treated. — Обращайся с людьми так, как хочешь, чтобы обращались с тобой.
+trip 2: I tripped over the cat. — Я споткнулся о кошку.
+trust 1: Don't trust everything you read. — Не доверяй всему, что читаешь.
+trust 2: Trust is easy to lose. — Доверие легко потерять.
+tube 1: Collect the blood in this tube. — Соберите кровь в эту пробирку.
+tube 2: I take the tube to work in London. — В Лондоне я езжу на работу на метро.
+turn 1: Turn left at the traffic lights. — На светофоре поверните налево.
+turn 2: The leaves turned yellow. — Листья стали жёлтыми.
+turn 3: It's your turn to cook. — Твоя очередь готовить.
+twist 1: Twist the lid to open the jar. — Поверни крышку, чтобы открыть банку.
+twist 2: I twisted my ankle on the stairs. — Я подвернул ногу на лестнице.
+type 1: What type of blood do you have? — Какая у вас группа (тип) крови?
+type 2: She can type very fast. — Она очень быстро печатает.
+under 1: The cat is under the bed. — Кошка под кроватью.
+under 2: Children under five travel free. — Дети до пяти лет ездят бесплатно.
+underground 1: It's quicker to go by underground. — На метро быстрее.
+underground 2: The car is in the underground car park. — Машина на подземной парковке.
+until 1: The shop is open until ten. — Магазин открыт до десяти.
+until 2: Wait here until I come back. — Жди здесь, пока я не вернусь.
+up 1: Hands up! Look up! — Руки вверх! Посмотри вверх!
+up 2: They walked up the hill. — Они шли вверх по холму.
+upset 1: She was upset about her marks. — Она была расстроена из-за оценок.
+upset 2: His words upset me. — Его слова расстроили меня.
+used 2: I bought a used car. — Я купил подержанную машину.
+view 2: In my view, he's right. — На мой взгляд, он прав.
+visit 2: It's my first visit to London. — Это мой первый визит в Лондон.
+voice 1: She has a beautiful voice. — У неё красивый голос.
+voice 2: Change the sentence into the passive voice. — Поставьте предложение в страдательный залог.
+volume 1: Turn down the volume, please. — Убавь громкость, пожалуйста.
+volume 2: The volume of the bottle is one litre. — Объём бутылки один литр.
+volume 3: The answer is in volume two. — Ответ во втором томе.
+volunteer 1: Volunteers help in the hospital. — В больнице помогают волонтёры.
+volunteer 2: He volunteered to help us. — Он сам вызвался нам помочь.
+waste 1: Don't waste your time. — Не трать время впустую.
+waste 2: This meeting is a waste of time. — Эта встреча — пустая трата времени.
+waste 3: Medical waste goes in the yellow bin. — Медицинские отходы бросают в жёлтый контейнер.
+watch 2: My watch is five minutes fast. — Мои часы спешат на пять минут.
+way 2: What's the best way to learn words? — Какой лучший способ учить слова?
+welcome 1: Welcome to Almaty! — Добро пожаловать в Алматы!
+welcome 2: You're always a welcome guest here. — Ты здесь всегда желанный гость.
+well 2: I don't feel well today. — Я сегодня нехорошо себя чувствую.
+well 3: They got water from a well. — Они брали воду из колодца.
+when 1: When does the lesson start? — Когда начинается урок?
+when 2: When I was a child, I lived in Shymkent. — Когда я был ребёнком, я жил в Шымкенте.
+whenever 1: Call me whenever you need help. — Звони мне всякий раз, когда нужна помощь.
+while 1: I listened to music while I was cooking. — Я слушал музыку, пока готовил.
+while 2: She likes tea, while I prefer coffee. — Она любит чай, тогда как я предпочитаю кофе.
+will 1: I will call you tomorrow. — Я позвоню тебе завтра.
+will 2: She has a strong will. — У неё сильная воля.
+will 3: My grandfather left a will. — Дедушка оставил завещание.
+win 1: Who won the match? — Кто выиграл матч?
+with 1: Come with me. — Пойдём со мной.
+with 2: Eat it with a spoon. — Ешь это ложкой.
+wonder 2: It's a wonder that he survived. — Это чудо, что он выжил.
+wood 1: The table is made of wood. — Стол сделан из дерева.
+wood 2: We got lost in the woods. — Мы заблудились в лесу.
+work 2: I have a lot of work today. — У меня сегодня много работы.
+worry 1: Don't worry, everything will be fine. — Не беспокойся, всё будет хорошо.
+worry 2: Money is her biggest worry. — Деньги — её главное беспокойство.
+wound 1: Clean the wound first. — Сначала промойте рану.
+wound 2: Two soldiers were wounded. — Двое солдат были ранены.
+yard 2: One yard is about 91 centimetres. — Один ярд — это около 91 сантиметра.
+yet 1: I haven't finished yet. — Я ещё не закончил.
+yet 2: Have you eaten yet? — Ты уже поел?
+yet 3: It's a simple yet effective method. — Это простой, но (однако) действенный метод.
+you 1: Are you ready? — Ты готов? / Вы готовы?
+smart 1: She's smart: she solved it in a minute. — Она умная: решила это за минуту.
+smart 2: You look smart in that suit. — Ты элегантно выглядишь в этом костюме.
+sheet 1: Take a clean sheet of paper. — Возьмите чистый лист бумаги.
+sheet 2: The nurse changed the sheets. — Медсестра сменила простыни.
+review 1: Review the words before bed. — Повтори слова перед сном.
+review 2: The film got good reviews. — Фильм получил хорошие отзывы.
+bear 1: We saw a bear in the forest. — Мы видели в лесу медведя.
+bear 2: I can't bear this noise. — Я не выношу этот шум.
+bang 1: She banged the door angrily. — Она сердито хлопнула дверью.
+bang 2: I heard a loud bang. — Я услышал громкий удар.
+crisp 1: I love crisp apples. — Я люблю хрустящие яблоки.
+crisp 2: He ate a whole bag of crisps. — Он съел целый пакет чипсов.
+divorce 1: They divorced last year. — Они развелись в прошлом году.
+divorce 2: The divorce was hard for the children. — Развод был тяжёлым для детей.
+am 1: The train leaves at 7 am. — Поезд отправляется в 7 утра.
+am 2: I am a medical student. — Я студент-медик.
+engagement 1: They announced their engagement. — Они объявили о помолвке.
+engagement 2: I have an engagement at six. — На шесть у меня договорённость о встрече.
+russian 1: I love Russian literature. — Я люблю русскую литературу.
+russian 2: Do you speak Russian? — Вы говорите по-русски?
+russian 3: Two Russians were on our bus. — В нашем автобусе были двое русских.
+kazakh 1: Beshbarmak is a Kazakh dish. — Бешбармак — казахское блюдо.
+kazakh 2: We speak Kazakh at home. — Дома мы говорим по-казахски.
+american 1: I like American films. — Мне нравятся американские фильмы.
+american 2: Her husband is an American. — Её муж — американец.
+french 1: This is real French cheese. — Это настоящий французский сыр.
+french 2: She's learning French. — Она учит французский.
+german 1: He drives a German car. — Он ездит на немецкой машине.
+german 2: German is not easy. — Немецкий — непростой язык.
+german 3: Our guide was a German. — Наш гид был немцем.
+italian 1: Let's go to an Italian restaurant. — Пойдём в итальянский ресторан.
+italian 2: Do you understand Italian? — Ты понимаешь по-итальянски?
+italian 3: Italians love good coffee. — Итальянцы любят хороший кофе.
+spanish 2: Spanish is spoken in Mexico. — В Мексике говорят на испанском.
+chinese 2: Chinese has no alphabet. — В китайском языке нет алфавита.
+japanese 2: He reads comics in Japanese. — Он читает комиксы на японском.
+korean 1: Korean dramas are very popular. — Корейские сериалы очень популярны.
+korean 2: My cousin studies Korean. — Моя двоюродная сестра учит корейский.
+turkish 2: Turkish is close to Kazakh. — Турецкий близок к казахскому.
+arab 1: Many Arabs live in France. — Во Франции живёт много арабов.
+arab 2: He has visited several Arab countries. — Он побывал в нескольких арабских странах.
+turkey 1: We spent a week in Turkey. — Мы провели неделю в Турции.
+turkey 2: They ate roast turkey for dinner. — На ужин они ели жареную индейку.
+exhaust 1: The long shift exhausted her. — Долгая смена измотала её.
+exhaust 2: We have exhausted all our money. — Мы исчерпали все деньги.
+icy 1: An icy wind blew from the north. — С севера дул ледяной ветер.
+icy 2: Be careful, the road is icy. — Осторожно, дорога обледенела.
+pump 1: The heart is a pump. — Сердце — это насос.
+pump 2: The heart pumps blood round the body. — Сердце качает кровь по телу.
+race 1: He won the race by one second. — Он выиграл гонку на одну секунду.
+race 2: People of all races live here. — Здесь живут люди всех рас.
+reasonably 1: Let's discuss it calmly and reasonably. — Давай обсудим это спокойно и разумно.
+reasonably 2: The hotel is reasonably cheap. — Отель довольно дешёвый.
+relation 1: There's a relation between stress and sleep. — Между стрессом и сном есть связь.
+relation 2: Is he a relation of yours? — Он твой родственник?
+sting 1: A bee stung him on the neck. — Пчела ужалила его в шею.
+sting 2: The soap stings my eyes. — Мыло щиплет мне глаза.
+sting 3: Put ice on the sting. — Приложи лёд к укусу.
+supply 1: We have a good supply of water. — У нас хороший запас воды.
+supply 2: This company supplies hospitals with equipment. — Эта компания снабжает больницы оборудованием.
+tough 1: The meat was too tough to eat. — Мясо было слишком жёстким, чтобы его есть.
+tough 2: It was a tough exam. — Это был трудный экзамен.
+tough 3: Mountain people are tough. — Люди в горах выносливые.
+unit 1: Unit 7 is about the Present Perfect. — Юнит 7 — о Present Perfect.
+unit 2: A metre is a unit of length. — Метр — единица длины.
+wave 1: Big waves hit the boat. — Большие волны ударили о лодку.
+wave 2: She waved goodbye from the window. — Она помахала на прощание из окна.
+vomit 1: The child vomited twice in the night. — Ребёнка дважды рвало ночью.
+vomit 2: Is there any blood in the vomit? — В рвоте есть кровь?
+sprain 1: It's not a fracture, just a sprain. — Это не перелом, а просто растяжение.
+sprain 2: I sprained my ankle playing football. — Я растянул лодыжку, играя в футбол.
+joint 1: The knee is the largest joint. — Колено — самый крупный сустав.
+joint 2: It was our joint decision. — Это было наше совместное решение.
+insult 1: He insulted her in front of everyone. — Он оскорбил её при всех.
+insult 2: Don't take it as an insult. — Не принимай это как оскорбление.
+stool 1: He sat on a stool at the bar. — Он сидел на табурете у стойки.
+stool 2: We need a stool sample. — Нам нужен анализ кала.
+spine 1: He injured his spine in a car crash. — Он повредил позвоночник в аварии.
+spine 2: The title is on the spine of the book. — Название на корешке книги.
+colon 1: The colon absorbs water. — Толстая кишка всасывает воду.
+colon 2: Put a colon before the list. — Поставьте двоеточие перед списком.
+nerve 1: The dentist touched a nerve. — Стоматолог задел нерв.
+nerve 2: He had the nerve to ask for more money! — У него хватило наглости просить ещё денег!
+tissue 1: The scan shows damage to the lung tissue. — Снимок показывает повреждение лёгочной ткани.
+tissue 2: Do you have a tissue? My nose is running. — У тебя есть салфетка? У меня насморк.
+suture 1: The sutures will be removed in a week. — Швы снимут через неделю.
+suture 2: The surgeon sutured the wound. — Хирург наложил шов на рану.
+cast 1: Her arm was in a cast for six weeks. — Её рука шесть недель была в гипсе.
+cast 2: The film has a great cast. — У фильма отличный актёрский состав.
+cast 3: He cast the net into the water. — Он бросил сеть в воду.
+antiseptic 1: Put some antiseptic on the cut. — Обработай порез антисептиком.
+antiseptic 2: Use an antiseptic cream. — Используйте антисептический крем.
+itch 1: My mosquito bites itch. — Мои комариные укусы чешутся.
+itch 2: This cream stops the itch. — Этот крем снимает зуд.
+stiff 1: The collar was stiff and uncomfortable. — Воротник был жёстким и неудобным.
+stiff 2: I have a stiff neck this morning. — Сегодня утром у меня скована шея.
+chill 1: He has a fever and chills. — У него температура и озноб.
+chill 2: There's a chill in the air tonight. — Сегодня вечером в воздухе прохлада.
+sweat 1: I sweat a lot when I run. — Я сильно потею, когда бегаю.
+sweat 2: He wiped the sweat from his face. — Он вытер пот с лица.
+wheeze 1: The boy started to cough and wheeze. — Мальчик начал кашлять и хрипеть.
+wheeze 2: I can hear a wheeze in the left lung. — Я слышу свистящие хрипы в левом лёгком.
+murmur 1: The doctor heard a heart murmur. — Врач услышал шум в сердце.
+murmur 2: There was a murmur of voices in the next room. — Из соседней комнаты доносилось бормотание.
+murmur 3: He murmured something in his sleep. — Он что-то пробормотал во сне.
+clot 1: A blood clot blocked the artery. — Тромб закупорил артерию.
+clot 2: His blood doesn't clot properly. — У него кровь плохо сворачивается.
+recipient 1: Write the recipient's address here. — Напишите здесь адрес получателя.
+recipient 2: The kidney recipient is doing well. — Реципиент почки чувствует себя хорошо.
+disorder 1: She has an eating disorder. — У неё расстройство пищевого поведения.
+disorder 2: The room was in complete disorder. — В комнате был полный беспорядок.
+admission 1: Admission to hospital was urgent. — Госпитализация была срочной.
+admission 2: Admission to the museum is free. — Вход в музей бесплатный.
+withdrawal 1: Shaking is a symptom of withdrawal. — Дрожь — симптом синдрома отмены.
+withdrawal 2: There's a limit on cash withdrawals. — На снятие наличных есть лимит.
+palm 1: He held the coin in his palm. — Он держал монету на ладони.
+palm 2: Palms grow along the beach. — Вдоль пляжа растут пальмы.
+calf 1: I have a cramp in my calf. — У меня судорога в икре.
+calf 2: The cow is feeding her calf. — Корова кормит телёнка.
+heel 1: My new shoes hurt my heels. — Новые туфли натёрли мне пятки.
+heel 2: She can't run in high heels. — Она не может бегать на высоких каблуках.
+sole 1: There's a cut on the sole of his foot. — У него порез на подошве ступни.
+sole 2: He's the sole doctor in the village. — Он единственный врач в деревне.
+temple 1: She felt a pain in her temples. — Она почувствовала боль в висках.
+temple 2: We visited an ancient temple. — Мы посетили древний храм.
+iris 1: The iris gives the eye its colour. — Радужная оболочка придаёт глазу цвет.
+iris 2: Irises bloom in May. — Ирисы цветут в мае.
+gum 1: My gums bleed when I brush my teeth. — У меня кровоточат дёсны, когда я чищу зубы.
+gum 2: Please don't chew gum in class. — Пожалуйста, не жуйте жвачку на уроке.
+radius 1: He broke his radius near the wrist. — Он сломал лучевую кость у запястья.
+radius 2: Measure the radius of the circle. — Измерьте радиус круга.
+lower 1: He has pain in his lower back. — У него боль в нижней части спины.
+lower 2: This drug lowers cholesterol. — Это лекарство снижает холестерин.
+tips 1: Our teacher gave us some useful tips. — Наш учитель дал нам полезные советы.
+tips 2: Waiters live on their tips. — Официанты живут на чаевые.
+unfit 1: I'm so unfit that I can't run a kilometre. — Я настолько не в форме, что не могу пробежать километр.
+unfit 2: This water is unfit for drinking. — Эта вода непригодна для питья.
+could 1: I could swim when I was five. — Я умел плавать, когда мне было пять.
+could 2: Could you open the window? — Вы не могли бы открыть окно?

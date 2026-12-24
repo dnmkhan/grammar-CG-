@@ -10,3 +10,4 @@ shots/
 .ai-out/
 data/twins.json
 data/blocks.json
+data/dict.json

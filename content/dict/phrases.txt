@@ -1,0 +1,430 @@
+# expressions: looked up in the sentence itself. Verb phrases find all forms of the first verb; ~ = something may stand in between (turn it off)
+look after = ухаживать, присматривать за = take care of
+look for = искать = search for
+look forward to = ждать с нетерпением (после to — существительное или -ing)
+look up ~ = посмотреть (слово в словаре, данные)
+look at = смотреть на
+look like = быть похожим на = resemble
+look out = осторожно! = watch out
+look into = разобраться, расследовать = investigate
+look round = оглядываться, осматривать
+get up = вставать (с постели) # go to bed
+get on = садиться (в автобус, поезд); ладить # get off
+get on with = ладить с; продолжать (дело)
+get off = выходить (из автобуса, поезда) # get on
+get in = садиться (в машину); войти # get out
+get out = выходить, выбираться # get in
+get out of = выйти из; избежать
+get into = попасть в, поступить в
+get back = вернуться = return
+get over = оправиться от, пережить = recover from
+get rid of = избавиться от
+get used to = привыкнуть к
+get away with = остаться безнаказанным
+get by = справляться, обходиться
+get through = дозвониться; пройти через
+get to = добраться до = reach
+get ready = подготовиться
+get married = пожениться
+get divorced = развестись
+get dressed = одеться
+get lost = заблудиться
+give up = бросить (привычку), сдаться = quit
+give back ~ = вернуть = return
+give away ~ = отдать даром; выдать (секрет)
+give in = уступить
+go on = продолжаться, продолжать; происходить = continue
+go off = зазвонить, сработать; взорваться; испортиться (о еде)
+go out = выходить (развлечься); погаснуть
+go out with = встречаться с
+go away = уехать, уйти
+go back = вернуться
+go up = подниматься, расти # go down
+go down = опускаться, снижаться # go up
+go ahead = начинай, продолжай
+go for a walk = пойти погулять
+go wrong = пойти не так
+go through = переживать (трудности)
+go to bed = ложиться спать
+go to sleep = засыпать
+be going to = собираться (сделать); вот-вот произойдёт
+take off ~ = снять (одежду) # put on
+take care of = заботиться о = look after
+take part in = принимать участие в
+take place = происходить, состояться = happen
+take after = быть похожим на (родителя)
+take up ~ = начать заниматься (хобби)
+take over ~ = взять на себя, перенять
+take on ~ = нанять; взяться за
+take away ~ = убрать, унести
+take down ~ = снять, разобрать
+take back ~ = вернуть (в магазин)
+take out ~ = вынуть, вынести
+take notes = делать записи, конспектировать
+put on ~ = надеть; включить; поставить # take off
+put off ~ = отложить = postpone
+put out ~ = потушить = extinguish
+put up with = мириться с, терпеть = tolerate
+put up ~ = повесить, поднять
+put away ~ = убрать на место
+put down ~ = положить; записать
+put back ~ = положить на место
+turn on ~ = включить # turn off
+turn off ~ = выключить # turn on
+turn up = появиться, прийти = arrive
+turn down ~ = отклонить; сделать тише
+turn into = превратить(ся) в
+turn out = оказаться
+turn over = перевернуть(ся)
+turn round = обернуться
+switch on ~ = включить # switch off
+switch off ~ = выключить # switch on
+bring up ~ = воспитывать; поднимать (тему) = raise
+bring back ~ = вернуть, принести обратно
+break down = сломаться (о машине); расплакаться
+break up = расстаться
+break into = вломиться в
+break out = вспыхнуть, начаться (о войне, пожаре)
+break off = отломить(ся); прервать
+call off ~ = отменить = cancel
+call back ~ = перезвонить
+carry on = продолжать = continue
+carry out ~ = выполнить, провести = perform
+check in = зарегистрироваться (в отеле, на рейс) # check out
+check out = выехать из отеля; посмотреть, проверить
+come back = вернуться
+come up with = придумать
+come across = случайно найти, наткнуться на
+come in = войти
+come from = быть родом из
+come on = давай!, ну же!
+come round = прийти в сознание (брит.); зайти в гости
+come true = сбыться
+cut down on = сократить (потребление)
+cut down ~ = срубить; сократить
+cut off ~ = отрезать, отключить
+cut out ~ = вырезать, исключить
+drop out of = бросить (учёбу)
+drop out = бросить (учёбу)
+drop off ~ = высадить, подвезти; задремать
+fall asleep = заснуть
+fall behind = отстать
+fall off = упасть с
+fall over = упасть
+fall in love = влюбиться
+fall out with = поссориться с
+figure out ~ = понять, разобраться = work out
+fill in ~ = заполнить (форму)
+fill up ~ = наполнить
+find out ~ = узнать, выяснить = discover
+grow up = вырасти, стать взрослым
+hand in ~ = сдать (работу) = submit
+hand out ~ = раздать
+hang up = положить трубку
+hold on = подождать; держаться
+hurry up = поторопиться
+keep on = продолжать = continue
+keep up with = не отставать от
+keep in touch = поддерживать связь
+keep an eye on = присматривать за
+knock out ~ = нокаутировать; вырубить
+knock over ~ = опрокинуть; сбить
+knock down ~ = сбить (машиной); снести
+leave out ~ = пропустить, не включить = omit
+let down ~ = подвести, разочаровать = disappoint
+let out ~ = выпустить
+lie down = прилечь
+lock out ~ = захлопнуть дверь (остаться снаружи)
+log in = войти в систему # log out
+make up ~ = придумать; составлять = invent
+make up your mind = решиться, принять решение
+make sure = убедиться
+make sense = иметь смысл
+make friends = подружиться
+move in = въехать (в новое жильё) # move out
+move out = съехать (с жилья)
+pass out = потерять сознание = faint
+pass away = умереть (мягко) = die
+pay back ~ = вернуть долг
+pay attention to = обращать внимание на
+pick up ~ = поднять; забрать (на машине); нахвататься
+plug in ~ = включить в розетку
+point out ~ = отметить, указать на
+run out of = исчерпать (закончилось)
+run away = убежать
+run over ~ = переехать, сбить
+run into = случайно встретить; врезаться в
+rule out ~ = исключить (диагноз, вариант)
+see off ~ = проводить (на вокзал)
+set off = отправиться в путь
+set up ~ = основать; настроить
+show off = хвастаться
+show up = появиться = turn up
+show round ~ = показать (место), провести экскурсию
+shut down ~ = закрыть, выключить
+sit down = сесть # stand up
+slow down = замедлиться # speed up
+sort out ~ = разобраться, уладить
+split up = расстаться
+stand up = встать # sit down
+stand for = означать
+stay up = не ложиться спать
+stick to = придерживаться
+take it easy = не напрягайся, успокойся
+talk over ~ = обсудить
+tell off ~ = отругать
+tell apart ~ = различать
+think of = придумать; думать о
+think over ~ = обдумать
+throw away ~ = выбросить
+tidy up ~ = навести порядок
+try on ~ = примерить
+try out ~ = опробовать
+use up ~ = израсходовать
+wake up ~ = проснуться, разбудить
+warm up = разогреть(ся)
+wash up = мыть посуду (брит.)
+watch out = осторожно! = look out
+wear off = проходить (о действии лекарства)
+wear out ~ = износить; измотать
+work out ~ = тренироваться; получиться; решить
+write down ~ = записать
+write back = написать в ответ
+back up ~ = сделать резервную копию; поддержать
+beat up ~ = избить
+blow up ~ = взорвать; надуть
+blow out ~ = задуть
+burn down = сгореть дотла
+cheer up = взбодриться
+clear up ~ = прояснить(ся); убрать
+close down = закрыть(ся) насовсем
+cross out ~ = зачеркнуть
+deal with = разбираться с, справляться с
+depend on = зависеть от
+do up ~ = застегнуть; отремонтировать
+do without = обходиться без
+eat out = есть вне дома
+end up = в итоге оказаться
+belong to = принадлежать
+consist of = состоять из
+believe in = верить в
+listen to = слушать
+wait for = ждать (кого-то, что-то)
+ask for = просить (что-то)
+pay for = платить за
+apply for = подавать заявку на
+suffer from = страдать от
+insist on = настаивать на
+rely on = полагаться на = depend on
+care about = неравнодушно относиться к
+care for = ухаживать за
+hear from = получать вести от
+hear of = слышать о (существовании)
+remind of ~ = напоминать о
+succeed in = преуспеть в, суметь
+concentrate on = сосредоточиться на
+happen to = случиться с
+speak to = говорить с
+used to = раньше (делал, а теперь нет)
+be used to = привыкнуть, быть привычным к
+be supposed to = должен (так принято, так договорились)
+be able to = мочь, быть в состоянии
+be about to = вот-вот, собираться (прямо сейчас)
+be allowed to = иметь разрешение
+be likely to = вероятно (сделает)
+be born = родиться
+have to = быть вынужденным, приходиться
+have got = иметь (у меня есть)
+have got to = быть вынужденным = have to
+had better = лучше бы (совет с предупреждением)
+would rather = предпочёл бы
+would like = хотел бы
+would you mind = не могли бы вы
+can't help = не могу не (сделать)
+can't stand = терпеть не могу
+can't wait = жду не дождусь
+in spite of = несмотря на = despite
+because of = из-за
+instead of = вместо
+in front of = перед
+in case = на случай, если
+in case of = в случае
+in time = вовремя (с запасом) 
+on time = вовремя (по расписанию)
+in the end = в конце концов, в итоге
+at the end = в конце
+at first = сначала, поначалу
+at last = наконец-то
+at least = по крайней мере, хотя бы
+at the moment = в данный момент
+at the same time = одновременно
+at all = совсем, вообще
+at once = сразу, немедленно
+as soon as = как только
+as long as = при условии, что; пока
+as well as = так же, как и
+as well = тоже, также
+as if = как будто
+as though = как будто
+as far as = насколько
+even if = даже если
+even though = хотя (несмотря на факт)
+so that = чтобы
+so far = до сих пор, пока что
+such as = такой как, например
+for example = например
+for ages = очень давно, сто лет
+for good = навсегда
+for a while = некоторое время
+of course = конечно
+no longer = больше не
+not yet = ещё нет
+no one = никто
+each other = друг друга
+one another = друг друга
+a lot of = много
+lots of = много
+a few = несколько
+a little = немного
+a bit = немного
+a couple of = пара, несколько
+a number of = ряд, несколько
+a great deal of = много
+plenty of = много, полно
+all right = хорошо, в порядке
+all over = повсюду
+all of a sudden = внезапно
+right now = прямо сейчас
+right away = сразу
+straight away = сразу
+just now = только что
+from now on = с этого момента
+these days = в наши дни
+the other day = на днях
+by the time = к тому времени, как
+by the way = кстати
+by accident = случайно
+by chance = случайно
+by mistake = по ошибке
+by heart = наизусть
+by hand = вручную
+on purpose = нарочно
+on my own = самостоятельно, один
+on holiday = в отпуске
+on business = по делам
+on foot = пешком
+on duty = на дежурстве
+on the way = по дороге
+in the way = на пути, мешает
+in a hurry = в спешке
+in fact = на самом деле
+in general = в целом
+in advance = заранее
+in hospital = в больнице (на лечении)
+in pain = с болью
+in favour of = за, в пользу
+in charge of = ответственный за
+in need of = нуждающийся в
+in order to = чтобы
+next to = рядом с
+close to = близко к
+due to = из-за, вследствие
+thanks to = благодаря
+according to = согласно, по словам
+apart from = кроме, помимо
+except for = за исключением
+up to = до, вплоть до
+out of = из
+out of order = не работает (сломан)
+out of breath = запыхавшийся
+rather than = а не, вместо того чтобы
+sooner or later = рано или поздно
+now and then = время от времени
+more or less = более или менее
+once a week = раз в неделю
+it's worth = стоит (сделать)
+it's no use = бесполезно
+it's time = пора
+no matter = неважно
+never mind = ничего страшного, неважно
+no wonder = неудивительно
+how long = как долго
+how often = как часто
+how far = как далеко
+how about = как насчёт
+what about = как насчёт
+what kind of = какой, какого рода
+afraid of = боящийся
+good at = хорошо умеющий
+bad at = плохо умеющий
+interested in = интересующийся
+keen on = увлечённый
+proud of = гордый (кем-то, чем-то)
+famous for = известный чем-то
+fond of = любящий
+tired of = уставший от
+full of = полный (чего-то)
+married to = женат на, замужем за
+responsible for = ответственный за
+similar to = похожий на
+different from = отличающийся от
+allergic to = имеющий аллергию на
+fed up with = сыт по горло
+short of = испытывающий нехватку
+side effect = побочный эффект
+side effects = побочные эффекты
+blood pressure = артериальное давление
+blood test = анализ крови
+blood sample = проба крови
+heart attack = инфаркт
+heart rate = частота сердечных сокращений
+sore throat = больное горло
+first aid = первая помощь
+general practitioner = терапевт, врач общей практики
+operating theatre = операционная
+medical history = анамнез, история болезни
+medical student = студент-медик
+intensive care = реанимация
+waiting room = комната ожидания, приёмная
+physical examination = врачебный осмотр
+ice cream = мороженое
+post office = почта
+traffic jam = пробка (на дороге)
+traffic lights = светофор
+credit card = кредитная карта
+high school = старшая школа
+living room = гостиная
+present continuous = настоящее длительное время (I am doing)
+present simple = настоящее простое время (I do)
+present perfect = настоящее совершённое время (I have done)
+past simple = прошедшее простое время (I did)
+past continuous = прошедшее длительное время (I was doing)
+past perfect = прошедшее совершённое время (I had done)
+reported speech = косвенная речь
+passive voice = страдательный залог
+phrasal verb = фразовый глагол
+phrasal verbs = фразовые глаголы
+relative clause = придаточное с who, which, that
+on call = на дежурстве (врач, которого могут вызвать)
+search for = искать
+speed up = ускорять(ся) # slow down
+mix up ~ = перепутать
+log out = выйти (из аккаунта) # log in
+lead to = приводить к = cause
+say sorry = извиниться = apologise
+learn by heart = выучить наизусть
+in addition to = в дополнение к, кроме
+ought to = следует, должен (почти как should) = should
+want to = хотеть (что-то делать)
+arrive at = прибывать в, на (здание, вокзал)
+agree to = соглашаться на
+far from = далеко от # near
+feel like = хотеться (после like — -ing); чувствовать себя как
+get better = поправляться, становиться лучше # get worse
+get worse = становиться хуже # get better
+recover from = поправляться после
+last name = фамилия = surname
+by yourself = сам, в одиночку
+high temperature = высокая температура = fever
+make use of = использовать = use
+once more = ещё раз = again

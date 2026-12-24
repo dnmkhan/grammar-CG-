@@ -1,0 +1,545 @@
+qualified: She's a qualified nurse. — Она дипломированная медсестра.
+quality: The quality of the sound is poor. — Качество звука плохое.
+queen: The queen waved to the people. — Королева помахала людям.
+quit: He quit his job last week. — На прошлой неделе он уволился.
+raise: Raise your hand if you know the answer. — Поднимите руку, если знаете ответ.
+rare: It's a rare disease. — Это редкая болезнь.
+react: How did he react to the news? — Как он отреагировал на новость?
+realise: I realised that I was wrong. — Я осознал, что был неправ.
+recent: Do you have a recent photo? — У вас есть недавняя фотография?
+receptionist: The receptionist will give you a form. — Администратор даст вам анкету.
+recipe: Give me the recipe for this cake. — Дай мне рецепт этого торта.
+recover: She recovered in two weeks. — Она выздоровела за две недели.
+recovery: We wish you a quick recovery. — Желаем вам скорого выздоровления.
+reduce: This cream reduces pain. — Этот крем уменьшает боль.
+register: Register at the clinic first. — Сначала зарегистрируйтесь в клинике.
+reject: They rejected his application. — Его заявление отклонили.
+remain: Please remain in your seats. — Пожалуйста, оставайтесь на своих местах.
+repeat: Could you repeat that, please? — Повторите, пожалуйста.
+reported: In reported speech we change the tense. — В косвенной речи мы меняем время.
+require: The operation requires great skill. — Операция требует большого мастерства.
+resemble: She resembles her mother. — Она похожа на свою мать.
+respond: The patient responded well to treatment. — Пациент хорошо отреагировал на лечение.
+rice: We eat rice twice a week. — Мы едим рис два раза в неделю.
+rock: The boat hit a rock. — Лодка ударилась о скалу.
+romantic: They had a romantic dinner. — У них был романтический ужин.
+row: We sat in the front row. — Мы сидели в первом ряду.
+rucksack: My rucksack is full of books. — Мой рюкзак полон книг.
+runner: The runner fell near the finish. — Бегун упал у финиша.
+rush: Don't rush, we have time. — Не спеши, у нас есть время.
+sadness: There was sadness in her eyes. — В её глазах была грусть.
+salary: His salary is paid on the fifth. — Зарплату ему платят пятого числа.
+satisfied: Are you satisfied with the result? — Вы довольны результатом?
+scar: The operation left a small scar. — После операции остался небольшой шрам.
+scared: I'm scared of dogs. — Я боюсь собак.
+scary: It was a scary film. — Это был страшный фильм.
+scenery: The scenery in Altai is amazing. — Пейзажи на Алтае потрясающие.
+science: Medicine is both a science and an art. — Медицина — и наука, и искусство.
+scissors: I need scissors to cut the paper. — Мне нужны ножницы, чтобы разрезать бумагу.
+self: She's not her usual self today. — Она сегодня сама не своя.
+selfish: It's selfish to think only of yourself. — Думать только о себе эгоистично.
+semester: We have six subjects this semester. — В этом семестре у нас шесть предметов.
+separately: Can we pay separately? — Можно нам заплатить отдельно?
+serious: Is it serious, doctor? — Это серьёзно, доктор?
+severe: He has a severe headache. — У него сильнейшая головная боль.
+shape: The cake is in the shape of a heart. — Торт в форме сердца.
+shave: He shaves every morning. — Он бреется каждое утро.
+shine: The sun is shining. — Светит солнце.
+ship: The ship arrived at the port. — Корабль прибыл в порт.
+shocking: The news was shocking. — Новость была шокирующей.
+shortly: The doctor will see you shortly. — Врач скоро вас примет.
+shrink: My sweater shrank in the wash. — Мой свитер сел после стирки.
+sidewalk: He left his bike on the sidewalk. — Он оставил велосипед на тротуаре.
+simple: The rule is very simple. — Правило очень простое.
+simply: Simply press this button. — Просто нажмите эту кнопку.
+sing: She sings in the shower. — Она поёт в душе.
+singer: My favourite singer is Dimash. — Мой любимый певец — Димаш.
+singular: «Child» is singular. — «Child» — единственное число.
+size: What size are you? — Какой у вас размер?
+skeleton: There's a skeleton in the anatomy room. — В кабинете анатомии стоит скелет.
+skill: Listening is an important skill for a doctor. — Умение слушать — важный навык для врача.
+sleeve: Roll up your sleeve, please. — Закатайте рукав, пожалуйста.
+slice: Would you like a slice of pizza? — Хочешь ломтик пиццы?
+slim: She's tall and slim. — Она высокая и стройная.
+smoker: He's a heavy smoker. — Он заядлый курильщик.
+socket: There's a socket behind the bed. — За кроватью есть розетка.
+soft: The baby has soft skin. — У малыша мягкая кожа.
+software: This software is free. — Эта программа бесплатная.
+somebody: Somebody is knocking at the door. — Кто-то стучит в дверь.
+sore: I have a sore throat. — У меня болит горло.
+sour: Lemons are sour. — Лимоны кислые.
+spare: I read in my spare time. — В свободное время я читаю.
+special: Today is a special day. — Сегодня особенный день.
+specific: Can you be more specific? — Можно поконкретнее?
+spectacles: Grandpa can't read without his spectacles. — Дедушка не может читать без очков.
+speech: He made a short speech at the wedding. — На свадьбе он произнёс короткую речь.
+speed: The speed limit is 60. — Ограничение скорости — 60.
+spell: How do you spell «doctor»? — Как пишется «doctor»?
+spelling: English spelling is difficult. — Английское правописание трудное.
+split: Let's split the bill. — Давай разделим счёт.
+stare: It's rude to stare at people. — Невежливо пристально смотреть на людей.
+statistics: Statistics show that fewer people smoke now. — Статистика показывает, что сейчас курит меньше людей.
+stomach: I have a pain in my stomach. — У меня болит живот.
+stone: He threw a stone into the water. — Он бросил камень в воду.
+strangely: She looked at me strangely. — Она странно посмотрела на меня.
+stranger: Don't open the door to strangers. — Не открывай дверь незнакомцам.
+strength: He lost his strength after the illness. — После болезни он потерял силу.
+stressful: Nursing is a stressful job. — Работа медсестры очень напряжённая.
+strict: Our teacher is strict but fair. — Наш учитель строгий, но справедливый.
+stupid: That was a stupid question. — Это был глупый вопрос.
+subway: The subway is closed at night. — Ночью метро закрыто.
+success: The operation was a success. — Операция прошла успешно.
+successful: She's a successful surgeon. — Она успешный хирург.
+sudden: He felt a sudden pain. — Он почувствовал внезапную боль.
+suggestion: I have a suggestion. Let's walk. — У меня есть предложение. Пойдём пешком.
+suitable: This film isn't suitable for children. — Этот фильм не подходит детям.
+suitcase: My suitcase is too heavy. — Мой чемодан слишком тяжёлый.
+sunny: It will be sunny tomorrow. — Завтра будет солнечно.
+sunrise: We got up before sunrise. — Мы встали до восхода солнца.
+sunset: The sunset over the lake was beautiful. — Закат над озером был красивый.
+superlative: «The best» is a superlative. — «The best» — превосходная степень.
+supermarket: I met him in the supermarket. — Я встретил его в супермаркете.
+supper: We have supper at eight. — Мы ужинаем в восемь.
+supplies: Medical supplies arrived yesterday. — Вчера прибыли медицинские припасы.
+surely: Surely you remember me! — Ты ведь наверняка меня помнишь!
+surgical: Put on surgical gloves. — Наденьте хирургические перчатки.
+surname: Write your name and surname. — Напишите имя и фамилию.
+surprising: It's not surprising that he's tired. — Неудивительно, что он устал.
+surprisingly: The test was surprisingly easy. — Тест был удивительно лёгким.
+survive: Only two people survived the crash. — В аварии выжили только двое.
+swell: His knee began to swell. — Его колено начало опухать.
+syrup: Give the child a spoon of cough syrup. — Дайте ребёнку ложку сиропа от кашля.
+system: The immune system protects us. — Нас защищает иммунная система.
+talented: She's a talented singer. — Она талантливая певица.
+task: The first task was easy. — Первое задание было лёгким.
+tasty: The soup is really tasty. — Суп очень вкусный.
+tax: We pay tax on our income. — Мы платим налог с дохода.
+telephone: The telephone rang at midnight. — В полночь зазвонил телефон.
+television: He fell asleep in front of the television. — Он уснул перед телевизором.
+terrified: She's terrified of spiders. — Она в ужасе от пауков.
+theft: He reported the theft to the police. — Он сообщил о краже в полицию.
+theirs: Our house is small, theirs is big. — Наш дом маленький, а их — большой.
+theory: In theory it's easy, in practice it isn't. — В теории это легко, на практике — нет.
+therefore: He's ill and therefore can't come. — Он болен и поэтому не может прийти.
+thermometer: The thermometer shows 38. — Градусник показывает 38.
+thick: It's a thick book: 900 pages. — Это толстая книга: 900 страниц.
+thief: The thief ran away. — Вор убежал.
+thin: He's tall and thin. — Он высокий и худой.
+threaten: The man threatened to call the police. — Мужчина угрожал вызвать полицию.
+throat: Open your mouth, I'll look at your throat. — Откройте рот, я посмотрю горло.
+throughout: It rained throughout the night. — Дождь шёл всю ночь напролёт.
+thunderstorm: The dog is afraid of thunderstorms. — Собака боится грозы.
+tight: These jeans are too tight. — Эти джинсы слишком тесные.
+tiring: It was a long and tiring day. — Это был долгий и утомительный день.
+tiredness: Tiredness is a common symptom. — Усталость — частый симптом.
+toast: I had toast and eggs for breakfast. — На завтрак у меня были тосты с яйцами.
+tomato: Cut the tomatoes in half. — Разрежь помидоры пополам.
+tool: A dictionary is a useful tool. — Словарь — полезный инструмент.
+toothache: I couldn't sleep because of toothache. — Я не мог спать из-за зубной боли.
+toothpaste: We've run out of toothpaste. — У нас кончилась зубная паста.
+topic: What's the topic of your talk? — Какая тема твоего доклада?
+totally: I totally forgot about it. — Я совершенно забыл об этом.
+tour: We took a tour of the old city. — Мы поехали на экскурсию по старому городу.
+towards: He walked towards the door. — Он пошёл к двери.
+toy: The floor was covered with toys. — Пол был усыпан игрушками.
+transfer: The patient was transferred to another ward. — Пациента перевели в другую палату.
+translation: This is a good translation of the poem. — Это хороший перевод стихотворения.
+translator: She works as a translator. — Она работает переводчиком.
+transplant: He needs a heart transplant. — Ему нужна пересадка сердца.
+transport: Public transport is cheap here. — Общественный транспорт здесь дешёвый.
+trash: Put it in the trash. — Выбрось это в мусор.
+trousers: He bought black trousers. — Он купил чёрные брюки.
+tumour: The tumour was removed. — Опухоль удалили.
+twin: My twin looks exactly like me. — Мой близнец выглядит точно как я.
+tyre: We have a flat tyre. — У нас спустило колесо.
+ugly: It's an ugly building. — Это уродливое здание.
+uncountable: «Water» is uncountable. — «Вода» — неисчисляемое.
+understanding: Thank you for your understanding. — Спасибо за понимание.
+unexpectedly: He arrived unexpectedly. — Он приехал неожиданно.
+unfair: It's unfair to blame her. — Несправедливо винить её.
+unfortunately: Unfortunately, we're closed. — К сожалению, мы закрыты.
+unfriendly: The staff were cold and unfriendly. — Персонал был холодным и неприветливым.
+uniform: Nurses wear a blue uniform. — Медсёстры носят синюю форму.
+unnecessary: This test is unnecessary. — Этот анализ не нужен.
+unusual: That's an unusual name. — Это необычное имя.
+unwell: I felt unwell and went home. — Я почувствовал себя плохо и ушёл домой.
+upon: The story is based upon real events. — История основана на реальных событиях.
+upstairs: The bedrooms are upstairs. — Спальни наверху.
+urgent: It's urgent, call me back! — Это срочно, перезвони мне!
+urgently: He urgently needs blood. — Ему срочно нужна кровь.
+useless: This old map is useless. — Эта старая карта бесполезна.
+vacation: They're on vacation in Greece. — Они в отпуске в Греции.
+vaccination: Vaccination protects children. — Вакцинация защищает детей.
+valve: One of his heart valves is damaged. — У него повреждён один из клапанов сердца.
+vase: Put the flowers in a vase. — Поставь цветы в вазу.
+vegetable: Eat more vegetables. — Ешь больше овощей.
+version: This is the latest version of the app. — Это последняя версия приложения.
+video: She made a video about her work. — Она сняла видео о своей работе.
+violin: He plays the violin. — Он играет на скрипке.
+visitor: Visitors must leave at eight. — Посетители должны уйти в восемь.
+vital: Water is vital for life. — Вода жизненно необходима.
+warning: He left without warning. — Он ушёл без предупреждения.
+weak: She's still weak after the flu. — Она ещё слаба после гриппа.
+weakness: Chocolate is my weakness. — Шоколад — моя слабость.
+west: The sun sets in the west. — Солнце садится на западе.
+whatever: Eat whatever you want. — Ешь всё, что хочешь.
+wheel: One wheel came off the car. — У машины отвалилось одно колесо.
+whereas: He's calm, whereas his brother is noisy. — Он спокойный, тогда как его брат шумный.
+wherever: Sit wherever you like. — Садись где хочешь.
+white: Doctors wear white coats. — Врачи носят белые халаты.
+whoever: Whoever is last, close the door. — Кто выйдет последним, закройте дверь.
+wide: The river is very wide here. — Река здесь очень широкая.
+widow: She became a widow at thirty. — Она стала вдовой в тридцать лет.
+wife: His wife is a dentist. — Его жена — стоматолог.
+willing: Are you willing to help? — Вы готовы помочь?
+windy: It's too windy for an umbrella. — Слишком ветрено для зонта.
+wine: They drank red wine. — Они пили красное вино.
+winner: The winner gets a prize. — Победитель получает приз.
+witness: The police spoke to a witness. — Полиция поговорила со свидетелем.
+wonderful: What a wonderful surprise! — Какой чудесный сюрприз!
+worker: The workers are building a road. — Рабочие строят дорогу.
+workout: I'm tired after my workout. — Я устал после тренировки.
+writer: Auezov is a famous Kazakh writer. — Ауэзов — известный казахский писатель.
+zero: It's five degrees below zero. — На улице пять градусов ниже нуля.
+zoo: We saw a tiger at the zoo. — В зоопарке мы видели тигра.
+gonna: I'm gonna call her. — Я позвоню ей (собираюсь позвонить).
+wanna: Do you wanna come with us? — Хочешь пойти с нами?
+goodnight: Goodnight, sleep well! — Спокойной ночи, сладких снов!
+nauryz: At Nauryz we eat nauryz-kozhe. — На Наурыз мы едим наурыз-коже.
+gerund: After «enjoy» we use a gerund. — После «enjoy» мы используем герундий.
+infinitive: «To go» is an infinitive. — «To go» — инфинитив.
+conditional: This is a second conditional sentence. — Это условное предложение второго типа.
+bind: He bound the papers with string. — Он связал бумаги верёвкой.
+bazaar: We bought dried fruit at the bazaar. — На базаре мы купили сухофрукты.
+cannot: I cannot open this file. — Я не могу открыть этот файл.
+cracker: She ate a few crackers. — Она съела несколько крекеров.
+diagram: The diagram shows the parts of the heart. — Схема показывает части сердца.
+drone: The drone filmed the city from above. — Дрон снял город сверху.
+ecg: The ECG is normal. — ЭКГ в норме.
+ct: The doctor sent him for a CT scan. — Врач отправил его на КТ.
+cbc: The CBC shows a low haemoglobin level. — Общий анализ крови показывает низкий гемоглобин.
+educate: Schools educate our children. — Школы дают образование нашим детям.
+embarrass: Don't embarrass me in front of my friends! — Не ставь меня в неловкое положение перед друзьями!
+engage: A good teacher engages every student. — Хороший учитель вовлекает каждого ученика.
+extensive: He has extensive experience. — У него обширный опыт.
+extinguish: It took an hour to extinguish the fire. — Чтобы потушить пожар, понадобился час.
+flatmate: My flatmate cooks very well. — Мой сосед по квартире очень хорошо готовит.
+foolish: It was foolish to drive so fast. — Было глупо ехать так быстро.
+freeway: The freeway was empty at night. — Ночью автострада была пустой.
+fully: I fully agree with you. — Я полностью с тобой согласен.
+gasoline: Gasoline is getting more expensive. — Бензин дорожает.
+giraffe: A giraffe has a very long neck. — У жирафа очень длинная шея.
+gladly: I'll gladly help you. — Я с радостью тебе помогу.
+greatly: Her health has greatly improved. — Её здоровье значительно улучшилось.
+gymnastics: She did gymnastics as a child. — В детстве она занималась гимнастикой.
+haematology: He works in haematology. — Он работает в отделении гематологии.
+haemoglobin: Haemoglobin carries oxygen. — Гемоглобин переносит кислород.
+hallway: The bathroom is at the end of the hallway. — Ванная в конце коридора.
+handwrite: He handwrites all his letters. — Он пишет все письма от руки.
+heartburn: Spicy food gives me heartburn. — От острой еды у меня изжога.
+impress: He wanted to impress the examiner. — Он хотел произвести впечатление на экзаменатора.
+influenza: Influenza spreads quickly in winter. — Зимой грипп быстро распространяется.
+insure: Is your car insured? — Твоя машина застрахована?
+jazz: They listen to jazz in the evenings. — По вечерам они слушают джаз.
+jog: She jogs in the park every morning. — Она каждое утро бегает трусцой в парке.
+kilogram: The baby weighs four kilograms. — Малыш весит четыре килограмма.
+lastly: Lastly, I'd like to thank my family. — И наконец, я хочу поблагодарить свою семью.
+lateness: I apologise for my lateness. — Прошу прощения за опоздание.
+lunchtime: The cafe is full at lunchtime. — В обеденное время в кафе полно людей.
+maternity: She works in the maternity ward. — Она работает в родильном отделении.
+mathematics: He teaches mathematics. — Он преподаёт математику.
+midwife: The midwife delivered the baby. — Роды приняла акушерка.
+millionaire: He became a millionaire at thirty. — В тридцать лет он стал миллионером.
+oesophagus: Food goes down the oesophagus to the stomach. — По пищеводу пища попадает в желудок.
+ophthalmologist: The ophthalmologist checked my eyes. — Офтальмолог проверил мне глаза.
+optional: This question is optional. — Этот вопрос необязательный.
+organ: The skin is the largest organ. — Кожа — самый большой орган.
+pancreas: The pancreas makes insulin. — Поджелудочная железа вырабатывает инсулин.
+physicist: Einstein was a physicist. — Эйнштейн был физиком.
+physician: Ask your physician about the dose. — Спросите своего врача о дозе.
+policeman: The policeman stopped the car. — Полицейский остановил машину.
+policewoman: A policewoman helped the lost child. — Женщина-полицейский помогла потерявшемуся ребёнку.
+popcorn: We ate popcorn during the film. — Во время фильма мы ели попкорн.
+pray: She prays every morning. — Она молится каждое утро.
+publicly: He publicly admitted his mistake. — Он публично признал свою ошибку.
+pyramid: The pyramids are in Egypt. — Пирамиды находятся в Египте.
+refrigerator: Keep the vaccine in the refrigerator. — Храните вакцину в холодильнике.
+regain: He regained consciousness in the ambulance. — Он пришёл в сознание в скорой.
+renew: I must renew my passport. — Мне нужно обновить паспорт.
+renovate: They're renovating the old hospital. — Старую больницу ремонтируют.
+royal: The royal family lives here. — Здесь живёт королевская семья.
+satisfy: This answer didn't satisfy me. — Этот ответ меня не удовлетворил.
+scalpel: The surgeon asked for a scalpel. — Хирург попросил скальпель.
+scarcely: I could scarcely believe it. — Я едва мог в это поверить.
+scare: You scared me! — Ты меня напугал!
+seed: Plant the seeds in spring. — Посади семена весной.
+servant: The rich family had many servants. — У богатой семьи было много слуг.
+shallow: The river is shallow here, you can walk across. — Река здесь мелкая, можно перейти пешком.
+socks: Put on warm socks. — Надень тёплые носки.
+southern: They live in southern Kazakhstan. — Они живут на юге Казахстана (в южном Казахстане).
+northern: Winters are cold in the northern regions. — В северных регионах холодные зимы.
+western: She likes western music. — Ей нравится западная музыка.
+sterilise: Sterilise the needle first. — Сначала простерилизуйте иглу.
+storeroom: The boxes are in the storeroom. — Коробки в кладовой.
+subjunctive: «I suggest he go» is a subjunctive. — «I suggest he go» — сослагательное наклонение.
+sue: He sued the hospital. — Он подал в суд на больницу.
+tag: Check the price tag. — Посмотри на ценник.
+tennis: Do you play tennis? — Ты играешь в теннис?
+terrify: Heights terrify me. — Высота приводит меня в ужас.
+tiger: There are few tigers left in the wild. — В дикой природе осталось мало тигров.
+undress: Please undress to the waist. — Разденьтесь до пояса, пожалуйста.
+unplug: Unplug the iron before you leave. — Выключи утюг из розетки перед уходом.
+vast: The steppe is vast. — Степь огромна.
+volcano: The volcano is still active. — Вулкан ещё активен.
+wire: Don't touch that wire! — Не трогай этот провод!
+wow: Wow, you speak so well! — Вау, ты так хорошо говоришь!
+yoga: Yoga helps me relax. — Йога помогает мне расслабиться.
+zip: The zip on my jacket is broken. — На моей куртке сломалась молния.
+cardiac: He had a cardiac arrest. — У него случилась остановка сердца.
+swelling: The swelling went down in two days. — Отёк спал за два дня.
+rash: The baby has a rash on his back. — У малыша сыпь на спине.
+bleed: My nose is bleeding. — У меня идёт кровь из носа.
+bleeding: Press here to stop the bleeding. — Нажмите здесь, чтобы остановить кровотечение.
+sneeze: Cover your mouth when you sneeze. — Прикрывай рот, когда чихаешь.
+pregnant: She's five months pregnant. — Она на пятом месяце беременности.
+pregnancy: Don't take this drug during pregnancy. — Не принимайте это лекарство во время беременности.
+bruise: He has a big bruise on his leg. — У него большой синяк на ноге.
+limb: He lost a limb in the accident. — В аварии он потерял конечность.
+chronic: Diabetes is a chronic disease. — Диабет — хроническое заболевание.
+acute: She was brought in with acute pain. — Её привезли с острой болью.
+inflammation: The drug reduces inflammation. — Лекарство снимает воспаление.
+relief: What a relief: the test is negative! — Какое облегчение: тест отрицательный!
+appetite: Has he lost his appetite? — У него пропал аппетит?
+fasting: Take a fasting blood test in the morning. — Утром сдайте анализ крови натощак.
+dosage: Never change the dosage yourself. — Никогда не меняйте дозировку сами.
+nauseous: The smell made me nauseous. — От этого запаха меня затошнило.
+angina: He gets angina when he climbs the stairs. — Когда он поднимается по лестнице, у него приступы стенокардии.
+tonsillitis: The child has tonsillitis and can't swallow. — У ребёнка ангина, он не может глотать.
+concussion: He hit his head and got a concussion. — Он ударился головой и получил сотрясение мозга.
+gut: Food stays in the gut for hours. — Пища часами находится в кишечнике.
+bladder: Your bladder must be full for this scan. — Для этого УЗИ мочевой пузырь должен быть полным.
+gallbladder: There are stones in her gallbladder. — У неё камни в желчном пузыре.
+thyroid: The thyroid is in the neck. — Щитовидная железа находится на шее.
+uterus: The baby grows in the uterus. — Ребёнок растёт в матке.
+womb: The baby moves in the womb. — Ребёнок шевелится в матке.
+bowel: He had surgery on his bowel. — Ему сделали операцию на кишечнике.
+intestine: The small intestine is about six metres long. — Длина тонкой кишки около шести метров.
+spleen: The spleen was damaged in the crash. — В аварии была повреждена селезёнка.
+rib: She broke two ribs. — Она сломала два ребра.
+skull: The skull protects the brain. — Череп защищает мозг.
+brain: The brain needs oxygen. — Мозгу нужен кислород.
+vein: The nurse couldn't find a vein. — Медсестра не могла найти вену.
+artery: Arteries carry blood from the heart. — Артерии несут кровь от сердца.
+aorta: The aorta is the largest artery. — Аорта — самая крупная артерия.
+tendon: A tendon connects muscle to bone. — Сухожилие соединяет мышцу с костью.
+ligament: He tore a ligament in his knee. — Он порвал связку колена.
+cartilage: There's cartilage between the bones of a joint. — Между костями сустава есть хрящ.
+marrow: Blood cells form in the bone marrow. — Клетки крови образуются в костном мозге.
+gland: Sweat glands cool the body. — Потовые железы охлаждают тело.
+hormone: Insulin is a hormone. — Инсулин — это гормон.
+asthma: People with asthma carry an inhaler. — Люди с астмой носят с собой ингалятор.
+bronchitis: He's been coughing since he had bronchitis. — Он кашляет с тех пор, как болел бронхитом.
+tuberculosis: Tuberculosis usually affects the lungs. — Туберкулёз обычно поражает лёгкие.
+hepatitis: There's a vaccine against hepatitis B. — Есть вакцина против гепатита B.
+hypertension: Hypertension has no symptoms at first. — Сначала гипертония протекает без симптомов.
+hypotension: Hypotension can make you dizzy. — От пониженного давления может кружиться голова.
+leukaemia: Leukaemia is a cancer of the blood. — Лейкоз — это рак крови.
+cancer: The cancer was found early. — Рак обнаружили рано.
+malignant: The biopsy showed a malignant tumour. — Биопсия показала злокачественную опухоль.
+biopsy: The biopsy results will come on Friday. — Результаты биопсии придут в пятницу.
+autopsy: The autopsy showed the cause of death. — Вскрытие показало причину смерти.
+ultrasound: The ultrasound showed a healthy baby. — УЗИ показало здорового ребёнка.
+endoscopy: Don't eat before the endoscopy. — Не ешьте перед эндоскопией.
+catheter: The nurse removed the catheter. — Медсестра убрала катетер.
+crutch: He walked on crutches for a month. — Он месяц ходил на костылях.
+wheelchair: There's a lift for wheelchairs. — Есть подъёмник для инвалидных колясок.
+stretcher: They carried him out on a stretcher. — Его вынесли на носилках.
+gauze: Cover the wound with gauze. — Накройте рану марлей.
+splint: Put a splint on the broken leg. — Наложите шину на сломанную ногу.
+ointment: Rub the ointment into the skin. — Втирайте мазь в кожу.
+capsule: Swallow the capsule whole. — Проглотите капсулу целиком.
+placebo: Half of the patients got a placebo. — Половина пациентов получила плацебо.
+sedative: The patient was given a sedative. — Пациенту дали успокоительное.
+numb: My fingers are numb with cold. — У меня онемели пальцы от холода.
+itchy: The rash is red and itchy. — Сыпь красная и зудит.
+swollen: Her eyes were swollen from crying. — У неё опухли глаза от слёз.
+cramp: I got a cramp in my leg while swimming. — Когда я плавал, мне свело ногу судорогой.
+spasm: He has muscle spasms in his back. — У него мышечные спазмы в спине.
+seizure: The seizure lasted two minutes. — Судорожный приступ длился две минуты.
+epilepsy: People with epilepsy should not drive after a seizure. — Людям с эпилепсией нельзя водить после приступа.
+migraine: Light makes my migraine worse. — От света моя мигрень усиливается.
+diarrhoea: Drink a lot of water if you have diarrhoea. — При диарее пейте много воды.
+constipation: Fibre helps with constipation. — Клетчатка помогает при запоре.
+indigestion: Eating too fast causes indigestion. — От быстрой еды бывает несварение.
+ulcer: He has a stomach ulcer. — У него язва желудка.
+gastritis: Gastritis is an inflammation of the stomach. — Гастрит — это воспаление желудка.
+appendicitis: Appendicitis usually needs surgery. — При аппендиците обычно нужна операция.
+hernia: He got a hernia from lifting boxes. — От поднятия коробок у него появилась грыжа.
+jaundice: Jaundice makes the skin yellow. — При желтухе кожа желтеет.
+hives: Strawberries give me hives. — От клубники у меня крапивница.
+eczema: She uses a cream for her eczema. — Она пользуется кремом от экземы.
+acne: Many teenagers have acne. — У многих подростков акне.
+blister: My new boots gave me a blister. — От новых ботинок у меня волдырь.
+wart: The doctor froze the wart. — Врач прижёг бородавку холодом.
+fungus: This fungus grows on the skin. — Этот грибок растёт на коже.
+phlegm: Are you coughing up any phlegm? — Вы откашливаете мокроту?
+sputum: The lab tested his sputum. — Лаборатория исследовала его мокроту.
+mucus: The nose produces mucus. — Нос вырабатывает слизь.
+runny nose: I have a cough and a runny nose. — У меня кашель и насморк.
+hoarse: My voice is hoarse from shouting. — Я охрип от крика.
+breathless: She was breathless after the stairs. — После лестницы она запыхалась.
+shortness of breath: Do you have shortness of breath at night? — У вас бывает одышка ночью?
+palpitations: Coffee gives me palpitations. — От кофе у меня сильное сердцебиение.
+infarction: The ECG shows signs of infarction. — На ЭКГ видны признаки инфаркта.
+thrombosis: Long flights increase the risk of thrombosis. — Долгие перелёты повышают риск тромбоза.
+embolism: A pulmonary embolism is an emergency. — Лёгочная эмболия — неотложное состояние.
+haemorrhage: The scan showed a brain haemorrhage. — Снимок показал кровоизлияние в мозг.
+coma: She was in a coma for three days. — Она была в коме три дня.
+resuscitation: The team started resuscitation. — Бригада начала реанимацию.
+defibrillator: There's a defibrillator in every ambulance. — В каждой скорой есть дефибриллятор.
+ventilator: The patient is on a ventilator. — Пациент на аппарате ИВЛ.
+dialysis: He needs dialysis three times a week. — Ему нужен диализ три раза в неделю.
+donor: They found a kidney donor. — Нашли донора почки.
+relapse: She had a relapse a year later. — Через год у неё случился рецидив.
+remission: The disease is in remission. — Болезнь в ремиссии.
+prognosis: The prognosis is good. — Прогноз хороший.
+syndrome: This syndrome is very rare. — Этот синдром встречается очень редко.
+therapy: She started therapy in March. — Она начала терапию в марте.
+gynaecologist: She sees a gynaecologist once a year. — Она ходит к гинекологу раз в год.
+obstetrician: The obstetrician was with her during the birth. — Во время родов с ней был акушер-гинеколог.
+neurologist: See a neurologist about your migraines. — Обратитесь к неврологу по поводу мигреней.
+psychiatrist: The psychiatrist listened carefully. — Психиатр внимательно слушал.
+dermatologist: A dermatologist treats skin problems. — Дерматолог лечит проблемы с кожей.
+radiologist: The radiologist described the X-ray. — Рентгенолог описал снимок.
+pathologist: The pathologist examined the tissue. — Патолог исследовал ткань.
+intern: The intern works under a senior doctor. — Интерн работает под руководством старшего врача.
+outpatient: He was treated as an outpatient. — Его лечили амбулаторно.
+inpatient: The ward has twenty inpatients. — В отделении двадцать стационарных пациентов.
+referral: You need a referral to see a specialist. — Чтобы попасть к специалисту, нужно направление.
+overdose: An overdose of paracetamol damages the liver. — Передозировка парацетамола разрушает печень.
+addiction: Addiction is an illness, not a weakness. — Зависимость — это болезнь, а не слабость.
+shoulder: Someone touched my shoulder. — Кто-то коснулся моего плеча.
+elbow: Bend your elbow, please. — Согните локоть, пожалуйста.
+knuckle: He knocked on the door with his knuckles. — Он постучал в дверь костяшками пальцев.
+thumb: She cut her thumb. — Она порезала большой палец.
+thigh: The injection goes into the thigh. — Укол делают в бедро.
+shin: Someone kicked me on the shin. — Кто-то пнул меня по голени.
+toe: I hit my toe on the door. — Я ударился пальцем ноги о дверь.
+hip: Grandma broke her hip. — Бабушка сломала шейку бедра.
+waist: She has a narrow waist. — У неё тонкая талия.
+breast: She has a lump in her breast. — У неё уплотнение в груди.
+abdomen: The doctor pressed on his abdomen. — Врач надавил ему на живот.
+belly: The baby has a round belly. — У малыша круглый животик.
+navel: The pain started near the navel. — Боль началась возле пупка.
+groin: He pulled a muscle in his groin. — Он потянул мышцу в паху.
+buttock: The injection is given in the buttock. — Укол делают в ягодицу.
+jaw: His jaw is broken. — У него сломана челюсть.
+chin: Lift your chin, please. — Поднимите подбородок, пожалуйста.
+cheek: She kissed him on the cheek. — Она поцеловала его в щёку.
+forehead: Mum put her hand on my forehead. — Мама положила руку мне на лоб.
+eyebrow: He raised one eyebrow. — Он поднял одну бровь.
+eyelid: My eyelid is swollen. — У меня опухло веко.
+eyelash: There's an eyelash in my eye. — Мне в глаз попала ресница.
+retina: The retina is at the back of the eye. — Сетчатка находится в задней части глаза.
+cornea: He needs a new cornea. — Ему нужна новая роговица.
+nostril: Breathe through one nostril. — Дышите через одну ноздрю.
+tongue: Put out your tongue. — Высуньте язык.
+tonsil: His tonsils are red and swollen. — У него красные и опухшие миндалины.
+vertebra: One of the vertebrae is damaged. — Один из позвонков повреждён.
+tibia: He has a fracture of the tibia. — У него перелом большеберцовой кости.
+fibula: The fibula is thinner than the tibia. — Малоберцовая кость тоньше большеберцовой.
+humerus: The humerus is in the upper arm. — Плечевая кость находится в верхней части руки.
+ulna: The ulna runs next to the radius. — Локтевая кость идёт рядом с лучевой.
+sternum: The ribs are joined to the sternum. — Рёбра соединены с грудиной.
+clavicle: A fracture of the clavicle heals in weeks. — Перелом ключицы заживает за несколько недель.
+collarbone: He broke his collarbone falling off a bike. — Он сломал ключицу, упав с велосипеда.
+scapula: The scapula is a flat bone. — Лопатка — плоская кость.
+shoulder blade: I have a pain under my shoulder blade. — У меня боль под лопаткой.
+patella: The patella protects the knee joint. — Надколенник защищает коленный сустав.
+kneecap: He hurt his kneecap. — Он ушиб коленную чашечку.
+pelvis: She has a fracture of the pelvis. — У неё перелом таза.
+upper: The pain is in the upper part of the back. — Боль в верхней части спины.
+accurate: We need accurate results. — Нам нужны точные результаты.
+sympathetic: The nurse was kind and sympathetic. — Медсестра была доброй и сочувствующей.
+fabric: This fabric is soft and light. — Эта ткань мягкая и лёгкая.
+actual: The actual cost was higher. — Действительная стоимость была выше.
+receipt: Keep the receipt in case you return it. — Сохрани чек на случай возврата.
+preservative: This juice has no preservatives. — В этом соке нет консервантов.
+complexion: She has a pale complexion. — У неё бледный цвет лица.
+artist: The artist painted my portrait. — Художник написал мой портрет.
+lunatic: He drives like a lunatic! — Он водит как сумасшедший!
+genial: Our host was a genial old man. — Наш хозяин был приветливым стариком.
+gymnasium: The match was in the school gymnasium. — Матч проходил в школьном спортзале.
+intelligent: She's an intelligent woman with great ideas. — Она умная женщина с отличными идеями.
+prospect: The job has good prospects. — У этой работы хорошие перспективы.
+velvet: She wore a velvet dress. — На ней было бархатное платье.
+hard-working: He's a hard-working student. — Он трудолюбивый студент.
+old-fashioned: Her clothes are old-fashioned. — Её одежда старомодная.
+non-stop: It rained non-stop for two days. — Дождь шёл без остановки два дня.
+unkind: Don't be unkind to her. — Не будь с ней недобрым.
+unhelpful: The staff were unhelpful. — Персонал не хотел помогать.
+incapable: He's incapable of lying. — Он не способен лгать.
+ineffective: The old drug is ineffective now. — Старое лекарство теперь неэффективно.
+gifted: She's a gifted musician. — Она одарённый музыкант.
+midday: The sun is hottest at midday. — Солнце жарче всего в полдень.
+poorly: He slept poorly last night. — Он плохо спал прошлой ночью.
+guidance: I need guidance from my teacher. — Мне нужна помощь учителя.
+co-worker: My co-workers are friendly. — Мои коллеги дружелюбные.
+check-up: Go for a check-up once a year. — Проходите осмотр раз в год.
+chemist's: I bought it at the chemist's. — Я купил это в аптеке.
+thrilling: It was a thrilling match. — Это был захватывающий матч.
+part-time: She has a part-time job. — У неё работа на неполный день.
+full-time: He's a full-time student. — Он студент очного отделения (учится на полный день).
+year-old: They have a six-year-old daughter. — У них шестилетняя дочь.
+catalogue: Choose a sofa from the catalogue. — Выберите диван из каталога.
+gastroenterologist: A gastroenterologist treats stomach problems. — Гастроэнтеролог лечит проблемы с желудком.
+endocrinologist: See an endocrinologist about your thyroid. — Обратитесь к эндокринологу по поводу щитовидной железы.
+oncologist: The oncologist explained the treatment. — Онколог объяснил лечение.
+oncology: She works in oncology. — Она работает в онкологии.
+urologist: The urologist found a kidney stone. — Уролог нашёл камень в почке.
+nephrologist: A nephrologist treats kidney disease. — Нефролог лечит болезни почек.
+pulmonologist: The pulmonologist listened to her lungs. — Пульмонолог послушал её лёгкие.
+haematologist: A haematologist studies the blood. — Гематолог изучает кровь.
+rheumatologist: See a rheumatologist about joint pain. — С болью в суставах обратитесь к ревматологу.
+otolaryngologist: The otolaryngologist checked my ears. — Отоларинголог проверил мне уши.
+optometrist: The optometrist chose new glasses for me. — Оптометрист подобрал мне новые очки.
+psychiatry: He chose psychiatry after medical school. — После мединститута он выбрал психиатрию.
+psychology: She's reading a book on psychology. — Она читает книгу по психологии.
+pathology: Pathology is a third-year subject. — Патология — предмет третьего курса.
+histology: In histology we study tissues. — На гистологии мы изучаем ткани.
+biochemistry: Biochemistry is my hardest exam. — Биохимия — мой самый трудный экзамен.
+microbiology: Microbiology studies bacteria and viruses. — Микробиология изучает бактерии и вирусы.
+gynaecology: She's on the gynaecology ward. — Она лежит в отделении гинекологии.
+dermatology: The dermatology clinic is on the second floor. — Кабинет дерматологии на третьем этаже (в Британии second floor — третий).
+epidemiology: Epidemiology studies how diseases spread. — Эпидемиология изучает, как распространяются болезни.
+nose: He broke his nose in a fight. — Он сломал нос в драке.
+tuesday: The clinic is closed on Tuesday. — Во вторник клиника закрыта.
+february: February is the shortest month. — Февраль — самый короткий месяц.
+april: The trees turn green in April. — В апреле деревья зеленеют.
+august: We're going to the lake in August. — В августе мы едем на озеро.
+october: The course starts in October. — Курс начинается в октябре.
+november: It often rains in November. — В ноябре часто идёт дождь.
+canadian: She has a Canadian passport. — У неё канадский паспорт.
+dutch: He speaks Dutch with his grandmother. — С бабушкой он говорит по-нидерландски.
+pc: My PC is ten years old. — Моему компьютеру десять лет.
+id: Can I see your ID, please? — Можно посмотреть ваше удостоверение?
+pm: The surgery closes at 6 pm. — Кабинет врача закрывается в 6 вечера.
+european: Italy is a European country. — Италия — европейская страна.
+britain: It rains a lot in Britain. — В Великобритании часто идёт дождь.
+england: London is the capital of England. — Лондон — столица Англии.
+france: They spent their honeymoon in France. — Медовый месяц они провели во Франции.
+italy: Pizza comes from Italy. — Пицца родом из Италии.
+spain: It's very hot in Spain in July. — В июле в Испании очень жарко.
+uzbekistan: Samarkand is in Uzbekistan. — Самарканд находится в Узбекистане.
+canada: Winters are long in Canada. — Зимы в Канаде долгие.
+egypt: We saw the pyramids in Egypt. — В Египте мы видели пирамиды.
+africa: Lions live in Africa. — Львы живут в Африке.
+relativity: Einstein developed the theory of relativity. — Эйнштейн создал теорию относительности.
+residence: This is the president's official residence. — Это официальная резиденция президента.
+union: The workers joined a union. — Рабочие вступили в профсоюз.
+tire 1: Long walks tire my grandmother. — Долгие прогулки утомляют мою бабушку.
+tire 2: He changed the front tire of his car. — Он поменял переднюю шину своей машины.
+spectacle: The opening ceremony was an amazing spectacle. — Церемония открытия была потрясающим зрелищем.
+paediatric: She works in the paediatric department. — Она работает в детском отделении.
+license 1: The clinic is licensed to give vaccinations. — У клиники есть лицензия на прививки.
+license 2: In the US, you can get a driver's license at sixteen. — В США права можно получить в шестнадцать лет.

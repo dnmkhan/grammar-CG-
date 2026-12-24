@@ -50,6 +50,7 @@ async def main():
         await pg.goto(BASE+'#prefs'); await pg.wait_for_selector('#offDl'); await pg.click('#offDl')
         await pg.wait_for_function("document.querySelector('#offSt').textContent.includes('Вся озвучка')",timeout=180000)
         print('offline:',await pg.text_content('#offSt'))
+        await pg.wait_for_function("caches.open('egu-dict-v1').then(c=>c.keys()).then(k=>k.length===2)",timeout=60000); print('the big dictionary is saved for offline too')
         await ctx.set_offline(True)
         await pg.goto(BASE+'#u-5'); await pg.wait_for_selector('.lsn',timeout=10000)
         ok=await pg.evaluate("fetch('audio/u005.mp3').then(r=>r.ok+' '+r.status).catch(e=>'ERR '+e)")
