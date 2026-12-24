@@ -1,6 +1,6 @@
 """Dictionary: hold any word (a button is not pressed), meaning in the sentence, forms, expressions, Russian -> English, tasks do not give answers away,
 saving, the search page, a swipe / Escape, the switch, the big dictionary offline (site)."""
-import asyncio, json, os, sys
+import asyncio, json, os, re, sys
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 from common import CHROME, APP, SITE
 from playwright.async_api import async_playwright
@@ -82,7 +82,6 @@ async def main():
             pg2=await ctx.new_page(); pg2.on('pageerror',lambda e:errs.append(str(e))); await pg2.goto(APP+'#review'); await pg2.wait_for_selector('main .btn'); 
             if not await pg2.query_selector('.fc'): await pg2.evaluate("(document.querySelector('#app [data-primary]')||document.querySelector('#app .btn.pri')).click()")
             await pg2.wait_for_selector('.fc'); await pg2.evaluate("__eguDx.load('core')")
-            import re
             if c0['y']=='t':
                 w=max(re.findall('[А-Яа-яё]+',c0['f']),key=len); await hold(pg2,'.fc .fr',w); t=await text(pg2); ok('Сначала попробуй' in t and not re.search('[A-Za-z]',t),'the answer is not given away',t[:120])
                 await pg2.click('#dx [data-dxgo]'); ok(re.search('[A-Za-z]{2}',await text(pg2)),'still can be opened on purpose'); await close(pg2)
@@ -135,6 +134,22 @@ async def main():
         await pg.evaluate("q=>__eguDx.openAt(q,{left:300,right:420,top:100,bottom:120})",q); r0=await pg.evaluate(B); y=800-8-10-(r0[1]-r0[0])-4 # just enough room under the word for the short window
         await pg.evaluate("([q,y])=>{document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));__eguDx.openAt(q,{left:300,right:420,top:y-20,bottom:y})}",[q,y]); r0=await pg.evaluate(B)
         await pg.wait_for_function("document.querySelector('#dxTr')?.textContent.includes('Очень длинный')",timeout=9000); await pg.wait_for_timeout(100); r=await pg.evaluate(B); print('   ',r0,r); ok(r[0]>=0 and r[1]<=800 and r[1]-r[0]>r0[1]-r0[0],'the window stays on the screen after a late translation',(r0,r)); await ctx.close()
+        # --- while a task waits: no translation of a whole phrase, no question to the AI with the sentence of the task
+        ctx=await b.new_context(viewport={'width':390,'height':844}); pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e))); sent=[]
+        async def mm(r): sent.append(r.request.url); await r.fulfill(json={'responseData':{'translatedText':'The answer is ready' if 'ru%7Cen' in r.request.url or 'ru|en' in r.request.url else 'Перевод готов','match':1},'matches':[]},headers={'Access-Control-Allow-Origin':'*'})
+        await ctx.route('**/api.mymemory.translated.net/**',mm); await pg.goto(APP+'#u-7'); await pg.wait_for_selector('.ex .en'); await pg.evaluate("window.EGU_SITE=1"); await pg.evaluate("Promise.all(['core','base','ru'].map(__eguDx.load))")
+        U7=next(u for u in json.load(open(os.path.join(HERE,'..','data','units.json'))) if str(u.get('id'))=='7'); c0=next(c for c in U7['c'] if c['y']=='t'); L=[c0['a'][0],re.sub(r'\s*\(.*','',c0['f']).strip()]; print('   ',L)
+        async def view(w,quiet):
+            await pg.evaluate("([w,q])=>__eguDx.openAt(w,null,{quiet:q,ctx:q?null:{en:w,ru:'',u:'7'}})",[w,quiet]); t=await text(pg); await pg.wait_for_timeout(250); t=await text(pg); await close(pg); return t
+        for w in [L[0],'Zorbles wibbly','Он забыл мне перезвонить']:
+            sent.clear(); a=await view(w,1); k=len(sent); c=await view(w,0)
+            ok('после ответа' in a and 'По словам' in a.replace('ПО СЛОВАМ','По словам') and k==0 and not re.search('Перевод готов|The answer|'+re.escape(L[1]),a),'a phrase of an open task: only word by word',(w,a[:200],k)); ok(bool(re.search('Перевод готов|The answer|'+re.escape(L[1]),c)),'after the answer it is translated',(w,c[:200]))
+        pa=await ctx.new_page(); pa.on('pageerror',lambda e:errs.append(str(e))); await pa.add_init_script("window.claude={use:async()=>({json:()=>Promise.reject({code:'x'})})}"); await pa.goto(APP+'#u-7'); await pa.wait_for_selector('.ex .en'); await pa.evaluate("Promise.all(['core','base'].map(__eguDx.load))"); H=[]
+        for q in (1,0): await pa.evaluate("q=>__eguDx.openAt('Zorblesque',null,{quiet:q})",q); await pa.wait_for_selector('#dx .dx-a'); H.append(await pa.locator('#dx [data-dxai]').count()); await close(pa)
+        ok(H==[0,1],'no «ask the AI» in an open task',H); await pa.close()
+        # --- a crossed out word is not a part of the sentence
+        t=await pg.evaluate("""()=>{const d=document.createElement('p');d.style.cssText='position:fixed;left:20px;top:200px;z-index:99;background:#fff';d.innerHTML='She <del>goed</del> <ins>went</ins> home early';document.body.appendChild(d);const at=q=>{const r=d.querySelector(q).getBoundingClientRect();return __eguDx.hit(r.left+r.width/2,r.top+r.height/2);},o=[at('ins'),at('del')];d.remove();return o;}""")
+        ok(t[0] and 'goed' not in t[0] and 'went' in t[0] and 'goed' in (t[1] or ''),'a crossed out word is skipped',t); await ctx.close()
         # --- two quick taps while the index of the voice is still loading: the last word sounds, not the first
         ctx=await b.new_context(viewport={'width':390,'height':844}); pg=await ctx.new_page()
         async def slow(r): await asyncio.sleep(.6); await r.continue_()
