@@ -48,10 +48,11 @@ MUST_ACCEPT = {
     'b4389dc8': ['We are all tired.', 'We were all tired.'],
     '7d202043': ['He is still asleep.', 'He is still sleeping.'],
     # units 115–117 (issue #74)
-    '4e700141': ['You can take my book provided you return it tomorrow.', 'You can borrow my book provided you give it back tomorrow.'],
+    '4e700141': ['You can take my book provided you return it tomorrow.', 'You can borrow my book provided you give it back tomorrow.',
+                 'You can take my book provided that you give it back tomorrow.'],
     '728a8ce8': ["I'm not going if you don't come with me.", "I'm not going unless you go with me."],
     '9d57ca08': ["I'm not coming if I'm not invited.", "I'm not coming if they don't invite me."],
-    '5bdec802': ["Don't take this medicine if the doctor doesn't tell you."],
+    '5bdec802': ["Don't take this medicine if the doctor doesn't tell you to.", "Don't take this medicine if your doctor doesn't say so."],
     '7dd24c84': ['He fell as he got off the bus.', 'He fell down as he was getting off the bus.'],
     '00a65584': ['Just as'],
     '91658af4': ['Because it was late, we got a taxi.', 'It was late, so we got a taxi.'],
@@ -75,6 +76,7 @@ MUST_REJECT = {
     '728a8ce8': ["I'm not going unless you don't come with me."],
     '7dd24c84': ['He fell while he got off the bus.'],
     '00a65584': ['Just like'],
+    '5bdec802': ["Don't take this medicine unless the doctor tells you.", "Don't take this medicine if the doctor doesn't tell you."],
     '91658af4': ['Because it was late, so we got a taxi.'],
     '6379cd9e': ['He acts as a kid.'],
 }
