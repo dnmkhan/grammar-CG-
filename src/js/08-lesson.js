@@ -59,8 +59,10 @@ function tabTheory(u,tab){
   const dgCode=diagOf(u);
   let h=`<div class="lsn">
    <div class="ls-bar"><div class="seg"><button class="chip ${mode==='full'?'on':''}" data-lm="full">Урок · ${readMin(u)} мин<span class="ls-read" id="lsRead" role="img" aria-label="прочитано" title="Прочитано" ${(P.us[u.id]||{}).th?'':'hidden'}>${IC.ok}</span></button><button class="chip ${mode==='sum'?'on':''}" data-lm="sum">Шпаргалка</button></div>
-   ${mode==='full'?`<button class="chip ${P.m.showRu?'':'on'}" id="ruT" aria-pressed="${!P.m.showRu}">Без перевода</button>`:''}</div>${(()=>{const sid=(P.m.lsPos||{})[u.id];const L=LSEC.find(([k])=>'ls-'+k===sid);return mode==='full'&&L&&sid!=='ls-sit'&&sid!=='ls-sum'?`<button class="chip ls-resume" id="lsResume" data-go="${sid}">↓ Продолжить с раздела «${L[1]}»</button>`:'';})()}`;
-  if(mode==='full')h+=`<button class="btn pri big ls-go" id="lsGo" type="button" data-primary>Пройти урок по шагам</button>`;
+   ${mode==='full'?`<button class="chip ${P.m.showRu?'':'on'}" id="ruT" aria-pressed="${!P.m.showRu}">Без перевода</button>`:''}</div>${(()=>{const sid=(P.m.lsPos||{})[u.id];const L=LSEC.find(([k])=>'ls-'+k===sid);return mode==='full'&&!(P.us[u.id]||{}).th&&L&&sid!=='ls-sit'&&sid!=='ls-sum'?`<button class="chip ls-resume" id="lsResume" data-go="${sid}">↓ Продолжить с раздела «${L[1]}»</button>`:'';})()}`;
+  /* one main button, by what the topic needs now: a new topic → the lesson, a read one → cards, a consolidated one that is due → its check */
+  if(mode==='full'){const m=masteryOf(u),read=(P.us[u.id]||{}).th;
+    h+=!read?`<button class="btn pri big ls-go" id="lsGo" type="button" data-primary>Пройти урок по шагам</button>`:`<div class="ls-next"><button class="btn pri big ls-go" id="lsNext" type="button" data-primary data-k="${m.ready?'check':'cards'}">${m.ready?'Проверить тему':'К карточкам'}</button><button class="btn" id="lsGo" type="button">Урок ещё раз</button></div>`;}
   if(mode==='full')h+=`<div class="ls-sticky"><nav class="ls-toc" aria-label="Разделы урока">${LSEC.filter(([k])=>!(k==='sit'&&!I)&&!(k==='form'&&!u.f.length)&&!(k==='mist'&&!u.m.length)&&!(k==='mean'&&!_mi)&&!(k==='work'&&!_we)&&!(k==='check'&&!chk.length)).map(([k,l],i)=>`<a href="#" data-go="ls-${k}"><i>${i+1}</i>${l}</a>`).join('')}</nav><div class="ls-prog"><i id="lsProg"></i></div></div>`;
   if(mode==='full')h+=_pre;
   if(mode==='full'&&I){h+=`<section class="ls-sec ls-hero" id="ls-sit"><div class="ls-k"><i>${num()}</i>Ситуация</div><p class="ls-story">${md(I.ru)}</p>
@@ -94,6 +96,7 @@ function tabTheory(u,tab){
      <div class="row" style="margin-top:10px"><button class="btn" id="lsCopy">Скопировать шпаргалку</button>${mode==='sum'?'<button class="btn ghost" data-lm="full">Открыть полный урок</button>':''}</div></section>`;
   h+=`</div>`;
   root.innerHTML=h;
+  {const nx=$('#lsNext',root);if(nx)nx.addEventListener('click',()=>{if(nx.dataset.k==='check'){msStartCheck(u.id);return;}const t=$('.tabs button[data-t="cards"]');if(t)t.click();});}
   {const g=$('#lsGo',root);if(g)g.addEventListener('click',()=>lsStart(u,root,()=>{const t=$('.tabs button[data-t="cards"]');if(t)t.click();}));}
   const ruBtn=$('#ruT',root);
   if(ruBtn)ruBtn.addEventListener('click',()=>{P.m.showRu=!P.m.showRu;touchMeta();document.body.classList.toggle('hide-ru',!P.m.showRu);ruBtn.classList.toggle('on',!P.m.showRu);ruBtn.setAttribute('aria-pressed',String(!P.m.showRu));if(P.m.showRu)$$('.rt.show',root).forEach(el=>el.classList.remove('show'));});

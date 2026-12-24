@@ -1,0 +1,9 @@
+/* the three forms of an irregular verb in the answer */
+.irr{display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;margin:8px 0;padding:6px 6px 6px 14px;border-radius:var(--r1);background:var(--soft)}
+.irr [lang=en]{font-family:var(--fe);font-size:18px}.irr-r{color:var(--mute);font-size:15px;flex:1 1 90px}
+/* the main button of a topic that has been read, and the lesson beside it */
+.ls-next{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}.ls-next .btn{flex:1 1 150px;margin:0;min-height:52px}.ls-next .ls-go{flex:2 1 190px}
+.sh-opt{align-self:flex-start;min-height:44px;margin:4px 0 0}
+/* own mistakes of a dialogue */
+.sit-mine{margin:16px 0}.sit-mine h3{font-size:19px;margin:0 0 2px}.sit-my{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-family:var(--fe)}.sit-my>div{flex:1;min-width:0;overflow-wrap:anywhere}.sit-my del{color:var(--mute)}.sit-my .btn{font-family:var(--fh);flex:none}
+.dk{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.dk>div{flex:1;min-width:0}.dk .btn{flex:none}

@@ -44,6 +44,9 @@ async def main():
     errs=[]
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
+        # habits of mistakes: the larger count, the later day, cards of both devices
+        acc=account(); acc['meta']['m']['dk']={'art':[5,T-1,['a1','a2']]}; ctx,pg=await case(b,local({'dk':{'art':[3,T,['b1']],'prep':[2,T,['p1']]},'ts':NOW-H},{C1[0]:st(T+3,T-1)},{'1':{'on':1}},{'1':NOW-H},1),acc,errs); A,L=await state(pg)
+        ok('habits of mistakes are joined',L['m'].get('dk')=={'art':[5,T,['b1','a1','a2']],'prep':[2,T,['p1']]}==A['meta']['m'].get('dk'),(L['m'].get('dk'),A['meta']['m'].get('dk'))); await ctx.close()
         # 1) a brand-new browser: the home page builds a plan before the account data arrives
         ctx,pg=await case(b,None,account(),errs,1500); A,L=await state(pg)
         for nm,m in (('account',A['meta']['m']),('device',L['m'])):

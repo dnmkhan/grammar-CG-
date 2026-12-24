@@ -5,7 +5,6 @@
    whose CARD[id].u is the unit into the doc u-<unit>). The cards are not in u.c, so they never mix into the unit's own lesson.
    P.m.msc{id:{b,l,d,n}} = best / last result (%), day of the last run, number of runs (synced with meta). */
 const MEDS=EXTRA.med||[],MEDB={};MEDS.forEach(s=>{MEDB[s.id]=s;});
-const MED_SOON=['Жалобы и симптомы','Осмотр: просим пациента что-то сделать'];
 function regMed(){for(const s of MEDS){s.cards=s.it.map(t=>{const id='med:'+s.id+':'+t.n;const c=Object.assign({},t,{id,msc:s.id});delete c.n;CARD[id]=c;return c;});}}
 function medScIds(s){return s.cards.filter(c=>!isSusp(c.id)).map(c=>c.id);}
 function medScStat(s){const t=today();let seen=0,learned=0,due=0;for(const c of s.cards){const st=P.c[c.id];if(!st)continue;seen++;if(st[1]>=21)learned++;if(st[0]<=t&&!isSusp(c.id))due++;}return{total:s.cards.length,seen,learned,due};}
@@ -20,8 +19,7 @@ function vMed(app){
   const s=VIEW.med&&MEDB[VIEW.med];if(s)return medScPage(app,s);
   app.innerHTML=`<div class="kick">Медицинский маршрут</div><h1>Медицинский английский</h1>
   <p class="muted" style="margin:8px 0 14px">Грамматика в ситуациях из практики: приём, анамнез, назначения. Каждый сценарий — короткая серия обычных заданий. Ответы попадают в интервальное повторение и сохраняются, как карточки юнитов.</p>
-  <div class="med-list">${MEDS.map(x=>`<a class="panel med-li" href="#med/${esc(x.id)}"><b>${esc(x.t)}</b><span class="small sit-u">${x.units.map(u=>UB[u]?esc(unitLabel(UB[u])):'').filter(Boolean).join(', ')}</span>${medProgHTML(x)}</a>`).join('')}
-   ${MED_SOON.map(t=>`<div class="panel med-li soon" aria-disabled="true"><b>${esc(t)}</b><span class="small muted">Скоро</span></div>`).join('')}</div>
+  <div class="med-list">${MEDS.map(x=>`<a class="panel med-li" href="#med/${esc(x.id)}"><b>${esc(x.t)}</b><span class="small sit-u">${x.units.map(u=>UB[u]?esc(unitLabel(UB[u])):'').filter(Boolean).join(', ')}</span>${medProgHTML(x)}</a>`).join('')}</div>
   ${medOn()?`<div class="panel med-mix"><div><b>Микс из юнитов</b><div class="small muted">${MED_N} карточек с ситуациями из больницы, приёма и учёбы — из юнитов, которые ты уже начал.</div></div><button class="btn" data-med="1">${MED_N} карточек</button></div>`:''}`;
 }
 function medScPage(app,s){const st=medScStat(s),r=medScRec(s.id),ids=medScIds(s);

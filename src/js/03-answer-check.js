@@ -13,21 +13,36 @@ const SPELL=[[/\b(apolog|recogn|real|organ|memor|special|critic|emphas|summar|pr
 const foldSp=s=>{s=String(s);for(const [r,t] of SPELL)s=s.replace(r,t);return s;};
 function spellRetry(c,given){if(/\b(AmE|BrE|American|British|spelling)\b|американ|британ|написани/i.test(String(c.f)+' '+String(c.ru||'')))return null;
   const F=s=>s==null?s:foldSp(s),fg=normBase(F(given));
-  if((c.w||[]).some(w=>Array.isArray(w)&&normBase(F(String(w[0])))===fg)||(c.y==='e'&&normBase(F(plain(c.f)))===fg))return null;
+  if((c.w||[]).some(w=>Array.isArray(w)&&normBase(F(String(w[0])))===fg)||(c.y==='e'&&normBase(F(eText(c)))===fg))return null;
   const A=c.a.map(F),r=check(F(given),A,F(c.full),c.y==='g'?F(c.f):null);if(!r.ok)return null;const i=A.indexOf(r.best);return{ok:true,best:i>=0?c.a[i]:r.best,score:1};}
 /* "Yesterday I saw him" for "I saw him yesterday": a time phrase moved from the end to the front (simple one-clause answers only) */
 const TADV=/^(?:yesterday|today|tomorrow|tonight|now|at night|in the night|during the night|at the weekend|on the weekend|at weekends|in (?:the )?(?:spring|summer|autumn|winter)|in \d{4}|right now|at the moment|at present|these days|nowadays|(?:yesterday|tomorrow) (?:morning|afternoon|evening)|in the (?:morning|afternoon|evening)|(?:last|next|this) (?:night|morning|afternoon|evening|week|month|year|summer|winter|spring|autumn|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|every (?:day|morning|evening|night|week|month|year|summer|winter|weekend)|(?:on )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|(?:a|an|one|two|three|four|five|six|seven|eight|nine|ten|a few|several) (?:days?|weeks?|months?|years?|hours?|minutes?) ago|at (?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)(?: (?:o'clock|am|pm|thirty|fifteen|forty five))?)$/;
 function frontRetry(c,given){if(!isWrite(c))return null;const g=normBase(given),W=g.split(' ');
-  if((c.w||[]).some(w=>Array.isArray(w)&&normBase(String(w[0]))===g)||(c.y==='e'&&normBase(plain(c.f))===g))return null;
+  if((c.w||[]).some(w=>Array.isArray(w)&&normBase(String(w[0]))===g)||(c.y==='e'&&normBase(eText(c))===g))return null;
   for(let k=1;k<=4&&k<W.length;k++){if(!TADV.test(W.slice(0,k).join(' ')))continue;const r=check(W.slice(k).join(' ')+' '+W.slice(0,k).join(' '),c.a,null,null);if(!r.ok)continue;const na=normBase(plain(r.best)).replace(/\b(going|have|has|had|need|needs|want|wants|like|able|got|ought|used|supposed) to\b/g,'$1').replace(/\bto (?=(?:the|a|an|my|your|his|her|our|their|school|work|bed|sleep|university)\b)/g,'');
     if(/^(i|you|he|she|it|we|they|my|your|his|her|our|their|the|this|these|those|there)\b/.test(na)&&!/\b(to|that|said|says|say|told|tell|think|thought|hope|if|when|because|unless|until|before|after|while|as|provided|providing|so|but|and|or)\b/.test(na))return{ok:true,best:r.best,score:1};}
   return null;}
+/* a «find the error» sentence without its Russian note: «I was very boring at the party. (= мне было скучно)» */
+const eText=c=>plain(c.f).replace(/\s*\([^()]*[а-яё][^()]*\)/gi,'').trim();
+/* the same two clauses in the other order: «If it rains, I'll go» = «I'll go if it rains». An accepted answer is cut only at its real border
+   (the comma after the first clause, or right before the conjunction), so «If it rains I'll go even» does not pass. Not for embedded questions
+   («I don't know if he will come») and not where the conjunction belongs to the word before it («even if», «just when», «as if»). */
+const CLAUSE='(?:if|when|because|although|though|unless|until|while|as soon as|before|after|even if|even though|since|whenever|as long as|in case|every time|by the time)';
+const CL_NO=/\b(?:even|as|just|only|not|or|and|but|so|than|that|what|ever|right|shortly|soon|long)$/i,CL_SAY=/\b(?:know|knows|knew|wonder|wondered|ask|asks|asked|sure|see|tell|tells|told|remember|say|says|said|understand|matter|find out|check|decide|depends?|time|talks?|looks?|looked|feels?|felt|sounds?)(?: (?:me|him|her|us|them|you))?$/i;
+/* «it's two years since…», «it wasn't until… that», «the day when…», «asked her doctor if…»: here the second part belongs to the first */
+const CL_IT=/^it(?:'s| is| was| wasn't| isn't| has been|'s been)\b/i,CL_ASK=/\b(?:ask|asks|asked|wonder|wondered|know|knows|knew|tell|tells|told|say|says|said|sure|see|find out|check)\b/i,CL_DAY=/\b(?:day|days|time|moment|year|week|night|month|summer|winter)$/i;
+function clauseSwap(a){const s=plain(a).replace(/[.!]+\s*$/,'').trim();if(/[?!.;:—–"“]/.test(s))return'';
+  let m=s.match(new RegExp('^('+CLAUSE+'\\b[^,]+), ([^,]+)$','i'));if(m)return CL_NO.test(m[2])?'':m[2]+' '+m[1];
+  m=s.match(new RegExp('^(.+?),? \\b('+CLAUSE+' .+)$','i'));if(!m||m[1].split(' ').length<2||m[2].split(' ').length<3||m[1].includes(',')||CL_NO.test(m[1])||CL_SAY.test(m[1])||CL_IT.test(m[1])&&/^(?:since|until)\b/i.test(m[2])||CL_DAY.test(m[1])&&/^when\b/i.test(m[2])||/^if\b/i.test(m[2])&&CL_ASK.test(m[1])||!/^(?:as soon as|even if|even though|as long as|in case|every time|by the time|\w+) (?:(?:I|you|he|she|it|we|they|my|your|his|her|our|their|the|a|an|there|this|that|everyone|everybody|someone|somebody|nobody|no one|people)\b|[A-Z])/.test(m[2]))return'';
+  return m[2]+' '+m[1];}
+function clauseRetry(c,given){if(!isWrite(c))return null;const g=normBase(given);if((c.w||[]).some(w=>Array.isArray(w)&&normBase(String(w[0]))===g)||(c.y==='e'&&normBase(eText(c))===g))return null;
+  for(const a of c.a){const b=clauseSwap(a);if(b&&check(given,[b],null,null).ok)return{ok:true,best:a,score:1};}return null;}
 const CONTR=[[/\bwilln't\b/g,'willnt'],[/\bwon't\b/g,'will not'],[/\bcan't\b/g,'cannot'],[/\bshan't\b/g,'shall not'],[/n't\b/g,' not'],[/'m\b/g,' am'],[/'re\b/g,' are'],[/'ve\b/g,' have'],[/'ll\b/g,' will']];
 function normBase(s){s=String(s||'').toLowerCase().replace(/(\d),(\d{3})(?!\d)/g,'$1$2').replace(/(\d)[:.](\d)/g,'$1h$2').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘`´ʼ′]/g,"'").replace(/&/g,' and ').replace(/(\d)\s*([ap])\.?\s?m\b\.?/g,'$1 $2m').replace(/(^|[^\da-z:.,])(\d{1,2})(st|nd|rd|th)?(?![\da-z])(?![:.,]\d)/g,numWord).replace(/[“”«»"]/g,' ').replace(/\.\.\.|…/g,' ').replace(/\s*\/\s*/g,' ').replace(/[.,!?;:()\[\]—–]/g,' ').replace(/\s-\s/g,' ').replace(/\s+/g,' ').trim();
   for(const [r,t] of NORM2)s=s.replace(r,t);for(const [r,t] of CONTR)s=s.replace(r,t);s=s.replace(/\bcan not\b/g,'cannot');return s.replace(/\s+/g,' ').trim();}
 function variants(s){let out=[normBase(s).replace(/'d better\b/g,' had better').replace(/\s+/g,' ')];for(const [m,reps] of [["'s",[' is',' has']],["'d",[' would',' had']]]){const nx=[];for(const v of out){if(v.includes(m)){for(const r of reps)nx.push(v.split(m).join(r).replace(/\s+/g,' ').trim());}nx.push(v);}out=[...new Set(nx)].slice(0,16);}return out;}
 const isEmptyAns=a=>/^\s*(—|-)\s*(\(.*\))?\s*$/.test(a);
-const isEmptyIn=s=>['','-','—','0','x','нет','ничего','none','no','nothing','ничего не нужно'].includes(String(s||'').trim().toLowerCase());
+const isEmptyIn=s=>['','-','—','0','x','нет','ничего','none','no','nothing','ничего не нужно','ytn','ybxtuj'].includes(String(s||'').trim().toLowerCase());
 function lev(A,B){const m=A.length,n=B.length;let prev=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(A[i-1]===B[j-1]?0:1));prev=cur;}return prev[n];}
 function sim(a,b){const A=a.split(' ').filter(Boolean),B=b.split(' ').filter(Boolean);if(!A.length&&!B.length)return 1;return 1-lev(A,B)/Math.max(A.length,B.length);}
 function check(input,answers,full,f){

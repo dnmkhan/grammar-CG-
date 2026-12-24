@@ -16,7 +16,7 @@ function startQuiz(box,items,meta){QZ=Object.assign({items,i:0,phase:'q',log:[]}
 function quizCommit(q,c){
   const r=q.cur;if(!r||r.logged)return;r.logged=1;const ok=!!(r.ok||r.ov);
   if(q.diag){q.log.push({cid:c.id,ok,given:r.given});return;}
-  if(!ok)mxAdd(c.id);
+  if(!ok){mxAdd(c.id);irrMiss(c,r);dkAdd(c,r);}
   qlog(q,{cid:c.id,ok,given:r.given});
   const pid=parentOf(c.id);if(pid!==c.id){const us=P.us[c.u]||(P.us[c.u]={});(us.tw||(us.tw={}))[pid]=+c.id.split(':')[2]+1;}
   if(!ok&&!c.gen){const st=P.c[pid];if(st){P.c[pid]=schedule(st,1);}}
@@ -39,7 +39,7 @@ function renderQuiz(box){
   if(ans){const r=q.cur;const ai=q.ai;
     h+=backHTML(c,c.y==='c'?{ok:r.ok,pick:r.pick,given:r.given}:r,ai)+exHTML(q.ex)+(!(r.ok||r.ov)?leechHTML(c):'');
     const aib=aiCan(c,r)&&!ai?`<button class="btn ghost" id="aiChk">Спросить Claude</button>`:exCan(c)&&!q.ex&&!ai?`<button class="btn ghost" id="exBtn">Почему?</button>`:'';
-    if(r.mid&&!r.ov&&!r.no&&!(ai&&!ai.busy&&!ai.err))h+=`<div class="ask"><div class="ask-q">${r.typo?'Это просто опечатка, а грамматика верная?':'Ответ отличается от эталона. Твой вариант тоже правильный?'}</div><div class="act"><button class="btn pri" id="selfOk" data-primary>Да, засчитать</button><button class="btn" id="selfNo">Нет, ошибся</button>${aib}</div></div>`;
+    if(r.mid&&!r.ov&&!r.no&&!(ai&&!ai.busy&&!ai.err))h+=`<div class="ask"><div class="ask-q">${r.typo?'Это просто опечатка, а грамматика верная?':'Сравни: твой вариант тоже правильный?'}</div><div class="act">${midBtns(r,'id="selfOk"','id="selfNo"')}${aib}</div></div>`;
     else h+=`<div class="act"><button class="btn pri big" id="qnext" data-primary>${q.i+1<q.items.length?'Дальше':'Результат'} <kbd>Enter</kbd></button>${!r.ok&&!r.ov&&c.y!=='c'&&String(r.given||'').trim()&&!r.same?'<button class="lnk" id="selfOk2">мой ответ тоже верный</button>':''}${aib}</div>`;
   }
   h+='</div></div>';box.innerHTML=h;if(ans)sheetWrap(box,c,q.cur);
@@ -53,7 +53,7 @@ function renderQuiz(box){
   $$('.opt:not([disabled])',box).forEach(o=>o.addEventListener('click',()=>{const i=+o.dataset.o;fin({ok:i===c.k,given:c.o[i],pick:i});}));
   const inp=$('#qin',box);
   if(inp){focusInput(inp,c.y==='e');
-    const sub=()=>{const v=inp.value;if(!v.trim()&&!c.a.some(isEmptyAns)){fin({ok:false,given:'',best:c.a[0]});return;}fin(judge(c,v));};
+    const sub=()=>{const v=inp.value;if(kbRuAnswer(inp,v))return;if(!v.trim()&&!c.a.some(isEmptyAns)){fin({ok:false,given:'',best:c.a[0]});return;}fin(judge(c,v));};
     inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();sub();}});$('#qchk',box).addEventListener('click',sub);
     $('#qskip',box).addEventListener('click',()=>fin({ok:false,given:'',best:c.a[0]}));
     const m=$('#qmic',box);if(m)m.addEventListener('click',()=>micClick(m,inp));}

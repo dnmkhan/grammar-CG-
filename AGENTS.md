@@ -72,7 +72,7 @@ dist/               build output — never edit, never commit
   run if a file is not listed.
 - Module guide (where to look):
   `01-helpers` ($, esc, md, plural, today, IC icons) · `02-storage-srs` (P state, persistence, sync, schedule) · `02b-merge` (joining progress of two devices — read its header before touching sync) ·
-  `03-answer-check` (judge, typo/alt answers) · `04-speech` (recorded audio, say(), TTS, dictation) ·
+  `03-answer-check` (judge, typo/alt answers) · `03b-diagnose` (`dgWhy`: names a mistake without AI; rules are contrastive and never tell the answer) · `04-speech` (recorded audio, say(), TTS, dictation) ·
   `05-router` (parseHash, go, render, stopAll) · `06-home-units` · `07-diagrams` · `08-lesson` ·
   `09-card-session` (renderSession, gradeCard, backHTML) · `10-generated-items` (cloze/tiles from examples) ·
   `11-quiz` · `12-listen` (shadowing, dictation, oral) · `13-verbs` · `14-tiles-placement` (diagnostic) ·
@@ -87,7 +87,7 @@ dist/               build output — never edit, never commit
   `46-blocks` (`#blocks`: speech blocks, data in `content/blocks.txt`, parser `tools/blocks_parse.py`; state `P.m.bl`) ·
   `47-shell` (menu, home page, «Говорить», practice screen, the gap that fills itself) ·
   `48-steps` (lesson step by step, verdict sheet, map of 145 topics, «Покрути время») · `49-dict-online` (voice of the dictionary, translation of sentences) · `49-dict` (dictionary: hold any word,
-  the card, search page; words in `content/dict/`, format and licences in its README) · `99-boot`.
+  the card, search page; words in `content/dict/`, format and licences in its README) · `50-typing` (Russian keyboard layout, irregular verb forms in the answer) · `99-boot`.
 - Global state you will meet: `P` (all progress), `U` (units array), `UB` (units by id), `CARD` (cards by id),
   `VIEW` (route), `SESS` (card session), `QZ` (quiz), `SH` (listening), `VT` (verbs drill), `BZ` (blitz),
   `GD` (glossary drill), `PLC` (plan runner), `SMP` (AI access).

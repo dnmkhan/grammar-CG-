@@ -76,3 +76,150 @@ L: Any plans for the evening? = Есть планы на вечер?
 G: Расскажи о готовом плане: вечером вы с друзьями поедете на Кок-Тобе (Kok-Tobe). | be going to
 A: Yes, we**'re going to visit** Kok-Tobe this evening.
 A: My friends and I **are going to go** to Kok-Tobe tonight.
+
+## history | Анкета у нового врача | 5,7,8 | Первый приём у нового врача. Он заполняет твою карту и спрашивает о прошлом.
+L: Have you ever had an operation? = Тебе когда-нибудь делали операцию?
+G: Скажи, что да: в десять лет тебе удалили аппендикс (have my appendix out). | Past Simple — назван момент
+A: Yes, I **had** my appendix out when I **was** ten.
+A: Yes, I have. They **took** my appendix out when I **was** ten.
+L: Are you allergic to anything? = У тебя есть на что-нибудь аллергия?
+G: Скажи, что у тебя аллергия на пенициллин (penicillin). | Present Simple
+A: Yes, I**'m** allergic to penicillin.
+A: Yes, I **have** an allergy to penicillin.
+L: Have you ever broken a bone? = Ты когда-нибудь ломал кости?
+G: Скажи, что нет, ты никогда ничего не ломал. | Present Perfect — опыт за всю жизнь
+A: No, I**'ve never broken** anything.
+A: No, I**'ve never broken** a bone.
+L: And when did you last see a doctor? = А когда ты в последний раз был у врача?
+G: Скажи, что ты ходил к врачу полгода назад, потому что у тебя болело горло. | Past Simple + ago
+A: I **saw** a doctor six months ago because I **had** a sore throat.
+A: Six months ago. I **had** a sore throat.
+A: I **went** to the doctor six months ago because my throat **hurt**.
+
+## interview | Созвон о стажировке | 9,11,12 | Онлайн-собеседование на летнюю стажировку в клинике. Тебя просят рассказать о себе.
+L: Hi, nice to meet you. How long have you been studying medicine? = Привет, приятно познакомиться. Как давно ты изучаешь медицину?
+G: Скажи, что учишься медицине уже три года. | Present Perfect Continuous + for
+A: I**'ve been studying** medicine **for** three years.
+A: **For** three years. I**'m** in my third year now.
+L: Your English is good. How long have you been learning it? = У тебя хороший английский. Как давно ты его учишь?
+G: Поблагодари и скажи, что учишь английский со школы. | Present Perfect Continuous + since
+A: Thank you. I**'ve been learning** English **since** school.
+A: Thanks! I**'ve been learning** it **since** I was at school.
+L: Have you ever worked with patients? = Ты когда-нибудь работал с пациентами?
+G: Скажи, что да: прошлым летом ты помогал медсёстрам в больнице. | Past Simple — назван момент
+A: Yes, I **helped** the nurses in a hospital last summer.
+A: Yes, I have. Last summer I **helped** nurses in a hospital.
+L: Great. What have you been doing this month? = Отлично. Чем ты занимаешься в этом месяце?
+G: Скажи, что весь месяц готовишься к экзаменам. | Present Perfect Continuous
+A: I**'ve been preparing** for my exams all month.
+A: I**'ve been studying** for exams all month.
+
+## results | Объясняешь результаты | 20,32,42 | Ты на практике. Врач просит тебя объяснить пациентке, что будет дальше. Она волнуется.
+L: Are my test results ready? = Мои анализы готовы?
+G: Скажи, что да: их проверили сегодня утром, и всё в порядке (fine). | Пассив, прошлое
+A: Yes. They **were checked** this morning, and everything is fine.
+A: Yes, the results **were checked** this morning. Everything is OK.
+L: So do I need another blood test? = Значит, мне нужно сдавать кровь ещё раз?
+G: Успокой: ещё один анализ сдавать не обязательно. | don't have to / needn't
+A: No, you **don't have to** have another blood test.
+A: No, you **don't need to** have another test.
+A: No, you **needn't** do another test.
+L: What happens next? = А что дальше?
+G: Скажи, что завтра вы собираетесь сделать рентген (X-ray). | be going to — решение уже принято
+A: We**'re going to take** an X-ray tomorrow.
+A: Tomorrow we**'re going to do** an X-ray.
+L: Can I eat before it? = Можно мне перед этим поесть?
+G: Скажи, что да, но в кабинете нельзя пользоваться телефоном. | mustn't — запрет
+A: Yes, you can, but you **mustn't use** your phone in the room.
+A: Yes, but you **can't use** your phone in the X-ray room.
+
+## tablets | Как принимать таблетки | 25,32,33 | Иностранный турист не понимает инструкцию к лекарству. Ты рядом и помогаешь.
+L: Sorry, how many tablets should I take? = Извини, сколько таблеток мне пить?
+G: Скажи, что стоит пить по одной таблетке два раза в день. | should — совет
+A: You **should take** one tablet twice a day.
+A: One tablet twice a day. You **should take** them after meals.
+L: Can I drink alcohol with them? = А алкоголь с ними можно?
+G: Скажи, что нет: пить алкоголь с этими таблетками нельзя. | mustn't — запрет
+A: No, you **mustn't drink** alcohol with these tablets.
+A: No, you **mustn't**. It's dangerous.
+L: Do I have to keep them in the fridge? = Их обязательно хранить в холодильнике?
+G: Скажи, что не обязательно, но их нужно держать в сухом месте (a dry place). | don't have to — не обязательно
+A: No, you **don't have to**, but you should keep them in a dry place.
+A: You **don't have to**, but keep them in a dry place.
+L: And what if I don't feel better? = А если мне не станет лучше?
+G: Скажи: если через три дня не станет лучше, ему стоит пойти к врачу. | if + Present Simple
+A: **If** you **don't feel** better in three days, you should see a doctor.
+A: You should go to a doctor **if** you **don't feel** better in three days.
+
+## opinion | Спор на семинаре | 26,33,38 | Семинар по этике. Преподаватель спрашивает, может ли ИИ заменить врача.
+L: Do you think AI will replace doctors? = Как ты думаешь, ИИ заменит врачей?
+G: Скажи, что не думаешь, что заменит, но он может им помогать. | can — возможность
+A: I **don't think** it **will**, but it **can help** them.
+A: I don't think so, but AI **can help** doctors.
+L: Why not? It makes fewer mistakes. = Почему нет? Он делает меньше ошибок.
+G: Возрази: он не может поговорить с испуганным (scared) пациентом. | can't
+A: Maybe, but it **can't talk** to a scared patient.
+A: That's true, but AI **can't talk** to a scared patient like a doctor.
+L: What should students do, then? = Тогда что делать студентам?
+G: Скажи, что, по-твоему, студентам стоит учиться пользоваться ИИ. | should — мнение
+A: I think students **should learn** to use AI.
+A: In my opinion, students **should learn** how to use it.
+L: And if you had an AI assistant, what would you use it for? = А если бы у тебя был ИИ-ассистент, для чего бы ты его использовал?
+G: Скажи: если бы он у тебя был, ты бы использовал его, чтобы проверять свои диагнозы (diagnoses). | if + Past Simple, would
+A: **If** I **had** one, I**'d use** it to check my diagnoses.
+A: I**'d use** it to check my diagnoses.
+
+## guest | Гость в Алматы | 19,21,105 | К тебе приехал друг по переписке. Он первый раз в Алматы и спрашивает, что посмотреть.
+L: I'm so happy to be here! What are we doing tomorrow? = Я так рад, что приехал! Что мы завтра делаем?
+G: Скажи, что завтра утром вы едете на Медеу (Medeu): всё уже решено. | Present Continuous — план
+A: We**'re going** to Medeu tomorrow morning.
+A: Tomorrow morning we**'re going** to Medeu.
+L: Is it colder there than in the city? = Там холоднее, чем в городе?
+G: Скажи, что да, там намного холоднее, и посоветуй взять куртку. | much + сравнение
+A: Yes, it's **much colder**. You should take a jacket.
+A: Yes, it's **much colder** there, so take a warm jacket.
+L: I don't have any gloves. = А у меня нет перчаток.
+G: Предложи прямо сейчас: ты одолжишь ему свои (lend). | will — предложение помочь
+A: Don't worry, I**'ll lend** you mine.
+A: No problem. I**'ll give** you mine.
+L: You're so kind. Should we take a bus or a taxi? = Ты такой добрый. Поедем на автобусе или на такси?
+G: Скажи, что автобус дешевле, но такси быстрее. | Сравнение
+A: The bus is **cheaper**, but a taxi is **faster**.
+A: The bus is **cheaper**, but a taxi is **quicker**.
+
+## late | Опоздал на смену | 5,6,15 | Ты опоздал на практику на двадцать минут. Старшая медсестра ждёт объяснений.
+L: You're twenty minutes late. What happened? = Ты опоздал на двадцать минут. Что случилось?
+G: Извинись и скажи, что, когда ты пришёл на остановку, автобус уже уехал. | Past Perfect — раньше другого события
+A: I'm sorry. When I got to the bus stop, the bus **had already left**.
+A: Sorry I'm late. The bus **had already left** when I got to the bus stop.
+L: Why didn't you call? = Почему ты не позвонил?
+G: Скажи, что ты забыл телефон дома. | Past Simple
+A: I **left** my phone at home.
+A: Sorry, I **left** my phone at home this morning.
+L: What were you doing last night? You look tired. = Что ты делал вчера вечером? Ты выглядишь уставшим.
+G: Скажи, что до двух часов ночи ты готовился к экзамену. | Past Continuous / Past Simple
+A: I **was studying** for an exam until 2 a.m.
+A: I **studied** for my exam until two in the morning.
+L: All right. Room 5 needs help. = Ладно. В пятой палате нужна помощь.
+G: Скажи, что пойдёшь туда прямо сейчас, и пообещай больше не опаздывать. | will — решение и обещание
+A: I**'ll go** there right now. I **won't be** late again.
+A: OK, I**'ll go** now. It **won't happen** again.
+
+## flat | Смотришь квартиру | 49,84,87 | Ты ищешь квартиру рядом с университетом. Хозяйка показывает комнату и ждёт вопросов.
+L: So, this is the flat. Do you have any questions? = Ну вот, это квартира. Есть вопросы?
+G: Спроси, есть ли рядом аптека. | Is there a / any…?
+A: **Is there** a pharmacy near here?
+A: **Is there** a pharmacy nearby?
+L: Yes, just around the corner. Anything else? = Да, прямо за углом. Что-нибудь ещё?
+G: Спроси, сколько людей живёт в этом доме. | Вопрос к подлежащему — без do
+A: How many people **live** in this building?
+A: How many people **live** in the building?
+L: About a hundred. It's a very quiet place. = Около ста. Здесь очень тихо.
+G: Спроси, сколько стоит аренда (the rent) в месяц. | How much is…?
+A: **How much is** the rent per month?
+A: **How much is** the rent a month?
+A: **How much do** I pay per month?
+L: A hundred and fifty thousand. So, what do you think? = Сто пятьдесят тысяч. Ну, как тебе?
+G: Скажи, что квартира тебе нравится, но в кухне мало места (space). | not much + неисчисляемое
+A: I like it, but there **isn't much space** in the kitchen.
+A: I like the flat, but there**'s not much space** in the kitchen.

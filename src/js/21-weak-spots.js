@@ -44,6 +44,13 @@ function weakCardIds(list){
     ids.push(...sc.slice(0,7).map(x=>x[1]));}
   return shuffle(ids).slice(0,30);
 }
+/* habits: which KIND of mistake comes back, whatever the unit (kinds from 03b-diagnose.js).
+   P.m.dk{group:[count, last day, [last cards]]}; merged in mergeMeta. The cards are the learner's own ones, so the training hits exactly that habit. */
+const DK_G={art:['Артикли','a / an, the или ничего'],be:['Глагол be','am, is, are, was: пропущен или лишний'],aux:['Вспомогательные глаголы','do, did, have в вопросе и отрицании'],form:['Форма глагола','после to, did, can, предлога'],time:['Выбор времени','прошлое, perfect, continuous'],prep:['Предлоги','in, on, at, to, for…'],agr:['Окончание -s','he works, two books'],order:['Порядок слов','вопросы и место наречий'],calq:['Кальки с русского','сказано по-русски английскими словами'],word:['Похожие слова','much / many, say / tell…']};
+const dkOf=k=>/art$|^uncount$/.test(k)?'art':/^(no-be|x-be|be-)/.test(k)?'be':/^(no-do|x-do|no-have|do-to|did-v2|does-s|have-v2)$/.test(k)?'aux':/^t:|^if-will$/.test(k)?'time':/prep$|^(since-dur|for-point|arrive|go-home|discuss|answer-to|listen|married|depend|tell-to)$/.test(k)?'prep':/^(agr|num|it-people|modal-s)$/.test(k)?'agr':k==='order'?'order':/^(explain|feel-self|double-neg|no-subj|no-obj|more-er|most-est)$/.test(k)?'calq':/^(pair|say-me|ed-ing|adv|poss)$/.test(k)?'word':'form';
+function dkAdd(c,r){const d=r&&(r.dg||r.dg0);if(!d||r.ov)return;const g=dkOf(d.k),D=P.m.dk||(P.m.dk={}),x=D[g]||[0,0,[]],id=parentOf(c.id);D[g]=[x[0]+1,today(),[id,...x[2].filter(y=>y!==id)].slice(0,12)];touchMeta();}
+function dkTop(){const t=today();return Object.entries(P.m.dk||{}).filter(([g,x])=>DK_G[g]&&x[0]>=3&&t-x[1]<=30).sort((a,b)=>b[1][0]-a[1][0]).slice(0,3).map(([g,x])=>({g,n:x[0],ids:x[2].filter(id=>CARD[id]&&!isSusp(id))}));}
+function dkHTML(){const L=dkTop();return L.length?`<div class="panel" style="margin-top:16px"><h3 style="font-size:20px;margin:0 0 4px">На чём ты чаще всего спотыкаешься</h3><p class="muted small" style="margin:0 0 8px">Не темы, а привычки: одна и та же ошибка в разных юнитах.</p>${L.map(x=>`<div class="dk"><div><b>${DK_G[x.g][0]}</b><div class="small muted">${DK_G[x.g][1]} · ${plural(x.n,'раз','раза','раз')}</div></div>${x.ids.length?`<button class="btn" data-dk="${x.g}">${plural(x.ids.length,'карточка','карточки','карточек')}</button>`:''}</div>`).join('')}</div>`:'';}
 function pctTxt(x){return Math.round(x*100)+'%';}
 function vWeak(app){
   if(QZ&&QZ.weak){app.innerHTML='<div class="row" style="margin-bottom:10px"><button class="btn ghost" id="endQ">← К слабым местам</button></div><div id="quizBox"></div>';$('#endQ').addEventListener('click',()=>{QZ=null;vWeak(app);});renderQuiz($('#quizBox'));return;}
@@ -73,6 +80,7 @@ function vWeak(app){
       return `<div class="wu"><div class="wu-n">${i+1}</div><div class="wu-b"><a href="${unitHash(W.u)}"><b>${esc(unitLabel(W.u))}</b> · ${esc(W.u.t)}</a><div class="small muted">${esc(W.u.r)}</div>
       <div class="wu-bar"><div class="bar"><i style="width:${Math.min(100,Math.round(W.rate*100))}%;background:var(--bad)"></i></div><span class="small">${W.a>=5?`<b>${pctTxt(W.rate)}</b> ошибок · ${plural(Math.round(W.a),'ответ','ответа','ответов')}`:`ошибок: <b>${Math.round(W.w*10)/10}</b> из ${Math.round(W.a)}`}${W.trend==='down'?' · <span class="wk-up">ошибок меньше</span>':W.trend==='up'?' · <span class="wk-dn">ошибок больше</span>':''}</span></div>
       ${src?`<div class="small muted">${src}</div>`:''}</div><div class="wu-a"><button class="btn" data-wt="${esc(W.u.id)}">Тренировать</button>${aiOK()?`<button class="btn ghost" data-wp="${esc(W.u.id)}">Скажи своё</button>`:''}</div></div>`;}).join('')+'</div>';}
+  h+=dkHTML();
   const secs=SECS.map(s=>{let a=0,w=0;for(const u of s.units){const x=all[u.i];a+=x.a;w+=x.w;}return{s,a,w};}).filter(x=>x.a>=3).sort((a,b)=>(b.w/b.a)-(a.w/a.a));
   if(secs.length)h+=`<div class="panel" style="margin-top:16px"><h3 style="font-size:20px;margin:0 0 10px">Разделы</h3>${secs.map(x=>{const acc=1-x.w/x.a;return `<div class="ws"><div class="ws-n">${esc(x.s.ru)}<span class="small muted"> · ${plural(Math.round(x.a),'ответ','ответа','ответов')}</span></div><div class="bar"><i style="width:${Math.round(acc*100)}%;background:${acc>=0.85?'var(--ok)':acc>=0.7?'var(--warn)':'var(--bad)'}"></i></div><b class="small">${pctTxt(acc)}</b></div>`;}).join('')}</div>`;
   if(strong.length)h+=`<div class="panel" style="margin-top:16px"><h3 style="font-size:20px;margin:0 0 8px">Сильные стороны</h3><div class="chips">${strong.map(x=>`<a class="chip" href="${unitHash(x.u)}">${esc(unitLabel(x.u))} · ${pctTxt(1-x.rate)}</a>`).join('')}</div></div>`;
@@ -83,6 +91,7 @@ function vWeak(app){
   const tr=$('#wTrain');if(tr)tr.addEventListener('click',()=>startReview('weak',weakCardIds(weak.slice(0,5))));
   const qz=$('#wQuiz');if(qz)qz.addEventListener('click',()=>{const items=quizItems(weak.slice(0,6).map(x=>x.u),15);QZ=null;app.innerHTML='<div class="row" style="margin-bottom:10px"><button class="btn ghost" id="endQ">← К слабым местам</button></div><div id="quizBox"></div>';$('#endQ').addEventListener('click',()=>{QZ=null;vWeak(app);});startQuiz($('#quizBox'),items,{weak:1,title:'Слабые места'});window.scrollTo(0,0);});
   const sp=$('#wSpeak');if(sp)sp.addEventListener('click',()=>{VIEW.nextTab='speak';});
+  $$('[data-dk]',app).forEach(b=>b.addEventListener('click',()=>{const x=dkTop().find(y=>y.g===b.dataset.dk);if(x)startReview('weak',shuffle(x.ids));}));
   $$('[data-wt]',app).forEach(b=>b.addEventListener('click',()=>{const W=all.find(x=>x.u.id===b.dataset.wt);startReview('weak',weakCardIds([W]));}));
   $$('[data-wp]',app).forEach(b=>b.addEventListener('click',()=>{VIEW.nextTab='speak';const h=unitHash(UB[b.dataset.wp]);if(location.hash===h)go();else location.hash=h;}));
 }
