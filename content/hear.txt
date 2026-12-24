@@ -1,6 +1,6 @@
 # «Слышу сокращения» (#hear): звучит фраза, ученик решает, что скрыто в 's, 'd, 'll. После правки: python3 tools/extra_parse.py && python3 tools/build.py
 # юнит | фраза с **сокращением** | верно // неверно (полная форма) | почему слышно именно это
-# Фраза должна решаться однозначно по тому, что идёт после сокращения. Фразы с двумя прочтениями («the shop's closed», «he's gone») не брать.
+# Фраза должна решаться однозначно по тому, что идёт после сокращения. Исключение — пары, которые различаются только звуком (can / can't, I'll call / I call, we've met / we met). Фразы с двумя прочтениями («the shop's closed», «he's gone») не брать.
 7 | **She's** lost her keys again. | She has // She is | После 's идёт третья форма lost и дополнение (her keys): она что-то потеряла → has.
 1 | **She's** looking for her keys. | She is // She has | После 's идёт looking, форма на -ing → is.
 7 | **He's** just finished his shift. | He has // He is | just и третья форма finished → has finished.

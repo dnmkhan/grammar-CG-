@@ -1,17 +1,17 @@
 /* ================= «Слышу сокращения» (#hear): what hides in 's, 'd, 'll =================
    Why: in live speech «she's been» and «she's being» differ by one weak sound, and without it Present perfect and Past perfect are not heard at all.
    The phrase only sounds; the learner decides what the short form means, then sees the text and says it aloud. Data: EXTRA.hear (content/hear.txt).
-   Nothing goes to FSRS. P.m.hr{phrase key: 1 right | 0 wrong} = the last result: missed phrases come first, then new ones. */
+   Nothing goes to FSRS. P.m.hr{phrase key: ts | -ts} = when the last answer was, minus = wrong (the time decides when two devices are joined): missed phrases come first, then new ones. */
 let HR=null;
 const HEAR=EXTRA.hear||[],hrKey=x=>fnv32(x.s);
-function hrPick(n=10){const h=P.m.hr||{},w=x=>h[hrKey(x)]===0?0:hrKey(x) in h?2:1;return shuffle(shuffle(HEAR).sort((a,b)=>w(a)-w(b)).slice(0,n));}
+function hrPick(n=10){const h=P.m.hr||{},w=x=>h[hrKey(x)]<0?0:hrKey(x) in h?2:1;return shuffle(shuffle(HEAR).sort((a,b)=>w(a)-w(b)).slice(0,n));}
 function hrStart(app){HR={q:hrPick(),i:0,ok:0,r:null,miss:[]};hrRender(app);hrSay();}
 function hrSay(slow){const x=HR&&HR.q[HR.i];if(x)(slow?saySlow:say)(x.s);}
 function vHear(app){if(HR)return hrRender(app);
-  const h=P.m.hr||{},ok=HEAR.filter(x=>h[hrKey(x)]===1).length;
+  const h=P.m.hr||{},ok=HEAR.filter(x=>h[hrKey(x)]>0).length;
   app.innerHTML=`<h1>Слышу сокращения</h1><p class="lead">В живой речи is, has, had и would превращаются в один звук. Послушай фразу и реши, что за ним: she’s — это she is или she has?</p>
    ${speechOK()?`<div class="panel"><p style="margin-top:0">${ok?`На слух узнаёшь <b>${ok}</b> из ${HEAR.length} фраз.`:'Десять фраз, около двух минут. Нужен звук.'}</p><button class="btn pri big" id="hrGo" data-primary>${ok?'Ещё десять фраз':'Начать'}</button></div>`:'<div class="box">В этом браузере недоступна озвучка.</div>'}
-   <h2 class="t">Как услышать</h2><div class="panel"><p style="margin-top:0">Слушай не сам звук, а слово после него:</p><ul class="hr-r"><li><b lang="en">been, got, lost, finished</b>: перед ними has или had</li><li><b lang="en">looking, going</b> и другие слова на <span style="white-space:nowrap">-ing</span>: перед ними is</li><li><b lang="en">be, help, like</b>, то есть начальная форма: перед ней would</li></ul></div>`;
+   <h2 class="t">Как услышать</h2><div class="panel"><p style="margin-top:0">Слушай не сам звук, а слово после него:</p><ul class="hr-r"><li><b lang="en">been, got, lost, finished</b>: перед ними has или had</li><li><b lang="en">paid by, spelt with</b>, то есть кто-то сделал это с предметом: перед ними is</li><li><b lang="en">looking, going</b> и другие слова на <span style="white-space:nowrap">-ing</span>: перед ними is</li><li><b lang="en">be, help, like</b>, то есть начальная форма: перед ней would</li></ul></div>`;
   const g=$('#hrGo',app);if(g)g.addEventListener('click',()=>hrStart(app));}
 function hrRender(app){const s=HR,n=s.q.length;
   const out=()=>{HR=null;stopSpeech();vHear(app);window.scrollTo(0,0);};
@@ -26,6 +26,6 @@ function hrRender(app){const s=HR,n=s.q.length;
    ${r?`<div class="res ${r.k?'bad':'ok'}" role="status">${r.k?IC.x+'Не совсем':IC.ok+'Верно!'}</div><div class="full"><span lang="en">${md(x.s)}</span>${spkBtn(x.s)}</div><div class="xpl">${md(x.x)}</div><p class="small muted">Повтори вслух так же слитно. <a href="${unitHash(UB[x.u])}">${esc(unitLabel(UB[x.u]))}</a></p><div class="act"><button class="btn pri big" id="hrN" data-primary>${s.i+1<n?'Дальше':'Результат'} <kbd>Enter</kbd></button></div>`:''}</div></div>`;
   if(r)sheetWrap(app,{},{ok:!r.k});
   $('#endS',app).addEventListener('click',out);$('#hrP',app).addEventListener('click',()=>hrSay());$('#hrS',app).addEventListener('click',()=>hrSay(1));
-  $$('[data-h]:not([disabled])',app).forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.h;s.r={k};if(k)s.miss.push(x);else s.ok++;const h=P.m.hr||(P.m.hr={});h[hrKey(x)]=k?0:1;logDay('q');touchMeta();hrRender(app);hrSay();}));
+  $$('[data-h]:not([disabled])',app).forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.h;s.r={k};if(k)s.miss.push(x);else s.ok++;const h=P.m.hr||(P.m.hr={});h[hrKey(x)]=k?-Date.now():Date.now();logDay('q');touchMeta();hrRender(app);hrSay();}));
   const nx=$('#hrN',app);if(nx)nx.addEventListener('click',()=>{s.i++;s.r=null;hrRender(app);if(s.i<n)hrSay();});
   srFocus(app,r?'.res':'.ty');}

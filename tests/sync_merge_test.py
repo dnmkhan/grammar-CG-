@@ -47,6 +47,9 @@ async def main():
         # habits of mistakes: the larger count, the later day, cards of both devices
         acc=account(); acc['meta']['m']['dk']={'art':[5,T-1,['a1','a2']]}; ctx,pg=await case(b,local({'dk':{'art':[3,T,['b1']],'prep':[2,T,['p1']]},'ts':NOW-H},{C1[0]:st(T+3,T-1)},{'1':{'on':1}},{'1':NOW-H},1),acc,errs); A,L=await state(pg)
         ok('habits of mistakes are joined',L['m'].get('dk')=={'art':[5,T,['b1','a1','a2']],'prep':[2,T,['p1']]}==A['meta']['m'].get('dk'),(L['m'].get('dk'),A['meta']['m'].get('dk'))); await ctx.close()
+        # «Слышу сокращения»: the later answer to a phrase wins, even if that side is older as a whole
+        acc=account(); acc['meta']['m']['hr']={'aa':NOW-2*H,'bb':-(NOW-60*H),'cc':NOW-70*H}; ctx,pg=await case(b,local({'hr':{'aa':-(NOW-90*H),'bb':NOW-3*H,'dd':NOW-4*H},'ts':NOW-H},{C1[0]:st(T+3,T-1)},{'1':{'on':1}},{'1':NOW-H},1),acc,errs); A,L=await state(pg)
+        want={'aa':NOW-2*H,'bb':NOW-3*H,'cc':NOW-70*H,'dd':NOW-4*H}; ok('results of «Слышу сокращения» are joined by time',L['m'].get('hr')==want==A['meta']['m'].get('hr'),(L['m'].get('hr'),A['meta']['m'].get('hr'))); await ctx.close()
         # 1) a brand-new browser: the home page builds a plan before the account data arrives
         ctx,pg=await case(b,None,account(),errs,1500); A,L=await state(pg)
         for nm,m in (('account',A['meta']['m']),('device',L['m'])):

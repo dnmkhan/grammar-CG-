@@ -26,7 +26,7 @@ async def main():
         for i in range(10):
             await pg.click('.opt[data-h="0"]'); await pg.wait_for_selector('.sheet .full'); two.append((await pg.inner_text('.sheet .full')).strip()); await pg.click('#hrN')
         ok(set(seen[:3])<=set(two) and not set(seen[3:])&set(two),'missed phrases come back first, known ones later',(seen,two))
-        await pg.wait_for_timeout(500); hr=json.loads(await pg.evaluate("window.__eguFlush&&window.__eguFlush(),localStorage.getItem('egu5.progress.v1')"))['m'].get('hr',{}); ok(len(hr)==17 and all(v==1 for v in hr.values()),'results are kept',hr)
+        await pg.wait_for_timeout(500); hr=json.loads(await pg.evaluate("window.__eguFlush&&window.__eguFlush(),localStorage.getItem('egu5.progress.v1')"))['m'].get('hr',{}); ok(len(hr)==17 and all(v>1e12 for v in hr.values()),'results are kept',hr)
         await pg.click('#hrGo'); await pg.wait_for_selector('.fx-x'); await pg.click('.fx-x'); await pg.wait_for_selector('h1'); ok(await pg.evaluate("location.hash")=='#hear' and not await pg.query_selector('.opt'),'the cross closes the training')
         miss=await pg.evaluate("async L=>{await fetch('audio/index.json');return L.filter(t=>!window.__eguAud(t))}",[x['s'] for x in D]); ok(not miss,'all phrases are recorded',miss); await b.close()
     print('errors',errs)

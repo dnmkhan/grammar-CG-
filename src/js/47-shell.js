@@ -88,7 +88,7 @@ function vSpeakHub(app){const p=tkPend(),bd=BLK?blDue().length:0,bn=BLK?blFresh(
      [sq?'#situation/'+sq.id:'#situation','situation','Ситуация дня',sq?esc(sq.t)+'. Четыре реплики, потом сравнишь с образцом.':'Откроется, когда начнёшь нужные темы.','','4 мин'],
      ['#talk','talk','Разговор с Claude',p?'Поговорил? Вставь отчёт, ошибки станут карточками.':'Голосом, на твоей грамматике. Ошибки станут карточками.',p?'ждёт отчёт':'','5 мин']]
     .map(([h,ic,t,x,n,m],i)=>`<a href="${h}" class="${(p?i===2:bd||bn?i===0:i===1)?'now':''}"><span class="sp-i">${icn(ic)}</span><span class="sp-b"><b>${t}</b><span>${x}</span>${n?`<em>${n}</em>`:''}</span><span class="sp-m">${m}</span></a>`).join('')}</div>
-   <h2 class="t">Ещё практика</h2><div class="rws">${rowHTML('#med','med','Медицинский английский','Приём, анамнез, назначения')}${rowHTML('#audio','audio','Аудиоповторение','Слушай фразы из своих тем и повторяй в дороге')}${rowHTML('#hear','talk','Слышу сокращения','She’s ill или she’s been ill: is или has? Десять фраз, две минуты')}</div>`;}
+   <h2 class="t">Ещё практика</h2><div class="rws">${rowHTML('#med','med','Медицинский английский','Приём, анамнез, назначения')}${rowHTML('#audio','audio','Аудиоповторение','Слушай фразы из своих тем и повторяй в дороге')}${rowHTML('#hear','audio','Слышу сокращения','She’s ill или she’s been ill: is или has? Десять фраз, две минуты')}</div>`;}
 
 /* ---------- when the cards come back: real dates of this session ---------- */
 function nextTimes(s){const t=today(),by={};for(const id of Object.keys(s.first)){const st=P.c[id];if(!st||isSusp(id))continue;const d=Math.max(1,st[0]-t);by[d]=(by[d]||0)+1;}
