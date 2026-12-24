@@ -461,7 +461,7 @@ infect v: заражать
 infection n: инфекция, заражение
 inform v: сообщать, информировать = tell, notify
 information n: информация (неисчисляемое) = data
-inject v: вводить (укол)
+inject v: вводить (лекарство), делать укол
 injection n: укол, инъекция = jab + give an injection — сделать укол
 injure v: ранить, травмировать = hurt
 injured a: раненый, пострадавший
@@ -571,7 +571,7 @@ lie v: лежать (lay, lain) + lie down — прилечь|v: лгать, в�
 life n: жизнь # death
 lift n: лифт (брит.) = elevator + give sb a lift — подвезти кого-то|v: поднимать = raise # lower
 light n: свет, лампа # darkness + turn on the light — включить свет|a: лёгкий; светлый # heavy, dark
-like v: нравиться, любить = enjoy # dislike + would like to do — хотеть бы сделать|p: как, похожий на # unlike + look like — быть похожим на / What's he like? — Какой он?
+like v: нравиться, любить = enjoy # dislike + would like to do — хотел бы сделать|p: как, похожий на # unlike + look like — быть похожим на / What's he like? — Какой он?
 likely a: вероятный = probable # unlikely + be likely to do — вероятно, сделает
 line n: линия, строка; очередь (амер.)
 lion n: лев
