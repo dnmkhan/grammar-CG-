@@ -12,13 +12,19 @@ function regExtra(){
     const c={id,u:t.units[0],y:'c',gen:1,duel:'tenses',lbl:'Какое это время?',f:g,o:opts.map(x=>x.n),k:opts.indexOf(t),x:`**${t.n}** (${t.f}) — ${t.ru.charAt(0).toLowerCase()+t.ru.slice(1)}. Сигналы: ${t.sw}.`,full:plain(g)};CARD[id]=c;return c;});});
 }
 const duelsOf=uid=>DUELS.filter(d=>d.units.includes(String(uid)));
+/* mistakes of the last week in the units of a pair: the pair that is really mixed up comes first (P.m.mx = cards answered wrong, with the day) */
+function duelErrs(d){const t=today();return(P.m.mx||[]).filter(x=>x&&x[1]>=t-7&&CARD[x[0]]&&d.units.includes(String(CARD[x[0]].u))).length;}
+/* after a session: one pair for the units where the mistakes were, unless it was trained in the last three days */
+function duelAfterHTML(units){const t=today(),n={};units.forEach(u=>{n[u]=(n[u]||0)+1;});
+  const x=DUELS.map(d=>({d,k:d.units.reduce((s,u)=>s+(n[u]||0),0),r:duelRec(d.id)})).filter(x=>x.k&&duelStarted(x.d)>=2&&(!x.r||x.r.d<t-2)).sort((a,b)=>b.k-a.k||duelErrs(b.d)-duelErrs(a.d))[0];
+  return x?`<p class="small" style="margin:14px 0 0">Похоже, путаются: <a href="#compare-${esc(x.d.id)}">${esc(duelHeads(x.d).join(' / '))}</a></p>`:'';}
 function duelMixHTML(uid){const ds=duelsOf(uid);if(!ds.length)return '';
   return `<div class="mixbox"><b>Не путай с похожими темами</b><div class="small muted">Сравни с похожей конструкцией и потренируйся выбирать — это самая частая ошибка.</div><div class="chips" style="justify-content:center;margin-top:8px">${ds.map(d=>`<a class="chip" href="#compare-${esc(d.id)}">${esc(duelHeads(d).join(' · '))}</a>`).join('')}</div></div>`;}
 function duelItems(d,n=12){const own=shuffle(d.cards.map(c=>c.id));const us=d.units.map(id=>UB[id]).filter(Boolean);const more=quizItems(us,Math.max(0,n-own.length),false,true).filter(id=>!own.includes(id));return shuffle(own.concat(more)).slice(0,n);}
 function duelRec(id){return (P.m.du||{})[id]||null;}
 function duelStarted(d){return d.units.filter(id=>P.us[id]&&P.us[id].on).length;}
-function planDuel(){const t=today();if((P.m.duLast||0)>=t-1)return null;const c=DUELS.filter(d=>duelStarted(d)>=2).map(d=>({d,r:duelRec(d.id)})).filter(x=>!x.r||(x.r.d<t-6)||(x.r.l<80&&x.r.d<t-2));
-  c.sort((a,b)=>(a.r?a.r.l:-1)-(b.r?b.r.l:-1)||(a.r?a.r.d:0)-(b.r?b.r.d:0));return c[0]?c[0].d:null;}
+function planDuel(){const t=today();if((P.m.duLast||0)>=t-1)return null;const c=DUELS.filter(d=>duelStarted(d)>=2).map(d=>({d,r:duelRec(d.id),e:duelErrs(d)})).filter(x=>!x.r||(x.r.d<t-6)||((x.r.l<80||x.e>=2)&&x.r.d<t-2));
+  c.sort((a,b)=>(b.e>=2?b.e:0)-(a.e>=2?a.e:0)||(a.r?a.r.l:-1)-(b.r?b.r.l:-1)||(a.r?a.r.d:0)-(b.r?b.r.d:0));return c[0]?c[0].d:null;}
 function duelDone(q,pct){if(!q.duel)return;if(q.duel==='tenses'){P.m.tnBest=Math.max(P.m.tnBest||0,pct);touchMeta();return;}
   P.m.duLast=today();const du=P.m.du||(P.m.du={});const r=du[q.duel]||{};r.b=Math.max(r.b||0,pct);r.l=pct;r.d=today();r.n=(r.n||0)+1;du[q.duel]=r;touchMeta();}
 function quizBack(app,label,back){app.innerHTML=`<div class="row" style="margin-bottom:10px"><button class="btn ghost" id="endQ">← ${esc(label)}</button></div><div id="quizBox"></div>`;$('#endQ').addEventListener('click',()=>{QZ=null;back();});renderQuiz($('#quizBox'));}

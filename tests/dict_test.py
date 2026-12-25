@@ -160,8 +160,10 @@ async def main():
         await pg.evaluate("Promise.all(['core','base','ru'].map(__eguDx.load))"); await pg.wait_for_function("caches.open('egu-dict-v1').then(c=>c.keys()).then(k=>k.length===2)"); await ctx.set_offline(True); await pg.reload(); await pg.wait_for_selector('#dxQ')
         await pg.fill('#dxQ','reluctant'); await pg.wait_for_function("document.querySelector('#dxPg')?.innerText.includes('неохотный')",timeout=15000); ok(True,'works offline')
         # --- the voice of the dictionary does not change the counter of the lessons' voice
-        await ctx.set_offline(False); n=len(json.load(open(os.path.join(HERE,'..','audio','index.json')))['p']); await pg.evaluate("__eguDx.say('patient')"); await pg.evaluate("location.hash='#prefs'"); await pg.wait_for_function("/\\d/.test(document.querySelector('#offSt')?.textContent||'')")
-        t=await pg.inner_text('#offSt'); ok(f'из {n}' in t,'offline counter: lessons only',t); await b.close()
+        await ctx.set_offline(False); L={}
+        for e in json.load(open(os.path.join(HERE,'..','audio','index.json')))['k'].values(): L[e[0]]=max(L.get(e[0],0),e[1]+e[2])
+        mb=sum(L.values())/1e6; await pg.evaluate("__eguDx.say('patient')"); await pg.evaluate("location.hash='#prefs'"); await pg.wait_for_function("/\\d+ МБ/.test(document.querySelector('#offDl')?.textContent||'')")
+        t=await pg.inner_text('#offDl'); v=int(re.search(r'(\d+) МБ',t)[1]); ok(mb-25<v<=mb+1,'offline size: lessons only, not the dictionary',(t,mb)); await b.close()
     print('errors',errs); 
     if bad or errs: sys.exit(1)
     print('DICT OK')
