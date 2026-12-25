@@ -138,7 +138,8 @@ backend and no proxy; AI providers are called directly from the browser with the
 
 ## 7. Data and audio
 
-- Edit lessons/cards in `data/units.json` directly (it is the master copy). Keep the JSON shape; run the tests.
+- Edit lessons/cards in `data/units.json` directly (it is the master copy). One card or one section = one line: edit that line, keep the
+  JSON shape; run the tests. A script that rewrote the file is followed by `python3 tools/units_fmt.py` (the build checks the layout).
 - «Не путай!» and the tense map: edit `content/duels.txt` / `content/tenses.txt` (format in the files'
   first entries), then `python3 tools/extra_parse.py`, then build.
 - Twins (`content/twins.txt`): one line = another sentence for an existing card, SAME rule and card type, own explanation,
@@ -164,6 +165,7 @@ Claude and Gemini work on this repo on their own every day (see `docs/TEAM.md` f
   `needs-owner`, `in-progress`, `ai`, `size-S/M/L`. The diary issue «📓 Дневник команды» gets a daily summary.
 - Helper scripts in `tools/team/` do all GitHub operations; the models only read files and edit code.
   The team must not change `.github/` or `tools/team/` itself — such PRs always wait for the owner.
+- `tools/team/mac.py` + `mac-ping.yml`: before a job for the owner's Mac the workflow checks that it is awake; no answer in 8 minutes → Gemini API / Claude alone.
 - Pause: repository variable `TEAM_PAUSED=true`. No auto-merge: `TEAM_AUTOMERGE=false`.
 - Gemini working interactively in Antigravity follows the same rules: branch + PR, never `main`.
 

@@ -35,7 +35,7 @@ async def answer(pg,right=True):
     cur=await pg.evaluate('window.__eguCur()')
     if not right: await pg.click('#flip' if cur['y']!='c' else '#sdk')
     elif cur['y']=='c': await pg.click(f'.opt[data-o="{cur["k"]}"]')
-    else: await pg.fill('#inp',cur['a'][0]); await pg.click('#chk')
+    else: await pg.wait_for_timeout(90); await pg.fill('#inp',cur['a'][0]); await pg.click('#chk')   # the page puts the cursor to the end 40 ms after the card
     await pg.wait_for_selector('.fc.flipped [data-primary]')
     ok=bool(await pg.query_selector('.fc.flipped .res.ok'))
     await pg.click('.fc.flipped [data-primary]')
