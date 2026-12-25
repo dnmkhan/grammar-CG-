@@ -1,6 +1,6 @@
 /* ================= flash card session ================= */
 /* ================= practice v2: shared pieces ================= */
-const sayAns=()=>P.m.sayAns!==false;
+const sayAns=()=>P.m.sayAns!==false&&!isQuiet();
 const fullOf=c=>c.full||(c.y==='t'||c.y==='e'?c.a[0]:null);
 const ansOf=c=>c.y==='b'?c.full:c.y==='c'?c.o[c.k]:c.y==='q'?plain(c.b):(isEmptyAns(c.a[0])?'— (ничего не нужно)':plain(c.a[0]));
 const isWrite=c=>c.y==='t'||c.y==='e';

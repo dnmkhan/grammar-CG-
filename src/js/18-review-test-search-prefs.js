@@ -94,7 +94,7 @@ function vPrefs(app){
    <span class="small muted">${rec?'Все фразы тренажёра записаны заранее одним и тем же голосом (американское произношение) и звучат одинаково чисто на телефоне и компьютере. Если запись не загрузилась, фразу прочитает синтезатор.':'Синтезатор читает фразы на лету; качество зависит от устройства.'}</span>
    ${!rec&&TTS.c&&P.m.voice!=='system'?`<div class="seg" style="margin-top:6px">${[['','по умолчанию'],['airy','airy'],['buttery','buttery'],['glassy','glassy'],['rounded','rounded']].map(([v,l])=>`<button class="chip ${(P.m.cvoice||'')===v?'on':''}" data-cv="${v}">${l}</button>`).join('')}</div>`:''}
    <div class="row"><button class="btn" id="test">${IC.spk} Проверить голос</button></div></div>
-  <div class="field"><label><input type="checkbox" id="autoSay" ${sayAns()?'checked':''}> Автоматически озвучивать правильный ответ после проверки</label></div>
+  <div class="field"><label><input type="checkbox" id="autoSay" ${P.m.sayAns!==false?'checked':''}> Автоматически озвучивать правильный ответ после проверки</label></div>
   <div class="field"><label><input type="checkbox" id="hapT" ${P.m.hap!==0?'checked':''}> Лёгкая вибрация при ответе (на Android)</label></div>
   ${prefsV6HTML()}
   <div class="field"><label>Тема</label><div class="seg">${[['','как в системе'],['light','светлая'],['dark','тёмная']].map(([v,l])=>`<button class="chip ${(P.m.theme||'')===v?'on':''}" data-th="${v}">${l}</button>`).join('')}</div></div></div>

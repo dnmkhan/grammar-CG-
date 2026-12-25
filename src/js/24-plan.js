@@ -32,7 +32,7 @@ function buildPlan(){
   if(hasAI)cand.push({k:'speak',uid:(nu||UB[recent[0]]||U[0]).id,pr:spDue&&len>=15?2.2:len>=15?4:6});
   if(len>=15&&t-(P.m.std||0)>=2){const sq=sitPick();if(sq)cand.push({k:'sit',id:sq.id,pr:hasAI?3.8:2.4});} // «Ситуация дня»: only when all its units are started; strictly every other day
   if(BLK&&P.m.bl&&len>=15&&P.m.bld!==t&&(blDue().length||blNewLeft()))cand.push({k:'blk',pr:2.1}); // «Блоки речи»: every day once the learner has begun them
-  {const lu=nu&&!hold?nu:UB[recent[0]];if(lu&&speechOK())cand.push({k:'listen',uid:lu.id,n:len>=25?12:len>=15?8:5,pr:2.5});}
+  {const lu=nu&&!hold?nu:UB[recent[0]];if(lu&&speechOK()&&!isQuiet())cand.push({k:'listen',uid:lu.id,n:len>=25?12:len>=15?8:5,pr:2.5});}
   let keep=cand.slice();const tot=()=>keep.reduce((s,x)=>s+(x.kc?0:stepMin(x)),0);
   while(tot()>len+3&&keep.length>1){const worst=keep.filter(x=>x.k!=='rev'&&!x.kc).sort((a,b)=>b.pr-a.pr)[0];if(!worst)break;
     if(worst.k==='theory'){const rv=keep.find(x=>x.k==='rev');const nn=rv?rv.n-Math.ceil((tot()-len-3)/0.32):0;if(rv&&nn>=Math.ceil(revCap/2)){rv.n=nn;continue;}}keep=keep.filter(x=>x!==worst&&!(worst.k==='theory'&&x.k==='cards'&&x.uid===worst.uid));}
