@@ -12,3 +12,4 @@
 .sit-now{background:var(--hero);color:#fff;border-color:transparent}.sit-now .muted{color:var(--herom)}.sit-now .sit-u{color:var(--hl)}@media(min-width:700px){.sit-now{grid-column:1/-1}}
 .sit-bl{margin-top:8px}.sit-bl b{font-family:var(--fe);font-size:16px}
 .sit-h1{font-size:22px;line-height:1.2;margin:0}
+#offMy[hidden],#offBar[hidden]{display:none}

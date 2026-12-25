@@ -1,9 +1,9 @@
 /* ================= standalone site (window.EGU_SITE) — inert inside Claude ================= */
 const SITE_KEY='egu5.apikey',SITE_AC='egu-audio-v1',SITE_PROV='egu5.aiprov';
-const AIP={anthropic:{n:'Claude (Anthropic)',ph:'sk-ant-…',q:'claude-haiku-5-5',d:'claude-sonnet-5-5',url:'console.anthropic.com',free:false},
- gemini:{n:'Gemini (Google)',ph:'AIza…',q:'gemini-flash-lite-latest',d:'gemini-flash-latest',url:'aistudio.google.com/apikey',free:true},
- openai:{n:'OpenAI',ph:'sk-…',q:'gpt-5-mini',d:'gpt-5-mini',url:'platform.openai.com/api-keys',free:false},
- openrouter:{n:'OpenRouter',ph:'sk-or-…',q:'openrouter/auto',d:'openrouter/auto',url:'openrouter.ai/keys',free:true}};
+const AIP={anthropic:{n:'Claude (Anthropic)',ph:'sk-ant-…',re:/^sk-ant-/,q:'claude-haiku-5-5',d:'claude-sonnet-5-5',url:'console.anthropic.com',free:false},
+ gemini:{n:'Gemini (Google)',ph:'AIza…',re:/^(AIza|AQ\.)/,q:'gemini-flash-lite-latest',d:'gemini-flash-latest',url:'aistudio.google.com/apikey',free:true},
+ openai:{n:'OpenAI',ph:'sk-…',re:/^sk-(?!ant-|or-)/,q:'gpt-5-mini',d:'gpt-5-mini',url:'platform.openai.com/api-keys',free:false},
+ openrouter:{n:'OpenRouter',ph:'sk-or-…',re:/^sk-or-/,q:'openrouter/auto',d:'openrouter/auto',url:'openrouter.ai/keys',free:true}};
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';if(v)localStorage.setItem(k,v);else localStorage.removeItem(k);}catch(e){return '';}};
 function siteProv(){const p=ls(SITE_PROV);return AIP[p]?p:'anthropic';}
 const provKeyName=p=>p==='anthropic'?SITE_KEY:SITE_KEY+'.'+p;
@@ -80,20 +80,26 @@ function siteDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecogn
 /* is the pack saved, and long enough for the index? New phrases are added to old packs */
 async function sitePackOK(c,i){const m=await c.match('audio/'+AUD.packs[i]+'.mp3');return !!m&&(+m.headers.get('content-length')||(await m.blob()).size)>=audPackLen(i);}
 async function siteOfflineCount(){if(!('caches' in window))return -1;try{if(!AUD.idx)await audLoad();const c=await caches.open(SITE_AC);return (await Promise.all((AUD.packs||[]).slice(0,AUD.nl).map((p,i)=>sitePackOK(c,i)))).filter(Boolean).length;}catch(e){return -1;}}
+/* the recordings a learner needs in the next weeks: the shared packs, his units and the next five on his way. The whole book is ~170 MB, this is a small part of it */
+function siteMine(){const on=new Set(U.filter(u=>{const x=P.us[u.id];return x&&(x.on||x.kn)||unitStats(u).seen>0;}).map(u=>u.id.toLowerCase()));pathOrder().filter(u=>!on.has(u.id.toLowerCase())).slice(0,5).forEach(u=>on.add(u.id.toLowerCase()));
+  return AUD.packs.slice(0,AUD.nl).map((p,i)=>i).filter(i=>{const m=/^x?u0*(a?\d+)$/.exec(AUD.packs[i]);return !m||on.has(m[1]);});}
+/* what is still to download: [number of packs, bytes] */
+async function siteNeed(list){const c=await caches.open(SITE_AC);let n=0,b=0;await Promise.all(list.map(async i=>{if(!(await sitePackOK(c,i))){n++;b+=audPackLen(i);}}));return[n,b];}
+const mbTxt=b=>Math.max(1,Math.round(b/1e6))+' МБ';
 let SITE_DL=null;
-async function siteOffline(onP){
+async function siteOffline(onP,only){
   if(SITE_DL)return SITE_DL;
   SITE_DL=(async()=>{
     if(!('caches' in window))throw new Error('nocache');
     try{navigator.storage&&navigator.storage.persist&&await navigator.storage.persist();}catch(e){}
     if(!AUD.idx&&!(await audLoad()))throw new Error('index');
-    const c=await caches.open(SITE_AC);const urls=AUD.packs.slice(0,AUD.nl).map(p=>'audio/'+p+'.mp3');let done=0,fail=0;const q=urls.map((u,i)=>i);
-    const work=async()=>{while(q.length){const i=q.shift(),u=urls[i];try{if(!(await sitePackOK(c,i))){const r=await fetch(u,{cache:'reload'}); /* reload: the service worker does not answer from its own copy */ if(!r.ok)throw 0;await c.put(u,r);}}catch(e){fail++;}done++;onP&&onP(done,urls.length);}};
+    const c=await caches.open(SITE_AC);const urls=AUD.packs.slice(0,AUD.nl).map(p=>'audio/'+p+'.mp3');let done=0,fail=0;const q=(only||urls.map((u,i)=>i)).slice(),tot=q.length;
+    const work=async()=>{while(q.length){const i=q.shift(),u=urls[i];try{if(!(await sitePackOK(c,i))){const r=await fetch(u,{cache:'reload'}); /* reload: the service worker does not answer from its own copy */ if(!r.ok)throw 0;await c.put(u,r);}}catch(e){fail++;}done++;onP&&onP(done,tot);}};
     await Promise.all([work(),work(),work()]);
     try{for(const u of ['./','index.html','data/units.json','data/verbs.json','data/twins.json','data/blocks.json','data/dict.json','audio/dict.json','audio/index.json']){const r=await fetch(u,{cache:'no-store'});if(r.ok)await (await caches.open('egu-shell-rt')).put(u,r);}}catch(e){}
     // the big dictionary goes to the cache of the service worker under the same address with its version, without being read into memory
     try{const bv=(await (await fetch('data/dict.json')).json()).bv,d=await caches.open('egu-dict-v1');for(const f of ['base','ru']){const u='data/dict-'+f+'.json?v='+bv;if(await d.match(u))continue;const r=await fetch(u);if(!r.ok)continue;for(const k of await d.keys())if(k.url.includes('dict-'+f+'.json'))await d.delete(k);await d.put(u,r);}}catch(e){}
-    return {done,fail,total:urls.length};
+    return {done,fail,total:tot};
   })();
   try{return await SITE_DL;}finally{SITE_DL=null;}
 }
@@ -113,9 +119,9 @@ function sitePrefsHTML(){const k=siteKey();
   ${gistHTML()}
   <h2 class="t">Офлайн и установка</h2><div class="panel">
    <p style="margin-top:0" id="offSt">Проверяю, что уже сохранено…</p>
-   <div class="row"><button class="btn pri" id="offDl">Скачать всю озвучку для офлайна (≈100 МБ)</button></div>
+   <div class="row"><button class="btn pri" id="offMy">Скачать мои темы</button><button class="btn ghost" id="offDl">Скачать всю книгу</button></div>
    <div class="bar" id="offBar" style="margin-top:10px" hidden><i style="display:block;height:100%;width:0;background:var(--blue2);transition:width .2s"></i></div>
-   <p class="small muted" style="margin-bottom:0">Без скачивания озвучка тоже сохраняется — по мере того как ты открываешь юниты. Лучше качать по Wi-Fi.</p>
+   <p class="small muted" style="margin-bottom:0">«Мои темы» — начатые и пять следующих, плюс диалоги, медицина и глаголы. Озвучка открытых уроков сохраняется и сама.</p>
    <h3 style="margin:18px 0 6px;font-size:17px">Как приложение</h3>
    <ul class="small" style="margin:0;padding-left:20px;line-height:1.65">
     <li><b>iPhone / iPad:</b> Safari → кнопка «Поделиться» → «На экран „Домой“». Откроется без адресной строки, как обычное приложение.</li>
@@ -132,7 +138,7 @@ function sitePrefsBind(app){
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='grammar-reminder.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);toast('Файл напоминания скачан — открой его');});
   const st=$('#apiSt',app),inp=$('#apiKey',app);
   const save=$('#apiSave',app);if(save)save.addEventListener('click',()=>{const v=(inp.value||'').trim();if(!v){toast('Вставь ключ в поле');return;}
-    if(!/^sk-ant-/.test(v)&&save.dataset.warned!==v){save.dataset.warned=v;st.innerHTML='<span class="bad-t">Ключ обычно начинается с «sk-ant-». Проверь его или нажми «Сохранить» ещё раз.</span>';return;}
+    const A=AIP[siteProv()];if(!A.re.test(v)&&save.dataset.warned!==v){save.dataset.warned=v;st.innerHTML=`<span class="bad-t">Ключ «${esc(A.n)}» обычно начинается с «${esc(A.ph.replace('…',''))}». Проверь его или нажми «Сохранить» ещё раз.</span>`;return;}
     siteSetKey(v);SMP.api=siteSample();SMP.denied=false;sitePlanReset();toast('Ключ сохранён');vPrefs(app);});
   $$('[data-aip]',app).forEach(b=>b.addEventListener('click',()=>{ls(SITE_PROV,b.dataset.aip);SMP.api=siteKey()?siteSample():null;SMP.denied=false;vPrefs(app);}));
   {const ms=$('#apiModelSave',app);if(ms)ms.addEventListener('click',()=>{ls('egu5.aimodel.'+siteProv(),($('#apiModel',app).value||'').trim());toast('Модель сохранена');});}
@@ -142,12 +148,17 @@ function sitePrefsBind(app){
     try{const j=await siteSample().json('Reply with this JSON exactly: {"ok":true,"hello":"Ключ работает"}',{modelTier:'quick'});st.innerHTML='<span style="color:var(--ok)"><b>✓ Ключ работает</b></span> ('+esc(AIP[siteProv()].n)+', '+esc(siteModel(true))+').';}
     catch(e){st.innerHTML='<span class="bad-t">'+esc(smpErr(e))+'</span>';}tst.disabled=false;});
   const off=$('#offSt',app),btn=$('#offDl',app),bar=$('#offBar',app);
-  const show=n=>{if(!off)return;const T=AUD.nl||310;off.innerHTML=n<0?'Этот браузер не умеет сохранять файлы для офлайна.':n>=T?'<b style="color:var(--ok)">✓ Вся озвучка сохранена</b> — тренажёр работает без интернета.':`Сохранено для офлайна: <b>${n}</b> из ${T} наборов озвучки.`;if(n>=T&&btn)btn.textContent='Проверить и докачать';};
-  siteOfflineCount().then(show);
-  if(btn)btn.addEventListener('click',async()=>{btn.disabled=true;bar.hidden=false;const i=bar.firstElementChild;
-    try{const r=await siteOffline((d,t)=>{i.style.width=(100*d/t).toFixed(1)+'%';if(off)off.textContent=`Скачиваю озвучку: ${d} из ${t}…`;});
-      toast(r.fail?`Готово, но ${r.fail} не скачалось — нажми ещё раз`:'Готово — всё доступно офлайн');}
+  const my=$('#offMy',app);
+  const show=async()=>{if(!off)return;if(await siteOfflineCount()<0){off.textContent='Этот браузер не умеет сохранять файлы для офлайна.';return;}
+    const all=await siteNeed(AUD.packs.slice(0,AUD.nl).map((p,k)=>k)),mine=await siteNeed(siteMine());if(!off.isConnected)return;
+    off.innerHTML=!all[0]?'<b class="ok-t">✓ Вся озвучка сохранена</b>, тренажёр работает без интернета.':!mine[0]?'<b class="ok-t">✓ Озвучка твоих тем сохранена</b>, они работают без интернета.':'Сами уроки уже работают без интернета. Осталось скачать голос.';
+    my.hidden=!mine[0];my.textContent=`Скачать мои темы (${mbTxt(mine[1])})`;btn.textContent=all[0]?`Скачать всю книгу (${mbTxt(all[1])})`:'Проверить и докачать';};
+  show();
+  const load=(b,list)=>async()=>{btn.disabled=my.disabled=true;bar.hidden=false;const i=bar.firstElementChild;i.style.width='0';
+    try{const r=await siteOffline((d,t)=>{i.style.width=(100*d/t).toFixed(1)+'%';if(off)off.textContent=`Скачиваю озвучку: ${d} из ${t}…`;},list&&list());
+      toast(r.fail?`Готово, но ${r.fail} не скачалось — нажми ещё раз`:'Готово, доступно без интернета');}
     catch(e){toast('Не получилось скачать — проверь интернет');}
-    btn.disabled=false;siteOfflineCount().then(show);});
+    btn.disabled=my.disabled=false;show();};
+  if(btn)btn.addEventListener('click',load(btn));if(my)my.addEventListener('click',load(my,siteMine));
 }
 function sitePlanReset(){const p=P.m.plan;if(p&&Array.isArray(p.steps)&&!p.steps.some(x=>x.done)){P.m.plan=null;touchAuto();}}
