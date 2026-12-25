@@ -134,7 +134,7 @@ body.lsm .lsm-c{animation:lsin .2s ease-out}@keyframes lsin{from{opacity:.2}}
 @media(min-width:760px){.plan-home h1 b{font-size:88px}}
 /* ===== after the second check: small screens, tap size, calm messages ===== */
 body.quiet .hdr,body.quiet .nav,body.quiet .strip{display:none}body.quiet{padding-left:0!important}body.quiet main{padding-top:max(14px,env(safe-area-inset-top));max-width:760px}
-body.focus .toast,body.quiet .toast{top:max(10px,env(safe-area-inset-top));bottom:auto}.toast{width:max-content;font-size:15px;box-shadow:none}
+body.focus .toast,body.quiet .toast{top:calc(56px + env(safe-area-inset-top));bottom:auto}.toast{width:max-content;font-size:15px;box-shadow:none}
 .sheet .ans.dup,.sheet .ans.dup+.alt{order:0}.sheet .ans.dup{display:none}.sheet .full{background:none;border:0;padding:0;margin:0 0 6px}.sheet .full>span{font-size:20px;font-weight:600;line-height:1.35}.sheet .rl-row{margin:4px 0 0 -6px}.sheet .nx{margin-top:4px}
 body.focus .fc:not(.flipped)>.act{flex-wrap:nowrap}body.focus .fc:not(.flipped)>.act>.big{flex:1 1 0;min-width:0}body.focus .fc:not(.flipped)>.act>.btn.ghost{flex:none;padding:10px 12px}
 .uh .ms{min-height:34px;padding:5px 12px;font-size:13px}.ls-k+.small,.du-vs i,.tn-ch span,.tn-rh span,.we-n,.tb.stack th{font-size:13px}.mi .spk,.mi-s .spk,.we .spk{width:36px;height:36px}
@@ -170,3 +170,6 @@ input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(-
 .nb{white-space:nowrap}.gl-b{white-space:nowrap;flex:none}.tn-t span{font-family:var(--fh)}
 .field>label:has(>input[type=checkbox]){display:flex;align-items:flex-start;gap:10px}.field>label>input[type=checkbox]{margin:1px 0 0}
 main>.row>.btn.ghost{padding-left:0;padding-right:0;margin-right:16px}
+/* session header on a phone: the bar never shrinks to a dot; the rule link names the topic in one line */
+.prog .bar{min-width:56px}@media(max-width:599px){.undo .u-t{display:none}.prog .undo{min-width:44px;min-height:44px;margin:-10px -8px;font-size:20px;text-decoration:none;text-align:center}}
+.rl-row .rl-b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rl-t{color:var(--mute)}.d-own{color:var(--mute)}.fixh .lnk{display:block;margin-top:4px}
