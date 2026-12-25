@@ -146,9 +146,28 @@ jobs:
             .ai-out/shots
 
   # ---- 2. Gemini argues
-  gemini_mac:
+  # Asleep? Then Gemini answers through the API (or Claude works alone) and the round does not wait for hours.
+  mac:
     needs: [gate, research_apply]
     if: needs.research_apply.result == 'success' && vars.GEMINI_MAC == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: write
+    outputs:
+      awake: ${{ steps.mac.outputs.awake }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/team
+          persist-credentials: false
+      - id: mac
+        run: python3 tools/team/mac.py
+
+  gemini_mac:
+    needs: [gate, research_apply, mac]
+    if: needs.research_apply.result == 'success' && needs.mac.outputs.awake == 'true'
     runs-on: [self-hosted, gemini-mac]
     timeout-minutes: 35
     permissions:
@@ -173,9 +192,27 @@ jobs:
           path: .ai-out/gemini-out.txt
 
   # The Mac fell asleep in the middle of the answer (GitHub: "runner lost communication"): ask once more when it is awake.
-  gemini_retry:
+  mac_again:
     needs: [gate, research_apply, gemini_mac]
     if: ${{ !cancelled() && needs.gemini_mac.result == 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: write
+    outputs:
+      awake: ${{ steps.mac.outputs.awake }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/team
+          persist-credentials: false
+      - id: mac
+        run: python3 tools/team/mac.py
+
+  gemini_retry:
+    needs: [gate, research_apply, gemini_mac, mac_again]
+    if: ${{ !cancelled() && needs.mac_again.outputs.awake == 'true' }}
     runs-on: [self-hosted, gemini-mac]
     timeout-minutes: 35
     permissions:
@@ -200,8 +237,8 @@ jobs:
           path: .ai-out/gemini-out.txt
 
   gemini_api:
-    needs: [gate, research_apply]
-    if: ${{ !cancelled() && needs.research_apply.result == 'success' && vars.GEMINI_MAC != 'true' }}
+    needs: [gate, research_apply, mac]
+    if: ${{ !cancelled() && needs.research_apply.result == 'success' && needs.mac.outputs.awake != 'true' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
