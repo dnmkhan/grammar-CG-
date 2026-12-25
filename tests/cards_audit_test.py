@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE);
 from common import CHROME, APP
 from playwright.async_api import async_playwright
 
-UNITS = [str(i) for i in range(1, 16)] + ['109', '110', '111', '115', '116', '117']
+UNITS = [str(i) for i in range(1, 16)] + ['109', '110', '111', '115', '116', '117', '118', '119', '120']
 ALL_UNITS = [u['id'] for u in json.load(open(os.path.join(ROOT, 'data', 'units.json'), encoding='utf-8'))]
 
 # correct answers that must be accepted (card id -> answers); found in the audit of units 1–15
@@ -47,6 +47,10 @@ MUST_ACCEPT = {
     '713581ad': ['The nurse has measured his temperature already.', 'The nurse took his temperature already.'],
     'b4389dc8': ['We are all tired.', 'We were all tired.'],
     '7d202043': ['He is still asleep.', 'He is still sleeping.'],
+    # units 118–120 (issue #77)
+    'b8aaa37e': ['You look as if you had just run a marathon.'], '31745646': ['have graduated'], '1aa1cfad': ["She looks as if she's happy today."],
+    '5305d97a': ["It seems as though she won't come."], '92c95608': ['I waited a full hour for you!'], '02e214db': ['Turn your assignment in by Friday.'],
+    '727d1f58': ["I'll be in the library until 6 o'clock."], 'f7ce7203': ['He talks like he was the boss.'],
     # units 115–117 (issue #74)
     '4e700141': ['You can take my book provided you return it tomorrow.', 'You can borrow my book provided you give it back tomorrow.',
                  'You can take my book provided that you give it back tomorrow.',
@@ -67,6 +71,7 @@ MUST_ACCEPT = {
 }
 # typical mistakes that must stay wrong
 MUST_REJECT = {
+    'f7ce7203': ['He talks as if he is in charge here.'],
     'cbc4e1ca': ['What you do on weekends?'],
     'e0a964cd': ['You ate yet?'],
     '7651ae91': ["I've studied English since four years."],
