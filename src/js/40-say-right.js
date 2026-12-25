@@ -4,7 +4,7 @@
 const SAYR_MAX=3;
 function sayRItems(s,wrong){
   if(!s.sayr){const out=[];
-    for(const id of wrong){const c=twinOf(s,CARD[id]);if(!c||c.y==='q')continue;const full=fullOf(c);
+    for(const id of wrong){const c=twinOf(s,CARD[id]);if(!c)continue;const full=fullOf(c);
       if(!full||/___/.test(full)||!/[A-Za-z]/.test(full)||spkTarget(full).split(' ').length<2)continue;
       out.push({id,full,hl:sayRHl(c,full,s.wg&&s.wg[id]),st:null,given:'',err:0});if(out.length>=SAYR_MAX)break;}
     s.sayr=out;}
