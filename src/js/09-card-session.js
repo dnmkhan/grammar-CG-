@@ -81,14 +81,19 @@ function whyWrong(c,r){
   return best?{lab:'Типичная ошибка',t:best}:dg;
 }
 function whyHTML(c,r){const w=whyWrong(c,r);return w?`<div class="whyw"><b>${esc(w.lab)}:</b> ${md(w.t)}</div>`:'';}
+/* a sentence may have 30 accepted variants: show the ones that really say it in another way, not «the bus» / «a bus» */
+function altPick(a0,rest,n){if(rest.length<=n)return rest;const W=s=>new Set(normBase(plain(s)).split(' ')),gap=(a,b)=>{let k=0;for(const w of a)if(!b.has(w))k++;for(const w of b)if(!a.has(w))k++;return k;};
+  const out=[],seen=[W(a0)],L=rest.map(x=>[x,W(x)]);
+  while(out.length<n){let best=null,bd=-1;for(const e of L){if(out.includes(e[0]))continue;const d=Math.min(...seen.map(s=>gap(s,e[1])));if(d>bd){bd=d;best=e;}}if(!best)break;out.push(best[0]);seen.push(best[1]);}
+  return out;}
 function backHTML(c,r,ai){
-  let h=verdictHTML(c,r)+whyHTML(c,r);
-  if(r&&!r.ok&&!r.ov&&r.given&&c.y!=='c'&&!r.same&&String(r.given).trim())h+=`<div class="diff"><span class="muted small">Твой ответ → правильный:</span><br>${diffHTML(r.given,plain(r.best||''))}</div>`;
+  let h=verdictHTML(c,r)+whyHTML(c,r),alt='';
+  if(r&&!r.ok&&!r.ov&&r.given&&c.y!=='c'&&!r.same&&String(r.given).trim())h+=diffFar(r.given,r.best)?`<div class="diff"><span class="muted small">Твой ответ:</span> <span class="d-own">${esc(r.given)}</span></div>`:`<div class="diff"><span class="muted small">Твой ответ → правильный:</span><br>${diffHTML(r.given,plain(r.best||''))}</div>`;
   if(c.y==='q')h+=`<div class="ans">${md(c.b)}</div>`;
-  else if(c.y!=='c'&&c.y!=='b'){const [a0,...rest]=c.a;h+=`<div class="ans">${isEmptyAns(a0)?'— (ничего не нужно)':md(a0)}</div>${rest.length?`<div class="alt">Также верно: ${rest.slice(0,3).map(x=>isEmptyAns(x)?'—':esc(plain(x))).join(' · ')}${rest.length>3?` и ещё ${plural(rest.length-3,'вариант','варианта','вариантов')}`:''}</div>`:''}`;}
+  else if(c.y!=='c'&&c.y!=='b'){const [a0,...rest]=c.a;h+=`<div class="ans">${isEmptyAns(a0)?'— (ничего не нужно)':md(a0)}</div>`;if(rest.length){const L=altPick(a0,rest,isWrite(c)?2:3);alt=`<div class="alt">Также верно: ${L.map(x=>isEmptyAns(x)?'—':esc(plain(x))).join(' · ')}${rest.length>L.length?` и ещё ${plural(rest.length-L.length,'вариант','варианта','вариантов')}`:''}</div>`;}}
   const full=fullOf(c);
   if(full)h+=`<div class="full"><span>${md(full)}</span>${spkBtn(full)}</div>`;
-  h+=irrHTML(c,r);
+  h+=alt+irrHTML(c,r);
   if(c.x)h+=`<div class="xpl">${md(c.x)}</div>`;
   if(ai)h+=aiHTML(ai);
   h+=ruleBtnHTML(c);
@@ -170,14 +175,14 @@ function renderSession(box){
   if(s.orderFor!==c.id){s.order=c.y==='c'?shuffle(c.o.map((_,i)=>i)):[];s.orderFor=c.id;s.ai=null;s.ex=null;s.said=false;s.hint=null;s.t0=performance.now();s.lat=null;s.hid=document.hidden;}s.exFor=c.id;if(s.flipped&&s.lat==null&&s.t0)s.lat=performance.now()-s.t0;
   const [tag,tagc]=sessTag(s,c);
   const total=s.queue.length,pct=Math.round(s.pos/total*100);
-  let h=`<div class="sess"><div class="prog">${FXX}<span>${s.pos+1} / ${total}</span><div class="bar"><i class="m" style="width:${pct}%"></i></div>${s.undo&&!s.flipped?'<button class="lnk undo" id="sUndo" title="Отменить последний ответ (Z)">↶ отменить</button>':''}${s.combo>=3?`<span class="combo">${s.combo} подряд</span>`:''}<span title="верно с первой попытки">${Object.values(s.first).filter(Boolean).length} ✓</span></div><div class="fc ${s.flipped?'flipped '+gapCls(c,s.res):''} ${s.shown!==s.pos+':'+c.id?'enter':''}">`;s.shown=s.pos+':'+c.id;
-  h+=frontHTML(c,{tag,tagc,showUnit:(s.mode!=='unit'&&(s.flipped||P.m.blind===false))||(s.flipped&&!!s.uid&&c.u!==s.uid),flipped:s.flipped,res:s.res});
+  let h=`<div class="sess"><div class="prog">${FXX}<span>${s.pos+1} / ${total}</span><div class="bar"><i class="m" style="width:${pct}%"></i></div>${s.undo&&!s.flipped?'<button class="lnk undo" id="sUndo" title="Отменить последний ответ (Z)" aria-label="Отменить последний ответ">↶<span class="u-t"> отменить</span></button>':''}${s.combo>=3?`<span class="combo">${s.combo} подряд</span>`:''}<span title="верно с первой попытки">${Object.values(s.first).filter(Boolean).length} ✓</span></div><div class="fc ${s.flipped?'flipped '+gapCls(c,s.res):''} ${s.shown!==s.pos+':'+c.id?'enter':''}">`;s.shown=s.pos+':'+c.id;
+  h+=frontHTML(c,{tag,tagc,showUnit:!s.flipped&&s.mode!=='unit'&&P.m.blind===false,flipped:s.flipped,res:s.res});
   if(!s.flipped){
     if(c.y==='c')h+=optsHTML(c,s.order,null)+`<div class="act"><button class="lnk" id="sdk">Не знаю</button></div>`;
     else if(c.y==='q')h+=`<div class="qhint">${c.full?'Скажи по-английски вслух, потом открой и сравни с образцом.':'Ответь в уме или вслух, потом открой ответ и честно оцени себя.'}</div><div class="act"><button class="btn pri big" id="flip" data-primary>Показать ответ <kbd>Пробел</kbd></button></div>`;
     else if(c.y==='b'){if(!s.bt||s.bt.k!==s.pos+':'+c.id)s.bt={k:s.pos+':'+c.id,pool:btShuffle(c.w.length),ans:[]};const B=s.bt;
       h+=`<div class="bt-ans ${B.ans.length?'':'empty'}">${B.ans.length?B.ans.map((i,k)=>`<button class="tile" data-ba="${k}">${esc(c.w[i])}</button>`).join(''):'<span class="muted small">Нажимай на слова по порядку</span>'}${B.ans.length===c.w.length&&c.end?`<span class="bt-end">${esc(c.end)}</span>`:''}</div><div class="bt-pool">${B.pool.map(i=>B.ans.includes(i)?`<span class="tile ghost">${esc(c.w[i])}</span>`:`<button class="tile" data-bp="${i}">${esc(c.w[i])}</button>`).join('')}</div><div class="act"><button class="btn pri big" id="btChk" data-primary ${B.ans.length===c.w.length?'':'disabled'}>Проверить <kbd>Enter</kbd></button><button class="lnk" id="btClr">сбросить</button><button class="btn ghost" id="flip">Не знаю</button></div>`;}
-    else h+=(s.hint?`<div class="whyw fixh" role="status"><b>Не совсем.</b> ${esc(s.hint.lab)}: ${md(s.hint.t)}<div class="small muted" style="margin-top:4px">Исправь свой ответ и нажми «Проверить» ещё раз. ${(c.w||[]).some(w=>Array.isArray(w)&&variants(String(w[0])).includes(normBase(s.hint.v)))?'':'<button class="lnk" type="button" id="hOv">Мой ответ тоже верный</button>'}</div></div>`:'')+inputHTML(c,'inp')+(c.rt===2&&!s.hint?'<button class="lnk sh-opt" id="shOpt">Показать варианты</button>':'')+`<div class="miclive" id="mlive"></div><div class="act"><button class="btn pri big" id="chk" data-primary>Проверить <kbd>Enter</kbd></button>${D.api&&isWrite(c)?`<button class="ico mic" id="mic" title="Сказать вслух" aria-label="Сказать вслух">${IC.mic}</button>`:''}<button class="btn ghost" id="flip">${s.hint?'Показать ответ':'Не знаю'}</button></div>`;
+    else h+=(s.hint?`<div class="whyw fixh" role="status"><b>Не совсем.</b> ${esc(s.hint.lab)}: ${md(s.hint.t)}<div class="small muted" style="margin-top:4px">Исправь свой ответ и нажми «Проверить» ещё раз.${(c.w||[]).some(w=>Array.isArray(w)&&variants(String(w[0])).includes(normBase(s.hint.v)))?'':'<button class="lnk" type="button" id="hOv">Мой ответ тоже верный</button>'}</div></div>`:'')+inputHTML(c,'inp')+(c.rt===2&&!s.hint?'<button class="lnk sh-opt" id="shOpt">Показать варианты</button>':'')+`<div class="miclive" id="mlive"></div><div class="act"><button class="btn pri big" id="chk" data-primary>Проверить <kbd>Enter</kbd></button>${D.api&&isWrite(c)?`<button class="ico mic" id="mic" title="Сказать вслух" aria-label="Сказать вслух">${IC.mic}</button>`:''}<button class="btn ghost" id="flip">${s.hint?'Показать ответ':'Не знаю'}</button></div>`;
   }else{
     if(c.y==='c')h+=optsHTML(c,s.order,s.res);
     h+=backHTML(c,s.res,s.ai)+exHTML(s.ex)+(s.res&&!(s.res.ok||s.res.ov)||!s.res&&c.y!=='q'?leechHTML(c,s):'')+actHTML(c,s);

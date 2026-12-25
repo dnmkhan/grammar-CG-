@@ -1,12 +1,23 @@
-import os, sys, re, asyncio
+import os, sys, re, json, asyncio
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from common import CHROME, APP, SITE
 from playwright.async_api import async_playwright
 
+EMPTY = {'ошибка', 'случайно', 'так красивее', 'так принято', 'не знаю'}      # options that nobody would choose: the answer is given away
+def cq_audit():
+    out = []
+    for u in json.load(open(os.path.join(ROOT, 'data', 'units.json'), encoding='utf-8')):
+        for i, c in enumerate(u['cq']):
+            at = f"u-{u['id']} cq[{i}]"
+            if len(set(c['o'])) != len(c['o']) or not 0 <= c['k'] < len(c['o']): out.append(at + ': options / k')
+            if any((j == c['k']) == bool(c['ow'][j]) for j in range(len(c['o']))): out.append(at + ': every wrong option needs its own reason, the right one none')
+            if EMPTY & {o.strip().lower() for o in c['o']}: out.append(at + ': an option nobody would choose')
+    return out
+
 async def main():
-    errs = []
+    errs = cq_audit()
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
         ctx = await b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)

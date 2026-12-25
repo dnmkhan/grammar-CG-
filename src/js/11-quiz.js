@@ -31,11 +31,11 @@ function renderQuiz(box){
   if(q.orderFor!==c.id){q.order=c.y==='c'?shuffle(c.o.map((_,i)=>i)):[];q.orderFor=c.id;q.ai=null;q.ex=null;q.said=false;}q.exFor=c.id;
   const okN=q.log.filter(x=>x.ok).length;
   let h=`<div class="sess"><div class="prog">${FXX}<span>${q.i+1} / ${q.items.length}</span><div class="bar"><i class="m" style="width:${q.i/q.items.length*100}%"></i></div><span>${okN} ✓</span></div><div class="fc ${ans?'flipped '+gapCls(c,q.cur):''} ${q.shown!==q.i?'enter':''}">`;q.shown=q.i;
-  h+=frontHTML(c,{showUnit:!q.uid&&!q.diag&&(ans||!q.blind),flipped:ans,res:q.cur});
+  h+=frontHTML(c,{showUnit:!q.uid&&!q.diag&&!ans&&!q.blind,flipped:ans,res:q.cur});
   if(c.y==='c'){h+=optsHTML(c,q.order,ans?q.cur:null);if(!ans)h+=`<div class="act"><button class="lnk" id="qdk">Не знаю</button></div>`;}
   else if(c.y==='b'&&!ans){if(!q.bt||q.bt.id!==c.id)q.bt={id:c.id,pool:btShuffle(c.w.length),ans:[]};const B=q.bt;
     h+=`<div class="bt-ans ${B.ans.length?'':'empty'}">${B.ans.length?B.ans.map((i,k)=>`<button class="tile" data-ba="${k}">${esc(c.w[i])}</button>`).join(''):'<span class="muted small">Нажимай на слова по порядку</span>'}${B.ans.length===c.w.length&&c.end?`<span class="bt-end">${esc(c.end)}</span>`:''}</div><div class="bt-pool">${B.pool.map(i=>B.ans.includes(i)?`<span class="tile ghost">${esc(c.w[i])}</span>`:`<button class="tile" data-bp="${i}">${esc(c.w[i])}</button>`).join('')}</div><div class="act"><button class="btn pri big" id="btChk" data-primary ${B.ans.length===c.w.length?'':'disabled'}>Проверить <kbd>Enter</kbd></button><button class="lnk" id="btClr">сбросить</button><button class="btn ghost" id="qskip">Не знаю</button></div>`;}
-  else if(!ans)h+=inputHTML(c,'qin')+`<div class="miclive"></div><div class="act"><button class="btn pri big" id="qchk" data-primary>Ответить <kbd>Enter</kbd></button>${D.api&&isWrite(c)?`<button class="ico mic" id="qmic" aria-label="Сказать вслух">${IC.mic}</button>`:''}<button class="btn ghost" id="qskip">Не знаю</button></div>`;
+  else if(!ans)h+=inputHTML(c,'qin')+`<div class="miclive"></div><div class="act"><button class="btn pri big" id="qchk" data-primary>Проверить <kbd>Enter</kbd></button>${D.api&&isWrite(c)?`<button class="ico mic" id="qmic" aria-label="Сказать вслух">${IC.mic}</button>`:''}<button class="btn ghost" id="qskip">Не знаю</button></div>`;
   if(ans){const r=q.cur;const ai=q.ai;
     h+=backHTML(c,c.y==='c'?{ok:r.ok,pick:r.pick,given:r.given}:r,ai)+exHTML(q.ex)+(!(r.ok||r.ov)?leechHTML(c):'');
     const aib=aiCan(c,r)&&!ai?`<button class="btn ghost" id="aiChk">Спросить Claude</button>`:exCan(c)&&!q.ex&&!ai?`<button class="btn ghost" id="exBtn">Почему?</button>`:'';

@@ -60,6 +60,8 @@ function check(input,answers,full,f){
   for(const a of answers){if(isEmptyAns(a))continue;const s=sim(normBase(input),normBase(a));if(s>bs){bs=s;best=a;}}
   return{ok:false,best,score:bs};
 }
+/* almost nothing in common: word-by-word marks would strike out the whole answer and teach nothing */
+function diffFar(user,ans){const W=s=>normBase(plain(s||'')).split(' ').filter(Boolean),A=W(user),B=W(ans),n=B.length;if(n<3)return false;const left=A.slice();let k=0;for(const w of B){const i=left.indexOf(w);if(i>=0){left.splice(i,1);k++;}}return k/n<0.34;}
 function diffHTML(user,ans){
   const A=String(user).trim().split(/\s+/).filter(Boolean),B=String(ans).trim().split(/\s+/).filter(Boolean);
   const nA=A.map(w=>normBase(w)),nB=B.map(w=>normBase(w));const m=A.length,n=B.length;

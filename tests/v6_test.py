@@ -109,7 +109,7 @@ async def main():
                 await pg.fill('#inp',c['a'][0].replace('**','')); await pg.click('#chk')
             await pg.wait_for_selector('#sessBox [data-g]')
         await ans_card()
-        print('unit shown after answer:',await pg.query_selector('#sessBox .ty-r a') is not None)
+        print('unit shown after answer:',await pg.locator('#sessBox .rl-b').count()==1 and await pg.query_selector('#sessBox .ty-r a') is None)
         await pg.click('#sessBox [data-primary]'); await pg.wait_for_selector('#sUndo')
         await pg.click('#sUndo'); await pg.wait_for_selector('#sessBox [data-g]')
         print('undo restored flipped:',await pg.query_selector('#sessBox .fc.flipped') is not None)
