@@ -143,7 +143,7 @@ async def main():
           await c.put(new Request(u),new Response(b.slice(0,e[1]+10),{headers:{'content-type':'audio/mpeg'}}));return b.byteLength;}""")
         ph=next(a for x in U if str(x['id'])=='3' for a in [y.get('full') for y in x['c']] if a)
         await ctx.set_offline(True); r=await pg.evaluate("async t=>{const J=await caches.open('egu-audio-v1');const k=new URL('audio/u003.mp3',location.href).href;await J.put(new Request(k),new Response(new ArrayBuffer(10),{headers:{'content-type':'audio/mpeg'}}));try{return await __eguPlay(t)}catch(e){return 'ERR '+e}}",ph); ok('an outdated pack without the network: the voice of the device is used',r is False,r)
-        await ctx.set_offline(False); await pg.goto(SITE+'#home'); await pg.goto(SITE+'#prefs'); await pg.wait_for_function("/\\d+.*из/.test(document.querySelector('#offSt')?.textContent||'')"); n0=int(re.search(r'(\d+)',await pg.inner_text('#offSt'))[1]); await pg.click('#offDl')
+        await ctx.set_offline(False); await pg.goto(SITE+'#home'); await pg.goto(SITE+'#prefs'); await pg.wait_for_function("/\\d+ МБ/.test(document.querySelector('#offDl')?.textContent||'')"); n0=await pg.inner_text('#offDl'); await pg.click('#offDl')
         await pg.wait_for_function("document.querySelector('#offSt').textContent.includes('Вся озвучка')",timeout=240000); n=await pg.evaluate("caches.open('egu-audio-v1').then(c=>c.match('audio/u003.mp3')).then(r=>r.arrayBuffer()).then(b=>b.byteLength)"); ok('an outdated pack is downloaded again for offline',n==R,(n0,n,R))
         # 8) an outdated cached audio pack is replaced when the index needs more bytes than it has
         await pg.evaluate("navigator.serviceWorker.ready"); await pg.reload(); await pg.wait_for_timeout(800)
