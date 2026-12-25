@@ -33,7 +33,7 @@ async def main():
         # 1) with the microphone
         ctx=await mk(b,['1','2','5'],True); pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
         await pg.goto(APP+'#situation'); await pg.wait_for_selector('.sit-li')
-        n=await pg.eval_on_selector_all('.sit-li','e=>e.length'); check('list shows 12 dialogues',n==12,n)
+        n=await pg.eval_on_selector_all('.sit-li','e=>e.length'); check('list shows 22 dialogues',n==22,n)
         await pg.wait_for_function("document.body.classList.contains('hasdict')")
         await pg.evaluate("()=>{location.hash='#situation/seminar';}"); await pg.wait_for_selector('#sitMic')
         check('samples hidden before the answer',not await pg.query_selector('.sit-samp'))

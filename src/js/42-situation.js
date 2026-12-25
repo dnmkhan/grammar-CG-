@@ -19,7 +19,7 @@ function sitCheck(tr,v){const r=judge({y:'t',a:tr.a.map(a=>plain(a)),f:'',ru:''}
   const dg=!r.ok&&r.dg&&!dgSoft(r.dg.k)?r.dg:null; // a sure mistake is named even without an AI key
   if(r.ok){const i=tr.a.findIndex(a=>plain(a)===r.best);return{st:'ok',best:i>=0?tr.a[i]:best,err:0};}
   return{st:r.mid||err<=2?'mid':'cmp',best,err,dg};}
-function sitStart(id,plan){const s=SITB[id];if(!s)return null;SITX={id,i:0,ans:s.turns.map(()=>({st:null,given:'',best:null,err:0,rep:0,ai:null})),plan:plan||null,fin:false,sayr:null};return SITX;}
+function sitStart(id,plan){const s=SITB[id];if(!s)return null;SITX={id,i:0,ans:s.turns.map(()=>({st:null,given:'',best:null,err:0,rep:0,ai:null})),plan:plan||null,fin:false,sayr:null,bl:blOffer(2),used:[]};return SITX;}
 const SIT_AI_MS=25000;let SIT_AI_N=0;
 function sitAICan(){return !!SMP.api&&!SMP.denied;}
 async function sitAI(s,tr,given){
@@ -49,8 +49,8 @@ function sitSayR(x){if(!x.sayr){const out=[];
 function vSituation(app){
   const id=VIEW.sit;
   if(!id||!SITB[id]){const done=P.m.sit||{};
-    app.innerHTML=`<div class="kick">Говорение</div><h1>Ситуация дня</h1><p class="muted" style="margin:8px 0 14px">Короткий диалог из четырёх реплик: собеседник говорит, ты отвечаешь вслух или текстом. Потом сравниваешь с образцом и повторяешь его вслух. На повторение карточек это не влияет.</p>
-     <div class="sit-list">${SITS.map((s,i)=>[(sitReady(s)?0:2)+(done[s.id]?1:0),i,s]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]).map(s=>`<a class="panel sit-li" href="#situation/${esc(s.id)}"><b>${esc(s.t)}</b><span class="small muted">${esc(s.sc)}</span><span class="small sit-u">${s.units.map(u=>UB[u]?esc(unitLabel(UB[u])):'').join(', ')}${sitReady(s)?'':' · темы ещё впереди'}${done[s.id]?' · ✓ пройдено':''}</span></a>`).join('')}</div>`;
+    app.innerHTML=`<div class="kick">Говорение</div><h1>Ситуация дня</h1><p class="muted" style="margin:8px 0 14px">Четыре реплики: ответь вслух или текстом, потом сравни с образцом.</p>
+     <div class="sit-list">${SITS.map((s,i)=>[(sitReady(s)?0:2)+(done[s.id]?1:0),i,s]).sort((a,b)=>a[0]-b[0]||(done[a[2].id]||0)-(done[b[2].id]||0)||a[1]-b[1]).map(x=>x[2]).map((s,i)=>`<a class="panel sit-li ${i?'':'sit-now'}" href="#situation/${esc(s.id)}"><b>${esc(s.t)}</b><span class="small muted">${esc(s.sc)}</span><span class="small sit-u">${unitsShort(s.units)}${sitReady(s)?'':' · темы ещё впереди'}${done[s.id]?' · ✓ пройдено':''}</span></a>`).join('')}</div>`;
     return;}
   if(!SITX||SITX.id!==id||SITX.plan)sitStart(id);
   app.innerHTML='<div id="sitBox"></div>';sitRender($('#sitBox',app));
@@ -59,7 +59,7 @@ function sitTurnHTML(s,x,i,cur){const tr=s.turns[i],a=x.ans[i];
   let h=`<div class="sit-t${cur?' cur':''}" data-sti="${i}"><div class="sit-bub them"><div class="sit-who small muted">Собеседник</div><div class="full"><span lang="en">${esc(tr.l)}</span>${spkBtn(tr.l)}</div><div class="small muted sit-ru">${esc(tr.lr)}</div></div>`;
   if(!cur&&a.st){h+=`<div class="sit-bub me"><div class="sit-who small muted">Ты</div>${a.st==='self'?`<div class="full"><span>${md(a.best||tr.a[0])}</span></div>`:`<div lang="en">${esc(a.given)}</div>`}</div></div>`;return h;}
   if(!cur)return h+'</div>';
-  h+=`<div class="sit-task"><div class="small muted">Твоя реплика · ${esc(tr.gr)}</div><p>${esc(tr.g)}</p></div>`;
+  h+=`<div class="sit-task"><div class="small muted">Твоя реплика · ${esc(tr.gr)}</div><p>${esc(tr.g)}</p>${!a.st&&x.bl.some(id=>!x.used.includes(id))?`<div class="sit-bl small"><span class="muted">Подойдёт? Вставь:</span> ${x.bl.filter(id=>!x.used.includes(id)).map(id=>`<b lang="en">${esc(BLB[id].t)}</b>`).join(' <span class="muted">или</span> ')}</div>`:''}</div>`;
   if(!a.st){
     h+=`<textarea class="pin sit-in" id="sitIn" rows="2" placeholder="${D.api?'Нажми на микрофон и скажи по-английски (или напиши)…':'Напиши ответ по-английски…'}" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" aria-label="Твой ответ">${esc(a.given)}</textarea>
      <div class="act sit-act">${D.api?`<button class="ico mic" id="sitMic" title="Сказать вслух" aria-label="Сказать вслух">${IC.mic}</button>`:''}<button class="btn pri" id="sitChk" data-primary>Проверить</button><button class="btn ghost" id="sitSelf">Сказал про себя</button></div>
@@ -75,13 +75,14 @@ function sitTurnHTML(s,x,i,cur){const tr=s.turns[i],a=x.ans[i];
     else if(a.st==='mid')h+=`<div class="res mid">${IC.mid}Почти! Сравни с образцом.</div><div class="diff"><span class="muted small">Ты сказал → образец:</span><br>${diffHTML(a.given,spkTarget(best))}</div>`;
     else if(a.st==='cmp')h+=`<div class="res shown">Сравни с образцом. Если сказал по-другому, но с той же конструкцией — это тоже верно.</div><div class="small muted">Ты сказал: <span lang="en">${esc(a.given)}</span></div>`;
     if(!ai&&a.dg&&a.st!=='ok')h+=`<div class="whyw"><b>${esc(a.dg.lab)}:</b> ${md(a.dg.t)}</div>`;
+    if(a.bl&&a.bl.length)h+=`<div class="sit-bl small"><span class="ok-t">✓ Своя фраза в разговоре:</span> ${a.bl.map(id=>`<b lang="en">${esc(BLB[id].t)}</b>`).join(', ')}</div>`;
     h+=`<div class="sit-samp"><div class="small muted">${tr.a.length>1?'Так можно ответить':'Образец'}:</div>${tr.a.map(t=>`<div class="full"><span lang="en">${md(t)}</span>${spkBtn(t)}</div>`).join('')}</div>
      <div class="act sit-act"><button class="btn" id="sitRep" data-say="${esc(spkTarget(best))}">${IC.spk}Повтори вслух${a.rep?' ✓':''}</button><button class="btn pri" id="sitNext" data-primary>${i<s.turns.length-1?'Дальше →':'Завершить диалог'}</button></div>`;
   }
   return h+'</div>';}
 function sitRender(box){const x=SITX,s=x&&SITB[x.id];if(!s||!box)return;
   const n=s.turns.length;
-  let h=`<div class="panel sit" id="sit"><div class="sit-h"><div class="kick">Ситуация дня · ${s.units.map(u=>UB[u]?esc(unitLabel(UB[u])):'').join(', ')}</div><h2>${esc(s.t)}</h2><p class="small muted" style="margin:4px 0 0">${esc(s.sc)}</p></div>`;
+  let h=`<div class="panel sit" id="sit"><div class="sit-h"><div class="kick">Ситуация дня · ${unitsShort(s.units)}</div><h1 class="sit-h1">${esc(s.t)}</h1><p class="small muted" style="margin:4px 0 0">${esc(s.sc)}</p></div>`;
   if(x.fin){const ok=x.ans.filter(a=>a.st==='ok'||(a.ai&&a.ai.ok===true)).length,sr=sitSayR(x);
     h+=`${s.turns.map((_,i)=>sitTurnHTML(s,x,i,false)).join('')}<div class="sit-fin" role="status"><h3>Диалог пройден</h3><p class="muted">${ok===n?`Все ${n} ответа верны — отлично! Завтра попробуй сказать то же быстрее, не глядя в подсказку.`:`${ok?`Верно с первого раза: ${ok} из ${n}. `:''}${sr.length?'Скажи вслух исправленные фразы ниже':'Повтори вслух образцы, которые получились не сразу'} — так конструкция быстрее станет твоей.`}</p>${sayRHTML(x)}${sitMineHTML(x)}
       <div class="row">${x.plan?planNextBtn():''}<button class="btn${x.plan?' ghost':' pri'}" id="sitAgain">Пройти ещё раз</button>${x.plan?'':'<a class="btn ghost" href="#situation">Другие ситуации</a>'}</div></div>`;}
@@ -94,7 +95,8 @@ function sitBind(box){const x=SITX,s=SITB[x.id];const a=x.ans[x.i],tr=s.turns[x.
   if(inp)inp.addEventListener('input',()=>{a.given=inp.value;});
   const mic=$('#sitMic',box);if(mic&&inp)mic.addEventListener('click',()=>micClick(mic,inp));
   const chk=()=>{const v=inp?inp.value:'';if(!v.trim()){toast(D.api?'Скажи ответ в микрофон или напиши его':'Напиши ответ по-английски');return;}
-    const r=sitCheck(tr,v);Object.assign(a,{given:v,st:r.st,best:r.best,err:r.err,dg:r.dg,ai:null});
+    const hit=BLK?Object.keys(P.m.bl||{}).filter(id=>BLB[id]&&blHit(v,BLB[id])):[];a.bl=hit.filter(id=>!x.used.includes(id));a.bl.forEach(id=>{x.used.push(id);blUse(id);});
+    const r=sitCheck(tr,hit.reduce((t,id)=>blCut(t,BLB[id]),v)||v);Object.assign(a,{given:v,st:r.st,best:r.best,err:r.err,dg:r.dg,ai:null});
     if(r.st==='ok'||!sitAICan()||!/[A-Za-z]/.test(v)){rer('.sit-t.cur .res');if(r.st!=='ok'&&sayAns())say(r.best);return;}
     const t=++SIT_AI_N,ti=x.i;a.ai={busy:1,t};rer('.sit-wait');
     /* the reply must still belong to this dialogue and turn, and «Не ждать» was not pressed */

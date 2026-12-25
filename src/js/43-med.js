@@ -18,8 +18,8 @@ function vMed(app){
     $('#endS').addEventListener('click',()=>{SESS=null;vMed(app);window.scrollTo(0,0);});renderSession($('#sessBox'));return;}
   const s=VIEW.med&&MEDB[VIEW.med];if(s)return medScPage(app,s);
   app.innerHTML=`<div class="kick">Медицинский маршрут</div><h1>Медицинский английский</h1>
-  <p class="muted" style="margin:8px 0 14px">Грамматика в ситуациях из практики: приём, анамнез, назначения. Каждый сценарий — короткая серия обычных заданий. Ответы попадают в интервальное повторение и сохраняются, как карточки юнитов.</p>
-  <div class="med-list">${MEDS.map(x=>`<a class="panel med-li" href="#med/${esc(x.id)}"><b>${esc(x.t)}</b><span class="small sit-u">${x.units.map(u=>UB[u]?esc(unitLabel(UB[u])):'').filter(Boolean).join(', ')}</span>${medProgHTML(x)}</a>`).join('')}</div>
+  <p class="muted" style="margin:8px 0 14px">Грамматика в ситуациях из практики. Ответы попадают в повторение, как и карточки юнитов.</p>
+  <div class="med-list">${MEDS.map(x=>`<a class="panel med-li" href="#med/${esc(x.id)}"><b>${esc(x.t)}</b><span class="small sit-u">${unitsShort(x.units)}</span>${medProgHTML(x)}</a>`).join('')}</div>
   ${medOn()?`<div class="panel med-mix"><div><b>Микс из юнитов</b><div class="small muted">${MED_N} карточек с ситуациями из больницы, приёма и учёбы — из юнитов, которые ты уже начал.</div></div><button class="btn" data-med="1">${MED_N} карточек</button></div>`:''}`;
 }
 function medScPage(app,s){const st=medScStat(s),r=medScRec(s.id),ids=medScIds(s);

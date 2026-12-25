@@ -173,3 +173,4 @@ main>.row>.btn.ghost{padding-left:0;padding-right:0;margin-right:16px}
 /* session header on a phone: the bar never shrinks to a dot; the rule link names the topic in one line */
 .prog .bar{min-width:56px}@media(max-width:599px){.undo .u-t{display:none}.prog .undo{min-width:44px;min-height:44px;margin:-10px -8px;font-size:20px;text-decoration:none;text-align:center}}
 .rl-row .rl-b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rl-t{color:var(--mute)}.d-own{color:var(--mute)}.fixh .lnk{display:block;margin-top:4px}
+.qt .ni{width:22px;height:22px;display:block;margin:auto}.plan-home .chip.qt{flex:0 0 48px;padding:0}.pl-len .qt{min-width:48px}

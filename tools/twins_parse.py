@@ -17,9 +17,10 @@ def expand(s):
     return out
 
 def fill(f, a):
-    parts = re.split(r'\s*\.\.\.\s*', a); i = iter(parts)
+    parts = re.split(r'\s*\.\.\.\s*', a); i = iter('' if re.fullmatch(r'[-—]', p.strip()) else p for p in parts)   # «—» = nothing goes into the gap
     s = re.sub(r'___(?:\s*\([^()]*\))?', lambda m: next(i, ''), f)
-    return re.sub(r'\s+', ' ', re.sub(r"\s+(?='(?:m|s|re|ve|ll|d)\b)", '', s)).strip()
+    s = re.sub(r'\s+', ' ', re.sub(r"\s+(?='(?:m|s|re|ve|ll|d)\b)", '', s)).strip()
+    return s[:1].upper() + s[1:] if f.startswith('___') else s
 
 def parse():
     out = {}; bad = []
@@ -36,7 +37,7 @@ def parse():
             t['o'] = [a.strip() for a in ans.split('//')]; t['k'] = 0; t['full'] = fill(f, t['o'][0])
             if len(t['o']) < 2 or len(set(t['o'])) != len(t['o']) or gaps != 1: bad.append(f'line {n}: choice needs one gap and 2+ options, all different')
         else:
-            t['a'] = list(dict.fromkeys(v for a in ans.split('//') for v in expand(a.strip())))
+            t['a'] = list(dict.fromkeys(re.sub(r'(?<=[ap]\.m\.)\.$', '', v) for a in ans.split('//') for v in expand(a.strip())))   # «at 8 p.m.»: one full stop
             if y == 'g':
                 t['full'] = fill(f, t['a'][0])
                 for a in t['a']:

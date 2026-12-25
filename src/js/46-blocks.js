@@ -27,7 +27,11 @@ function blUse(id){const s=blS(id);if(!s)return;const t=today(),u=s.u||[];if(!u.
 /* was the block said? one different word is allowed in a long one: the phone mishears too */
 function blHit(txt,b){const a=normBase(txt).split(' ').filter(Boolean),w=normBase(b.t).split(' ').filter(Boolean);if(a.length<w.length)return false;
   for(let i=0;i+w.length<=a.length;i++){let d=0;for(let k=0;k<w.length;k++)if(a[i+k]!==w[k])d++;if(d===0||(d===1&&w.length>=4))return true;}return false;}
-const blQuiet=()=>!!P.m.blq,blMic=()=>!!D.api&&!blQuiet();
+/* the answer without the block, to compare the rest with a sample: «Let me think for a sec. I usually get up at 7» */
+function blCut(txt,b){const raw=String(txt).trim().split(/\s+/),w=normBase(b.t).split(' ').length;for(let n=Math.max(1,w-2);n<=w+1;n++)for(let i=0;i+n<=raw.length;i++)if(blHit(raw.slice(i,i+n).join(' '),b)){const r=raw.slice(0,i).concat(raw.slice(i+n)).join(' ').replace(/^[\s,.;—-]+/,'');return r?r[0].toUpperCase()+r.slice(1):'';}return txt;}
+/* phrases that are being learned and fit into any answer: they win time, make a point clear, give an opinion, react. The due ones first */
+function blOffer(n){if(!BLK||!P.m.bl)return[];return Object.keys(P.m.bl).filter(id=>BLB[id]&&['time','clar','opin','resp'].includes(BLB[id].j)&&!blMine(id)).sort((a,b)=>blS(a).d-blS(b).d).slice(0,n);}
+const blQuiet=()=>!!P.m.blq||isQuiet(),blMic=()=>!!D.api&&!blQuiet();
 
 /* the phrase with its rhythm: a big dot over a stressed syllable, a small one over the rest */
 function blRhythm(b){const dot=b.p.endsWith('…');let on=false;
@@ -80,7 +84,7 @@ function blRender(box){const x=BLX;if(!x||!box)return;if(x.fin)return blEnd(box)
   const s=x.q[x.i],b=BLB[s.id];
   box.innerHTML=`<div class="bl-top">${x.plan?'':'<button class="btn ghost" id="blX" aria-label="Закончить тренировку">✕</button>'}<div class="bar"><i class="m" style="width:${x.i/x.q.length*100}%"></i></div><button class="chip ${blQuiet()?'on':''}" id="blQ" aria-pressed="${blQuiet()}">Тихо</button></div><div class="panel bl-c ${b?'j-'+b.j:''}" id="blC"></div>`;
   const X=$('#blX',box);if(X)X.addEventListener('click',()=>{blStop();stopSpeech();BLX=null;vBlocks($('#app'));window.scrollTo(0,0);});
-  $('#blQ',box).addEventListener('click',()=>{P.m.blq=!blQuiet();touchMeta();blStop();stopSpeech();if(x.st==='say')x.st='';blRender(box);toast(blQuiet()?'Тихий режим: отвечай про себя, без микрофона и звука':'Звук и микрофон включены');});
+  $('#blQ',box).addEventListener('click',()=>{{const q=!blQuiet();P.m.blq=q;if(!q)quietSet(false);}touchMeta();blStop();stopSpeech();if(x.st==='say')x.st='';blRender(box);toast(blQuiet()?'Тихий режим: отвечай про себя, без микрофона и звука':'Звук и микрофон включены');});
   ({hear:blHear,own:blOwn,fast:blFast,min:blMin}[s.k])($('#blC',box),s,b,box);}
 const blTag=b=>`<div class="bl-tag">${blIcon(b.j)}<span>${esc(blJob(b.j).t)}</span></div>`;
 
