@@ -97,8 +97,9 @@ async function initDict(){const cl=window.claude;try{let d=null;if(cl&&typeof cl
 }catch(e){}}
 /* a gap card is answered aloud with the WHOLE sentence: a short word alone («a», «in», «has») is hard to recognise, and a sentence is real speech.
    From what was heard, the words before and after the gap are taken away; what is left goes into the gap. Only the gap was said? It stays as it is. */
-const gapSay=c=>c.y==='g'&&String(c.f).split('___').length===2;
-function heardGap(f,text){const [p0,p1]=String(f).split('___'),ws=s=>normBase(s).split(' ').filter(Boolean),side=s=>ws(plain(s).replace(/\([^)]*\)/g,' ')),pre=side(p0),post=side(p1);
+const gapSay=c=>c.y==='g'&&/___/.test(String(c.f));
+function heardGap(f,text){if(String(f).split('___').length>2)return String(text).trim(); // several gaps: the check itself takes the whole sentence
+  const [p0,p1]=String(f).split('___'),ws=s=>normBase(s).split(' ').filter(Boolean),side=s=>ws(plain(s).replace(/\([^)]*\)/g,' ')),pre=side(p0),post=side(p1);
   const raw=String(text).trim().split(/\s+/).map(t=>t.replace(/^["“(]+|[.,!?;:"”)]+$/g,'')).filter(Boolean),H=[]; // «I'm» = two words, i + am: a gap may start in the middle
   raw.forEach((t,r)=>ws(t).forEach(w=>H.push({w,r})));
   let a=0,z=H.length,own='';

@@ -51,19 +51,19 @@ async def main():
         ctx=await mk(b); pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
         await pg.goto(APP+'#med'); await pg.wait_for_selector('.med-li')
         n=await pg.eval_on_selector_all('a.med-li','e=>e.length'); soon=await pg.eval_on_selector_all('.med-li.soon','e=>e.length')
-        check('list: 6 scenarios, nothing promised for later',n==6 and soon==0,(n,soon))
+        check('list: 10 scenarios, nothing promised for later',n==10 and soon==0,(n,soon))
         hrefs=await pg.eval_on_selector_all('a.med-li','e=>e.map(x=>x.getAttribute("href"))'); txt=await pg.inner_text('.med-list')
-        check('«Назначения» and «Объясняем процедуру» listed once each, no duplicate «Скоро» teaser',hrefs==['#med/anam','#med/rx','#med/proc','#med/sym','#med/rel','#med/exam'] and txt.count('Назначения')==1 and txt.count('Объясняем процедуру')==1,(hrefs,txt))
+        check('«Назначения» and «Объясняем процедуру» listed once each, no duplicate «Скоро» teaser',hrefs==['#med/anam','#med/rx','#med/proc','#med/sym','#med/rel','#med/exam','#med/hand','#med/home','#med/er','#med/pain'] and txt.count('Назначения')==1 and txt.count('Объясняем процедуру')==1,(hrefs,txt))
         w=await pg.evaluate('document.documentElement.scrollWidth'); check('no horizontal scroll at 390 px',w<=390,w)
         await pg.screenshot(path=HERE+'/shots/med_list.png',full_page=True)
         # every listed answer is accepted, listed mistakes are not (same rules as cards_audit_test)
         bad=await pg.evaluate("""()=>{const out=[];
-          const all=['5','6','7','8','11','12','13','31','32','33','35','42','43','44','20','9','10','27','28','29','47','48','37','53','55','56'].flatMap(u=>window.__eguCards(u)).filter(c=>c.id.startsWith('med:'));
+          const all=Array.from({length:145},(_,i)=>String(i+1)).flatMap(u=>window.__eguCards(u)).filter(c=>c.id.startsWith('med:'));
           for(const c of all){if(c.y==='c'){if(!(c.k>=0&&c.k<c.o.length))out.push(c.id+' k');continue;}
             for(const a of c.a){const r=window.__eguJudge(c.id,a);if(!r||!r.ok)out.push(c.id+' rejects «'+a+'»');}
             for(const x of (c.w||[])){const r=window.__eguJudge(c.id,x[0]);if(r&&r.ok)out.push(c.id+' accepts mistake «'+x[0]+'»');}}
           return {n:all.length,out};}""")
-        check('60 cards registered, answers / mistakes judged right',bad['n']==60 and not bad['out'],bad)
+        check('100 cards registered, answers / mistakes judged right',bad['n']==100 and not bad['out'],bad)
         extra=[("med:anam:5","I have had a fever since Saturday",True),("med:anam:6","have had",True),("med:anam:9","I have broken my leg two years ago.",False),("med:anam:3","How long do you have these headaches?",False),
                ("med:rx:4","You do not have to come on an empty stomach",True),("med:rx:4","You must not come on an empty stomach.",False),
                ("med:rx:10","must not",True),("med:rx:10","don't have to",False),("med:rx:10","needn't",False),("med:rx:3","must",False),
@@ -127,7 +127,7 @@ async def main():
         check('synced: u-32 holds med:rx:1, u-35 holds med:rx:7','med:rx:1' in (docs.get('u-32') or {}).get('c',{}) and 'med:rx:7' in (docs.get('u-35') or {}).get('c',{}),list(docs))
         await pg.goto(APP+'#med'); await pg.wait_for_selector('a.med-li .med-pr')
         prs=await pg.eval_on_selector_all('a.med-li .med-pr','e=>e.map(x=>x.innerText)')
-        check('list progress for rx: 10 of 10, 100%',len(prs)==6 and '10 из 10' in prs[1] and '100%' in prs[1],prs)
+        check('list progress for rx: 10 of 10, 100%',len(prs)==10 and '10 из 10' in prs[1] and '100%' in prs[1],prs)
         await pg.screenshot(path=HERE+'/shots/med_list2.png',full_page=True)
         # scenario 3 «Объясняем процедуру» (issue #36): passive, units 42–44 + 20 stay not started, no early mastery check
         await pg.goto(APP+'#med/proc'); await pg.wait_for_selector('#mscGo')

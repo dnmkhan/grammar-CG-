@@ -26,7 +26,7 @@ async def main():
         pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e))); await pg.goto(APP+'#review'); await pg.wait_for_function('window.__eguHeard&&document.body.classList.contains("hasdict")')
         for f,t,w in CASES:
             r=await pg.evaluate('([f,t])=>window.__eguHeard(f,t)',[f,t]); ok(f'«{t}» → «{w}»',r==w,r)
-        cards=[[c['id'],c['f'],c['full']] for u in U for c in u['c'] if c['y']=='g' and c['f'].count('___')==1 and c.get('full')]
+        cards=[[c['id'],c['f'],c['full']] for u in U for c in u['c'] if c['y']=='g' and '___' in c['f'] and c.get('full')]
         bad=await pg.evaluate("""L=>L.map(([id,f,full])=>{const s=full.replace(/\\*\\*/g,'').replace(/\\([^)]*\\)/g,' ').replace(/[.,!?;:"“”]+(?=\\s|$)/g,'');const h=window.__eguHeard(f,s),r=window.__eguJudge(id,h);return r&&r.ok?null:[id,f,h];}).filter(Boolean)""",cards)
         ok(f'the whole sentence is accepted on all {len(cards)} cards',not bad,bad[:12])
         await pg.evaluate('t=>{window.__say=t}',C1['full'].replace('**','')); await pg.click('#go'); await pg.wait_for_selector('#mic'); m=await pg.locator('#mic').bounding_box(); ok('the button is big enough and on the screen',m['width']>=44 and m['height']>=44 and m['x']+m['width']<=360,m)

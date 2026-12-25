@@ -56,6 +56,13 @@ function check(input,answers,full,f){
       const s=na[0]==="'"?pre.replace(/(\S+)$/,'\u0002 $1'+na+' \u0003'):pre+' \u0002 '+na+' \u0003';
       for(const v of variants(s+' '+post)){const T=v.split(' ').filter(Boolean),st=T.indexOf('\u0002'),en=T.indexOf('\u0003')-1;if(st<0||en<=st)continue;const W=T.filter(x=>x!=='\u0002'&&x!=='\u0003');
         for(const I of ivs)for(let i=Math.max(0,en-I.length);i<=st;i++){if(i+I.length<en)continue;if(W.slice(i,i+I.length).join(' ')===I.join(' '))return{ok:true,best:a,score:1};}}}}
+  if(full&&!ie&&f&&String(f).split('___').length>2){
+    // several gaps: the whole stretch from the first gap to the last one («Had he eaten» for «Had … eaten»), or a longer piece of the sentence
+    const P0=String(f).split('___').map(t=>normBase(plain(t).replace(/\([^)]*\)/g,' '))),ivs=[...iv].map(v=>v.split(' ').filter(Boolean));
+    for(const a of answers){let g=plain(a).split(/\s*(?:\.\.\.|…)\s*/);if(g.length===1&&P0.slice(1,-1).every(x=>!x))g=plain(a).trim().split(/\s+/);if(g.length!==P0.length-1||g.some(x=>!x.trim()||/^[-—]$/.test(x.trim())))continue;
+      let s=P0[0]+' \u0002 ';g.forEach((x,i)=>{s+=normBase(x)+(i<g.length-1?' '+P0[i+1]+' ':' \u0003 '+P0[i+1]);});
+      for(const v of variants(s)){const T=v.split(' ').filter(Boolean),st=T.indexOf('\u0002'),en=T.indexOf('\u0003')-1,W=T.filter(x=>x!=='\u0002'&&x!=='\u0003');if(st<0||en<=st)continue;
+        for(const I of ivs)for(let i=Math.max(0,en-I.length);i<=st;i++)if(i+I.length>=en&&W.slice(i,i+I.length).join(' ')===I.join(' '))return{ok:true,best:a,score:1};}}}
   let best=answers.find(a=>!isEmptyAns(a))||answers[0],bs=0;
   for(const a of answers){if(isEmptyAns(a))continue;const s=sim(normBase(input),normBase(a));if(s>bs){bs=s;best=a;}}
   return{ok:false,best,score:bs};
