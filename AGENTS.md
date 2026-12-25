@@ -138,7 +138,8 @@ backend and no proxy; AI providers are called directly from the browser with the
 
 ## 7. Data and audio
 
-- Edit lessons/cards in `data/units.json` directly (it is the master copy). Keep the JSON shape; run the tests.
+- Edit lessons/cards in `data/units.json` directly (it is the master copy). One card or one section = one line: edit that line, keep the
+  JSON shape; run the tests. A script that rewrote the file is followed by `python3 tools/units_fmt.py` (the build checks the layout).
 - «Не путай!» and the tense map: edit `content/duels.txt` / `content/tenses.txt` (format in the files'
   first entries), then `python3 tools/extra_parse.py`, then build.
 - Twins (`content/twins.txt`): one line = another sentence for an existing card, SAME rule and card type, own explanation,

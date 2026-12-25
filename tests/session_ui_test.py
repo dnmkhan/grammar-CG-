@@ -17,10 +17,13 @@ async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path=CHROME,args=['--no-sandbox']); ctx=await b.new_context(viewport={'width':360,'height':740},is_mobile=True,has_touch=True,reduced_motion='reduce')
         await ctx.add_init_script("localStorage.setItem('egu5.progress.v1',"+json.dumps(json.dumps(S))+")"); pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
-        await pg.goto(APP+'#review'); await pg.click('#go'); await pg.wait_for_selector('.fc'); wide=False
-        for i in range(len(many+gaps)):
+        await pg.goto(APP+'#review'); await pg.click('#go'); await pg.wait_for_selector('.fc'); wide=seen=False
+        for i in range(16):       # the cards are shuffled; the long answer is wrong once, then everything is right
             c=await pg.evaluate('window.__eguCur()')
-            if c['y']=='t':
+            if c is None: break
+            await pg.wait_for_timeout(90)
+            if c['y']=='t' and not seen:
+                seen=True
                 await pg.fill('#inp','Zebras never sleep'); await pg.click('#chk'); await pg.wait_for_timeout(80)
                 if not await pg.query_selector('.fc.flipped'): await pg.click('#chk')
                 await pg.wait_for_selector('.fc.flipped'); ok('a different answer is shown as it is',await pg.locator('.diff .d-own').count()==1 and await pg.locator('.diff del').count()==0,await pg.inner_text('.fc'))
