@@ -27,6 +27,10 @@ function blUse(id){const s=blS(id);if(!s)return;const t=today(),u=s.u||[];if(!u.
 /* was the block said? one different word is allowed in a long one: the phone mishears too */
 function blHit(txt,b){const a=normBase(txt).split(' ').filter(Boolean),w=normBase(b.t).split(' ').filter(Boolean);if(a.length<w.length)return false;
   for(let i=0;i+w.length<=a.length;i++){let d=0;for(let k=0;k<w.length;k++)if(a[i+k]!==w[k])d++;if(d===0||(d===1&&w.length>=4))return true;}return false;}
+/* the answer without the block, to compare the rest with a sample: «Let me think for a sec. I usually get up at 7» */
+function blCut(txt,b){const raw=String(txt).trim().split(/\s+/),w=normBase(b.t).split(' ').length;for(let n=Math.max(1,w-2);n<=w+1;n++)for(let i=0;i+n<=raw.length;i++)if(blHit(raw.slice(i,i+n).join(' '),b)){const r=raw.slice(0,i).concat(raw.slice(i+n)).join(' ').replace(/^[\s,.;—-]+/,'');return r?r[0].toUpperCase()+r.slice(1):'';}return txt;}
+/* phrases that are being learned and fit into any answer: they win time, make a point clear, give an opinion, react. The due ones first */
+function blOffer(n){if(!BLK||!P.m.bl)return[];return Object.keys(P.m.bl).filter(id=>BLB[id]&&['time','clar','opin','resp'].includes(BLB[id].j)&&!blMine(id)).sort((a,b)=>blS(a).d-blS(b).d).slice(0,n);}
 const blQuiet=()=>!!P.m.blq||isQuiet(),blMic=()=>!!D.api&&!blQuiet();
 
 /* the phrase with its rhythm: a big dot over a stressed syllable, a small one over the rest */

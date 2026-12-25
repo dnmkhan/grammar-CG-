@@ -80,8 +80,8 @@ function msMissing(m){const e=m.ev,o=[];
   if(e.w>=3&&e.acc<MS.ACC)o.push(`точность ${Math.floor(e.acc*100)}% → 90%`);
   return o;}
 function msLabel(u,m){m=m||masteryOf(u);
-  if(m.level===2)return{c:'ms2',s:m.ready?'✓ Освоено, пора проверить':'✓ Освоено',l:'Освоено: правило держится спустя время'};
-  if(m.level===1)return{c:'ms1',s:m.ready?'Закреплено, пора проверить':'Закреплено, проверка '+msDate(m.due),l:'Закреплено. Останется доказать, что правило помнится спустя время'};
+  if(m.level===2)return{c:'ms2',s:m.ready?'✓ Пора проверить':'✓ Освоено',l:'Освоено: правило держится спустя время'};
+  if(m.level===1)return{c:'ms1',s:m.ready?'Пора проверить':'Закреплено, проверка '+msDate(m.due),l:'Закреплено. Останется доказать, что правило помнится спустя время'};
   if(m.started)return{c:'ms0',s:m.ev.w>=3?`Учу, ${Math.floor(m.ev.acc*100)}%`:'Учу',l:'До «закреплено»: '+(msMissing(m).join(', ')||'ещё немного')};
   return{c:'msn',s:'Не начат',l:'Начни с теории и карточек'};
 }

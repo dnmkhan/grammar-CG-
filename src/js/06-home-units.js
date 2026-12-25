@@ -1,4 +1,6 @@
 /* ================= views: home ================= */
+/* «Unit 2, 5, 7» instead of «Unit 2, Unit 5, Unit 7» */
+function unitsShort(ids){const n=ids.filter(id=>UB[id]&&/^\d+$/.test(id)),a=ids.filter(id=>UB[id]&&!/^\d+$/.test(id));return[n.length?'Unit\u00a0'+n.map(esc).join(', '):'',...a.map(id=>esc(unitLabel(UB[id])))].filter(Boolean).join(', ');}
 function pathOrder(){const lv=['A2','B1','B2'];const out=[];for(const l of lv)for(const u of U)if(u.lv===l&&!/^A/.test(u.id))out.push(u);for(const u of U)if(/^A/.test(u.id))out.push(u);return out;}
 /* ================= views: units ================= */
 const UF={lv:'all',st:'all',sec:null};
