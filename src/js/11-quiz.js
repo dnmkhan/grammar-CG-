@@ -35,7 +35,7 @@ function renderQuiz(box){
   if(c.y==='c'){h+=optsHTML(c,q.order,ans?q.cur:null);if(!ans)h+=`<div class="act"><button class="lnk" id="qdk">Не знаю</button></div>`;}
   else if(c.y==='b'&&!ans){if(!q.bt||q.bt.id!==c.id)q.bt={id:c.id,pool:btShuffle(c.w.length),ans:[]};const B=q.bt;
     h+=`<div class="bt-ans ${B.ans.length?'':'empty'}">${B.ans.length?B.ans.map((i,k)=>`<button class="tile" data-ba="${k}">${esc(c.w[i])}</button>`).join(''):'<span class="muted small">Нажимай на слова по порядку</span>'}${B.ans.length===c.w.length&&c.end?`<span class="bt-end">${esc(c.end)}</span>`:''}</div><div class="bt-pool">${B.pool.map(i=>B.ans.includes(i)?`<span class="tile ghost">${esc(c.w[i])}</span>`:`<button class="tile" data-bp="${i}">${esc(c.w[i])}</button>`).join('')}</div><div class="act"><button class="btn pri big" id="btChk" data-primary ${B.ans.length===c.w.length?'':'disabled'}>Проверить <kbd>Enter</kbd></button><button class="lnk" id="btClr">сбросить</button><button class="btn ghost" id="qskip">Не знаю</button></div>`;}
-  else if(!ans)h+=inputHTML(c,'qin')+`<div class="miclive"></div><div class="act"><button class="btn pri big" id="qchk" data-primary>Проверить <kbd>Enter</kbd></button>${D.api&&isWrite(c)?`<button class="ico mic" id="qmic" aria-label="Сказать вслух">${IC.mic}</button>`:''}<button class="btn ghost" id="qskip">Не знаю</button></div>`;
+  else if(!ans)h+=inputHTML(c,'qin')+`<div class="miclive"></div><div class="act"><button class="btn pri big" id="qchk" data-primary>Проверить <kbd>Enter</kbd></button>${D.api&&(isWrite(c)||gapSay(c))?`<button class="ico mic" id="qmic" aria-label="${gapSay(c)?'Сказать всё предложение вслух':'Сказать вслух'}">${IC.mic}</button>`:''}<button class="btn ghost" id="qskip">Не знаю</button></div>`;
   if(ans){const r=q.cur;const ai=q.ai;
     h+=backHTML(c,c.y==='c'?{ok:r.ok,pick:r.pick,given:r.given}:r,ai)+exHTML(q.ex)+(!(r.ok||r.ov)?leechHTML(c):'');
     const aib=aiCan(c,r)&&!ai?`<button class="btn ghost" id="aiChk">Спросить Claude</button>`:exCan(c)&&!q.ex&&!ai?`<button class="btn ghost" id="exBtn">Почему?</button>`:'';
@@ -56,7 +56,7 @@ function renderQuiz(box){
     const sub=()=>{const v=inp.value;if(kbRuAnswer(inp,v))return;if(!v.trim()&&!c.a.some(isEmptyAns)){fin({ok:false,given:'',best:c.a[0]});return;}fin(judge(c,v));};
     inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();sub();}});$('#qchk',box).addEventListener('click',sub);
     $('#qskip',box).addEventListener('click',()=>fin({ok:false,given:'',best:c.a[0]}));
-    const m=$('#qmic',box);if(m)m.addEventListener('click',()=>micClick(m,inp));}
+    const m=$('#qmic',box);if(m)m.addEventListener('click',()=>micClick(m,inp,c));}
   const ov=()=>{q.cur.ov=true;q.cur.mid=false;renderQuiz(box);};
   const so=$('#selfOk',box);if(so)so.addEventListener('click',ov);
   const so2=$('#selfOk2',box);if(so2)so2.addEventListener('click',ov);

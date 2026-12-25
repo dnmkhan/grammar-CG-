@@ -89,12 +89,25 @@ async function say(text){ttsPrime();
 function updateSpeechClass(){document.body.classList.toggle('nospeech',!speechOK());}
 async function initTTS(){const cl=window.claude;if(!cl||typeof cl.use!=='function')return;try{const t=await cl.use('tts');if(t){TTS.c=t;updateSpeechClass();}}catch(e){}}
 updateSpeechClass();
-const D={api:null,target:null,base:'',on:false};
+const D={api:null,target:null,base:'',on:false,map:null,tip:0};
 async function initDict(){const cl=window.claude;try{let d=null;if(cl&&typeof cl.use==='function')d=await cl.use('dictation');else if(window.EGU_SITE)d=siteDict();if(!d)return;D.api=d;document.body.classList.add('hasdict');
-  d.onPartial&&d.onPartial(({text})=>{if(D.target){D.target.value=(D.base+' '+text).trim();}});
-  d.onFinal&&d.onFinal(({text})=>{if(D.target){D.base=(D.base+' '+text).trim();D.target.value=D.base;}});
+  d.onPartial&&d.onPartial(({text})=>{if(D.target){const v=(D.base+' '+text).trim();D.target.value=D.map?D.map(v):v;}});
+  d.onFinal&&d.onFinal(({text})=>{if(D.target){D.base=(D.base+' '+text).trim();D.target.value=D.map?D.map(D.base):D.base;D.target.dispatchEvent(new Event('input',{bubbles:true}));}});
   d.onState&&d.onState(({state})=>{D.on=state==='listening';$$('.mic').forEach(b=>b.classList.toggle('rec',D.on&&b===D.btn));if(!D.on&&D.btn){D.btn.classList.remove('rec');}});
 }catch(e){}}
-function micClick(btn,input){if(!D.api)return;if(D.on){D.api.stop().catch(()=>{});return;}D.target=input;D.btn=btn;D.base=input.value.trim();btn.classList.add('rec');
+/* a gap card is answered aloud with the WHOLE sentence: a short word alone («a», «in», «has») is hard to recognise, and a sentence is real speech.
+   From what was heard, the words before and after the gap are taken away; what is left goes into the gap. Only the gap was said? It stays as it is. */
+const gapSay=c=>c.y==='g'&&String(c.f).split('___').length===2;
+function heardGap(f,text){const [p0,p1]=String(f).split('___'),ws=s=>normBase(s).split(' ').filter(Boolean),side=s=>ws(plain(s).replace(/\([^)]*\)/g,' ')),pre=side(p0),post=side(p1);
+  const raw=String(text).trim().split(/\s+/).map(t=>t.replace(/^["“(]+|[.,!?;:"”)]+$/g,'')).filter(Boolean),H=[]; // «I'm» = two words, i + am: a gap may start in the middle
+  raw.forEach((t,r)=>ws(t).forEach(w=>H.push({w,r})));
+  let a=0,z=H.length,own='';
+  for(let k=Math.min(pre.length,H.length);k>0;k--){const q=pre.slice(-k),x=H[k-1].w,last=q[k-1];if(!q.slice(0,-1).every((w,i)=>H[i].w===w))continue;if(x===last){a=k;break;}if(x.startsWith(last+"'")){a=k;own=x.slice(last.length);break;}}
+  for(let k=Math.min(post.length,z-a);k>0;k--)if(post.slice(0,k).every((w,i)=>H[z-k+i].w===w)){z-=k;break;}
+  if(!a&&z===H.length)return raw.join(' ');
+  const out=own?[own]:[],cutTok=r=>H.some((h,i)=>h.r===r&&(i<a||i>=z)); // a word cut in the middle keeps only its part inside the gap
+  for(let i=a;i<z;i++){const r=H[i].r;if(cutTok(r))out.push(H[i].w);else if(i===a||H[i-1].r!==r)out.push(raw[r]);}
+  return out.length?out.join(' '):a>=pre.length&&H.length-z>=post.length?'—':raw.join(' ');}
+function micClick(btn,input,c){if(!D.api)return;D.map=c&&gapSay(c)?t=>heardGap(c.f,t):null;if(D.map&&!D.on&&!D.tip){D.tip=1;toast('Скажи всё предложение целиком',2600);}if(D.on){D.api.stop().catch(()=>{});return;}D.target=input;D.btn=btn;D.base=input.value.trim();btn.classList.add('rec');
   D.api.start().catch(e=>{btn.classList.remove('rec');if(e&&e.code==='not_granted')toast('Микрофон недоступен — можно печатать ответ.');});}
 
