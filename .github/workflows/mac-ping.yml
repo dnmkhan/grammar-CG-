@@ -1,0 +1,17 @@
+# Is the owner's Mac awake? team-rounds and team-review start this tiny job before they give Gemini a task there (tools/team/mac.py).
+# A job for a sleeping Mac would wait for up to 24 hours and stop the whole team; this one is cancelled after some minutes instead.
+name: Team · is the Mac awake
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: 'Who asks (run id)'
+        required: true
+run-name: mac-ping ${{ inputs.id }}
+permissions: {}
+jobs:
+  ping:
+    runs-on: [self-hosted, gemini-mac]
+    timeout-minutes: 2
+    steps:
+      - run: echo awake
