@@ -1,0 +1,550 @@
+# «Близнецы» юнитов 55 – 86. Формат — в начале twins.txt.
+
+## 55
+b233c1a5 | The coach encouraged us ___ (keep) training after the defeat. | to keep | encourage + кто-то + to: тренер подбодрил нас → encouraged us to keep.
+27ce0ac7 | Our landlord won't ___ (us / let / smoke) on the balcony. | let us smoke | let + кто-то + глагол без to: хозяин не разрешает → won't let us smoke.
+4c4881bf | Please remind Tom ___ (charge) the camera tonight. | to charge | remind + кто-то + to = напомнить сделать: remind Tom to charge.
+23c27638 | We'd like Emma ___ a short speech at the wedding. | to give // give // giving | would like + кто-то + to = хотим, чтобы она…: We'd like Emma to give.
+a2eebf2c | That sad song always makes my sister ___. | cry // to cry // crying | make + кто-то + глагол без to: песня доводит до слёз → makes my sister cry.
+be5299cb | The guide told us ___ the animals. | not to feed // not feed // to not feeding | tell + кто-то + not to = велеть не делать: told us not to feed.
+4619586a | Я хочу, чтобы мы остались друзьями. | {I want|I'd like|I would like} us to {stay|remain|still be|keep being|continue to be} friends. | «Хочу, чтобы мы…» → want + us + to: I want us to stay.
+e4a4426d | Она заставила нас переписать весь отчёт. | She made us {rewrite|redo} the {whole|entire} report. // She made us write the {whole|entire} report {again|over again}. // She made us {rewrite|redo} all of the report. // She forced us to {rewrite|redo} the {whole|entire} report. | make + кто-то + глагол без to: заставила нас переписать → made us rewrite.
+67d669b7 | Позволь мне заплатить за ужин. | Let me pay for {dinner|the dinner|supper}. // Allow me to pay for {dinner|the dinner|supper}. | let + кто-то + глагол без to: позволь мне заплатить → Let me pay.
+8690c01c | Arman wants that we meet him at the airport. | Arman wants us to meet him at the airport. | После want не ставим that: want + us + to → wants us to meet.
+2c61818f | Her parents never let her to stay out late. | Her parents never let her stay out late. // Her parents never {allow|allowed} her to stay out late. | let + кто-то + глагол без to: let her stay. С to — глагол allow.
+d297bc4e | Our teacher encourages us ___ questions in class. | to ask // ask // asking | encourage + кто-то + to: учитель поощряет вопросы → encourages us to ask.
+a3ec9a79 | Yesterday the customs officer ___ (him / make / open) both suitcases. | made him open | make + кто-то + глагол без to (в активе): таможенник заставил → made him open.
+82ecbf13 | Мой друг посоветовал мне сменить пароль. | {My friend|A friend of mine} advised me to change {my|the} password. // My friend {suggested|recommended} {that I|I} {change|should change} {my|the} password. // My friend {suggested|recommended} changing {my|the} password. | advise + кто-то + to: посоветовал мне сменить → advised me to change.
+aa73795e | This app reminds me ___ (drink) water every two hours. | to drink | remind + кто-то + to: приложение напоминает мне пить → reminds me to drink.
+9009a493 | Cold weather makes my hands to hurt. | Cold weather makes my hands hurt. | make + кто / что + глагол без to: makes my hands hurt.
+
+## 56
+2676f947 | I remember ___ (send) that email. Look, it's in my sent folder. | sending // having sent | Письмо уже отправлено, это воспоминание о прошлом → remember + -ing: remember sending.
+1932d0c0 | Did you remember ___ (water) the plants? They look dry. | to water | Вопрос «не забыл ли ты полить?» → remember + to: remember to water.
+eb9b2223 | Dana regrets ___ (not / bring) a jacket. It's freezing here. | not bringing // not having brought | Жалеет о том, чего не сделала → regret + not + -ing: regrets not bringing.
+90472d9f | Dear guests, we regret ___ you that tonight's concert is cancelled. | to tell // telling // tell | Официальное «с сожалением сообщаем» плохую новость → regret to tell.
+829394ed | The tank was nearly empty, so we stopped ___ some petrol. | to get // getting // get | Остановились с целью заправиться → stop + to: stopped to get petrol.
+2a454217 | She started as a nurse and later went on ___ a famous surgeon. | to become // becoming // become | Сначала медсестра, потом новый этап → go on to do: went on to become.
+9e3b9747 | Я помню, как сломал руку в школе. | I remember breaking my arm {at|in} school. // I remember {when|how|the time} I broke my arm {at|in} school. // I remember having broken my arm {at|in} school. // I remember breaking my arm when I was {at|in} school. | Воспоминание о том, что уже было → remember + -ing: remember breaking.
+3f3b15a8 | Не забудь выключить свет. | {Remember|Don't forget|Do not forget} to {turn off|switch off|turn out|put out} the {lights|light}. // {Remember|Don't forget|Do not forget} to {turn|switch} the {lights|light} off. | Действие ещё впереди, «не забудь сделать» → Remember to / Don't forget to + глагол.
+807712ba | Я жалею, что не послушал отца. | I regret {not listening|not having listened} to my {father|dad}. // I regret {that I didn't|I didn't|that I did not} listen to my {father|dad}. // I wish {I had|I'd} listened to my {father|dad}. // {I'm|I am} sorry {I didn't|that I didn't} listen to my {father|dad}. | Сожаление о прошлом → regret + not + -ing: I regret not listening.
+1e4be502 | Remember taking your umbrella tomorrow. It's going to rain. | Remember to take your umbrella tomorrow. It's going to rain. // Don't forget to take your umbrella tomorrow. It's going to rain. | Просьба на завтра, действие впереди → remember + to: Remember to take.
+79acb010 | Aidar stopped to eat sugar last year and lost ten kilos. | Aidar stopped eating sugar last year and lost ten kilos. // Aidar {quit|gave up} eating sugar last year and lost ten kilos. | Перестал есть сахар и похудел → stop + -ing: stopped eating.
+f597e6c6 | I'll never forget ___ lost in Istanbul last summer. | getting // to get // get | Это уже случилось прошлым летом → never forget + -ing: forget getting lost.
+549de48a | On the drive home, we stopped ___ (take) a photo of the sunset. | to take | Остановились с целью сфотографировать закат → stop + to: stopped to take.
+b6a437b0 | The phone rang, but Tom went on to eat as if nothing had happened. | The phone rang, but Tom {went on|carried on|kept|kept on|continued} eating as if nothing had happened. // The phone rang, but Tom continued to eat as if nothing had happened. | Том продолжал то же самое → go on + -ing: went on eating.
+65d5b2e2 | Не забудьте подписать эту форму. | {Remember|Please remember|Don't forget|Please don't forget|Do not forget|Please do not forget} to sign {this|the} form. // {Remember|Don't forget} to sign {this|the} form, please. | Подписать ещё предстоит → Remember to / Don't forget to + глагол.
+e9637838 | She regrets not to learn to drive when she was younger. | She regrets {not learning|not having learned|not having learnt} to drive when she was younger. | Жалеет о прошлом → regret + -ing, а not стоит перед -ing: regrets not learning.
+
+## 57
+a20a4d17 | Emma tried ___ (catch) the last bus, but it left without her. | to catch | Старалась успеть, но не вышло → try + to: tried to catch.
+6b30f7ed | These trousers are too long. They need ___ (shorten). | shortening // to be shortened | Брюки сами себя не укоротят (пассивный смысл) → need + -ing = need to be done.
+cd7dff2a | I couldn't help ___ (notice) your accent. Where are you from? | noticing // but notice | couldn't help + -ing = не мог не заметить: couldn't help noticing.
+894e726e | If you can't sleep, try ___ a warm shower. | taking // to taking // take | Совет попробовать способ (вдруг поможет) → try + -ing: try taking.
+a510caad | I need ___ some cash before we go to the market. | to get // getting // get | Человеку самому нужно что-то сделать → need + to: I need to get.
+c111d2e5 | Попробуй добавить немного соли. | Try adding {a little|some|a bit of|a little bit of|a pinch of} salt. // Try putting {a little|some|a bit of|a little bit of|a pinch of} salt in. | Совет-способ: вдруг станет вкуснее → try + -ing: try adding.
+5223c12b | Твой велосипед нужно починить. | Your {bike|bicycle} needs {fixing|to be fixed|repairing|to be repaired|mending|to be mended|repair}. // Your {bike|bicycle} {has to be|must be} {fixed|repaired}. // {You|We} need to {fix|repair} your {bike|bicycle}. // You have to {fix|repair} your {bike|bicycle}. | Велосипед сам себя не починит → needs + -ing = needs to be done.
+b3c9202b | Я не мог не услышать ваш разговор. | I {couldn't|could not} help {overhearing|hearing|but overhear|but hear} your conversation. | «Не мог не…» → couldn't help + -ing: couldn't help overhearing.
+a5a863c8 | My hair needs to cut. It's far too long. | My hair needs {cutting|to be cut|a cut}. It's far too long. | Волосы кто-то стрижёт (пассивный смысл) → needs + -ing или needs to be + V3.
+4c71b2c9 | Asel can't help to check her phone every five minutes. | Asel can't help {checking|but check} her phone every five minutes. | can't help + -ing = не может удержаться: can't help checking.
+af64f4cf | The bins are full. They need ___. | emptying // to empty // empty | Баки сами себя не опустошат → need + -ing = need to be emptied.
+d30ce7df | If the jar won't open, try ___ (run) hot water over the lid. | running | Совет-способ (вдруг банка откроется) → try + -ing: try running.
+06f7bbb7 | Я пытался открыть окно, но оно застряло. | {I tried|I was trying} to open the window, but {it was|it got} {stuck|jammed}. | Прилагал усилия, но не получилось → try + to: tried to open.
+0505ae14 | Tom told the story so badly that I couldn't help ___ (interrupt) him. | interrupting // but interrupt | couldn't help + -ing = не удержался и перебил: couldn't help interrupting.
+2fc6edbf | The battery in this thermometer needs to replace. | The battery in this thermometer needs {replacing|to be replaced}. | Батарейку меняет кто-то (пассивный смысл) → needs replacing или needs to be replaced.
+
+## 58
+037216fa | I'd love ___ (learn) sign language one day. | to learn | would love + to = очень хотелось бы: I'd love to learn.
+b5755d68 | How do you like ___ (share) a flat with your brother? | sharing | Он уже живёт с братом (существующая ситуация) → like + -ing: like sharing.
+bd6a615c | I'd like ___ (go) to the lecture last Friday, but I was ill. | to have gone | Хотел, но не вышло (last Friday) → would like to have + V3: to have gone.
+43bb18c7 | Would you like ___ a film tonight? | to watch // watching // watch | Предложение на сегодняшний вечер → would like + to: Would you like to watch…?
+785e2e05 | My sister doesn't mind ___ the washing-up. | doing // to do // do | После mind (быть против) только -ing: doesn't mind doing.
+e2815f71 | Я бы хотел вернуть эту рубашку. | {I'd|I would} like to {return|take back|bring back} this shirt. // {I'd|I would} like to {take|bring|give} this shirt back. | Конкретное желание сейчас → would like + to: I'd like to return.
+70ddd719 | Ты не против подождать здесь? | {Would|Do} you mind waiting here? | Вежливая просьба «ты не против…?» → mind + -ing: Would you mind waiting?
+8c38d758 | Мне нравится жить в этом районе. | I {like|enjoy|love} living in this {area|neighbourhood|neighborhood|district|part of town|part of the city}. | Ты уже живёшь здесь (существующая ситуация) → like + -ing: like living.
+9160b2d7 | I would like booking a window seat, please. | {I would|I'd} like to book a window seat, please. | Конкретное желание сейчас → would like + to: would like to book.
+43365f15 | I'd like to meet your cousin last weekend, but I was away. | {I'd|I would} like to have met your cousin last weekend, but I was away. // {I'd have|I would have} liked to {meet|have met} your cousin last weekend, but I was away. | Хотел, но не вышло (last weekend) → would like to have + V3: to have met.
+f36b6ddb | Would you like ___ us for lunch tomorrow? | to join // joining // join | Приглашение на завтра → would like + to: Would you like to join us?
+0a0fe462 | The lift got stuck for three hours yesterday. I'd hate ___ (be) inside then. | to have been | Вчера меня там не было, нереальное прошлое → would hate to have + V3.
+d567065d | Я бы с удовольствием сходил в музей. | {I'd|I would} {love|be happy|be glad|like|really like} to {go to|visit} {a|the} museum. // {I'd|I would} gladly {go to|visit} {a|the} museum. | «С удовольствием сделал бы» → would love + to: I'd love to go.
+930086d4 | Good morning. I'd like ___ an appointment with the dentist. | to make // making // make | Конкретное желание сейчас → would like + to: I'd like to make.
+0ccfa268 | Мне бы хотелось поехать с вами, но у меня не было денег. | {I'd|I would} {like|love} to have {gone|come|travelled} with you, but I {didn't have any money|had no money|didn't have the money|didn't have money}. // {I'd have|I would have} {liked|loved} to {go|come|have gone|have come} with you, but I {didn't have any money|had no money|didn't have the money}. // I wish I {could have|had} {gone|come|travelled} with you, but I {didn't have any money|had no money|didn't have the money}. | Хотелось, но не получилось (прошлое) → would like to have + V3 или would have liked to + V.
+
+## 59
+f760a00c | I'd rather ___ (say / not) anything until we know the results. | not say | Отрицание: would rather + not + глагол без to → I'd rather not say.
+9cae31c6 | Dana prefers cooking at home ___ eating in cafés. | to // rather than // over | Сравнение после prefer строится через to: prefers cooking to eating.
+c41bedd1 | I'd rather you ___ (come) a bit earlier tomorrow. | came | Хочу, чтобы пришёл ДРУГОЙ → would rather + you + Past simple, хотя речь о завтра.
+b9339788 | It's warm today, so I'd prefer ___ outside. | to eat // eat // to eating | would prefer + to: I'd prefer to eat. Глагол без to — после would rather.
+a4342531 | I'd rather fail honestly ___ cheat in an exam. | than // that // to | Сравнение: would rather A than B → I'd rather fail than cheat.
+190e3e36 | Я бы лучше поехал на поезде. | {I'd|I would} rather {go by train|take the train|travel by train|go on the train|take a train}. // {I'd|I would} prefer to {go by train|take the train|travel by train|go on the train|take a train}. | «Я бы лучше…» → would rather + глагол без to: I'd rather go.
+975eb4ed | Я предпочитаю заниматься дома, а не в библиотеке. | I prefer studying at home to studying {in|at} the library. // I prefer {studying|to study} at home rather than {in|at} the library. // I prefer studying at home {rather than|over} studying {in|at} the library. // I prefer to study at home rather than study {in|at} the library. // I prefer {studying|to study} at home, {not in|not at} the library. // I prefer studying at home {to|over} the library. // I prefer {studying|to study} at home instead of {in|at} the library. // {I'd|I would} rather study at home than {in|at} the library. | Сравниваем два действия → prefer -ing to -ing или prefer to do … rather than … .
+bce068f7 | Я бы предпочёл, чтобы ты с ней не спорил. | {I'd|I would} rather you {didn't|did not} argue with her. // {I'd|I would} prefer {you not to|that you not|it if you didn't|if you didn't|you didn't|that you didn't} argue with her. // {I'd|I would} rather you not argue with her. | Хотим, чтобы другой НЕ делал → would rather + человек + didn't: you didn't argue.
+370ba889 | We'd rather to sit by the window. | {We'd|We would} rather sit by the window. | После would rather глагол стоит без to: We'd rather sit.
+19e14df0 | I'd rather you don't touch my laptop. | {I'd|I would} rather you {didn't|did not|not} touch my laptop. | Просьба к другому человеку → would rather + Past simple (смысл — настоящее): you didn't touch.
+ce551e2e | I'd rather ___ my own lunch than eat in the canteen. | bring // to bring // bringing | would rather + глагол без to: I'd rather bring … than eat.
+9e584b5e | "Shall I turn on the TV?" — "I'd rather you ___ (not). I'm studying." | didn't // did not | Просим другого не делать → I'd rather you didn't (Past simple, смысл — сейчас).
+81cff89d | Я предпочитаю писать сообщения, а не звонить. | I prefer {texting|messaging|sending messages|sending texts|writing messages|writing} {to|rather than|over} {calling|phoning|making calls|making phone calls}. // I prefer to {text|message|send messages|send texts|write messages} rather than {call|phone|make calls|make phone calls}. // I prefer {texting, not calling|to text, not call|to text instead of calling|texting instead of calling}. // {I'd|I would} rather {text|message|write} than call. | Сравниваем два действия → prefer -ing to -ing или prefer to do rather than do.
+e03b22ef | My brother would ___ (fix / rather) his old car than buy a new one. | rather fix | После would rather — глагол без to: would rather fix … than buy.
+23daa40b | Tom prefers working from home to go to the office. | Tom prefers working from home {to|rather than|over} going to the office. // Tom prefers to work from home rather than {go|going} to the office. | prefer doing A to doing B: здесь to — предлог, после него -ing → to going.
+
+## 60
+2376bd80 | We're thinking of ___ (get) a dog. | getting | think of (подумывать): после предлога of нужна форма -ing → thinking of getting.
+ecec3478 | Asel is looking forward to ___ (start) her new course. | starting | В look forward to слово to — предлог, поэтому дальше -ing: to starting.
+4e911078 | Tom bought the tickets without ___ (check) the date. | checking | without (не проверив) — предлог, после него -ing: without checking.
+4d681c93 | Aidar is really good ___ difficult things simply. | at explaining // in explaining // at explain | good at (хорошо умеет) + -ing: good at explaining.
+756db920 | You can save a lot of money ___ second-hand books. | by buying // with buying // by buy | Каким способом экономить? → by + -ing: by buying.
+4b9f5224 | Спасибо, что подождал. | {Thanks|Thank you} for waiting. | Благодарим за действие → thanks for + -ing: for waiting.
+d8e01827 | С нетерпением жду возможности поработать с вами. | {I look|I'm looking|I am looking} forward to {working|the opportunity to work|the chance to work|having the opportunity to work|having the chance to work|the opportunity of working|getting the chance to work} with you. // {I can't|I cannot} wait to work with you. | В look forward to слово to — предлог, поэтому дальше -ing: to working.
+13f9e05f | Перед выходом из дома я проверяю погоду. | I check the {weather|weather forecast|forecast} before {leaving home|leaving the house|going out|going outside|leaving|I leave home|I leave the house|I go out|I go outside|I leave}. // Before {leaving home|leaving the house|going out|going outside|leaving|I leave home|I leave the house|I go out|I go outside|I leave}, I check the {weather|weather forecast|forecast}. | before + -ing: before leaving home. Можно и с подлежащим: before I leave home.
+d6fda26d | Are you interested in to work abroad after university? | Are you interested in working abroad after university? | interested in: после предлога in нужна форма -ing → in working.
+db60dde6 | Instead of study, Arman played computer games all evening. | Instead of studying, Arman played computer games all evening. | instead of (вместо того чтобы): после of нужна форма -ing → instead of studying.
+9659bdc7 | Emma is tired ___ for the bus in the cold. | of waiting // to wait // of wait | tired of + -ing = надоело ждать: tired of waiting.
+ec6fddc4 | Let the cake cool before ___ (cut) it. | cutting | before — предлог, после него -ing: before cutting.
+b22befe6 | Thank you for lend me your umbrella yesterday. | {Thank you|Thanks} for lending me your umbrella yesterday. | После предлога for глагол стоит с -ing: for lending.
+7d28f003 | Many people can lower their blood pressure ___ less salt. | by eating // by eat // for eating | Каким способом снизить давление? → by + -ing: by eating less salt.
+e126f335 | Спасибо, что помогли мне найти мой чемодан. | {Thank you|Thanks} {for|so much for|very much for} helping me {find|to find} my {suitcase|case|bag}. | После предлога for глагол стоит с -ing: Thank you for helping.
+
+## 61
+ea4ec934 | We're not used to ___ (pay) for plastic bags. | paying | be used to + -ing (to — предлог): не привыкли платить → not used to paying.
+09a3ba8c | The new glasses feel strange, but little by little you'll ___ used to them. | get // become // grow | Процесс привыкания (little by little) → get used to: you'll get used to them.
+1b918d45 | As a student, my dad ___ (sing — «раньше», used to) in a rock band. | used to sing | Раньше пел, а теперь нет → used to + глагол: used to sing.
+8fbee35f | It takes time to ___ used to a new keyboard. | get // be // have | Процесс привыкания (takes time) → get used to.
+ebbc3c2f | Surgeons are used to ___ for hours. | standing // stand // stood | be used to: to здесь предлог, после него -ing → used to standing.
+d723661a | Я привык спать с открытым окном. | {I'm|I am|I've got|I've gotten|I have got|I have gotten|I've become|I've grown} used to sleeping with {the window open|an open window|my window open|the windows open|a window open|the open window}. | Уже привык (состояние) → be used to + -ing: I'm used to sleeping.
+2dc9398d | Мы привыкнем к новому расписанию. | {We'll|We will} {get|become|grow} used to {the|our} new {schedule|timetable}. | «Привыкнем» (процесс в будущем) → will get used to + существительное.
+8311f747 | Я никак не могу привыкнуть к своей новой причёске. | I {can't|cannot|just can't|still can't|simply can't|can't seem to} get used to my new {haircut|hairstyle|hairdo|hair}. | Не получается привыкнуть (процесс) → can't get used to + существительное.
+452d7416 | I'm used to deal with angry customers at work. | {I'm|I am} used to dealing with angry customers at work. | Уже привык → be used to + -ing (to — предлог): I'm used to dealing.
+636eea0a | I'm used to live near the sea when I was little. | I {used to live|lived} near the sea when I was little. | Факт из прошлого (when I was little) → used to + глагол, без am.
+f5c78e53 | Don't worry about me. I'm ___ to travelling alone. | used // use // using | be used to = уже привык: I'm used to travelling alone.
+86070c0c | Aidar is gradually getting used to ___ (drive) in heavy traffic. | driving | get used to: to здесь предлог, после него -ing → getting used to driving.
+fcfce26f | Раньше она работала в банке, а теперь преподаёт английский. | She used to work {in|at|for} a bank, {but|and} now {she teaches|she's teaching|she is teaching} English. // She used to work {in|at|for} a bank, {but|and} {she teaches|she's teaching} English now. // She used to work {in|at|for} a bank, {but|and} now {she's|she is} an English teacher. // She used to work {in|at|for} a bank, {but|and} now teaches English. // She worked {in|at|for} a bank before, {but|and} now {she teaches|she's teaching} English. | «Раньше…, а теперь нет» → used to + глагол: She used to work.
+534a8342 | Tom quickly got used to use chopsticks. | Tom quickly got used to using chopsticks. | В get used to слово to — предлог, поэтому дальше -ing: got used to using.
+35c6ddcd | Наш кот ещё не привык к новой квартире. | Our cat {isn't|is not|hasn't got|hasn't gotten|has not got|has not gotten|hasn't become|hasn't grown} used to {the|our} new {flat|apartment} yet. // Our cat {still isn't|is still not|isn't yet|is not yet|still hasn't got|still hasn't gotten|hasn't yet got|hasn't yet gotten|still hasn't become} used to {the|our} new {flat|apartment}. | «Привык» (состояние) → be used to + существительное: isn't used to the new flat.
+
+## 62
+6f638b75 | Scientists finally succeeded ___ growing the cells in the lab. | in | succeed in + -ing = суметь, добиться: succeeded in growing.
+748079e7 | Dana is looking forward ___ (move) into her new flat. | to moving | look forward to + -ing (to — предлог): looking forward to moving.
+57bb5eef | Two students were accused ___ (copy) each other's essays. | of copying // of having copied | accuse sb of + -ing; в пассиве: were accused of copying.
+0ba6c303 | Do you feel ___ ordering a pizza? | like // to // for | feel like + -ing = хотеться: Do you feel like ordering?
+b0f95323 | Emma thanked me ___ her cat. | for feeding // to feed // for feed | thank sb for + -ing: поблагодарила за то, что покормил → for feeding.
+7c430f19 | Thick fog prevented our plane ___ landing in Almaty. | from // of // to | prevent sb / sth from + -ing = помешать: prevented our plane from landing.
+d7cb9366 | Мы мечтаем купить дом у моря. | {We dream|We're dreaming|We are dreaming} {of|about} buying a {house|home} {by the sea|near the sea|next to the sea|beside the sea|close to the sea|by the seaside|by the ocean|on the coast|at the seaside}. | dream of / about + -ing: мечтаем купить → dream of buying.
+6e9abfc9 | Она настояла на том, чтобы самой приготовить ужин. | She insisted on {cooking|making|preparing} {dinner|the dinner|supper} {herself|by herself|on her own}. | insist on + -ing: настояла на том, чтобы приготовить → insisted on cooking.
+3fd90b86 | Поздравляю с победой в конкурсе! | {Congratulations|Congrats} on {winning|your victory in|your win in} the {competition|contest}! // {Congratulations|Congrats} on your {competition win|contest win}! | Congratulations on + -ing или существительное: on winning.
+365c4df1 | Arman is thinking about to learn Spanish. | Arman is thinking {about|of} learning Spanish. | После предлога about или of нужна форма -ing: thinking about learning.
+264716d3 | She apologised for to forget my birthday. | She {apologised|apologized} for {forgetting|having forgotten} my birthday. | apologise for + -ing: извинилась, что забыла → apologised for forgetting.
+3e55567f | We all congratulated Tom ___ first prize. | on winning // with winning // for win | Поздравить с чем-то: congratulate sb on + -ing → congratulated Tom on winning.
+b8b38849 | The fence stops our dog ___ (run) into the road. | from running // running | stop sb from + -ing = не давать: stops our dog from running (from можно опустить).
+3e24f119 | Врач настоял на том, чтобы повторить анализ. | {The|My} doctor insisted on {repeating the test|redoing the test|doing the test again|running the test again}. | insist on + -ing: врач настоял на повторном анализе → insisted on repeating.
+e3f4f294 | The airline apologised ___ (lose) our luggage. | for losing // for having lost | apologise for + -ing: авиакомпания извинилась → apologised for losing.
+b30fa56d | This lid prevents small children ___ the medicine bottle. | from opening // to open // of opening | prevent + кто-то + from + -ing: prevents children from opening.
+
+## 63
+53b5e087 | It's no use ___ (apologise) now. The damage is done. | apologising // apologizing | It's no use + -ing = бесполезно что-то делать: no use apologising.
+2e11fc43 | We had a problem ___ (connect) to the hotel Wi-Fi. | connecting | have a problem + -ing = не получалось сделать: had a problem connecting.
+1d1f6dc6 | Is that new series worth ___ (watch)? | watching | be worth + -ing = стоит того, чтобы: worth watching.
+6e852409 | Arman spent an hour ___ his bike. | fixing // to fix // fix | spend time + -ing, без to и без предлога: spent an hour fixing.
+d055b3b7 | It snowed all night, so we went ___ in the morning. | skiing // to skiing // ski | Спорт и активный отдых → go + -ing без to: went skiing.
+89e82a52 | Нет смысла учить всё наизусть. | {There's no point in|There's no point|It's no use|It's no good|It's pointless|There's no use|There's no sense in} {learning everything by heart|memorising everything|learning it all by heart|memorising it all}. // {It's pointless|It's useless|It makes no sense|It doesn't make sense} to {learn everything by heart|memorise everything|learn it all by heart|memorise it all}. | «Нет смысла» → There's no point in + -ing или It's no use + -ing.
+07cfb2af | Это того не стоит. | {It's|It is|That's|That is|This is} not worth it. // {It|That|This} isn't worth it. | «Не стоит того» → be not worth it: It's not worth it.
+6a9f07c2 | Дане трудно говорить на публике. | Dana has {trouble|difficulty|problems|a hard time|difficulty in|a problem} speaking in public. // Dana finds {it hard|it difficult} to speak in public. // Dana has {trouble|difficulty} speaking {publicly|in front of people|in front of an audience}. // It's {hard|difficult} for Dana to speak in public. // Dana finds {speaking in public|public speaking} {hard|difficult}. // Dana struggles to speak in public. | «Трудно что-то делать» → have trouble / difficulty + -ing: has trouble speaking.
+f83d73f0 | It's not worth to repair this old laptop. | It's not worth repairing this old laptop. // It isn't worth repairing this old laptop. // This old laptop {isn't|is not} worth repairing. | После worth — -ing, а не to: not worth repairing.
+fbdf9dc9 | He wasted the whole morning to argue with strangers online. | He wasted the whole morning arguing with strangers online. | waste + время + -ing, без to: wasted the whole morning arguing.
+1a962db9 | The queue for the castle is long, but the view is worth ___. | seeing // to see // see | be worth + -ing: the view is worth seeing — его стоит увидеть.
+079592a0 | Tom spends two hours a day ___ (drive) to work and back. | driving | spend + время + -ing: spends two hours a day driving.
+a9ed8ca4 | We had some trouble to open the window. | We had some trouble opening the window. | После have trouble — -ing, а не to: trouble opening.
+c8dadb2b | There's no point ___ an umbrella today — the sky is completely clear. | in taking // to take // of take | There's no point in + -ing: брать зонт нет смысла → in taking.
+37bb512e | My grandmother has difficulty to climb the stairs. | My grandmother has difficulty climbing the stairs. // My grandmother has difficulty in climbing the stairs. | После have difficulty — -ing, а не to: has difficulty climbing.
+
+## 64
+19700925 | Arman called the hotel ___ (cancel) his booking. | to cancel // in order to cancel // so as to cancel | Зачем звонил? Цель → to + глагол: to cancel.
+ffb4c18d | I need something ___ (cut) this tape with. | to cut | something + to + глагол, предлог остаётся в конце: something to cut this tape with.
+7343f716 | We took a taxi so that we ___ (not / miss) the start of the film. | wouldn't miss // didn't miss // won't miss // don't miss | Отрицательная цель в прошлом → so that + wouldn't: so that we wouldn't miss.
+a5c58bcb | Aidar went to the kitchen ___ a snack. | for // to // for to | После пропуска существительное (a snack), а не глагол → for.
+5a3d5946 | This small brush is ___ cleaning keyboards. | for // to // so | Назначение предмета, дальше -ing → for cleaning.
+9cff30fc | Она позвонила, чтобы извиниться. | {She called|She phoned|She rang|She's called|She's phoned|She's rung} {to|in order to} {apologise|say sorry}. // She {called|phoned|rang} me {to|in order to} {apologise|say sorry}. // She {called|phoned|rang} so that she could apologise. | Цель того же человека → to + глагол: called to apologise, без for.
+f44500a7 | Мне нечего читать. | I have nothing to read. // I {don't|do not} have anything to read. // I've got nothing to read. // I haven't got anything to read. // {There's|There is} nothing for me to read. | «Нечего читать» → nothing + to + глагол: nothing to read.
+3bdb6578 | Я сохраняю чеки, чтобы потом проверить свои расходы. | I {keep|save} {|my |the }receipts {so that I can|so I can|to|in order to} check my {expenses|spending} {later|afterwards}. // I {keep|save} {|my }receipts {so that I can|so I can|to} later check my {expenses|spending}. | Цель: to + глагол или so that + I can (чтобы можно было проверить).
+87c457b5 | We stopped at a small café for have lunch. | We stopped at a small café to have lunch. // We stopped at a small café for lunch. | Перед глаголом нужен to (to have lunch), for — только перед существительным (for lunch).
+99f972ea | The children don't have any toys to play. | The children don't have any toys to play with. | Играют с игрушками (play with toys) → предлог остаётся в конце: toys to play with.
+5b94a790 | Please turn the screen a little ___ everyone can see it. | so that // to // for | Дальше своё подлежащее и can (everyone can see) → so that.
+a1b6a789 | Asel opened the window ___ (let) some fresh air in. | to let // in order to let // so as to let | Зачем открыла? Цель → to + глагол: to let.
+d4db8211 | Я надел перчатки, чтобы не обжечься. | I {put on gloves|put gloves on|put on my gloves|put my gloves on|wore gloves|put on the gloves} {so that I wouldn't|so I wouldn't|so as not to|in order not to|so that I didn't|so I didn't|so as to not|in order to not} {burn myself|get burned}. // I {put on|wore} gloves {so that I wouldn't|so I wouldn't|so as not to|in order not to} burn my hands. // I {put on|wore} gloves to avoid {burning myself|getting burned|getting burnt}. // I {put on|wore} gloves {to not|in order to not} burn myself. | Отрицательная цель → so that … wouldn't или so as not to; for not to — ошибка.
+eaee9213 | Врач включил свет, чтобы осмотреть рану. | The doctor {turned on the light|turned the light on|switched on the light|switched the light on|put the light on|put on the light|turned on the lights|turned the lights on} {to|in order to} {examine|look at|check|inspect} the wound. // The doctor {turned|switched} on the light so that {he|she|they} could examine the wound. // The doctor {turned|switched} on the light to {have|take} a look at the wound. | Зачем включил? Цель → to + глагол: to examine, без for.
+39847975 | He needs something for carry his books in. | He needs something to carry his books in. // He needs something to carry his books. // He needs something for carrying his books{| in}. | something + to + глагол, предлог в конце: something to carry his books in.
+
+## 65
+dde813fb | Your street was really hard ___ (find) in the dark. | to find | Прилагательное + to + глагол; объект не повторяем: hard to find.
+df45ad6d | It was generous ___ your uncle to pay for everyone. | of | Оценка поступка человека → generous of + кто + to.
+c79fae10 | We had a great holiday, so we were sad ___ (leave). | to leave // to be leaving | Чувство-реакция → sad + to: sad to leave.
+73f6998b | The instructions for this game are difficult ___. | to follow // to follow them // following | Подлежащее (the instructions) и есть объект → difficult to follow, без them.
+a9c02694 | My sister is always the last ___ up on Sundays. | to get // getting // gets | the last + to + глагол: the last to get up.
+912ff5d8 | Рад это слышать! | {I'm glad|I'm happy|I'm pleased|I'm delighted|Glad|Happy|Pleased|Delighted} to hear {that|it|this}! // {It's good|It's great|It's nice|Good|Great|Nice} to hear {that|it|this}! | Чувство-реакция + to: glad to hear.
+11bc3aa6 | Эти грибы безопасно есть? | Are these mushrooms safe to eat? // Is it safe to eat these mushrooms? | safe + to + глагол; объект не повторяем: Are these mushrooms safe to eat?
+89aca9ad | Глупо с его стороны было отказаться от этой работы. | It was {silly|stupid|foolish} of him to {turn down|refuse|reject|decline|say no to} {this job|that job|the job|this job offer|that job offer}. // It was {silly|stupid|foolish} of him to turn {this|that|the} job down. // He was {silly|stupid|foolish} to {turn down|refuse} {this|that|the} job. // It was {silly|stupid|foolish} of him not to take {this|that|the} job. | Оценка чужого поступка → silly / stupid + of him + to.
+8f4d5be5 | These shoes are uncomfortable to wear them. | These shoes are uncomfortable to wear. // It's uncomfortable to wear these shoes. | Подлежащее (these shoes) и есть объект → uncomfortable to wear, без them.
+f4f6982d | It was really kind from your brother to drive us home. | It was really kind of your brother to drive us home. | Оценка поступка → kind of + кто + to, а не from.
+83d9ea9c | It was selfish ___ him to eat the whole pizza. | of // from // with | Оцениваем поступок → selfish of him to…
+bcc66719 | This password is almost impossible ___ (remember). | to remember | Прилагательное + to; объект (password) не повторяем: impossible to remember.
+c0a1f2d5 | Он последним узнал эту новость. | He was {the last|last|the last one|the last person} to {hear the news|hear this news|hear that news|hear about the news|hear about this news|learn the news|learn this news|learn about the news|learn about this news|learn of the news|find out the news|find out this news|find out about the news|find out about this news|get the news|find out|know}. // He was the last {one|person} who {heard|found out|learned} the news. | «Последним узнал» → the last + to + глагол: the last to hear.
+edfce5b9 | Valentina Tereshkova was the first woman ___ (fly) into space. | to fly // who flew | После the first (woman) — to + глагол: the first woman to fly.
+50c24cca | Emma was disappointed for finding the museum closed. | Emma was disappointed to find the museum closed. | Реакция на событие: disappointed + to + глагол (to find).
+
+## 66
+47471c1e | Sorry ___ (interrupt), but there's a phone call for you. | to interrupt // for interrupting // to be interrupting | Извиняемся прямо в момент действия → sorry to + глагол: sorry to interrupt.
+335beafc | Hold my hand, please. I'm afraid ___ (slip) on the ice. | of slipping | Поскользнуться — не твой выбор, это может случиться само → afraid of + -ing.
+c7a4e6fc | My brother is interested ___ (start) his own business. | in starting | Интерес к делу, которым он сам хочет заняться → interested in + -ing.
+75f995ff | I'm sorry ___ your charger last night without asking. | for taking // to take // for take | Извиняемся за то, что уже сделали (last night) → sorry for + -ing.
+8e743b19 | I was interested ___ in your email that you're moving to Canada. | to read // in reading // read | Узнали новость с интересом → interested to read. interested in + -ing — интерес к занятию.
+1316c3f1 | Он боялся попросить о помощи. | He was {afraid|scared|frightened} to ask for help. | Не решался попросить, это его выбор → afraid to + глагол.
+8b5298c4 | Жаль слышать, что твоя бабушка в больнице. | {I'm sorry|Sorry|I'm so sorry|I'm sad|It's sad|Sad} to hear {that your|your} {grandmother is|grandma is|gran is|granny is} in {hospital|the hospital}. | Реакция на плохую новость → sorry to hear (that)…
+456f38ce | Мне интересно работать с детьми. | I'm interested in working with {children|kids}. // I find working with {children|kids} interesting. // I find it interesting {to work|working} with {children|kids}. // {It's interesting for me|It's interesting} to work with {children|kids}. | Интерес к занятию → interested in + -ing: in working.
+f80e947d | I'm sorry for to break your mug. | I'm sorry for breaking your mug. // I'm sorry {I broke|that I broke|I've broken|that I've broken} your mug. // I'm sorry about breaking your mug. // I'm sorry to have broken your mug. | После предлога for глагол идёт с -ing (for breaking), to там не нужен.
+d47da9ee | Arman cheated in the test and was afraid to be caught. | Arman cheated in the test and was afraid of {being|getting} caught. | Поймать могут другие, это не его решение → afraid of + being + V3.
+fbc86adf | Many tourists are afraid ___ ill far from home. | of getting // to get // for getting | Заболеть — не выбор, а то, что может случиться → afraid of + -ing.
+228e3f8e | I'm sorry ___ (not / come) to your party last Saturday — I had a fever. | for not coming // I didn't come // about not coming // that I didn't come // not to have come // for not having come // I couldn't come // that I couldn't come | Извиняемся за прошлое (last Saturday) → sorry for + not + -ing.
+ee642bce | Мне было интересно узнать, что у осьминога три сердца. | {I was interested|It was interesting} to {learn|find out|hear|discover} {that an octopus has|an octopus has|that octopuses have|octopuses have|that the octopus has|the octopus has} three hearts. | Узнал новое, и было интересно → interested to learn / to hear.
+dd58b058 | The student was afraid ___ (faint) during his first operation. | of fainting | Обморок случается сам, это не его выбор → afraid of + -ing: of fainting.
+5c2470c2 | We're so sorry for hear that you lost your job. | We're so sorry to hear {that you|you} lost your job. | Сожаление о чужой новости → sorry to hear; sorry for — извинение за свой поступок.
+
+## 67
+d23d4347 | We watched the children ___ (build) a sandcastle. | building // build | watch + кто-то + -ing — смотрели на процесс; build (без to) — видели всё действие.
+525e07f5 | My mum caught me ___ (eat) chocolate before dinner. | eating | catch + кто-то + -ing — застать за делом: caught me eating.
+ad9059ec | Sorry, I didn't hear you ___ (knock). | knocking // knock | hear + кто-то + -ing или глагол без to — оба варианта верны.
+c2856608 | I saw the goalkeeper ___ the ball and throw it to a teammate. | catch // to catch // caught | Видел всё действие целиком (поймал и бросил) → see + кто-то + глагол без to.
+269f13e5 | Help! I can feel an insect ___ up my leg! | crawling // to crawl // crawls | Чувствую движение прямо сейчас, в процессе → feel + -ing: crawling.
+336ad288 | Я видел, как она села в автобус. | I saw her {get on|get onto|board|take} {the|a} bus. | «Видел, как она села» — действие целиком → see + кто-то + глагол без to.
+d0255b99 | Я слышал, как соседи ссорились. | I heard {the|my|our} {neighbours|next-door neighbours} {arguing|fighting|quarrelling|having an argument|having a fight|rowing|argue|fight|quarrel}. | Слышал ссору в процессе → hear + кто-то + -ing (argue тоже возможно).
+5a7f74ce | Ты видел, как он плакал? | Did you see him {cry|crying}? // Have you {seen|ever seen} him {cry|crying}? | see + кто-то + глагол без to или -ing (в процессе) — оба варианта верны.
+e57a5833 | We watched the old man to cross the road. | We watched the old man cross the road. // We watched the old man crossing the road. | После watch + кто-то глагол идёт без to: watched him cross.
+c2f4ef8d | When I came home, I could smell onions fry. | When I came home, I could smell onions frying. | Запах чувствуем, пока процесс идёт → smell + что-то + -ing (frying).
+8ddfd2c2 | When I woke up, I could hear a dog ___ outside. | barking // to bark // barks | Лай уже шёл, ты услышал процесс → hear + кто-то + -ing.
+c75d0afb | I watched ___ (he / lock) the door and put the key in his pocket. | him lock | Видел всё по порядку: запер и положил ключ → watch + кто-то + глагол без to.
+e31cbe81 | Nobody noticed Dana to leave the party. | Nobody noticed Dana leave the party. // Nobody noticed Dana leaving the party. | notice + кто-то + глагол без to (или -ing): noticed Dana leave.
+41448a2a | Мы видели, как мальчик упал с велосипеда. | We saw {the|a} boy {fall|falling} {off|from} {his|the|a} {bike|bicycle}. // We saw {the|a} boy fall down {off|from} {his|the|a} {bike|bicycle}. | see + кто-то + глагол без to: saw the boy fall (всё действие целиком).
+4b945f6e | Can you hear someone ___ the piano upstairs? It's beautiful. | playing // to play // plays | Музыка звучит сейчас, это процесс → hear + кто-то + -ing.
+
+## 68
+780a27b9 | ___ (need) some extra money, Arman sold his old laptop. | Needing | Оборот в начале объясняет причину (нужны деньги → продал) → Needing.
+8a92cfe7 | ___ (pack) his suitcase, Tom called a taxi. | Having packed // After packing // After having packed | Сначала собрал чемодан, потом вызвал такси → Having + V3 (или After + -ing).
+9fd86f87 | She burnt her hand ___ (take) a pizza out of the oven. | taking // while taking // when taking // while she was taking // when she was taking // as she was taking | Обожглась, пока доставала пиццу → V-ing (можно while taking).
+edf19f7a | ___ well, Emma stayed at home. | Not feeling // Not feel // Don't feeling | Отрицание в -ing обороте: Not + V-ing, без don't.
+de4f41fb | Asel walked home ___ her favourite song. | singing // sang // sings | Шла и одновременно пела → V-ing после главного глагола: singing.
+91f4e0e3 | Он заснул, читая книгу. | He fell asleep {reading|while reading|when reading|while he was reading|when he was reading|as he was reading} {a|the|his} book. // He fell asleep over {a|the|his} book. // He {dozed|nodded} off {reading|while reading} a book. | Заснул во время чтения → V-ing (while / when можно добавить).
+241ea3e0 | Закончив работу, она выключила компьютер. | {Having finished|After finishing|Having completed|After completing|After she finished|After she had finished|When she finished} {work|her work}, she {turned off|switched off|shut down} {the|her} computer. // {Having finished|After finishing} {work|her work}, she {turned|switched} {the|her} computer off. // {Having finished|After finishing} working, she {turned|switched} off {the|her} computer. // She {turned off|switched off|shut down} {the|her} computer after finishing {work|her work}. | Сначала закончила, потом выключила → Having + V3 (или After + -ing).
+d62edb03 | Будучи вегетарианцем, Том не ест рыбу. | {Being a|As a|Being} vegetarian, Tom {doesn't|does not} eat fish. | Оборот в начале объясняет причину (вегетарианец → не ест рыбу) → Being + сущ.
+857aaa03 | Living far from the city, so he drives to work. | Living far from the city, he drives to work. // {He lives|He's living} far from the city, so he drives to work. // {Because|As|Since} he lives far from the city, he drives to work. | -ing оборот сам связывает части, so лишнее: Living far from the city, he…
+f602814c | Having lose my phone, I couldn't call anyone. | Having lost my phone, I couldn't call anyone. // After losing my phone, I couldn't call anyone. // After having lost my phone, I couldn't call anyone. | После having нужна третья форма глагола: having lost.
+629b77d9 | ___ the contract twice, Emma finally signed it. | Having read // Read // Having reading | Сначала прочитала, потом подписала → Having + V3 (read).
+2dea1390 | ___ (not / have) an umbrella, we got completely wet. | Not having | Причина в начале, отрицание → Not + V-ing: Not having.
+11be4912 | Она потеряла телефон, катаясь на велосипеде. | She lost her phone {|while |when }{riding her bike|riding a bike|riding the bike|riding her bicycle|riding a bicycle|cycling|biking}. // She lost her phone {while|when} she was {riding her bike|riding a bike|riding the bike|riding her bicycle|riding a bicycle|cycling|biking}. // She lost her phone {on|while on|during} a bike ride. | Потеряла во время другого действия → V-ing (можно с while).
+284b1595 | Dana lost an earring ___ in the lake. | swimming // swam // to swim | Потеряла во время другого действия → -ing оборот: swimming.
+53cf295b | Having wrote the essay, Dana sent it to her teacher. | Having written the essay, Dana sent it to her teacher. // After writing the essay, Dana sent it to her teacher. // After having written the essay, Dana sent it to her teacher. | Сначала написала, потом отправила → Having + V3: Having written.
+
+## 69
+ab44baed | I always have ___ cup of tea before bed. | a // one // my | Одна чашка — исчисляемая «упаковка» для неисчисляемого: a cup of tea.
+b1370ac4 | There isn't ___ snow this winter, so we can't ski. | much // enough // any // a lot of | snow — неисчисляемое; в отрицании → much (можно any / enough / a lot of).
+e069ea58 | It's getting cold. Dana needs ___ new gloves. | some // — | gloves — мн. ч., значит a / an не нужен; some = «какие-то».
+4d9a699f | Is there ___ salt in this soup? | any // a // many | salt — неисчисляемое, в вопросе «есть ли хоть сколько-то» → any.
+3ba2c15f | Aidar's mother is ___ architect. | an // a // — | Профессия в ед. ч. требует артикля; architect начинается с гласного звука → an.
+9cb66eba | How ___ languages can you speak? | many // much // a lot | languages — исчисляемые, мн. ч. → How many…?
+e42e3537 | У нас мало времени. | We {don't|do not} have {much|a lot of|very much|lots of} time. // We {haven't got|have not got} {much|a lot of|very much} time. // {We have|We've got} {little|very little} time. // We {only have|have only} a little time. // There {isn't|is not} much time. // {There's|There is} {not much|little|very little} time. | time — неисчисляемое: much / little, не many / few.
+1942e5b6 | Можно мне стакан молока? | {Can|Could|May} I {have|get} a glass of {milk|milk, please}? // {Can|Could|May} I please have a glass of milk? | milk — неисчисляемое; стакан можно посчитать → a glass of milk.
+e74bb758 | Кошки не любят воду. | Cats {don't like|do not like|dislike|hate} water. | Говорим о воде вообще → неисчисляемое без артикля.
+d4924a29 | Look, there's a snow on the roof! | Look, there's {snow|some snow} on the roof! | snow — неисчисляемое: без a; можно просто snow или some snow.
+a67e2390 | The rice are ready. | The rice is ready. | rice — неисчисляемое, глагол в ед. ч.: The rice is…
+f033bb9b | How ___ sleep do you usually get? | much // many // a lot of | sleep — неисчисляемое → How much…?
+0c4646c5 | There was ___ piece of paper under the door. | a // one | piece — исчисляемое, один листок → a piece of + неисчисляемое.
+75bf4233 | We could hear loud musics from the flat next door. | We could hear loud music from the flat next door. | music — неисчисляемое: нет окончания -s.
+7d6a4aa1 | How ___ brothers and sisters do you have? | many | brothers and sisters — исчисляемые (мн. ч.) → How many.
+19e7758c | I can't talk now, I have ___ terrible headache. | a // — // the | headache — исчисляемое в ед. ч., одно стоять не может → a terrible headache.
+
+## 70
+be546194 | Their website is beautiful, but it has very little ___ (информация). | information | information — всегда неисчисляемое: very little information, без -s.
+608547f8 | What ___ (be) the latest news from home? | is // 's | news — неисчисляемое, хоть и на -s → глагол в ед. ч.: What is the news?
+41fae34a | You need a lot of ___ (удача) to win the lottery. | luck | luck — неисчисляемое: a lot of luck, без a и без -s.
+d9bac47b | My first ___ to London lasted only three days. | trip // travel // travels | Одна поездка — исчисляемое trip; travel — путешествия вообще.
+8a37adc4 | Can I give you ___ before your interview? | some advice // an advice // some advices | advice — всегда неисчисляемое: some advice, без an и без -s.
+dac2777e | Is there ___ for one more person in the car? | room // a room // rooms | room = «место» — неисчисляемое, без a. a room — «комната».
+c6f8af4b | Твой совет мне очень помог. | Your advice {helped me a lot|really helped me|really helped|helped me very much|helped me so much|has helped me a lot|has really helped me|has been very helpful|has been really helpful|was very helpful|was really helpful|was very useful|was really useful|was very helpful to me|was a great help|was a big help|helped a lot}. | advice — неисчисляемое: your advice, без -s.
+8596dc71 | На улице ужасная погода. | The weather is {terrible|awful|horrible|dreadful|really bad|very bad} {outside|out there|today}. // The weather outside is {terrible|awful|horrible|dreadful|really bad|very bad}. // The weather is {terrible|awful|horrible|dreadful}. // It's {terrible|awful|horrible|dreadful} weather{| outside}. // {There's|What} {terrible|awful|horrible} weather outside. // It's {terrible|awful|horrible} outside. | weather — неисчисляемое: никогда не a terrible weather.
+798b698c | У меня сегодня много работы. | {I have|I've got} {a lot of|lots of|loads of|plenty of|so much} work{| to do} today. // {I have|I've got} {a lot|lots} to do today. // Today {I have|I've got} {a lot of|lots of|so much} work. | work — неисчисляемое: a lot of work, без -s.
+b021cc4f | The storm caused a lot of damages. | The storm caused a lot of damage. // The storm caused lots of damage. | damage (ущерб) — неисчисляемое, без -s.
+bb36d834 | You've made a great progress this month. | You've made great progress this month. // You've made {a lot of|a great deal of|some great} progress this month. | progress — неисчисляемое: без a, great progress или a lot of progress.
+fcc93935 | How much ___ do we need for the picnic? | bread // breads // loaves | bread — неисчисляемое, поэтому How much bread.
+16b8657a | We only need one more piece of ___ for the living room. | furniture // furnitures // chair | Одну единицу неисчисляемого считают так: a piece of furniture.
+d78b100a | Эта новость правдива? | Is {this|that|the} news true? // Is {this|that} piece of news true? // Is {this|that|the} news {right|correct|accurate|real}? | news — неисчисляемое, глагол в ед. ч.: Is this news true?
+c5f4ae00 | У меня плохие новости: наш рейс отменили. | {I have|I've got} {bad|some bad} news: {our|the} flight {has been|was|is|got} cancelled. // {I have|I've got} {bad|some bad} news: {they've|they have|they} cancelled our flight. // {I have|I've got} a piece of bad news: our flight {has been|was} cancelled. | news — неисчисляемое: без a (bad news, some bad news).
+4146860b | The university is doing important ___ on sleep and memory. | research // researches // a research | research — всегда неисчисляемое: без -s и без a.
+
+## 71
+caaa5b74 | Asel's brother is ___ electrician. | an | Профессия в ед. ч. требует артикля; electrician начинается с гласного звука → an.
+0eb794ba | What ___ terrible news! | — | news — неисчисляемое, хотя и с -s, поэтому после What артикль a не нужен.
+c0f045d2 | ___ (некоторые) snakes are completely harmless. | Some | Не все змеи, а только часть → Some + мн. ч.
+a01044a7 | Tom has ___ broad shoulders and a short beard. | — // a // the | Черта внешности во мн. ч. (shoulders) → без артикля, а в ед. ч. a beard.
+e6345793 | Hurry up, this is ___ emergency! | an // a // — | emergency — исчисляемое в ед. ч., начинается с гласного звука → an.
+acd938ad | Моя сестра — актриса. | {My sister is|My sister's} an {actress|actor}. | Профессия в ед. ч. → нужен артикль; actress начинается с гласного звука → an.
+2f3fa455 | Какой чудесный сюрприз! | What a {wonderful|lovely|nice|great|beautiful|fantastic|marvellous|marvelous|pleasant|delightful} surprise! // What an amazing surprise! | surprise — исчисляемое в ед. ч., поэтому в восклицании нужен артикль: What a…
+285dbda6 | Некоторые врачи работают по ночам. | Some doctors work {at night|nights|night shifts|during the night}. | Не все врачи, а часть → Some + мн. ч. без артикля.
+b490d93c | Her husband is pilot. | {Her husband is|Her husband's} a pilot. | Профессия в ед. ч. не может стоять без артикля → a pilot.
+8de00a15 | What a useful information! | What useful information! // What a useful piece of information! | information — неисчисляемое, поэтому в восклицании без a.
+eb4bbc1b | Emma's neighbour is ___ orthodontist with her own practice. | an // a // — | Профессия в ед. ч. требует артикля; orthodontist начинается с гласного звука → an.
+62831d39 | ___ babies start walking at ten months, but others need more time. | Some // Many // Most // A few // Lots of // A lot of | Часть малышей, но не все (others…) → Some + мн. ч.; Many, Most и A few тоже подходят.
+af7e97a6 | Tom is member of our chess club. | {Tom is|Tom's} a member of our chess club. | member — исчисляемое в ед. ч., «голым» стоять не может → a member.
+b83fb126 | The doctor used ___ ultrasound scanner to check my kidneys. | an // a // — | ultrasound начинается с гласного звука [ʌ], а не с «ю» → an.
+0bfb0381 | Arman's aunt is ___ physiotherapist and works with athletes. | a | Профессия в ед. ч. → нужен артикль; первый звук [f] согласный → a.
+
+## 72
+84ef0a59 | Guess what! I've got ___ interview next week. | an | О собеседовании говорим впервые → a / an; interview начинается с гласного звука → an.
+37da6b9d | They have a cat and a dog. ___ dog sleeps in the kitchen. | The | Собаку уже упомянули (a dog), теперь ясно, о какой речь → The.
+0a44faeb | The speed limit here is 60 kilometres ___ hour. | an // per | «Километров в час»: a / an перед единицей времени; hour начинается с гласного звука → an.
+9fa40c90 | The baby has dropped her spoon on ___ floor. | the // a // — | Пол в комнате один, и понятно какой → the floor.
+6e73f5f0 | Is there ___ cash machine in this building? | a // the // — | Ищем любой банкомат, о конкретном речи ещё не было → a cash machine.
+a018d9b6 | Мы посмотрели фильм. Фильм был скучный. | We {watched|saw} a film. {The film|It} was {boring|dull}. // We {watched|saw} a movie. {The movie|It} was {boring|dull}. | Первое упоминание → a film, повторное → the film.
+304d2275 | Ей надо сходить на почту. | {She needs to|She has to|She's got to|She has got to|She must|She should} {go|pop|get} to the post office. | Почта в районе обычно одна, и понятно какая → the post office.
+01c0f5d3 | Она навещает бабушку раз в неделю. | She {visits|sees|goes to see|goes to visit} her {grandmother|grandma|granny|gran} once {a|per} week. // Once {a|per} week she {visits|sees|goes to see|goes to visit} her {grandmother|grandma|granny|gran}. | «Раз в неделю» = once a week: a вместо «в», предлог не нужен.
+12998de0 | Can you answer a door? I'm in the shower. (звонят в дверь) | Can you answer the door? {I'm|I am} in the shower. | Обоим понятно, какая дверь: в неё звонят → the door.
+db523005 | I got a letter and a parcel today. A parcel was from Emma. | I got a letter and a parcel today. The parcel was from Emma. | Посылку уже упомянули в первом предложении → The parcel.
+c54a5d04 | Our study group meets three times ___ month. | a // the // in a | «Три раза в месяц»: a перед единицей времени, без предлога in.
+bc491b20 | I bought a lamp and a chair online. ___ lamp arrived broken. | The | Лампу уже упомянули (a lamp), теперь ясно какая → The.
+184a827b | Можешь помыть пол? | {Can|Could} you {wash|clean|mop} the {floor|floors}? | Обоим понятно, какой пол: тот, что в комнате → the floor.
+ce6121d9 | Мне дали рецепт. Рецепт был написан от руки. | {I was given|I got|They gave me|I received} a prescription. {The prescription|It} was {handwritten|hand-written|written by hand}. | Рецепт сначала новый → a prescription, потом уже известный → the prescription.
+26a4f34b | Yesterday the tourist got lost in the mountains. The tourist was found this morning. (начало новости) | Yesterday a tourist got lost in the mountains. {The tourist|He|She} was found this morning. | Туриста упоминают впервые, читатель его не знает → a tourist; дальше the tourist.
+
+## 73
+b837abcb | ___ smallest bone in your body is in your ear. | The | Превосходная степень (smallest) → всегда с the.
+b4c11277 | Dana never eats ___ breakfast before an early shift. | — | Приём пищи без прилагательного (breakfast) → без артикля.
+eaf285cf | The train to Shymkent leaves from ___ platform 4. | — | Существительное + номер (platform 4) → без артикля.
+18661344 | Dark clouds covered ___ sky, and it began to rain. | the // a // — | Небо над нами одно, единственное в своём роде → the sky.
+234cd4c3 | My grandparents left the city and bought a house in ___ country. | the // a // — | Противопоставлено городу: the country = «сельская местность», всегда с the.
+1b83c540 | Мы с Томом родились в один день. | Tom and I were born {on |}the same day. // I was born on the same day as Tom. // Tom was born on the same day as {me|I was}. // Tom and I have the same birthday. | «В один и тот же день» → same всегда с the: on the same day.
+bc626870 | Давай пообедаем вместе. | {Let's|Let us} {have|eat|get|grab} lunch together. // Shall we {have|eat|get|grab} lunch together? // Why don't we {have|eat|get|grab} lunch together? | Приём пищи (lunch) без прилагательного → без артикля: have lunch.
+0b85b7dc | Это самая старая мечеть в городе. | {This is|It's|It is|That's|That is} the oldest mosque in {the city|town|the town}. | «Самая старая» — превосходная степень → the oldest.
+a0111459 | My grandmother watches the TV every evening. | My grandmother watches TV every evening. | watch TV «смотреть телевизор» — устойчивое сочетание без the.
+3edadb57 | We sat on the beach and looked at sea. | We sat on the beach and looked at the sea. | Море, как небо и солнце, идёт с the → at the sea.
+5703d365 | Emma and Dana were wearing ___ same dress at the party. | the // a // — | Слово same всегда требует the → the same dress.
+e2a9ce00 | Turn left at ___ second traffic light. | the | Порядковое числительное (second) указывает, какой именно светофор → the.
+d9743e55 | Look at the diagram on the page 48. | Look at the diagram on page 48. | Существительное + номер → без артикля: page 48.
+4c0263c9 | On night shifts we usually have ___ dinner at about midnight. | — // the // a | dinner без прилагательного → без артикля: have dinner.
+49b2a51b | Это самая сложная операция в его карьере. | {This is|It's|It is} the {most difficult|most complicated|most complex|most challenging|hardest|toughest} {operation|surgery} {of|in} his career. | «Самая сложная» — превосходная степень → the most difficult.
+
+## 74
+7a616afd | Aidar left ___ school at sixteen and got a job in a garage. | — | leave school = закончить учёбу; речь о назначении места, а не о здании → без the.
+a0b47247 | My mum drove to ___ school to complain about the meals. | the | Мама приехала не учиться, а пожаловаться: школа как здание → the school.
+e8c45620 | After work I never go out. I go straight ___ and cook dinner. | home // back home | «Иду сразу домой» → go home, без to и без артикля.
+9c97e898 | Her uncle spent three years ___ for robbery. | in prison // in the prison // at prison | Дядя сидел как заключённый → in prison без артикля.
+3999c8e0 | Arman felt ill, so he went to ___ early. | bed // the bed // a bed | go to bed = «лечь спать», без артикля: важно назначение, а не мебель.
+7982ad7d | Наша дочь ещё не ходит в школу. | Our daughter {doesn't|does not} go to school yet. // Our daughter {doesn't|does not} yet go to school. // Our daughter {isn't|is not} {at|in} school yet. // Our daughter {hasn't|has not} started school yet. // Our daughter still {doesn't|does not} go to school. // Our daughter {isn't|is not} going to school yet. // Our daughter still {isn't|is not} {at|in} school. | Ходить в школу как ученик → go to school без the.
+50dad89e | Мама пошла в школу поговорить с учителем. | {Mum|Mom|My mum|My mom|My mother|Mother} went to the school to {talk|speak} {to|with} {the|a|my|her} teacher. // {Mum|Mom|My mum|My mom} has gone to the school to {talk|speak} to {the|a} teacher. | Мама там не учится, а пришла по делу → the school.
+6e0a3412 | Вчера она пришла домой поздно. | She {got|came|arrived|returned|got back|came back} home late yesterday. // Yesterday she {got|came|arrived|returned|got back|came back} home late. // She {got|came|arrived} home late last night. | «Прийти домой» → get / come home, без to и без артикля.
+fea21347 | Dana is still at the work. | {Dana is|Dana's} still at work. | «На работе» как занятие → at work, без the.
+4d7310fb | My son is six, so he goes to the school now. | {My son is|My son's} six, so he goes to school now. | Сын ходит туда учиться, это назначение места → go to school без the.
+e94fb3c3 | We got ___ after midnight because of the snow. | home // to home // the home | get home = «добраться домой», без to и без артикля.
+6d5c7903 | My wife had a baby! I'm going to ___ hospital to see them. | the | Папа едет не лечиться, а навестить жену и малыша → the hospital.
+273b13d1 | Дети уже легли спать. | The {children|kids} have {already gone to bed|gone to bed already|gone to bed}. // The {children|kids} {already went to bed|went to bed already}. // The {children|kids} are {already in bed|in bed already}. | «Лечь спать» → go to bed, без артикля перед bed.
+f2f71d01 | Grandpa has a cold, so he stayed in ___ bed all day. | — | stay in bed = лежать, отдыхать; это не о мебели → без артикля.
+91621079 | I usually listen to podcasts on my way to the work. | I usually listen to podcasts on {my|the} way to work. | «По дороге на работу» → to work без the.
+
+## 75
+18c5b383 | ___ geography was never easy for me at school. | — | Школьный предмет вообще → без артикля.
+501b8f74 | Could you pass me ___ salt? It's next to your plate. | the | Конкретная соль, которая стоит у тарелки → the salt.
+7a3f8b79 | ___ most cafés here have free Wi-Fi. | — | most + существительное = «большинство» → без the.
+4308cb31 | ___ penguins are birds, but they can't fly. | — // The // A | Говорим обо всех пингвинах вообще → мн. ч. без артикля.
+9a0d9b1e | I loved ___ music at Tom and Emma's wedding. | the // — // a | Конкретная музыка, та, что играла на свадьбе → the music.
+245fae9d | Здоровье важнее денег. | {Health|Good health|Your health} is more important than money. // Health {matters more|is worth more} than money. | Здоровье и деньги вообще, абстрактно → оба слова без the.
+11ef121c | Фотографии, которые ты прислал, очень красивые. | The {photos|pictures} {|that }{you sent|you sent me|you've sent|you have sent|you've sent me|you have sent me} are {very|really} {beautiful|lovely}. // The {photos|pictures} which you {sent|sent me} are {very|really} beautiful. // The photographs {|that }you {sent|sent me} are {very|really} beautiful. | Конкретные фотографии, именно те, что ты прислал → the photos.
+48021562 | Большинство пациентов довольны лечением. | {Most|Most of the|The majority of|The majority of the} patients are {happy|satisfied|pleased} with {the|their} treatment. | «Большинство» → most + сущ. без the или most of the + сущ.
+546bef79 | The teenagers need more sleep than adults. (вообще) | Teenagers need more sleep than adults. // Teenagers need more sleep than adults do. | Подростки вообще, как и adults → мн. ч. без the.
+2ed36f5b | My flatmate doesn't eat the meat. (вообще) | My flatmate {doesn't|does not} eat meat. | Мясо вообще как продукт → неисчисляемое без the.
+8ec18141 | ___ spiders have eight legs, while insects have six. | — // The // A | Пауки вообще, как и insects → мн. ч. без артикля.
+7fa88122 | I really enjoyed ___ film last night. The ending was great. | the | Конкретный фильм, который смотрели вчера вечером → the film.
+40fd5092 | Соль повышает давление. | Salt {raises|increases|can raise|can increase} {|your }blood pressure. // Salt makes {|your }blood pressure {go up|rise}. | Соль вообще, неисчисляемое → без the.
+a0e18582 | Where are ___ X-rays of the man in room 9? | the | Конкретные снимки, того самого пациента из палаты 9 → the X-rays.
+6f7b82fa | ___ swimming is good for people with back pain. | — // The // A | Плавание вообще как занятие → без артикля.
+
+## 76
+696f1cac | ___ blue whale is the largest animal on Earth. | The | the + ед. ч. = весь вид: The blue whale = синие киты вообще.
+4d3f4e1b | Asel plays ___ cello in the student orchestra. | the // — | play the + инструмент: play the cello; в американском the могут опустить.
+2d1762d6 | This charity collects warm clothes for ___ poor. | the | the + прилагательное = группа людей: the poor = бедные.
+a7bf93f0 | ___ eat a lot of cheese and cycle everywhere. | The Dutch // Dutch // A Dutch | Национальность на -ch → The Dutch = голландцы как народ.
+0dc491d5 | Our neighbour lost his job and is now ___. | unemployed // the unemployed // an unemployed | Об одном человеке после be → просто прилагательное, без артикля.
+cbbc9050 | Мозг потребляет много энергии. | The {brain|human brain} {uses|consumes|uses up} {a lot of|lots of|a great deal of} energy. | Мозг как орган вообще, не чей-то конкретный → The brain.
+eaa6cf87 | Ты умеешь играть на гитаре? | {Can you|Do you know how to|Are you able to|Do you} play {the guitar|guitar}? | play the + инструмент; в американском можно и play guitar.
+e9f897a6 | Этот фонд помогает бездомным. | This {charity|foundation|fund} {helps|supports} {the homeless|homeless people}. | the + прилагательное = группа людей: the homeless, без -s.
+59474049 | The olds often feel lonely in big cities. | {The old|Old people|The elderly|Elderly people|Older people} often feel lonely in big cities. | the + прилагательное = группа людей; к old не добавляем -s.
+5d1d4ad4 | My new flatmate is a French. | {My new flatmate is|My new flatmate's} {French|a Frenchman|a Frenchwoman|a French man|a French woman|a French person}. | French — прилагательное: об одном человеке говорим is French, без a.
+6b884c5a | Nurses look after ___ day and night. | the sick // the sicks // sick | the + прилагательное = группа людей: the sick = больные, без -s.
+0711784a | Do you know who invented ___ thermometer? | the | Изобретение как тип прибора, а не один предмет → the thermometer.
+18b11efa | The British drinks a lot of tea with milk. | {The British|British people|The British people} drink a lot of tea with milk. | The British = весь народ, значение мн. ч. → drink без -s.
+34fab930 | ___ pancreas is the organ that produces insulin. | The | Орган вообще, у любого человека → the + ед. ч.: The pancreas.
+49c5cd40 | The government wants to raise taxes on ___. | the rich // the richs // rich | the + прилагательное = группа людей: the rich = богатые, без -s.
+
+## 77
+acab724d | ___ Thames runs through the centre of London. | The | Названия рек → всегда с the: The Thames.
+95713009 | Tom spent a month diving in ___ Philippines. | the | Название страны во мн. ч. (Philippines) → the.
+3da65e70 | ___ Professor Omarov is on sick leave this week. | — | Титул + фамилия (Professor Omarov) → без артикля.
+280881b7 | Madagascar is a large island in ___ Indian Ocean. | the // — // an | Названия океанов → с the: the Indian Ocean.
+13d547a4 | ___ Atacama in Chile is one of the driest places on Earth. | The // — // An | Атакама — пустыня, а названия пустынь идут с the.
+5b7470b7 | Мой друг учится в США. | {My friend|A friend of mine} {is studying|studies|is a student} in {the US|the USA|the United States|the United States of America|the States|America}. // My friend's studying in {the US|the USA|the United States|the States|America}. | В названии есть States → the US / the USA (но America без the).
+b8e4c60a | Прошлым летом мы ездили на озеро Иссык-Куль. | Last summer we {went|travelled|traveled|drove} to Lake {Issyk-Kul|Issyk Kul|Ysyk-Kol|Ysyk Kol}. // We {went|travelled|traveled|drove} to Lake {Issyk-Kul|Issyk Kul|Ysyk-Kol|Ysyk Kol} last summer. | Lake + название → без the: Lake Issyk-Kul.
+5e40da3e | Дунай впадает в Чёрное море. | The {Danube|Danube River|River Danube} {flows|runs|empties|drains} into the Black Sea. | Реки и моря → с the: the Danube, the Black Sea.
+a3bc9889 | Would you like to live in the Canada? | Would you like to live in Canada? | Canada, как и большинство стран, идёт без the.
+487e8735 | The Lake Baikal is the deepest lake in the world. | Lake Baikal is the deepest lake in the world. | Lake + название → без the: Lake Baikal.
+6a0583b5 | Mount Everest is in ___ Himalayas. | the // — // a | Горная система во мн. ч. → the Himalayas, а отдельная гора Mount Everest без the.
+bdafbb22 | It often rains in ___ west of Ireland. | the | Сторона света + of → с the: the west of Ireland.
+c9a08889 | В пятницу они летят в Доминиканскую Республику. | {They're|They are} {flying|going|travelling|traveling} to the Dominican Republic on Friday. // On Friday {they're|they are} {flying|going|travelling|traveling} to the Dominican Republic. // They fly to the Dominican Republic on Friday. // On Friday they fly to the Dominican Republic. | В названии есть Republic → the Dominican Republic.
+27a6b88f | After school, Aidar moved to ___ United Kingdom to study law. | the | В названии есть Kingdom → с the: the United Kingdom.
+4b472de0 | Emma has found a nursing job in the Australia. | {Emma has|Emma's} found a nursing job in Australia. | Большинство стран и континентов → без the: in Australia.
+
+## 78
+b789c372 | We had afternoon tea at ___ Ritz in London. | the | Ritz — отель, а названия отелей идут с the.
+a3cf94be | Asel has a job interview at ___ Toyota tomorrow. | — | Названия компаний → без артикля: at Toyota.
+cc58f8c5 | ___ University of Bologna is the oldest in Europe. | The | В названии есть of → нужен the: The University of Bologna.
+17ef691a | There are lots of expensive shops on ___ Oxford Street. | — // the // an | Названия улиц → обычно без артикля: Oxford Street.
+c7e3fa7b | We saw a whale skeleton at ___ Natural History Museum in London. | the // — // a | Названия музеев → с the: the Natural History Museum.
+7ebc2fd7 | Давай поужинаем в KFC на улице Сатпаева. | Let's {have dinner|eat dinner|get dinner|grab dinner|have supper} {at KFC|at the KFC|in KFC} {on|in} {Satpayev|Satpaev|Satbayev} Street. | Компания и улица → без the; the KFC возможно о конкретном кафе.
+f58423a7 | Она преподаёт физику в Стэнфордском университете. | {She teaches|She is teaching|She's teaching} physics at {Stanford University|Stanford}. | Имя или место + University → без the: Stanford University.
+6a585d5c | Европейский союз одобрил новую вакцину. | The {European Union|EU} {has approved|approved|has authorised|has authorized|authorised|authorized} {a|the} new vaccine. | Названия таких организаций → с the: the European Union, the EU.
+12f57e2c | My flatmate has just got a job at the Google. | {My flatmate has|My flatmate's} just {got|gotten} a job at Google. // My flatmate just got a job at Google. | Названия компаний → без the: at Google.
+6d9cecd1 | The Trafalgar Square is always full of tourists. | Trafalgar Square is always full of tourists. | Названия площадей, как и парков, идут без the: Trafalgar Square.
+1f044be1 | Dana's dream is to work for ___ United Nations. | the // — // a | Многие международные организации → с the: the United Nations.
+8257bb8e | Trains to Edinburgh leave from ___ King's Cross Station. | — | Название места + Station → без the: King's Cross Station.
+47bd4635 | The IKEA sells furniture all over the world. | IKEA sells furniture all over the world. | IKEA — название компании → без the.
+7d718e13 | We took a photo in front of ___ Statue of Liberty. | the | Название с of (Statue of…) → с the.
+7facdbec | Thousands of tourists visit ___ Buckingham Palace every summer. | — // the // a | Первое слово — имя собственное (Buckingham) → без the, как Edinburgh Castle.
+
+## 79
+1959c825 | Aerobics ___ (be) a great way to keep fit. | is | aerobics — вид занятий на -ics, одно целое → глагол в ед. ч.: is.
+4b5df025 | The police still ___ (not / know) who stole my bike. | {don't|do not} know | police = «они», всегда мн. ч. → don't know, а не doesn't know.
+ab39ce12 | Thirty kilometres ___ (be) a long way to cycle every day. | is | Расстояние воспринимаем как одно целое («этот путь») → is, а не are.
+1ccebede | I've packed two shirts and ___ trousers. | a pair of // a // one | trousers — вещь из двух частей: a или one перед ней нельзя, нужно a pair of.
+82476885 | There ___ two species of elephant in Africa. | are // is // was | species одинаково в ед. и мн. ч.; здесь видов два (two) → There are.
+05e0fbff | Твои шорты в сумке. | Your shorts are in {the|your|my} bag. | shorts — вещь из двух частей, всегда мн. ч. → are, а не is.
+114b620c | Новости сегодня плохие. | The news is bad today. // The news today is bad. // Today's news is bad. // Today the news is bad. | По-русски «новости» — мн. ч., а news требует ед. ч.: the news is.
+7af1cf0c | Двадцать долларов — это недорого. | {Twenty dollars|$20|20 dollars} {isn't|is not} {expensive|much|very much|a lot|a lot of money|much money|very expensive|that expensive|too expensive|that much|too much}. // {Twenty dollars|$20|20 dollars} is {cheap|inexpensive}. | Двадцать долларов — одна сумма («эта сумма») → глагол в ед. ч.: isn't.
+3b72f2af | My new trousers is too long. | My new trousers are too long. // My new pair of trousers is too long. | trousers — всегда мн. ч. → are. Глагол is возможен только с a pair of.
+abfac6c5 | Genetics are the hardest subject this year. | Genetics is the hardest subject this year. | genetics — название предмета на -ics, одно целое → is.
+3dbe7bfc | The news from the hospital ___ good this morning, so we relaxed. | was // were // are | news — ед. ч., а relaxed показывает прошлое → was.
+66162659 | Careful! Your glasses ___ (be) on that chair. Don't sit on them. | are | glasses (очки) — всегда мн. ч., поэтому are и дальше them.
+a15c9374 | Two hours are too long for a lunch break. | Two hours is too long for a lunch break. | Два часа здесь — один отрезок времени → Two hours is.
+9363fde9 | Obstetrics ___ (be) the part of medicine that deals with pregnancy and birth. | is | obstetrics — название области медицины на -ics → глагол в ед. ч.: is.
+34795c21 | I need a tweezers to take this splinter out. | I need {a pair of|some|the|} tweezers to take this splinter out. | tweezers (пинцет) — предмет из двух частей, мн. ч.: a pair of tweezers, без a tweezers.
+
+## 80
+eb6e726d | My hair is wet. Can I borrow your ___ (прибор для сушки волос)? | hairdryer // hair dryer // hairdrier // hair drier // blow-dryer // blow dryer // blowdryer | Главное слово — последнее: dryer (сушилка), hair уточняет, для чего → hairdryer.
+2c746f18 | She signed a ___ (3 years) contract with the clinic. | three-year // 3-year | Число + существительное перед contract: дефис и ед. ч. → a three-year contract.
+2b113cbc | Can you pour me a ___ of wine, please? | glass // cup // drop // splash // bit | Нужно само вино, порция → a glass of wine; a wine glass — пустой бокал.
+395993b7 | Her father is a professional ___ player. | football // football's // footballs | Первое слово описывает второе, без -'s и без мн. ч.: football player.
+6bb6cc18 | We climbed a ___ tower to see the whole city. | fifty-metre // fifty-metres // fifty metre's | Размер перед существительным: дефис и ед. ч. → a fifty-metre tower.
+b808e058 | У меня болит зуб. | I have {a|} toothache. // {I've got|I have got} {a|} toothache. // My tooth {hurts|aches|is hurting|is aching}. // {I have|I've got} a sore tooth. // I have tooth pain. | «Зубная боль» — одно составное слово toothache: I have a toothache.
+89bed234 | Я забыл пароль от почты. | {I've forgotten|I have forgotten|I forgot} my email {password|account password}. // {I've forgotten|I have forgotten|I forgot} the password {to|for} my {email|email account|email address}. // {I've forgotten|I have forgotten|I forgot} the email password. | Пароль (какой?) от почты → email password, главное слово последнее.
+885d1c63 | Моя тётя — учительница музыки. | {My aunt is|My aunt's} a music teacher. // My aunt works as a music teacher. // My aunt teaches music. | Учительница (чего?) музыки → a music teacher: главное слово teacher в конце, перед профессией a.
+c174089a | They have a six-months-old baby. | They have a six-month-old baby. | Возраст стоит перед baby → six-month-old через дефис, month без -s.
+dd094541 | Don't forget your sleepings bag. | Don't forget your sleeping bag. | Первое слово на -ing описывает назначение и не получает -s: sleeping bag (спальный мешок).
+440ab44a | Patients with diabetes check their ___ several times a day. | blood sugar // sugar of blood // bloods sugar | Сахар (какой?) крови → blood sugar: главное слово последнее, первое в ед. ч.
+625667c1 | We've got a ___ (20 minutes) break between lectures. | twenty-minute // 20-minute | Срок перед существительным break: дефис и без -s → a twenty-minute break.
+5ab81a99 | Можно мне стакан воды? | {Can|Could|May} I have a glass of water{|, please}? // {Can|Could} I please have a glass of water? // {Can|Could|May} I get a glass of water{|, please}? | Просим воду, а не посуду → a glass of water; a water glass — стакан для воды.
+91802799 | After the accident, he needed a ___ (переливание крови). | blood transfusion | Главное слово последнее: transfusion (переливание), blood уточняет, чего → blood transfusion.
+77ce07c9 | She's doing a ___ placement at a children's hospital. | two-week // two-weeks // two week's | Число + существительное перед placement: дефис и ед. ч. → a two-week placement.
+
+## 81
+dd3f6ade | My ___ (grandparents, оба) house is in a small village. | grandparents' | grandparents — мн. ч. на -s → добавляем только апостроф: grandparents' house.
+7a378c8b | I've forgotten the title ___ that book. | of | Книга — предмет, поэтому «название книги» = the title of that book.
+66e5d277 | Are you ready for ___ (tomorrow) exam? | tomorrow's | «Завтрашний экзамен»: слово времени + -'s → tomorrow's exam.
+d0a9c933 | We're having dinner at ___ place tonight. | the Wilsons' // the Wilsons's // the Wilson's | the Wilsons = вся семья, мн. ч. на -s → только апостроф: the Wilsons' place.
+c4e1ac3a | Please sign your name at ___ of the last page. | the bottom // bottom // a bottom | Низ — часть страницы → the bottom of the page, обязательно с the.
+5c9573b0 | Это велосипед моего друга. | {This is|It's|It is|That's|That is} my friend's {bike|bicycle}. // This {bike|bicycle} is my friend's. // This {bike|bicycle} belongs to my friend. | Чей велосипед? Друга, то есть человека → -'s: my friend's bike.
+c5a29268 | Мне не понравилось начало книги. | I {didn't|did not} like the {beginning|start|opening} of the book. // I {didn't|did not} like the book's {beginning|opening}. // I {didn't|did not} like how the book {began|started}. | Начало — часть предмета (книги) → обычно of: the beginning of the book.
+f73b712f | Мне нужно три недели отдыха. | I need three weeks' rest. // I need three weeks of rest. // I need a three-week {rest|break}. // I need three weeks off. // I need to rest for three weeks. // I need three weeks to rest. | Срок + существительное: weeks — мн. ч. на -s → только апостроф: three weeks' rest.
+fc2c37c7 | The car of my uncle is very old. | My uncle's car is very old. | Владелец — человек → -'s: my uncle's car, а не the car of my uncle.
+4e94dc6e | This shop only sells women shoes. | This shop only sells women's shoes. // This shop only sells shoes for women. | «Женская обувь»: women — мн. ч. без -s → добавляем -'s: women's shoes.
+e59d87fa | It's rude to read other ___ messages. | people's // peoples' // peoples | people — мн. ч. без -s на конце → добавляем -'s: other people's messages.
+fceae39c | He has a small scar in the middle ___ his forehead. | of | middle — часть чего-то → of: in the middle of his forehead.
+b964c36e | Both doctors's opinions were the same. | Both doctors' opinions were the same. | Both doctors — мн. ч. на -s → только апостроф: both doctors' opinions.
+a379a12f | The ___ (surgeon, один) hands must be completely clean. | surgeon's | Чьи руки? Одного хирурга, человека → -'s: the surgeon's hands.
+89a9e910 | Подпись врача — внизу страницы. | The doctor's signature is {at|on} the bottom of the page. // The doctor's signature is at the foot of the page. | Чья подпись? Человека → the doctor's signature. Низ страницы — часть предмета → of.
+
+## 82
+2fe3e741 | Tom, the steps are icy. Don't hurt ___! | yourself | Том может ушибить сам себя, обращаемся на «ты» → hurt yourself.
+19de8a02 | My grandparents really enjoyed ___ at the wedding. | themselves | enjoy oneself = хорошо провести время; подлежащее my grandparents (они) → themselves.
+9ba2050d | My sister and I text ___ every day. | each other // one another | Я пишу ей, она мне, то есть взаимно → each other, а не ourselves.
+d4516106 | After a hard day, I listen to music to ___. | relax // relax myself // relax me | «Расслабиться» = relax: в английском -self здесь не нужно.
+97e10ad0 | "Did you buy this dress?" — "No, I sewed it ___." | myself // me // mine | Подчёркиваем «сама, а не купила» → I sewed it myself.
+146e1349 | Она сама починила компьютер. | She {fixed|repaired|mended|has fixed|has repaired|has mended} {the|her} computer {herself|by herself|on her own}. // She herself {fixed|repaired|mended} {the|her} computer. | «Сама», а не мастер → усиление herself, обычно в конце предложения.
+11d803ab | Чувствуй себя как дома! | {Make|Please make} yourself at home! // Make yourself at home, please! | Устойчивая фраза make yourself at home; «чувствуй» — один человек → yourself.
+a7b3f861 | Они не разговаривают друг с другом. | They {don't|do not} {talk|speak} {to|with} {each other|one another}. // {They aren't|They're not|They are not} {talking|speaking} {to|with} {each other|one another}. | «Друг с другом», то есть взаимно → to each other, а не to themselves.
+78f66ec8 | Dana feels herself tired after night shifts. | Dana feels tired after night shifts. | «Чувствовать себя» = feel без -self: feels tired.
+32950d36 | Shall we meet ourselves outside the cinema? | Shall we meet outside the cinema? | «Встретиться» = просто meet, ourselves здесь лишнее.
+354cf529 | Aidar is on a diet and weighs ___ every morning. | himself // him // his | Айдар взвешивает самого себя: подлежащее = дополнение → himself.
+3e1a0ddc | The interview is tomorrow. How should I ___ (одеться)? | dress | «Одеться» = dress без -self, хотя русский глагол возвратный.
+8eece0b3 | Мальчики, не обожгитесь! | Boys, {don't|do not} burn yourselves! // Don't burn yourselves, boys! // Boys, be careful not to burn yourselves! // Be careful not to burn yourselves, boys! // Boys, don't get {burnt|burned}! // Don't get {burnt|burned}, boys! | Обращаемся к нескольким мальчикам → мн. ч. yourselves, а не yourself.
+5879277f | Emma hurt ___ when she fell off her bike. | herself | Эмма ушибла саму себя (подлежащее = дополнение) → herself.
+261ea8ea | Dana and Tom met at work and now call themselves every evening. | Dana and Tom met at work and now call {each other|one another} every evening. | Они звонят друг другу, взаимно → each other; call themselves значит «называют себя».
+
+## 83
+9224397e | Is Aidar a friend of ___ (ты)? | yours | После a friend of нужна форма yours, а не you.
+df07bbb4 | Our cat has a chair of its ___. | own | a chair of its own = своё собственное кресло, больше ничьё.
+376ee4c0 | My son is only three, but he already gets dressed by ___. | himself | «Сам, без помощи» = by + -self; подлежащее he → by himself.
+77b6c402 | Some relatives of ___ live in Astana, so we often go there. | ours // us // our | «Одни наши родственники»: после some relatives of нужна форма ours.
+ae9d574a | Please bring ___ towel — the gym doesn't provide them. | your own // an own // own your | own стоит только после притяжательного слова → your own towel.
+46beb0da | Один мой сосед играет на скрипке. | {A|One} {neighbour|neighbor} of mine plays {the|} violin. // One of my {neighbours|neighbors} plays {the|} violin. | «Один мой сосед» (один из соседей) → a neighbour of mine.
+bfef79dc | У неё есть своя собственная пекарня. | {She has|She's got|She has got} her own bakery. // {She has|She's got|She has got} a bakery of her own. // She owns her own bakery. | «Своя собственная» → her own bakery или a bakery of her own.
+b60babe2 | Ты пришёл один? | {Did you come|Have you come} {alone|on your own|by yourself}? // {Did you come|Have you come} here {alone|on your own|by yourself}? // Did you arrive {alone|on your own|by yourself}? // Are you here {alone|on your own|by yourself}? | «Один» (без компании) → on your own / by yourself / alone.
+0411cd52 | My brother has just opened an own café. | My brother has just opened his own café. // My brother has just opened a café of his own. | an own невозможно: перед own нужно his → his own café.
+f97d980b | Is Emma a cousin of you? | Is Emma a cousin of yours? // Is Emma one of your cousins? // Is Emma your cousin? | После a cousin of нужна форма yours, а не you.
+c6377769 | She went to the wedding ___ because her husband was ill. | on her own // by her own // on herself | «Одна, без мужа» → on her own или by herself; смешивать их нельзя.
+1b7b2152 | The professor is an old friend of ___ (они). | theirs | После an old friend of нужна форма theirs, а не them.
+2f719413 | Our hospital has an own laboratory. | Our hospital has its own laboratory. // Our hospital has a laboratory of its own. | an own невозможно; больница = it → its own laboratory.
+f5a1efa1 | Asel is a cousin of ___ (он) — their mothers are sisters. | his | a cousin of his = одна из его кузин; после of форма his, а не him.
+589c834d | The boy couldn't breathe by his own, so doctors used a ventilator. | The boy couldn't breathe on his own, so doctors used a ventilator. // The boy couldn't breathe by himself, so doctors used a ventilator. | «Сам, без аппарата» → on his own или by himself; by his own — смесь двух фраз.
+
+## 84
+73a65012 | ___ (be) a fire in the house opposite last night. | There was | Впервые сообщаем, что что-то случилось: пожар, прошлое → There was, а не It was.
+163b56bf | ___ about ten kilometres from the airport to our hotel. | It's // It is | Говорим о расстоянии от одного места до другого → It's.
+45ba0289 | There ___ be rain later, but nobody knows for certain. | might // may // could | Никто не знает точно → there might / may / could be.
+d41e039f | There's a new gym near my office. ___ open all night. | It's // There's // Has | Спортзал уже назвали в первой фразе, теперь говорим о нём → It's.
+59684773 | ___ important to drink enough water in hot weather. | It's // There's // Is | It + прилагательное + to: It's important to drink; без подлежащего нельзя.
+e1ba32bf | В этом парке есть озеро. | {There's|There is} a lake in this park. // In this park {there's|there is} a lake. // This park {has|has got} a lake. | Сообщаем, что есть в этом месте → There's a lake.
+ab51a2d3 | Раньше на этой площади был фонтан. | There used to be a fountain {in|on} this square. // There was a fountain {in|on} this square {before|in the past|once}. // {There was once|There once was} a fountain {in|on} this square. // This square used to have a fountain. // This square had a fountain {before|in the past|once}. | Раньше был, а теперь нет → there used to be.
+68a34b62 | Интересно изучать анатомию. | {It's|It is} interesting to {study|learn|learn about} anatomy. // {Studying|Learning|Learning about} anatomy is interesting. // {It's|It is} interesting {studying|learning|learning about} anatomy. // Anatomy is interesting to {study|learn|learn about}. | It + прилагательное + to + глагол: It's interesting to study.
+49d4384e | It was a lot of people at the concert. | There were a lot of people at the concert. | Сообщаем, что были люди → there; people — мн. ч. → There were.
+acbfd1ab | Is getting dark, so let's go home. | {It's|It is} getting dark, so let's go home. | По-русски подлежащего нет («темнеет»), а в английском нужно it: It's getting dark.
+f461427e | ___ some cold pizza in the fridge if you're hungry. | There's // It's // Has | Впервые сообщаем, что в холодильнике что-то есть → There's.
+3e809d1c | ___ impossible to study with all this noise. | It's // It is | It + прилагательное + to: It's impossible to study; it заменяет длинное подлежащее.
+af9eeaed | Сегодня утром был густой туман. | There was {a|} {thick|heavy|dense} fog this morning. // This morning there was {a|} {thick|heavy|dense} fog. // The fog was {thick|heavy|dense} this morning. // It was {very|really} foggy this morning. // This morning it was {very|really} foggy. | Туман (существительное) был → There was; с прилагательным foggy нужно It was.
+b1797796 | ___ (be) only three doctors on duty last night, so everyone waited for hours. | There were | Сообщаем, сколько врачей было: мн. ч. и прошлое → There were.
+2faa606c | Is ___ any milk left in the fridge? | there // it // here | Спрашиваем, есть ли что-то → Is there…?
+
+## 85
+dceae5d3 | Do you have ___ pets at home? | any | Нейтральный вопрос, ответа не знаем → any pets.
+73e9619b | I can hear ___ (что-то) strange under the bed. | something | Утвердительное предложение (I can hear) → something, а не anything.
+56884c26 | Can you buy ___ (some / any) milk on your way home, please? | some | Это просьба, ждём «да» → some даже в вопросе.
+0f0b35e7 | We don't have ___ eggs, so I can't make an omelette. | any // some // no | Отрицание don't → any; no дало бы второе отрицание.
+ddf517f0 | Somebody ___ parked their car in front of our gate. | has // have // are | somebody — ед. ч. → has parked, хотя дальше стоит their.
+6e1dab2f | Я ничего не вижу без очков. | I {can't|cannot|don't|do not} see anything without {my|} glasses. // Without {my|} glasses, I {can't|cannot|don't|do not} see anything. // I {can see|see} nothing without {my|} glasses. // Without {my|} glasses, I {can see|see} nothing. | Отрицание can't уже есть → anything, а не nothing.
+d7d9288f | Хочешь что-нибудь почитать? | {Would you like|Do you want|Want} {something|anything} to read? // {Would you like|Do you want} to read {something|anything}? | Предлагаем и ждём «да» → обычно something; anything звучит нейтральнее.
+a5adcbd8 | Можешь взять любую книгу. | You {can|may} {take|borrow} any book{| you like| you want| you'd like}. // You {can|may} {take|borrow} {whichever|whatever} book you {like|want}. | «Любую, неважно какую» → any в утвердительном предложении.
+05900949 | She doesn't know nobody at her new school. | She {doesn't|does not} know {anybody|anyone} at her new school. // She knows {nobody|no one|no-one} at her new school. | Два отрицания сразу нельзя: doesn't + anybody или knows nobody.
+082167b8 | There aren't some free seats on this bus. | There {aren't|are not} any free seats on this bus. // There are no free seats on this bus. | После отрицания aren't нужно any, а не some.
+8ba053db | Has the patient ever had ___ heart problems? | any // some // no | Нейтральный вопрос с ever, ответа не знаем → any.
+4bec9be3 | Would you like ___ (some / any) soup? It's still hot. | some // any | Предлагаем суп и ждём «да» → обычно some; any возможно, но нейтральнее.
+af435b88 | Мы никого там не встретили. | We {didn't|did not} meet {anyone|anybody} there. // We met {no one|nobody|no-one} there. | Отрицание didn't → anyone; с nobody глагол утвердительный: met.
+64c030d0 | The scan didn't show ___ (никаких) changes in his lungs. | any | Отрицание didn't уже есть → any changes, а не no.
+502f8e0f | Врач ничего мне не сказал. | The doctor {didn't|did not} tell me anything. // The doctor {hasn't|has not} told me anything. // The doctor {told|has told} me nothing. // The doctor {didn't|did not} say anything to me. // The doctor {hasn't|has not} said anything to me. // The doctor {said|has said} nothing to me. | Одно отрицание: didn't tell me anything или told me nothing.
+
+## 86
+29fbc0fb | There's ___ hot water today, so I can't have a shower. | no | Горячей воды нет: перед существительным и с утвердительным is → no.
+622b8142 | "How many cigarettes do you smoke a day?" — "___ (ни одной). I quit last year." | None | Краткий ответ без существительного («ни одной») → None, а не No.
+38d75603 | I'm so bored! There's ___ (нечего) to do here. | nothing | «Нечего делать» = there's nothing to do; глагол is утвердительный.
+230cf974 | ___ of my classmates failed the exam. | None // No // Nobody | «Никто из моих…» → none of + my; no и nobody перед of не ставим.
+4f6c29a1 | The doctor examined my ear but saw ___ unusual. | nothing // anything // none | Глагол saw утвердительный, отрицание должно дать само слово → nothing unusual.
+22867c8e | В лифте никого нет. | {There's|There is} {nobody|no one|no-one} in the {lift|elevator}. // There {isn't|is not} {anybody|anyone} in the {lift|elevator}. // {Nobody|No one|No-one} is in the {lift|elevator}. // The {lift|elevator} is empty. | Одно отрицание: there's nobody или there isn't anybody.
+42e6e8f2 | Нам негде припарковаться. | {We have|We've got|We have got} {nowhere|no place} to park. // We {don't have|do not have|haven't got} {anywhere|a place|any place} to park. // {There's|There is} {nowhere|no place} {|for us }to park. // There {isn't|is not} anywhere {|for us }to park. | «Негде» → nowhere to park с утвердительным have или not … anywhere.
+8e8d5cff | Никто из них не говорит по-английски. | None of them {speak|speaks|can speak} English. // Not one of them {speaks|can speak} English. | «Никто из них» → None of them; глагол утвердительный, без don't.
+214ee8ae | I can't hear nothing — the line is really bad. | I {can't|cannot} hear anything — the line is really bad. // I {can hear|hear} nothing — the line is really bad. | Двойное отрицание нельзя: can't hear anything или can hear nothing.
+6184d6bf | I have none money until Friday. | I have no money until Friday. // I {don't|do not} have any money until Friday. // I {haven't|have not} got any money until Friday. | none стоит без существительного; перед money нужно no.
+02bc81ff | "How many patients are still waiting?" — "___. You can go home." | None // No // Nothing | На вопрос How many отвечаем «ни одного» без существительного → None.
+0ea3b53d | The seminar was cancelled, but ___ told me, so I came. | nobody // no one // no-one | «Никто не сказал»: глагол told утвердительный → nobody / no one.
+1d1eda08 | He didn't say nothing during the whole meeting. | He {didn't|did not} say anything during the whole meeting. // He said nothing during the whole meeting. | Два отрицания сразу нельзя: didn't say anything или said nothing.
+db70ba3a | The wound showed ___ (никаких) signs of infection, so the nurse removed the stitches. | no | Глагол showed утвердительный, дальше существительное signs → no.
+b48560b2 | The test was so hard that anybody passed it. | The test was so hard that {nobody|no one|no-one} passed it. | «Никто не сдал»: глагол passed утвердительный → nobody / no one, а не anybody.

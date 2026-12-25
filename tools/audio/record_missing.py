@@ -38,6 +38,8 @@ def encode(x, sr):
                           '-c:a', 'libmp3lame', '-q:a', '5', '-f', 'mp3', 'pipe:1'], input=pcm, capture_output=True, check=True).stdout
     return mp3, int(round(len(x) / sr * 1000))
 
+def save(): json.dump(ix, open(IX, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+done = 0
 for o in miss:
     if o['k'] in ix['k']: continue
     say = over.get(o['text']) or speakable(o['text'], verb=('verb3' in o.get('src', [])))
@@ -49,5 +51,7 @@ for o in miss:
     fn = os.path.join(ROOT, 'audio', pack + '.mp3'); off = os.path.getsize(fn) if os.path.exists(fn) else 0
     with open(fn, 'ab') as fh: fh.write(mp3)
     ix['k'][o['k']] = [ix['p'].index(pack), off, len(mp3), ms]
+    done += 1
+    if done % 50 == 0: save()   # a long run may be interrupted: what is recorded stays usable
     print(f"recorded {o['k']} {ms} ms → {pack}.mp3: {o['text']}")
-json.dump(ix, open(IX, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+save()

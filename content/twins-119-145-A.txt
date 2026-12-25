@@ -1,0 +1,564 @@
+# «Близнецы» юнитов 119 – 145 и приложений. Формат — в начале twins.txt.
+
+## 119
+74acdf7f | The website was down ___ forty minutes this morning. | for | Сколько сайт не работал (сорок минут) → for + период, а не during.
+72a4b185 | The doorbell rang ___ I was washing my hair. | while // when // as | Дальше подлежащее и глагол (I was washing) → while. during требует существительного.
+889e6dcf | The lights went out ___ (во время) the storm. | during | После пропуска существительное (the storm) → during «во время».
+dc374151 | We saw wild horses ___ our drive to the lake. | during // while // for | our drive здесь существительное, вопрос «когда?» → during.
+cad51bb0 | Can you water my plants ___ I'm on holiday? | while // during // for | Дальше предложение (I'm on holiday) → while, и о будущем стоит Present.
+8a4aa6dd | Во время концерта у меня зазвонил телефон. | My phone {rang|went off|started ringing|started to ring|began ringing|began to ring} during {the|a} concert. // During {the|a} concert, my phone {rang|went off|started ringing|started to ring|began ringing|began to ring}. | «Во время» + существительное (концерт) → during {the|a} concert.
+92c95608 | Она говорила по телефону три часа. | She {talked|spoke|chatted|was talking|was speaking|was chatting} {on|over} the phone for {three|3} hours. // She was on the phone for {three|3} hours. // She {talked|spoke|chatted|was talking|was speaking|was chatting} for {three|3} hours on the phone. | Сколько длился разговор (три часа) → for three hours.
+5e602eb3 | Пока я готовил ужин, Эмма накрывала на стол. | While I was {cooking|making|preparing} dinner, Emma {was setting|was laying|set|laid} the table. // Emma {was setting|was laying|set|laid} the table while I was {cooking|making|preparing} dinner. // While I {cooked|made|prepared} dinner, Emma {was setting|was laying|set|laid} the table. // Emma {was setting|was laying|set|laid} the table while I {cooked|made|prepared} dinner. | «Пока» + подлежащее и глагол → while I was cooking, а не during.
+094f1652 | The power was out during five hours. | The power was out for five hours. | Сколько не было света (пять часов) → for + период, не during.
+f3100fb5 | During I was waiting for the bus, it started snowing. | {While|When|As} I was waiting for the bus, it started snowing. // It started snowing {while|when|as} I was waiting for the bus. | Дальше целое предложение (I was waiting) → while, а не during.
+d4b55f7e | The patient's heart rate dropped suddenly ___ the operation. | during // while // for | the operation — существительное, вопрос «когда упал пульс?» → during.
+cc86875a | Could you watch my bag ___ I buy the tickets? | while // when | Дальше подлежащее и глагол (I buy) → while «пока».
+318ddb41 | Emma worked as a paramedic during six years. | Emma worked as a paramedic for six years. | Сколько она работала (шесть лет) → for + период, а не during.
+79fca42b | Пока хирург оперировал, семья ждала внизу. | While the surgeon was operating, the family {waited|was waiting|were waiting} downstairs. // The family {waited|was waiting|were waiting} downstairs while the surgeon was operating. // While the surgeon operated, the family {waited|was waiting|were waiting} downstairs. // The family {waited|was waiting|were waiting} downstairs while the surgeon operated. | «Пока» + подлежащее и глагол (хирург оперировал) → while, а не during.
+c3dba40e | Hold the cotton wool on your arm ___ two or three minutes. | for // during // while | Как долго держать (две-три минуты) → for + период.
+
+## 120
+26edf04b | The landlord needs the rent ___ (= не позже) the 5th. | by | Крайний срок оплаты, «не позже 5-го» → by. until означает длительность.
+feafb764 | The gym stays open ___ (= до полуночи, потом закрывается) midnight. | until // till | Зал открыт всё время до полуночи → until / till, а не by.
+c985f19b | By the time the firefighters arrived, the neighbours ___ (put) out the fire. | had put // had already put | Соседи потушили огонь раньше, чем приехали пожарные → Past perfect: had put.
+f6c8d44e | Keep stirring the sauce ___ it gets thick. | until // by // by the time | Мешаешь и мешаешь, пока соус не загустеет → until + предложение.
+2634ae62 | Runners must register for the marathon ___ 20 June. | by // until // till | Зарегистрироваться нужно не позже 20 июня, это срок → by.
+02e214db | Оплати счёт до среды (не позже). | {Pay|Please pay} {the|your} {bill|invoice} by Wednesday. // {Pay|Please pay} {the|your} bill no later than Wednesday. // Pay {the|your} {bill|invoice} by Wednesday, please. | Крайний срок, «не позже среды» → by Wednesday, а не until.
+727d1f58 | Дана будет спать до полудня. | {Dana will sleep|Dana will be sleeping|Dana will be asleep|Dana is going to sleep|Dana's going to sleep} {until|till} {noon|midday|12|twelve}. | Сон продолжается до полудня, а потом закончится → until / till.
+de5ec3d4 | К тому времени, как я проснулся, снег растаял. | By the time I {woke up|got up|awoke}, the snow had {|already }melted{| away}. // The snow had {|already }melted{| away} by the time I {woke up|got up|awoke}. | by the time + Past (I woke up); снег растаял раньше → had melted.
+46fadc29 | You need to book your ticket until Sunday. | You need to book your ticket by Sunday. | Забронировать билет нужно не позже воскресенья, это срок → by Sunday.
+7497e564 | Stay on the line by the doctor answers. | Stay on the line {until|till} the doctor answers. | Остаёшься на линии всё время до ответа врача → until + предложение.
+c1251187 | The new version of the app should be ready ___ the end of June. | by // until // while | Готово не позже конца июня, это срок → by.
+94265908 | I didn't get home ___ (= только в 2 часа ночи) 2 a.m. | until // till | not … until = «только в»: домой попал лишь в два часа ночи.
+9feb9d8a | К тому времени, как придёт хирург, мы уже подготовим пациента. | By the time the surgeon {arrives|comes|gets here|gets there}, {we'll|we will} {have|have already|already have} {prepared|prepped} the patient. // {We'll|We will} {have|have already|already have} {prepared|prepped} the patient by the time the surgeon {arrives|comes|gets here|gets there}. // By the time the surgeon {arrives|comes}, {we'll|we will} have {|already }{got|gotten} the patient ready. | После by the time о будущем Present (arrives), а готовый результат → will have prepared.
+737beebf | My cousin is staying with us by next Sunday. | My cousin is staying with us {until|till} next Sunday. | Гостит всё время до воскресенья, действие длится → until / till, не by.
+31745646 | By the time Asel ___ (finish) her shift, the last bus will have gone. | finishes // has finished | После by the time о будущем ставим Present: finishes, а не will finish.
+
+## 121
+dcac6bbf | Our flight to Tbilisi is ___ 17 August. | on | Конкретная дата (17 August) → on. in August было бы без числа.
+5fe54337 | It gets dark very early here ___ winter. | in // in the // during // during the | winter — сезон, длинный период → in winter или in the winter.
+19994f91 | Hurry up! The film starts ___ (через) three minutes. | in | «Через три минуты» от этого момента → in three minutes, не after.
+4d8e8124 | My alarm goes off ___ 6:15 every day. | at // in // on | Точное время на часах (6:15) → at.
+2db54599 | Tom visited us ___ last weekend. | — // on // at | Перед last предлог не нужен: просто last weekend.
+12570872 | The football final is ___ Sunday evening. | on // in // at | Вечер с названием дня (Sunday evening) → on, хотя in the evening.
+043ed210 | Мы переехали сюда в 2018 году, в августе. | We moved here in August{| of} 2018. // We moved here in 2018, in August. // In August{| of} 2018, we moved here. | Месяц и год → in, один предлог на оба: in August 2018.
+5baba0c1 | Концерт в субботу в 8 вечера. | The concert {is|starts|begins} on Saturday at {8 p.m.|8 in the evening|8 o'clock in the evening}. // The concert {is|starts|begins} at {8 p.m.|8 in the evening} on Saturday. // The concert {is|starts|begins} on Saturday {evening|night} at {8|eight|8 p.m.|8pm|eight p.m.|8 o'clock|eight o'clock}. // The concert {is|starts|begins} at {8|eight|8 p.m.|8pm|eight p.m.|8 o'clock|eight o'clock} on Saturday {evening|night}. // There's a concert on Saturday at {8 p.m.|8 in the evening}. // There's a concert on Saturday {evening|night} at 8. | День недели → on Saturday, точное время → at 8 p.m.
+e495cfb2 | Мой брат работает ночью, а спит днём. | My brother works {at night|nights|during the night} {and|but} {|he }sleeps {during the day|in the daytime|in the day|during the daytime|by day}. // My brother works by night and sleeps by day. // My brother works nights and sleeps days. | Ночью вообще, каждый раз → at night; днём → during the day.
+2b1149c6 | The mechanic can fix your car in Tuesday. | The mechanic can fix your car on Tuesday. | Tuesday — день недели → on Tuesday. in нужен для месяцев и лет.
+26992905 | The first iPhone came out at 2007. | The first iPhone came out in 2007. | 2007 — год, длинный период → in 2007, а не at.
+564b214d | This café is always quiet ___ the afternoon. | in // at // on | Часть дня без названия дня → in the afternoon.
+4dfa0e74 | My dad was born ___ the 1960s. | in // during | the 1960s — десятилетие, длинный период → in.
+636dbc01 | Арман играет в шахматы каждое воскресенье. | Arman plays chess {every|each} Sunday. // {Every|Each} Sunday, Arman plays chess. | Перед every предлога нет: every Sunday, а не on every Sunday.
+5d8b52c8 | Pollen allergies often get worse ___ spring. | in // on // at | spring — сезон → in spring, как in May и in 2025.
+30f595e3 | Their wedding is at 22 August. | Their wedding is on {22|22nd|the 22nd of} August. // Their wedding is on August {22|22nd|the 22nd}. | 22 August — дата → on. at ставят перед временем на часах.
+
+## 122
+c4a9e1c4 | My manager is never late. He's always ___ time. | on | Никогда не опаздывает, пунктуален → on time.
+8e5ec218 | I woke up early, ___ time to see the sunrise. | in | Успел проснуться, чтобы увидеть рассвет → in time to + глагол.
+eb454f27 | ___ the end of the street, turn left. | At | Конец чего-то конкретного (улицы) → at the end of.
+42ca95f4 | I couldn't choose between medicine and law, but ___ I chose medicine. | in the end // at the end // on the end | Долго выбирал и в итоге решил, это результат → in the end.
+062a6cc0 | The cake was ready just ___ the party. | in time for // at time for // in time to | Успели к празднику, дальше существительное → in time for the party.
+27836c70 | Самолёт вылетел точно по расписанию. | The {plane|flight} {left|took off|departed} {|right |exactly |precisely |bang }{on time|on schedule}. | По расписанию, без задержки → on time, а не in time.
+754e9877 | Мы успели на рейс. | We were {|just }in time for {the|our} {flight|plane}. // We {got there|arrived|made it} {|just }in time for {the|our} {flight|plane}. // We {caught|made|managed to catch|were in time to catch|got there in time to catch|made it to} {the|our} {flight|plane}. | «Успеть на что-то» → in time for + существительное или просто caught the flight.
+750181b1 | В итоге мы остались дома. | In the end, we stayed {|at }home. // We stayed {|at }home in the end. // In the end, we stayed in. // {Eventually|Ultimately|Finally}, we stayed {|at }home. // We eventually stayed {|at }home. // {We|In the end, we} ended up staying {|at }home. | «В итоге», результат после раздумий → in the end, без of.
+7a3a818d | There's a short quiz in the end of each lesson. | There's a short quiz at the end of each lesson. // At the end of each lesson, there's a short quiz. | Конец чего-то (урока), дальше of → at the end of.
+006f5e74 | The buses here are never in time — they always come late. | The buses here are never on time — they always come late. | Автобусы опаздывают, то есть не ходят по расписанию → on time.
+aea6c57f | The webinar began ___, at 3 p.m. sharp. | on time // in time // at time | Ровно в назначенное время (3 p.m. sharp) → on time.
+f5a7180d | We got lost twice, but ___ the end we found the hotel. | in | Были трудности, а потом итог → in the end «в конце концов».
+b5fc0f12 | I got home just on time to see the last goal. | I got home just in time to see the last goal. | Едва успел, чтобы увидеть гол → just in time to + глагол.
+667bd2f4 | Luckily, the doctors found the tumour ___ time to operate. | in | Нашли достаточно рано, успели прооперировать → in time to + глагол.
+e549ebb8 | В конце месяца у меня никогда нет денег. | I never have {|any }money at the end of the month. // At the end of the month, I never have {|any }money. // I never have any money left at the end of the month. // At the end of the month, I never have any money left. // {I've|I have} never got {|any }money at the end of the month. // At the end of the month, {I've|I have} never got {|any }money. // {I'm|I am} always broke at the end of the month. // At the end of the month, {I'm|I am} always broke. | «В конце месяца», конец чего-то → at the end of, а не in the end.
+
+## 123
+cb2fd151 | Don't leave your wet towel ___ (на кровати) the bed. | on | Полотенце лежит на поверхности кровати → on the bed.
+f3274a5c | There's too much salt ___ this soup. | in | Соль растворена внутри супа → in this soup.
+5899b44a | The taxi is waiting for us ___ the main gate. | at // by // near // outside // in front of // next to // beside | Ворота — место встречи, точка → at the main gate.
+e6cda725 | You've got some chocolate ___ your chin. | on // in // at | Шоколад на поверхности кожи → on your chin.
+f3068962 | I'll meet you ___ the ticket office. | at // on // into | Касса — место встречи, точка на карте → at the ticket office.
+431684d5 | Такси стоит на светофоре. | The {taxi|cab} is {|waiting |standing |stopped |sitting }at {the traffic lights|the traffic light|a traffic light|the lights|the light|the stoplight|a stoplight|the red light|a red light}. | Светофор — точка на дороге → at the traffic lights, а не on.
+484435ae | На полу лежит ковёр. | {There's|There is} a {rug|carpet} {|lying }on the floor. // A {rug|carpet} is {|lying }on the floor. // A {rug|carpet} lies on the floor. | Пол — поверхность → on the floor. Предложение удобно начать с There's.
+630af6bc | В бассейне никого нет. | {There's|There is} {nobody|no one} in the {|swimming }pool. // {There isn't|There is not|There's not} {anybody|anyone} in the {|swimming }pool. // {Nobody is|No one is|Nobody's} in the {|swimming }pool. | Внутри бассейна → in the pool. Отрицание одно: nobody или isn't anybody.
+dc2ef8e8 | We were standing on the bus stop when it began to rain. | We were standing at the bus stop when it began to rain. // When it began to rain, we were standing at the bus stop. | Остановка — точка на маршруте, а не поверхность → at the bus stop.
+fe799177 | Don't put your dirty boots in the table. | Don't put your dirty boots on the table. | Стол — поверхность, вещи ставят сверху → on the table.
+32a590e9 | There's a funny sticker ___ Tom's laptop. | on // in // at | Наклейка на поверхности ноутбука → on Tom's laptop.
+0e778c5b | The insulin is ___ the fridge, behind the milk. | in | Инсулин хранится внутри холодильника → in the fridge.
+d785c220 | Мои ключи в кармане. | My keys are in {my|the} pocket. | Ключи внутри кармана → in my pocket.
+5e5d7d9f | There's a red rash ___ the baby's back. | on // in // at | Сыпь на поверхности кожи → on the baby's back.
+546254d0 | Врач сидит у окна. | The doctor is sitting {at|by|near|next to|beside} the window. // The doctor is {at|by|near|next to|beside} the window. // The doctor sits {at|by|near|next to|beside} the window. | «У окна», место рядом с объектом → at the window или by the window.
+
+## 124
+7c739372 | In Japan, cars drive ___ the left. | on | Сторона дороги, «слева» → on the left.
+ce7571c1 | Click the menu icon ___ the top of the screen. | at | Верхний край экрана → at the top of.
+b8684334 | Could you buy some bread ___ the way back? | on | «На обратном пути» → on the way back.
+58ae8c58 | We live ___ the top floor, so the view is great. | on // in // at | Этаж, даже последний → on: on the top floor.
+2e386d06 | There are still free seats ___ the front of the lecture hall. | at // to // on | Передняя часть зала → at the front of.
+69ab22d2 | Сколько людей на этой фотографии? | How many people are {|there }in this {photo|picture|photograph|pic}? // How many people {can you see|do you see} in this {photo|picture|photograph|pic}? | «На фотографии» по-английски «внутри» неё → in this photo, а не on.
+e42ffcf2 | Туалет слева. | The {toilet|bathroom|restroom|washroom|loo} is {on|to} {the|your} left. // The {toilets|restrooms} are {on|to} {the|your} left. // The {toilet|bathroom|restroom|washroom|loo} is on the left-hand side. // {There's|There is} a {toilet|bathroom|restroom} on {the|your} left. | Сторона, «слева» → on the left, а «справа» → on the right.
+11ab8f72 | Напиши дату вверху страницы. | {Write|Put|Please write|Please put} the date at the top of the page. // {Write|Put} the date at the top of the page, please. // Write down the date at the top of the page. // At the top of the page, write the date. | Верхний край страницы → at the top of the page.
+f23a2c56 | I found this recipe on an old cookbook. | I found this recipe in an old cookbook. | Рецепт напечатан в книге → in: in a book, in a magazine.
+0f798c0d | The lecture is in the second floor, in room 214. | The lecture is on the second floor, in room 214. | Этаж → on the second floor, а комната → in room 214.
+a6472cc6 | My parents' house is ___ the end of a quiet road. | at // in // on | Конец улицы — крайняя точка → at the end of.
+0057838e | You look so happy ___ this picture! Where was it taken? | in | «На снимке» → in this picture: человек как бы внутри изображения.
+2cb15ebd | Наши места в конце зала. | Our seats are at the back of the {hall|room|auditorium|theatre|theater|concert hall|lecture hall}. // Our seats are at the back. | Задняя часть помещения → at the back of the hall, а не in the end.
+d600e014 | I can't find this village ___ the map. | on | «На карте» → on the map, как on the list и on the menu.
+396ed036 | We spent an hour on the queue at passport control. | We spent an hour in the queue at passport control. // We spent an hour in a queue at passport control. | «В очереди» → in the queue: ты стоишь внутри ряда людей.
+
+## 125
+6736bc70 | Is there free wifi ___ this ferry? | on // on board // aboard | Паром — транспорт, по которому можно ходить → on this ferry.
+e1dcbdd3 | I rang the bell, but nobody was ___ home. | at // — | «Дома» → at home без the. После was можно и просто home.
+3047fa5d | How many guests were there ___ the wedding? | at | Свадьба — событие → at the wedding, хотя по-русски «на».
+6a98dc5b | Dad broke his hip and spent two weeks ___ hospital. | in // at // on | Лежал как пациент → in hospital без the.
+e23a41e5 | There isn't enough room for five people ___ Tom's car. | in // on // by | В машине только сидят, пройтись нельзя → in Tom's car.
+35758eb0 | Мы были на дне рождения у Даны. | We were at Dana's {birthday party|birthday|birthday celebration}. // We went to Dana's {birthday party|birthday|birthday celebration}. | День рождения — событие → at Dana's birthday party, а не on.
+51cc2c3d | Мы в поезде, связь плохая. | We're on {the|a} train, {|and |so }the {connection|signal|reception|line} is {bad|poor|weak}. // We're on the train, {the connection isn't|the signal isn't|the reception isn't} {good|very good}. // We're on the train, {|and |so }we have a {bad|poor|weak} {connection|signal}. | Поезд — транспорт, по которому можно пройти → on the train.
+f1000751 | Мама уже на работе. | {Mum|Mom|My mum|My mom|My mother|Mum's|Mom's} already at work. // {Mum|Mom|My mum|My mom|My mother} is already at work. // {Mum|Mom|My mum|My mom|My mother} is at work already. // {Mum's|Mom's} at work already. | Устойчиво и без артикля: at work «на работе».
+db5f3211 | We were on a conference in Astana last week. | We were at a conference in Astana last week. // Last week we were at a conference in Astana. | Конференция — событие → at a conference. «На» здесь не on.
+fcbb1d1b | There were no free seats in the bus. | There were no free seats on the bus. | Автобус — общественный транспорт, по салону можно пройти → on the bus.
+bf0fd944 | Dana is ___ the night train to Shymkent, so she'll arrive tomorrow. | on // in // at | Поезд — транспорт, по которому можно пройти, это не машина → on the train.
+87604d7c | You look tired. Did you have a hard day ___ work? | at | «На работе» — устойчивое выражение без артикля: at work.
+bf251c9d | Дана не придёт, она в больнице. | {Dana isn't coming|Dana's not coming|Dana is not coming|Dana won't come|Dana isn't going to come|Dana's not going to come|Dana will not come|Dana won't be coming|Dana can't come}, {|because }she's in {|the }hospital. | Дана там как пациентка → in hospital (BrE) или in the hospital (AmE).
+d41f9abb | Вчера мы были на лекции по анатомии. | We were {at|in} {an anatomy lecture|a lecture on anatomy|the anatomy lecture} yesterday. // Yesterday we were {at|in} {an anatomy lecture|a lecture on anatomy|the anatomy lecture}. // We {went to|attended} {an anatomy lecture|a lecture on anatomy|the anatomy lecture} yesterday. // Yesterday we {went to|attended} {an anatomy lecture|a lecture on anatomy|the anatomy lecture}. | Лекция — мероприятие → at a lecture, хотя по-русски «на».
+ece93512 | We had dinner ___ my aunt's yesterday. | at // in // on | «У тёти», в её доме → at my aunt's.
+
+## 126
+9f790051 | When did you first arrive ___ Canada? | in | Канада — страна, а после arrive перед страной → in, не to.
+316e9561 | Have you ever been ___ Samarkand? | to | «Бывал ли ты там» → have been to + город.
+1d76dc23 | The frog jumped ___ the water and swam away. | into // in | Лягушка была снаружи и попала внутрь, в воду → into.
+651237e6 | Text me when you come ___. | home // to home // at home | После come перед home предлог не нужен: come home.
+6a188f06 | The tourists arrived ___ the museum before it opened. | at // in // to | Музей — здание → arrive at. После arrive нельзя to.
+40f98047 | Добро пожаловать в нашу команду! | Welcome to {our|the} team! | «Добро пожаловать в…» → welcome to, а не welcome in.
+fd0af5ec | Мы приехали на вокзал в полночь. | We {arrived at|got to|reached|came to} the {station|train station|railway station} at midnight. // At midnight, we {arrived at|got to|reached|came to} the {station|train station|railway station}. | Вокзал — здание → arrive at или get to, но не arrive to.
+a173955a | Кошка вылезла из коробки. | The cat {got|climbed|came|crawled} out of the box. | Движение изнутри наружу → out of the box, противоположность into.
+4d733778 | The ambulance arrived to the hospital in four minutes. | The ambulance {arrived at|got to|reached} the hospital in four minutes. | Больница — здание → arrive at. С предлогом to говорят get to.
+0cc7a7ee | Don't get off from the bus until it stops. | Don't get off the bus until it stops. | После get off сразу транспорт, from лишний → get off the bus.
+8142c19a | Excuse me, how do I get ___ the airport from here? | to // at // in | Как добраться куда-то → get to + место.
+31a80a4e | We're moving ___ Germany in September. | to | Переезжаем куда? Это направление → move to Germany.
+1877b09e | Emma came to home with a terrible headache. | Emma came home with a terrible headache. | После came перед home предлог не нужен → came home.
+6efd363c | The nurse pushed the wheelchair ___ the lift, and the doors closed behind them. | into // in // inside | Кресло движется снаружи внутрь лифта → into the lift.
+6d0f9c2c | What time does your flight arrive to Dubai? | What time does your flight {arrive in|get to|get into} Dubai? | Дубай — город → arrive in Dubai. arrive to не бывает.
+
+## 127
+ad11b44a | The menu was only ___ Chinese, so we just pointed at the pictures. | in | На каком языке написано меню → in + язык: in Chinese.
+0b1b37b9 | He lost the game ___ purpose to make his little son happy. | on | Проиграл нарочно, чтобы сын обрадовался → on purpose.
+d20e12ab | Emma broke her arm ___ the age of seven and still remembers the pain. | at | «В возрасте семи лет» → at the age of seven.
+f739098e | Are you in Dubai on holiday or ___ business? | on // in // at | «По делам», а не в отпуске → on business.
+194d7581 | Don't leave the chocolate ___ the sun. It will melt! | in // on // at | «На солнце» по-английски in the sun, как in the shade и in the rain.
+559bd820 | По-моему, этот фильм слишком длинный. | In my {opinion|view}, {this|the|that} {film|movie} is too long. // {This|The|That} {film|movie} is too long, in my {opinion|view}. // I think {|that }{this|the|that} {film|movie} is too long. | «По-моему» → In my opinion: предлог in, не on и не by.
+3d7b9e88 | Я слышал это интервью по радио. | {I heard|I've heard|I have heard|I listened to} {this|that|the} interview on the radio. | «По радио» → on the radio, как on TV и on the phone.
+5050097c | Мы в отпуске до пятницы. | {We're|We are} on {holiday|vacation|leave} {until|till} Friday. // Until Friday {we're|we are} on {holiday|vacation|leave}. | Состояние «в отпуске» → on holiday, в американском on vacation.
+688f8d1c | My boss is in bad mood this morning. | My boss is in a bad mood this morning. | В этом выражении нужен артикль a: in a bad mood.
+7450208d | Help! The kitchen is in fire! | Help! The kitchen is on fire! | «Горит, в огне» → on fire, предлог in здесь ошибка.
+0d954825 | Dana spent two hours ___ the phone with her bank yesterday. | on // in // at | Говорила по телефону два часа → on the phone.
+e863ea08 | The wind was blowing ___ nearly 100 km an hour last night. | at | Скорость ветра → at: at nearly 100 km an hour.
+0438c7a9 | Ты смотрел этот фильм на английском? | {Did you watch|Did you see|Have you seen|Have you watched} {this|that|the} {film|movie} in English? | На каком языке → in + язык: in English, не on English.
+e07738b2 | Этот пациент на строгой диете. | {This|The|That} patient is on a strict diet. | «На диете» → on a diet; прилагательное встаёт после артикля: on a strict diet.
+7ee9c8da | The baby had her first operation ___ the age of three days. | at | В каком возрасте сделали операцию → at the age of three days.
+
+## 128
+23342516 | There is no bridge, so we got to the island ___ boat. | by | На чём добрались, без артикля → by boat.
+ff5c9a9b | I found this old photo ___ chance while I was cleaning my room. | by | «Случайно» → устойчивое by chance, без артикля.
+ceff7b5e | Petrol prices fell ___ only 2 per cent last month. | by | На сколько упали цены → by: fell by only 2 per cent.
+84b5bae7 | The cake was eaten ___ our neighbour's cat. | by // with // from | Пассив was eaten + кто это сделал (кот) → by.
+29334b44 | She cut the pizza ___ a pair of scissors. | with // by // on | Чем резала (инструмент) → with; by назвал бы исполнителя.
+4371b144 | Мы пришли домой пешком. | We {came|got|went} home on foot. // {We walked|We've walked|We have walked} home. | «Пешком» → on foot (не by foot) или просто глагол walk.
+5f6277ce | Я отправлю тебе билеты по электронной почте. | {I'll|I will|I'm going to|I am going to} send you {the|your} tickets {by|via} {email|e-mail}. // {I'll|I will|I'm going to|I am going to} send the tickets to you {by|via} {email|e-mail}. // {I'll|I will|I'm going to|I am going to} email you the tickets. // {I'll|I will|I'm going to|I am going to} email the tickets to you. | Способ отправки, без артикля → by email.
+7185ff60 | Я читаю рассказ Чехова. | {I'm|I am} reading a {short story|story} {by|written by} Chekhov. // {I'm|I am} reading a Chekhov {short story|story}. // {I'm|I am} reading one of Chekhov's {short stories|stories}. | Автор рассказа → by Chekhov, предлог of здесь не подходит.
+bd542ae6 | Did you get here by the taxi? | Did you get here by taxi? // Did you get here in a taxi? | by + транспорт без артикля: by taxi. С артиклем говорят in a taxi.
+44aadd79 | The road was blocked from a fallen tree. | The road was blocked by a fallen tree. | Пассив was blocked: что перекрыло дорогу → by a fallen tree.
+609d3a16 | The pharmacist gave me the wrong tablets ___ mistake. | by // on // with | «По ошибке» → by mistake; с on говорят только on purpose.
+ce154e63 | The injured climber was taken to hospital ___ helicopter. | by | На чём доставили, артикля нет → by helicopter.
+ed5dc145 | The wound was cleaned with a nurse before the operation. | The wound was cleaned by a nurse before the operation. | Медсестра — исполнитель, а не инструмент → by a nurse.
+360a2b02 | The lab usually sends test results ___ email. | by // with // at | Способ связи без артикля → by email.
+545b52da | Операцию сделал опытный хирург. | The {operation|surgery} was {performed|done|carried out} by an experienced surgeon. // An experienced surgeon {performed|did|carried out} the {operation|surgery}. | Кто сделал, в пассиве → by: performed by an experienced surgeon.
+
+## 129
+c24647df | Experts are still looking for the cause ___ the explosion. | of | Причина взрыва: после cause ставим of, а после reason было бы for.
+441fc69c | Tom has sent us an invitation ___ his graduation ceremony. | to | Приглашение на мероприятие → invitation to, не on.
+fb36f930 | There's a big difference ___ hearing and listening. | between | Сравниваем две вещи (A and B) → difference between.
+5acc3f7e | There's a huge demand ___ electric cars at the moment. | for // of // to | Спрос на что-то → demand for, хотя по-русски «на».
+5e2bfc98 | We never got a reply ___ our complaint. | to // of // at | Ответ на жалобу → reply to, как answer to.
+4d7f6258 | Я не знаю причину её решения. | I {don't|do not} know the {reason|reasons} {for|behind} her decision. // I {don't|do not} know what the reason for her decision {is|was}. // I {don't|do not} know why she made {this|that|the} decision. | «Причина чего» → reason for, а не reason of.
+88ae1518 | Она нашла интересное решение этой задачи. | She {found|has found|came up with|has come up with} an interesting solution to {this|the} {problem|task|puzzle|exercise}. // She's {found|come up with} an interesting solution to {this|the} {problem|task|puzzle|exercise}. | Решение чего-то → solution to, предлог of здесь ошибка.
+e6f918f5 | В этом году снизилось число туристов. | {There has been|There's been|There was} a {decrease|fall|drop|decline|reduction} in the number of tourists this year. // This year {there has been|there's been|there was} a {decrease|fall|drop|decline|reduction} in the number of tourists. // The number of tourists {has decreased|has fallen|has dropped|has declined|has gone down|decreased|fell|dropped|declined|went down} this year. // This year the number of tourists {has decreased|has fallen|has dropped|has declined|has gone down|decreased|fell|dropped|declined|went down}. // There {have been|were|are} fewer tourists this year. // This year there {have been|were|are} fewer tourists. | Снижение чего-то → a decrease in, a fall in, не of.
+21acb5be | What was the reason of their argument? | What was the reason for their argument? // What was the cause of their argument? | После reason нужен for; of ставят после cause.
+a673c48c | My flatmate has a difficult relationship to his father. | My flatmate has a difficult relationship with his father. | Отношения с человеком → relationship with, а не to.
+3e877252 | Smoking is still the leading cause ___ lung cancer. | of // for // to | Причина болезни: cause + of; for ставят после reason.
+b8930a2d | Doctors have noticed a sharp rise ___ allergy cases this spring. | in | Рост числа случаев → a rise in, как an increase in.
+6d258904 | В чём разница между веной и артерией? | {What's|What is} the difference between {a vein and an artery|an artery and a vein|veins and arteries|arteries and veins}? | Разница между двумя сосудами → difference between A and B.
+805f9435 | The boy's reaction ___ the vaccine was very mild. | to | Реакция на вакцину → reaction to, а не on.
+bc0512e4 | There was a sudden drop of the patient's blood pressure. | There was a sudden drop in the patient's blood pressure. | Падение какого-то показателя → a drop in, как a fall in.
+
+## 130
+d48db857 | Dana is really nervous ___ her driving test on Monday. | about | Волнуется из-за события (экзамен по вождению) → nervous about.
+89ef82e5 | I'm fed up ___ cooking every single day! | with | «Надоело готовить» → fed up with + -ing.
+1f4f875c | It was very brave ___ Arman to tell the truth. | of | Оценка поступка Армана: It was brave of him to…
+7cd9e6e9 | Mum is still annoyed ___ my brother for breaking the window. | with // on // to | Сердиться на человека → annoyed with, как angry with.
+56d51d73 | The judges were really impressed ___ her voice. | with // of // for | «Впечатлены голосом» → impressed with или impressed by.
+bb493cf1 | Мне надоело спорить. | {I'm|I am} {tired of|sick of|sick and tired of|fed up with} arguing. // {I got|I've got|I have got|I've gotten|I have gotten} tired of arguing. // {I've|I have} had enough of arguing. | «Надоело» → tired of + -ing: tired of arguing.
+062979f2 | Она довольна своей новой работой. | {She's|She is} {pleased with|happy with|satisfied with|content with|happy in} her new job. | Довольна чем-то → pleased with, happy with, предлог of не нужен.
+aa9d84f7 | Извини, что разбудил тебя. | {I'm sorry|I am sorry|Sorry} {for|about} {waking|having woken} you{| up}. // {I'm sorry|I am sorry|Sorry} {|that }{I woke|I've woken|I have woken} you{| up}. // {I'm sorry|I am sorry|Sorry} to {wake|have woken} you{| up}. // I {apologise|apologize} for waking you{| up}. | Извинение за свой поступок → sorry for + -ing: for waking you up.
+a9910b91 | Don't be rude with the driver, please. | Don't be rude to the driver, please. | Как обращаешься с человеком → rude to somebody, не with.
+4c466039 | I feel sorry about Emma — nobody came to her party. | I feel sorry for Emma — nobody came to her party. | Жалеем человека → feel sorry for; about говорят о ситуации.
+1240e690 | It was careless ___ the pharmacist to mix up the labels. | of // to // with | Оценка поступка аптекаря → careless of somebody to do something.
+7de2ea58 | Everyone on the ward was very kind ___ my grandmother. | to // towards // toward | Как обращались с бабушкой → kind to somebody, не with.
+612662b6 | Он переживает из-за завтрашней операции. | {He's|He is} {worried|nervous|anxious|concerned|stressed} about {tomorrow's operation|tomorrow's surgery|the operation tomorrow|the surgery tomorrow|his operation tomorrow|his surgery tomorrow}. // {He's|He is} worrying about {tomorrow's operation|tomorrow's surgery|the operation tomorrow|the surgery tomorrow|his operation tomorrow|his surgery tomorrow}. // {He's|He is} nervous because of tomorrow's {operation|surgery}. | Переживать из-за события → worried about, nervous about.
+56ba40e5 | The patient was satisfied ___ the result of her operation. | with // of // for | Довольна результатом → satisfied with, как pleased with.
+15d369d5 | Не сердись на врача. Он прав. | {Don't|Do not} be {angry with|angry at|annoyed with|annoyed at|mad at|cross with} the doctor. {He's|He is} right. // {Don't|Do not} get {angry with|angry at|annoyed with|annoyed at|mad at|cross with} the doctor. {He's|He is} right. | Сердиться на человека → angry with, в американском также angry at.
+
+## 131
+c32d4ee7 | My brother is brilliant ___ fixing old computers. | at | Отлично умеет что-то делать → brilliant at + -ing, как good at.
+d2b2334b | Italy is famous ___ its pizza and pasta. | for | Чем славится страна → famous for, а не famous with.
+80aa5705 | Asel is responsible ___ booking our hotel. | for | Асель отвечает за бронирование → responsible for + -ing.
+d030c5e5 | Your accent is very similar ___ my uncle's. | to // with // as | «Похож на» → similar to; as бывает после the same.
+0e0fd1e0 | Emma isn't very keen ___ spicy food. | on // of // in | «Не очень любит» → not keen on; после keen о вкусах только on.
+20b598ab | Она гордится своей работой. | {She's|She is} proud of her {work|job}. // She takes pride in her work. | «Гордиться чем-то» → be proud of, без глагола be нельзя.
+97ce04da | Мой дядя женат на актрисе. | My {uncle is|uncle's} married to an {actress|actor}. | «Женат на ком-то» → married to, а не married on или with.
+6e789612 | Тебя интересует история? | Are you interested in history? // Does history interest you? // {Do you have|Have you got} an interest in history? | «Тебя интересует» → Are you interested in…? Предлог in.
+61801b9a | Our dog is afraid from loud noises. | Our dog is afraid of loud noises. | «Боится чего-то» → afraid of; from здесь калька с русского.
+b73116d6 | Life in London is different than life at home. (BrE) | Life in London is different from life at home. // Life in London is different to life at home. | В британском английском different from или different to; than — американский вариант.
+95ae78eb | Are you scared ___ heights? | of // from // before | «Бояться высоты» → scared of heights, как afraid of.
+5f2a5808 | On Sunday the beach was crowded ___ families and small children. | with | Пляж забит людьми → crowded with, но full of.
+3154d95b | Ты очень хорош в шахматах! | {You're|You are} {very good|really good|so good|great|excellent|brilliant} at chess! // {You're|You are} a {very|really} good chess player! // You play chess {very|really} well! | Умение → good at: very good at chess, предлог in не подходит.
+33719f09 | Tom is terrible in remembering names. | Tom is terrible at remembering names. | Плохо что-то делать → terrible at + -ing, как bad at.
+c6a81b83 | Some patients become dependent ___ strong painkillers. | on // upon | Зависимость от лекарств → dependent on, а не from.
+
+## 132
+f718c5d1 | You should apologise ___ your neighbours for the noise. | to | Извиниться перед соседями → apologise to somebody for something.
+15271a40 | Look ___ your shoes! They're covered in mud. | at | Просим посмотреть на что-то → look at + предмет.
+d0c514c2 | Tom explained his idea ___ the whole team. | to | Объяснить что-то кому-то → explain something to somebody.
+3604432b | Could you ___ when you land in Istanbul? | call me // call to me // call at me | «Позвонить кому-то» → call somebody, без предлога: call me.
+669073b4 | It's not nice to laugh ___ other people's mistakes. | at // on // to | Смеяться над чужими ошибками → laugh at.
+c2a27494 | Объясни нам, пожалуйста, эту шутку. | {Please explain|Can you explain|Could you explain|Can you please explain|Could you please explain} {this|the|that} joke to us. // {Explain|Can you explain|Could you explain} {this|the|that} joke to us, please. | «Объясни нам» → explain something to us, а не explain us.
+e873a0aa | Позвони маме завтра. | {Call|Phone|Ring} {Mum|Mom|your mum|your mom|your mother} tomorrow. // Give {Mum|Mom|your mum|your mom|your mother} a {call|ring} tomorrow. | «Позвонить маме» → call Mum, предлог to не нужен.
+f9e69d13 | Он не ответил на мой вопрос. | He {didn't|did not} {answer|reply to|respond to} my question. // He {hasn't|has not} {answered|replied to|responded to} my question. | «Ответить на» → answer без предлога: answer my question.
+e19dc915 | Could you describe me your new flat? | Could you describe your new flat {to|for} me? // Could you describe to me your new flat? | После describe человек идёт через to: describe your flat to me.
+9b008f57 | Let's ask to that policeman where the museum is. | Let's ask that policeman where the museum is. | ask + человек без предлога: ask that policeman.
+f36aa71a | Stop shouting ___ your sister! It wasn't her fault. | at // to // on | Кричать на кого-то со злостью → shout at.
+949d2428 | The clinic hasn't replied ___ my message yet. | to | Ответить на сообщение: reply требует to, а answer без предлога.
+0972eea5 | If the pain gets worse, phone to your doctor. | If the pain gets worse, {phone|call|ring} your doctor. | «Позвони врачу» → phone your doctor, без to.
+95c20c71 | Медсестра объяснила родителям правила. | The nurse {explained|has explained} the rules to {the|her|his} parents. // The nurse {explained|has explained} to {the|her|his} parents what the rules {were|are}. | «Объяснить родителям» → explain the rules to the parents, с to.
+b38d17b9 | Could you ___ this rash, please? It appeared two days ago. | look at // look // look to | Посмотреть на сыпь → look at + предмет, без at нельзя.
+
+## 133
+814eef3a | Emma wants to apply ___ a job at the airport. | for | Подать заявку на работу → apply for a job.
+71e45c62 | Who's going to look ___ your cat while you're away? | after | Присмотреть за котом → look after; look for значило бы «искать».
+fb46d502 | We'll ___ the budget at the next meeting. | discuss // discuss about // discuss on | «Обсудить бюджет» → discuss сразу с дополнением, без предлога.
+f50f6eab | Tom is leaving London ___ Paris on Friday. | for // to // in | Уехать из A в B → leave A for B.
+cdd47300 | Do you care ___ what other people think? | about // on // of | «Тебе важно, что думают другие?» → care about.
+97e3b02d | Мы ищем новую квартиру. | {We're|We are} {looking for|searching for|trying to find} a new {flat|apartment}. | Процесс поиска → look for: we're looking for a new flat.
+ffd52911 | Нам нужно обсудить твой план. | We {need to|have to|must|should} {discuss|talk about} your plan. // {We've|We have} got to {discuss|talk about} your plan. | «Обсудить план» → discuss your plan без about или talk about.
+24671d9f | Кто позаботится о билетах? | {Who will|Who'll|Who is going to|Who's going to} {take care of|look after|deal with|handle|sort out|see to} the tickets? // {Who is|Who's} {taking care of|looking after|dealing with|handling|sorting out} the tickets? | Взять дело на себя → take care of the tickets.
+63ec3726 | Can we discuss about our holiday plans tonight? | Can we discuss our holiday plans tonight? // Can we talk about our holiday plans tonight? | discuss без about; с about говорят talk about our plans.
+efcb6d58 | She asked the waiter a clean glass. | She asked the waiter for a clean glass. | Попросила у официанта предмет → ask somebody for something.
+c2e48c94 | My aunt looks ___ her three grandchildren every weekend. | after // for // at | Тётя сидит с внуками, заботится о них → look after.
+48a74a3f | She asked the dentist ___ a painkiller because her tooth hurt. | for | Попросила обезболивающее → ask somebody for something.
+2da823c1 | The surgeons are discussing about a difficult case. | The surgeons are discussing a difficult case. // The surgeons are talking about a difficult case. | discuss + дополнение сразу: discussing a difficult case, без about.
+a1147a54 | After a stroke, many patients need someone to look ___ them at home. | after | Ухаживать за больным дома → look after.
+3715cc1d | Он подал заявление на визу. | He {applied|has applied} for {a|the|his} visa. // He's applied for {a|the|his} visa. // He {submitted|has submitted|made|has made} {a visa application|an application for a visa|his visa application}. | Подать заявление на визу → apply for a visa, не apply on.
+
+## 134
+fe6e114e | I was so happy to hear ___ Tom. He sent me a long letter. | from | Том сам прислал письмо, весть от него → hear from.
+c1830de9 | I know her face, but I can't think ___ her name. | of | Имя не приходит в голову → think of; think about — обдумывать.
+19f60667 | On admission, the patient complained ___ nausea and fever. | of | Жалоба на симптомы у врача → complain of.
+7f7c1bdf | Her voice reminds me ___ a famous singer. | of // about // from | Голос похож на голос певицы → remind somebody of.
+5b883b68 | It's a tiny village. Most people have never heard ___ it. | of // from // at | Люди не знают, что деревня существует → never heard of it.
+410b5692 | Ты когда-нибудь слышал об этой болезни? | Have you ever heard of this {disease|illness|condition}? // Did you ever hear of this {disease|illness|condition}? | Знаешь ли ты, что такая болезнь есть → hear of.
+d67aea84 | Что она думает о новом фильме? | What does she think {of|about} the new {film|movie}? // {What's|What is} her opinion {of|on|about} the new {film|movie}? | Спрашиваем мнение → think of или think about, вопрос с What.
+82f829aa | Напомни ему о лекарстве. | {Remind|Please remind} him about {the|his} {medicine|medication|meds}. // Remind him about {the|his} {medicine|medication|meds}, please. | Напомнить, чтобы не забыл → remind him about, без to.
+8795985c | Emma dreamt on a huge snake last night. | Emma {dreamt|dreamed} {about|of} a huge snake last night. | Видеть во сне → dream about (реже of), но не on.
+23114972 | Don't answer now. Think of it for a few days. | Don't answer now. Think about it for a few days. // Don't answer now. Think it over for a few days. // Don't answer now. Consider it for a few days. | Обдумывать несколько дней → think about; think of значит «придумать».
+7db37edd | This taste always reminds me ___ summers in the village. | of // about // on | Вкус вызывает воспоминание о лете → remind somebody of.
+f285e954 | I've just heard ___ your exam results. Well done! | about | Узнал новость о результатах → hear about; hear from — от человека.
+293bf682 | Мальчик жалуется на боль в животе. | The boy {complains|is complaining} of {stomach pain|stomach pains|abdominal pain|a stomach ache|a stomachache|stomach ache|stomachache|pain in his stomach|a pain in his stomach|pain in the stomach|a pain in the stomach|pain in the abdomen|tummy ache|a tummy ache|belly pain|pain in his abdomen}. | Жалоба на симптом → complain of, а не complain on.
+3fb76f79 | What did you think ___ the food at that café? | of // on // for | Спрашиваем мнение о еде → think of или think about.
+a085ada2 | These symptoms remind me about my very first patient. | These symptoms remind me of my very first patient. | Симптомы напоминают прошлый случай, вызывают воспоминание → remind me of.
+
+## 135
+3380d59b | Many people in this city suffer ___ asthma because of the smog. | from | Страдать от болезни (здесь астмы) → suffer from.
+1dc6162b | This course consists ___ ten lectures and a final test. | of | Курс состоит из лекций → consist of, а не from.
+c21e0712 | Arman always keeps his promises, so you can rely ___ him. | on // upon | Положиться на человека → rely on (формально rely upon).
+11c63924 | Emma's brother accused her ___ reading his messages. | of // in // for | Обвинить кого-то в чём-то → accuse somebody of + -ing.
+92a97748 | Who's going to pay ___ the pizza? | for // — // with | Пицца — это покупка, а не счёт → pay for.
+bb97ff29 | Цена зависит от размера. | The price depends on the size. // {The price|The cost} {depends|is dependent} on {the|its} size. // Price depends on size. // {The price|The cost} depends on size. | Зависеть от → depend on. Цена — 3-е лицо: depends.
+43cc406d | Моя мама страдает от бессонницы. | My {mum|mom|mother} {suffers|is suffering} from insomnia. // {My mum's|My mom's|My mother's} suffering from insomnia. | Страдать от бессонницы → suffer from insomnia, артикль не нужен.
+1036e8f7 | Поздравляю с окончанием университета! | {Congratulations|Congrats} on {finishing|graduating from|completing} {university|uni|college}! // {Congratulations|Congrats} on {your graduation|graduating|your graduation from university}! // {I congratulate you|Well done} on {finishing|graduating from|completing} {university|uni|college}! // {Congratulations|Congrats} on {completing|finishing|getting} your degree! // Congratulations on your university graduation! // I congratulate you on {your graduation|graduating}! | Поздравить с достижением → Congratulations on, действие после on в форме -ing.
+b75bcc1b | The dose depends from the child's weight. | The dose depends on the child's weight. | Доза зависит от веса → depends on; from здесь калька с русского.
+0b8d018c | Thank you about the lovely flowers! | Thank you for the lovely flowers! // Thanks for the lovely flowers! | Благодарить за цветы → thank you for.
+f93b1cfe | The passengers blamed the airline ___ losing their bags. | for // in // on | Винить кого-то за что-то → blame somebody for + -ing.
+53804324 | Always wear gloves: they protect you ___ germs. | from // against | Защищать от микробов → protect from (или against).
+6d590929 | Кто заплатит за такси? | {Who'll|Who will|Who's going to|Who is going to} pay for the {taxi|cab}? // {Who's|Who is} {paying|gonna pay} for the {taxi|cab}? // Who pays for the {taxi|cab}? // {Who'll|Who will} be paying for the {taxi|cab}? | Такси — услуга, которую оплачивают → pay for the taxi.
+2397fba2 | The player was accused in cheating during the match. | The player was accused of cheating during the match. | Обвинить в обмане → accused of cheating; русское «в» здесь = of.
+cbbce92d | Everyone congratulated Dana ___ winning the chess tournament. | on | Поздравить с победой → congratulate somebody on + -ing.
+
+## 136
+8b90172d | The company provides new employees ___ a laptop. | with | Обеспечить сотрудников ноутбуком → provide somebody with something.
+d703dbef | My grandmother prefers radio ___ TV. | to // over | Радио ей нравится больше телевизора → prefer A to B, без than.
+09d8e4e9 | Someone broke ___ our neighbours' house while they were on holiday. | into | Вломиться в дом → break into + место.
+115f3966 | It's hard to concentrate ___ driving when the kids are shouting. | on // in // at | Сосредоточиться на вождении → concentrate on + -ing.
+dfadf07c | A terrible thing happened ___ my neighbour last night. | to // with // at | Случиться с кем-то → happen to; русское «с» не переводим как with.
+a5619f83 | Он тратит слишком много времени на видеоигры. | {He spends|He's spending|He is spending|He wastes|He's wasting|He is wasting} too much time {on|playing} {video games|computer games|videogames}. // {He spends|He's spending|He is spending} too much time gaming. | Тратить время на что-то → spend time on (не for); можно и spend time playing.
+dd1a46db | Эту статью перевели на английский. | This article has been translated into English. // {This|The} {article|paper} {has been|was} translated into English. // {They|They've|They have|Someone|Somebody|Someone has|Somebody has} translated {this|the} {article|paper} into English. | Перевести на английский → translate into English, не on.
+51c21e32 | Я верю в любовь с первого взгляда. | {I|I do} believe in love at first sight. | Верить в существование любви → believe in.
+ab78d34e | This clinic specialises on eye surgery. | This clinic {specialises|specializes} in eye surgery. | Специализироваться на операциях → specialise in, а не on.
+3d6780b2 | The cyclist crashed to a parked van. | The cyclist crashed into a parked van. | Врезаться в фургон → crash into: движение и удар.
+55716a7c | Please cut the cake ___ eight equal pieces. | into // on // by | Разрезать на куски → cut into: into показывает результат.
+65a4d390 | Three hundred guests were invited ___ the opening ceremony. | to | Пригласить на церемонию → invite to.
+25f7a292 | Turn the radio off, I'm trying to concentrate at my essay. | Turn the radio off, {I'm|I am} trying to concentrate on my essay. | Сосредоточиться на эссе → concentrate on, а не at.
+fd687b78 | Что случилось с твоей рукой? | What happened to your {arm|hand}? // {What's|What has} happened to your {arm|hand}? | Что случилось с рукой → happen to, а не with.
+67bbf236 | Our neighbour insisted ___ driving us to the airport. | on // in // to | Настоять на том, чтобы подвезти → insist on + -ing.
+
+## 137
+524a64d0 | I can't hear you with my headphones on. I'll take ___ ___. | them ... off | Снять наушники → take off; местоимение them ставим в середину.
+d152a13e | The puzzle was too hard, so after an hour we gave ___. | up | Задача слишком трудная, бросили попытки → give up.
+5133c4ba | The lift has broken ___ again, so we have to use the stairs. | down | Лифт сломался, идём по лестнице → break down.
+f3d5e737 | The heater is still on. Could you switch ___? | it off // off it // off | Местоимение it стоит между глаголом и частицей → switch it off.
+72d97fdd | How did Emma ___ in her driving test? | get on // get up // get off | «Как она справилась с экзаменом?» → How did she get on? (BrE).
+e1e30bc2 | Включи вентилятор, пожалуйста. | Turn on the fan, please. // {Turn on|Switch on|Put on} the fan, please. // {Turn|Switch|Put} the fan on, please. // Please {turn on|switch on|put on} the fan. // Please {turn|switch|put} the fan on. // {Can|Could|Would} you {turn on|switch on|put on} the fan{|, please}? // {Can|Could|Would} you {turn|switch|put} the fan on{|, please}? // {Can|Could} you please {turn on|switch on|put on} the fan? // {Can|Could} you please {turn|switch|put} the fan on? | Включить прибор → turn on / switch on; существительное до или после частицы.
+7b305845 | Мы узнали, где он живёт. | We found out where he lives. // {We|We've|We have} {found out|learned|learnt|discovered|figured out} where he {lives|lived}. | Выяснить информацию → find out; просто found значит «нашли».
+85862e68 | Никогда не сдавайся! | Never give up! // {Don't|Do not} ever give up! // Never ever give up! | Сдаваться → give up. «Никогда не…» в приказе → Never + глагол.
+9a31c9c6 | This form is important, so don't throw away it. | This form is important, so {don't|do not} throw it {away|out}. | Местоимение it ставим между глаголом и частицей → throw it away.
+fc0c0cbe | The coffee machine is ready. You can switch on it now. | The coffee machine is ready. You can {switch|turn} it on now. | Местоимение it не может стоять после частицы → switch it on.
+0f54b097 | My parents land at six, so I'll pick ___ from the airport. | them up // up them // up | Встретить и забрать → pick up; местоимение them в середине.
+684deb48 | Could you find ___ what time the last train leaves? | out | Выяснить время поезда, то есть информацию → find out.
+ab56c93f | Сними очки и закрой глаза. | {Take off your glasses|Take your glasses off} and {close|shut} your eyes. | Снять очки → take off; glasses можно поставить до или после off.
+e7a98569 | These jeans look nice. Why don't you try on them? | These jeans look nice. Why don't you try them on? | Местоимение them ставим между глаголом и частицей → try them on.
+43fe28f9 | Open your mouth, stick ___ your tongue and say "aah". | out | Высунуть язык → stick out: частица out показывает направление наружу.
+
+## 138
+8a94bbe5 | You need to fill ___ this questionnaire before you see the dentist. | in // out | Заполнить анкету → fill in (BrE) или fill out (AmE).
+c74cb1c3 | I hate washing up, so I eat ___ almost every day. | out | Не хочет мыть посуду, значит, ест вне дома → eat out.
+8e272c74 | Aidar dropped ___ of medical school and opened a bakery. | out | Бросить учёбу → drop out of + место учёбы.
+5b2e46ac | The door closed behind us, and we were locked ___ in the rain. | out // in // off | Стоим под дождём, значит, снаружи → locked out.
+b95556b6 | When we started singing, the whole bus joined ___. | in // out // up | Все подхватили песню, то есть присоединились → join in.
+55b3cd80 | Они въезжают в новый дом в субботу. | They're moving into their new house on Saturday. // {They're|They are} moving {into|to} {their|a|the} new {house|home} on Saturday. // {They're going to|They'll} move {into|to} {their|a|the} new {house|home} on Saturday. // They move into their new {house|home} on Saturday. // On Saturday {they're going to|they'll} move {into|to} {their|a|the} new {house|home}. // On Saturday {they're|they are} moving {into|to} {their|a|the} new {house|home}. | Въехать в дом → move into + место. План на субботу → Present Continuous.
+d92b5581 | Заходи ко мне после работы. | Drop in after work. // {Drop|Pop|Come|Stop} by after work. // {Drop in on|Come and see|Come to see|Come see|Visit} me after work. // {Pop in|Come over|Come round|Come around|Pop over|Pop round|Drop round|Drop over|Stop in} after work. // {Come to|Come over to|Come round to|Drop by|Stop by|Come by|Pop round to} my {place|house} after work. // Drop in to see me after work. // Drop in at my place after work. | Заглянуть в гости без церемоний → drop in (или drop by).
+29951262 | Зачеркни неправильный ответ. | Cross out the wrong answer. // {Cross|Strike} out the {wrong|incorrect} answer. // Cross the {wrong|incorrect} answer out. | Зачеркнуть на листе → cross out; объект до или после частицы.
+170e72e8 | Two runners dropped out the marathon because of the heat. | Two runners dropped out of the marathon because of the heat. | Сойти с марафона → drop out of: перед событием нужен of.
+ef63569d | I didn't know the answer to question five, so I left out it. | I {didn't|did not} know the answer to question five, so I left it out. | Пропустить → leave out; местоимение it в середине: left it out.
+bdff21ef | We've just arrived. Let's check ___ and leave our bags in the room. | in // out // into | Только приехали в отель, пора заселиться → check in.
+27d7348a | The landlord wants the flat back, so we have to move ___ by Sunday. | out | Хозяин забирает квартиру, надо съехать → move out.
+95c46278 | My grandparents moved in a smaller house in spring. | My grandparents moved {into|to} a smaller house in spring. | После move указано место, дом → move into (или to), а не in.
+c221a7f2 | The laptop isn't charging. Did you plug it ___? | in // out // on | Не заряжается, значит, не включён в розетку → plug in.
+86f97d73 | Ты пропустил одно слово в этом предложении. | You left out one word in this sentence. // {You|You've|You have} {left out|missed|missed out|omitted|skipped} {one|a} word in this sentence. // {You|You've|You have} left {one|a} word out {in|of|from} this sentence. // {You|You've|You have} left {one|a} word out. // {You|You've|You have} left out {one|a} word {from|of} this sentence. // {You|You've|You have} {omitted|missed out} {one|a} word from this sentence. // {You're|You are} missing {one|a} word in this sentence. | Пропустить, не включить слово → leave out; прошедшее left out.
+
+## 139
+2896ce7d | The printer has run ___ of ink again. | out | Чернила закончились → run out of + то, что кончилось.
+c7669d6a | The engineers carried ___ several tests before the launch. | out | Провести испытания → carry out tests.
+6c680a60 | The campfire went ___ because we had no more wood. | out | Дрова кончились, костёр погас сам → go out.
+89f3ef76 | It took me an hour to ___ the answer to this physics problem. | work out // work up // work off | Вычислить, найти ответ к задаче → work out.
+eab08144 | A girl outside the station ___ free magazines to passengers. | handed out // found out // turned out | Раздавать журналы прохожим → hand out something to somebody.
+f5601cc6 | Она тренируется три раза в неделю. | She {works out|exercises|trains} three times {a|per|each|every} week. | Тренироваться → work out. Регулярно, she → works out.
+011acf9f | Фильм оказался очень скучным. | The film turned out to be very boring. // {The film|The movie} {turned out|turned out to be|proved to be|proved} {very|really|so} boring. // {It turned out|It turned out that} {the film|the movie} was {very|really|so} boring. | Оказаться каким-то → turn out (to be) + прилагательное.
+dfbd8241 | В итоге всё сложилось хорошо. | Everything worked out well in the end. // {Everything|It all} {worked|turned} out {well|fine|all right|alright|okay|OK} in the end. // In the end, {everything|it all} {worked|turned} out {well|fine|all right|alright|okay|OK}. // {Everything|It all} worked out in the end. // In the end, {everything|it all} worked out. // {Everything|It all} went well in the end. // In the end, {everything|it all} went well. // {Everything|It all} {worked out|turned out} for the best in the end. | Сложиться, получиться (о ситуации) → work out; прошедшее worked out.
+3e9b7d38 | Hurry up, we're running out time! | Hurry up, {we're|we are} running out of time! | У нас заканчивается время → run out of time, of обязателен.
+0c244cf6 | The Wi-Fi has stopped working. Can you sort out it? | The Wi-Fi has stopped working. Can you sort it out? // The Wi-Fi has stopped working. Can you sort that out? | Местоимение it ставим между глаголом и частицей → sort it out.
+70289e4e | I can't save the video: my phone has ___ of space. | run out // worked out // found out | Место в телефоне закончилось → run out of.
+be244628 | It turned ___ that we had booked the wrong hotel. | out | «Оказалось, что отель не тот» → It turned out that…
+8ce688e7 | Потуши костёр перед сном. | Put out the fire before you go to bed. // {Put out|Extinguish} the {fire|campfire|bonfire} before {bed|going to bed|you go to bed|going to sleep|you go to sleep|bedtime|sleeping}. // Put the {fire|campfire|bonfire} out before {bed|going to bed|you go to bed|going to sleep|you go to sleep|bedtime|sleeping}. // Before {going to bed|you go to bed|going to sleep|you go to sleep}, {put out|extinguish} the {fire|campfire|bonfire}. // Before {going to bed|you go to bed|going to sleep|you go to sleep}, put the {fire|campfire|bonfire} out. | Потушить костёр самому → put out; go out значит «погаснуть».
+d03e2724 | Emma pointed ___ that the date on the ticket was wrong. | out | Обратить внимание на ошибку → point out that…
+ad7e6c80 | Мне нужно узнать адрес клиники. | I need to find out the address of the clinic. // {I need to|I have to|I've got to|I must} {find out|get} {the address of the clinic|the clinic's address|the clinic address}. // {I need to|I have to|I've got to|I must} find out what the {address of the clinic|clinic's address} is. | Узнать информацию, здесь адрес → find out.
+
+## 140
+157165df | Put ___ your gloves before you touch the wound. | on | Надеть перчатки (действие) → put on, а не wear.
+cc689373 | They called ___ the picnic because it was pouring with rain. | off | Ливень, пикник отменили → call off.
+ba013cc5 | We set ___ at dawn and reached the lake by noon. | off // out | Отправиться в путь на рассвете → set off (или set out).
+749e8401 | Where can I ___ these trousers? I'm not sure about the size. | try on // try off // put off | Не уверен в размере, надо примерить → try on.
+f7b90c1b | Arman keeps ___ his visit to the dentist because he's scared. | putting off // putting on // taking off | Боится и всё время откладывает → put off; после keep нужна форма -ing.
+00902b2b | Выключи компьютер перед уходом. | Turn off the computer before you leave. // {Turn off|Switch off|Shut down} {the|your} computer before {you leave|leaving|you go}. // {Turn|Switch} {the|your} computer off before {you leave|leaving|you go}. // Shut {the|your} computer down before {you leave|leaving|you go}. // Before {you leave|leaving|you go}, {turn off|switch off|shut down} {the|your} computer. // Before {you leave|leaving|you go}, {turn|switch} {the|your} computer off. // Before {you leave|leaving|you go}, shut {the|your} computer down. | Выключить технику → turn off / switch off, а не close.
+0c5cab6e | Что происходит в соседней комнате? | {What's|What is} {going on|happening} in the {next room|room next door|adjacent room|neighbouring room|neighboring room}? // {What's|What is} {going on|happening} next door? | «Что происходит?» → What's going on? Прямо сейчас → Continuous.
+7309a589 | Наш самолёт взлетает через десять минут. | Our plane takes off in ten minutes. // Our {plane|flight|aeroplane|airplane} {takes off|is taking off|will take off|will be taking off|is going to take off} in {ten|10} minutes. // {Our plane's|Our flight's} {taking off|going to take off} in {ten|10} minutes. // In {ten|10} minutes our {plane|flight} {takes off|will take off|is taking off}. | Взлетать (о самолёте) → take off; по расписанию подходит Present Simple.
+f8d75bb2 | It's dark in here. Can you open the light? | It's dark in here. Can you {turn on|switch on|put on} the light? // It's dark in here. Can you {turn|switch|put} the light on? | Включить свет → turn on / switch on. Open the light — калька.
+9dbd1d3c | The meeting isn't urgent, so let's put off it. | The meeting isn't urgent, so let's put it off. | Местоимение it ставим между глаголом и частицей → put it off.
+a06cb43e | The bride changed her mind, so the wedding was ___. | called off // put on // set off | Невеста передумала, свадьбу отменили → call off.
+ceea8de1 | You're not watching the TV, so please switch it ___. | off | Телевизор никто не смотрит, его надо выключить → switch off.
+6ca44756 | Я не хочу откладывать покупку билетов. | I don't want to put off buying the tickets. // I {don't|do not} want to {put off|postpone|delay} {buying|buying the|buying my|buying our} tickets. // I {don't|do not} want to {put off|postpone|delay} the purchase of {tickets|the tickets}. | Откладывать → put off; действие после него в форме -ing: buying.
+e58d9f64 | My cousin ___ ten kilos after he quit smoking. | put on // put off // tried on | Набрать десять кило → put on (weight).
+8e8a852e | It's hot in here. You can put off your jumper. | It's hot in here. You can take off your jumper. // It's hot in here. You can take your jumper off. | Жарко, свитер надо снять → take off; put off значит «отложить».
+
+## 141
+f68fa0e2 | Do you get ___ with your flatmates, or do you often argue? | on // along | Ладить с соседями → get on with (AmE get along with).
+af1bd1fb | Grandad dozed ___ in his armchair with the newspaper on his knees. | off | Задремать в кресле → doze off.
+494d27ff | The break is over, so let's carry ___ with the experiment. | on | Перерыв закончился, продолжаем опыт → carry on with something.
+24cc164d | The librarian ___ for talking too loudly. | told us off // told off us // showed us off | Отругать → tell off; местоимение us ставим в середину.
+a9c3a406 | Stop ___! Everyone knows you can speak four languages. | showing off // showing on // telling off | Хвастаться знанием языков → show off; после stop форма -ing.
+085c064f | Как у тебя дела на новой работе? (get on) | How are you getting on {at|in|with} {your|the} new job? | «Как успехи?» о текущем периоде → How are you getting on?
+298aa94c | Сигнализация сработала в три часа ночи. | The alarm went off at three in the morning. // The {alarm|burglar alarm|security alarm} went off at {three|3} {in the morning|a.m.|am|o'clock in the morning}. // At {three|3} {in the morning|a.m.|am|o'clock in the morning}, the {alarm|burglar alarm|security alarm} went off. // The alarm was triggered at {three|3} {in the morning|a.m.|am}. | Сработать (о сигнализации) → go off; прошедшее went off.
+e4e710ea | Продолжай, не останавливайся. | {Go on|Carry on|Keep going|Continue|Keep on}, {don't|do not} stop. | «Продолжай!» → Go on! / Carry on! Частица on = продолжение.
+f33481d0 | Tom keeps to lose his umbrella. | Tom {keeps|keeps on} losing his umbrella. | Постоянно что-то делать → keep (on) + -ing, а не to lose.
+b534cc21 | She gets on with well her mother-in-law. | She gets {on|along} well with her mother-in-law. | Well стоит перед with → get on well with somebody.
+57e8b72c | The bus was so warm that half the passengers nodded ___. | off // on // up | В тепле пассажиры задремали → nod off.
+bccf034a | I'll be quiet so you can get ___ with your essay. | on | Продолжать писать эссе → get on with something.
+ee99ab94 | Dana gets on good with all her classmates. | Dana gets {on|along} well with all her classmates. | После глагола нужно наречие → get on well, а не good.
+ab36a312 | I nearly dozed ___ at the wheel, so I stopped for a coffee. | off | Чуть не задремать за рулём → doze off.
+4a6e6eb6 | Продолжай принимать таблетки ещё неделю. | Keep taking the tablets for another week. // {Keep|Keep on|Carry on|Go on|Continue} taking {the|your} {tablets|pills} for {another|one more} week. // {Keep|Carry on|Continue} taking {tablets|pills} for {another|one more} week. // Continue to take {the|your} {tablets|pills} for {another|one more} week. | Продолжать делать что-то → keep (on) / carry on + -ing.
+
+## 142
+ad5b57b8 | Everyone stood up for the anthem and then sat ___ again. | down | Сначала встали, потом сели → sit down.
+64ebc5e2 | My loan application was turned ___ because I don't have a job. | down | Заявку на кредит отклонили → turn down, здесь в пассиве.
+aad78bdd | They're going to knock ___ the old stadium and build a park. | down | Снести стадион → knock down (down = разрушить).
+84704b9b | Can you ___ the radio? I love this song. | turn up // turn down // stand up | Песня нравится, хочется громче → turn up.
+dd173a76 | I promised to help Asel, and I can't let ___. | her down // down her // her up | Подвести → let down; местоимение her ставим в середину.
+94805931 | Успокойся, всё под контролем. | Calm down, {everything is|everything's|it's all|it is all} under control. | Успокоиться → calm down (down = спокойнее).
+4ab86ded | Запиши мой новый номер телефона. | {Write|Note|Take|Jot} down my new {phone number|telephone number|number}. // {Write|Note|Take|Jot} my new {phone number|telephone number|number} down. | Записать → write down; объект до или после частицы.
+d1ee2313 | Мой отец старается меньше курить. | My father is trying to cut down on smoking. // {My father|My dad} {is trying|tries} to {cut down on smoking|cut back on smoking|smoke less|cut down on cigarettes}. // {My father's|My dad's} trying to {cut down on smoking|cut back on smoking|smoke less|cut down on cigarettes}. | Сократить курение → cut down on; можно и просто smoke less.
+028359d2 | That box is too heavy for you. Put down it! | That box is too heavy for you. Put it down! | Местоимение it ставим между глаголом и частицей → put it down.
+f1d9c8ff | I can't hear anything. Please turn down the volume. | I can't hear anything. Please {turn up the volume|turn the volume up}. | Ничего не слышно, звук надо прибавить → turn up.
+c15094a6 | We're spending too much, so let's ___ on taxis. | cut down // cut up // turn down | Тратим много, надо сократить поездки на такси → cut down on.
+bf7f7b89 | The factory closed ___ in May, and 200 people lost their jobs. | down | Завод закрылся насовсем → close down.
+4223bc0c | Он отклонил наше приглашение. | {He|He's|He has} {turned down|declined|refused|rejected} our invitation. // {He|He's|He has} turned our invitation down. | Отклонить приглашение → turn down (= decline, refuse).
+7712ba7c | My legs were tired, so I sat up on a bench. | My legs were tired, so I sat down on a bench. // My legs were tired, so I sat on a bench. | Ноги устали, хочется сесть → sit down; sit up значит «выпрямиться».
+b2780ed0 | Take a deep breath and try to ___. The exam isn't until Friday. | calm down // calm up // cut down | Глубокий вдох помогает успокоиться → calm down.
+
+## 143
+a12c3663 | My dad took ___ chess when he retired. | up | Начал новое хобби на пенсии → took up chess.
+65cbdefd | The plumber was supposed to come at ten, but he didn't turn ___. | up | Мастер так и не появился → turn up (= show up).
+378349de | If you run faster, you'll catch ___ with the others. | up | Бежать быстрее, чтобы догнать остальных → catch up with somebody.
+27a0950b | I ___ in a big family with four brothers. | grew up // brought up // grew | Вырасти в семье (о себе) → grew up. brought up — воспитал кого-то другого.
+206b7ca1 | The café was full, so we ___ eating pizza in the park. | ended up // ended // turned up | Не планировали, но так вышло → ended up + -ing.
+39d81e31 | Моя мама выросла в Караганде. | My {mum|mom|mother} grew up in Karaganda. // My {mum|mom|mother} was {brought up|raised} in Karaganda. | Вырасти в городе (о себе) → grew up, без was.
+d49bb1cf | Они открыли языковую школу в прошлом году. | They {opened|set up|started|founded|established} a language school last year. // Last year they {opened|set up|started|founded|established} a language school. | Открыть, основать школу → set up (или open / start / found).
+b2d4c772 | Молодец, так держать! | {Well done|Good job|Great job|Good work|Great work|Nice work|Nice job|Good for you}, keep it up! // You're doing great, keep it up! // {Well done|Good job|Great job|Good work|Great work|Nice work|Nice job}, keep up the good work! | «Так держать» → keep it up: не снижай уровень.
+588ce8fe | Asel's aunt grew her up after the accident. | Asel's aunt brought her up after the accident. // Asel's aunt raised her after the accident. // After the accident, Asel's aunt brought her up. | Тётя воспитала Асель, есть объект her → brought her up, а не grew.
+006d0a72 | Dana always cleans it the kitchen up after cooking. | Dana always cleans up the kitchen after cooking. // Dana always cleans the kitchen up after cooking. // Dana always cleans the kitchen after cooking. | Объект уже есть — the kitchen, поэтому it лишнее: cleans up the kitchen.
+7f66ba10 | We waited for our guide for an hour, but nobody ___. | turned up // took up // ended up | Никто не пришёл → turned up (= showed up).
+ae63bb48 | I went in for some milk and ended ___ spending 20,000 tenge. | up | Хотел купить только молоко, а в итоге потратил много → end up + -ing.
+96f0a094 | Тома воспитал старший брат. | Tom was {brought up|raised} by his {older|elder|big} brother. // Tom's {older|elder|big} brother {brought him up|raised him}. // His {older|elder|big} brother {brought Tom up|brought up Tom|raised Tom}. | Воспитать кого-то → bring up; в пассиве was brought up by.
+ecfbd759 | Мой папа бросил пить кофе в прошлом году. | My {dad|father} {gave up|quit|stopped} drinking coffee last year. // My {dad|father} {gave up|quit} coffee last year. // My {dad|father} gave coffee up last year. // Last year my {dad|father} {gave up|quit|stopped} drinking coffee. // Last year my {dad|father} {gave up|quit} coffee. | Бросить привычку → give up + -ing: gave up drinking coffee.
+c0f17873 | Medicine changes so quickly that doctors struggle to keep ___ with it. | up | Врачам трудно успевать за новым в медицине → keep up with.
+
+## 144
+9305a85c | I couldn't remember the recipe, so I had to look it ___ online. | up | Найти рецепт в интернете → look it up, местоимение стоит посередине.
+d6ab4dea | Our group has to come ___ ___ a topic for the project by Monday. | up ... with | Придумать тему → come up with: нужны и up, и with.
+9cf32afa | Arman is saving ___ for a new bike. | up // - | Копить на велосипед → save up for; без up тоже верно.
+10a229d4 | You failed one test, that's all. ___! You'll pass next time. | Cheer up // Clear up // Make up | Подбадриваем расстроенного человека → Cheer up!
+a6129dcd | I don't know how nurses ___ rude patients. | put up with // put up // hold up | Терпеть грубых пациентов → put up with; перед дополнением нужен with.
+99c6a2a4 | Не верь ему, он всё выдумал. | Don't {believe|trust} him, he {made it all up|made everything up|made up everything|made all of it up|made it up|made that all up|invented everything|invented it all}. // Don't {believe|trust} him, {he's|he has} {made it all up|made everything up|made it up|invented everything}. // Don't {believe|trust} him, {he|he's|he has} made the whole {thing|story} up. | Выдумать неправду → make up; it стоит посередине: made it all up.
+c7d420e3 | Как ты терпишь эту жару? | How {do|can} you {put up with|stand|bear|tolerate|endure|take} {this|the} heat? | Терпеть неприятное → put up with, все три слова вместе.
+5918151c | Почему они расстались? | Why did they {break up|split up|separate|split}? // Why have they {broken up|split up|separated|split}? | Пара рассталась → break up или split up.
+89d3c706 | If you have a problem, bring up it at the meeting. | If you have a problem, bring it up at the meeting. // If you have a problem, raise it at the meeting. | it — местоимение, поэтому стоит посередине: bring it up.
+ebb51827 | The waiter mixed our orders up with. | The waiter mixed up our orders. // The waiter mixed our orders up. | Перепутал заказы → mixed up our orders; with в конце лишнее.
+7952f0a6 | Nobody wanted to ___ the question of money at the meeting. | bring up // come up // cheer up | Поднять вопрос самому → bring up; come up — вопрос возникает сам.
+a582c6c2 | The ambulance was ___ (hold up) by heavy snow. | held up | Скорую задержал снег → пассив was held up.
+e7333782 | Dana came up a great name for our team. | Dana came up with a great name for our team. | Придумать название → come up with; без with фраза не работает.
+bda1e91d | Tom ___ our birthdays and sent me a present in March, not May. | mixed up // broke up // saved up | Том перепутал даты → mixed up our birthdays.
+c2a683d7 | How do you put up the smell of paint in here? | How do you put up with the smell of paint in here? | Терпеть запах → put up with, нужен with.
+
+## 145
+367f8ad2 | Tom rang while you were out. Can you call him ___ after lunch? | back | Он звонил, теперь ты в ответ → call him back.
+86f50a70 | This milk smells bad. You should throw it ___. | away // out | Испорченное молоко выбросить → throw it away (или out).
+23a3ac08 | You can lend Emma money. She always pays it ___ on time. | back | Возвращает долг вовремя → pays it back.
+c27f838e | Kids, it's bedtime. Please ___ your toys. | put away // get away // look back | Убрать игрушки на место → put away.
+78e91015 | Some drivers park on the pavement and ___ it. | get away with // get away // get back | Нарушают, но наказания нет → get away with it, с with перед it.
+1a6865cf | Верни мне мои наушники! | Give me back my {headphones|earphones|earbuds}! // Give me my {headphones|earphones|earbuds} back! // Give my {headphones|earphones|earbuds} back{| to me}! // Give back my {headphones|earphones|earbuds}! // Return my {headphones|earphones|earbuds}{| to me}! | Вернуть вещь владельцу → give back: give me back my headphones.
+2ef1a867 | Держитесь подальше от края. | {Keep|Stay} {away|back} from the edge. // {Keep|Stay} well away from the edge. | Держаться подальше → keep away from; from обязателен.
+e9129ab9 | Мы ответим вам завтра. | We'll {get back to|reply to|answer|respond to|write back to} you tomorrow. // Tomorrow we'll {get back to|reply to|answer|respond to} you. // We'll give you an answer tomorrow. | Ответить позже на запрос → get back to you, с to.
+2ebcede4 | When will you return back to work after the operation? | When will you return to work after the operation? // When will you {go|come|get} back to work after the operation? | return уже значит «вернуться», back лишнее: return to work.
+9321a159 | These are your pills. Please don't throw away them. | These are your pills. Please don't throw them away. // These are your pills. Please don't throw them out. | them — местоимение, стоит посередине: throw them away.
+26d0f488 | The police chased the car, but the driver ___. | got away // got away with // gave away | Водитель скрылся от полиции → got away; with нужен только перед дополнением.
+c2819a8c | Thanks for buying my cinema ticket! I'll pay you ___ tomorrow. | back | Верну тебе деньги за билет → pay you back.
+1f15bb07 | Не выбрасывай чек. | Don't throw {the|that|this} receipt {away|out}. // Don't throw {away|out} {the|that|this} receipt. | Выбросить чек → throw away; существительное можно и до, и после away.
+3955e9fc | Expired tablets shouldn't just be thrown ___. Take them to a pharmacy. | away // out | Просроченные таблетки не выбрасывают → be thrown away (или out).
+155ce9cc | Я перезвоню тебе вечером. | I'll {call|phone|ring} you back {this evening|in the evening|tonight}. // {This evening|In the evening|Tonight} I'll {call|phone|ring} you back. | Перезвонить → call back; you стоит посередине: call you back.
+
+## A1
+35f0cfb7 | Tom has never ___ (ride) a horse. | ridden | После has never нужна 3-я форма: ride – rode – ridden.
+6f7af12e | Aidar ___ (sell) his old car last week. | sold | last week → Past simple, 2-я форма: sell – sold – sold.
+082c9494 | The stolen car was ___ (find) near the river. | found | Пассив: was + 3-я форма; find – found – found.
+67e2f05a | Who ___ my bike? It was here this morning! | stole // stealed // stolen | Кто украл? — 2-я форма: steal – stole – stolen; stolen без has нельзя.
+af7e0915 | Have you ___ the keys to Dana? | given // gave // give | Have you…? + 3-я форма: give – gave – given.
+32e16853 | Она уже отправила письмо. | {She's|She has} already sent {the letter|a letter|the email|an email}. // {She's|She has} sent {the letter|a letter|the email|an email} already. // She already sent {the letter|a letter|the email|an email}. // She sent {the letter|a letter|the email|an email} already. | «Уже» + результат → has already sent: send – sent – sent.
+29a6d0d3 | Мой брат сломал руку. | My brother {broke|has broken} his {arm|hand}. // My brother's broken his {arm|hand}. // My brother {broke|has broken} an arm. | break – broke – broken: broke о прошлом, has broken о результате сейчас.
+2cf223de | The guests have already went home. | The guests have already gone home. // The guests have gone home already. // The guests already went home. | После have — 3-я форма: go – went – gone.
+a35bd80a | Arman catched a bad cold last winter. | Arman caught a bad cold last winter. // Last winter Arman caught a bad cold. | catch — неправильный глагол: catch – caught – caught.
+62776c6c | Asel has ___ in this choir since she was ten. | sung // sang // singed | После has — 3-я форма: sing – sang – sung.
+4ba6f27e | My parents ___ (give) me a watch for my last birthday. | gave | Прошлый день рождения → Past simple: give – gave – given.
+8d9b2871 | Have you ever drove a truck? | Have you ever driven a truck? // Did you ever drive a truck? | После have — 3-я форма: drive – drove – driven.
+
+## A2
+f594269e | Be quiet! The baby ___ (sleep). | is sleeping | Be quiet! — ребёнок спит прямо сейчас → is sleeping.
+bac8da11 | My aunt ___ (work) at this school since 2010. | has worked // has been working | since 2010 — период до сейчас → has worked или has been working.
+0806d3dd | By the time the ambulance came, the pain ___ (already / stop). | had already stopped // had stopped already | Боль прошла раньше приезда скорой → Past perfect: had already stopped.
+e067a0b0 | I ___ my leg, so I can't play football this month. | have broken // had broken // was breaking | Результат сейчас (играть не могу) → Present perfect: have broken.
+7dfd9530 | I ___ down the stairs when I slipped and fell. | was running // ran // have run | Бег был в процессе, когда поскользнулся → was running.
+5c1f3fba | Моя сестра преподаёт химию в школе. | My sister teaches chemistry {at|in} {a |}school. // My sister teaches chemistry {at|in} {a|the} school. | Постоянная работа → Present simple, he / she + -s: teaches.
+e5f2d806 | Он работал в банке пять лет, а потом ушёл. | He worked {in|at|for} a bank for five years {and then|then|but then} {|he }{left|quit}. | Период закончился (потом ушёл) → Past simple: worked for five years.
+342dd9ba | У неё красные глаза, потому что она плакала. | {Her eyes are red|She has red eyes|She's got red eyes|She has got red eyes} because {she's been|she has been|she was} crying. | Следы недавнего процесса видны сейчас → has been crying.
+7873cd30 | We are waiting for the doctor since nine o'clock. | {We've|We have} been waiting for the doctor since nine o'clock. // {We've|We have} waited for the doctor since nine o'clock. | since nine — период до сейчас → have been waiting.
+f0d8f8fd | Aidar has moved to a new flat last month. | Aidar moved to a new flat last month. // Last month Aidar moved to a new flat. | last month — законченное время → Past simple: moved.
+86412bab | It ___ since early morning, and the streets are flooded. | has been raining // is raining // rained | since early morning — дождь начался утром и тянется до сейчас → has been raining.
+7002a27a | I ___ (drive) when you texted me, so I didn't reply. | was driving | Был за рулём в момент сообщения, процесс → was driving.
+697d6464 | Мы никогда не ели суши. | {We've|We have} never {eaten|had|tried|tasted} sushi{| before}. | Опыт за всю жизнь до сейчас → Present perfect: have never eaten.
+
+## A3
+0a18e0c1 | The last bus to the airport ___ (leave) at 11:40 tonight. | leaves // will leave // is leaving | Автобус идёт по расписанию → Present simple: leaves.
+68b9c440 | "Oh no, I forgot my wallet." — "No problem, I ___ (pay) for you." | will pay | Решение принято только что, в ответ на новость → will pay.
+d4036af1 | By Friday evening, we ___ (write) the whole report. | will have written | By Friday evening — готово к моменту в будущем → will have written.
+5c903596 | Sorry, I can't meet you on Saturday. I ___ to a wedding. | 'm going // will go // go | Приглашение уже принято, это личный план → Present continuous: I'm going.
+bea5f4a4 | If you ___ late again tomorrow, the teacher will be angry. | are // will be // would be | После if о будущем will не ставим → if you are late.
+dbf72158 | Я собираюсь учить немецкий. | I'm {going to|planning to} {learn|study} German. // I {plan|intend} to {learn|study} German. | «Собираюсь» — намерение решено заранее → be going to.
+f4418c42 | Завтра в полдень мы будем лететь в Лондон. | {At noon tomorrow|Tomorrow at noon|At midday tomorrow|Tomorrow at midday} we'll be flying to London. // We'll be flying to London {at noon tomorrow|tomorrow at noon|at midday tomorrow|tomorrow at midday}. | Процесс в точный момент будущего (завтра в полдень) → will be flying.
+10e01e8e | Мы поедем, как только дождь закончится. | We'll {go|leave|set off|start|drive|head off} as soon as {the rain stops|it stops raining|the rain has stopped|it has stopped raining|the rain ends|the rain is over}. // As soon as {the rain stops|it stops raining|the rain has stopped|it has stopped raining|the rain ends|the rain is over}, we'll {go|leave|set off|start|drive|head off}. | После as soon as о будущем — настоящее время: as soon as the rain stops.
+4e528378 | I will have dinner with Dana tonight — we booked a table. | I'm having dinner with Dana tonight — we booked a table. // I'm going to have dinner with Dana tonight — we booked a table. | Столик уже заказан, есть договорённость → I'm having dinner.
+11824180 | When Tom will finish university, he will move to Astana. | When Tom finishes university, he {will|is going to} move to Astana. // When Tom has finished university, he {will|is going to} move to Astana. // Tom will move to Astana when he {finishes|has finished} university. | После when о будущем will не ставим → When Tom finishes.
+bcf99347 | Look at Tom's face! He ___. | is going to sneeze // will sneeze // sneezes | Признак виден прямо сейчас по лицу → is going to sneeze.
+7bd3ba7c | I'm so sorry! I promise I ___ (not / forget) your birthday again. | won't forget // will not forget | I promise — обещание о будущем → won't forget.
+52aa7824 | Call me when your plane will land. | Call me when your plane {lands|has landed}. // When your plane {lands|has landed}, call me. | После when о будущем — Present simple: when your plane lands.
+
+## A4
+847499e0 | You ___ (should / ask) me first. I needed that book yesterday! | should have asked | Упрёк о прошлом (не спросил, а надо было) → should have asked.
+2ec84015 | The ground is wet. It ___ (must / rain) during the night. | must have rained // must have been raining | Уверенный вывод о прошлом по мокрой земле → must have rained.
+ec984cf7 | ___ you help me with these bags, please? | Could // Can // Would // Will | Вежливая просьба о помощи → Could you + глагол без to.
+aafdea5a | My grandfather ___ speak four languages when he was young. | could // can // was able | Умение в прошлом (в молодости) → could; после was able нужно to.
+5c4776d2 | You ___ touch the paintings. It's against the museum rules. | mustn't // don't have to // needn't | Это запрещено правилами → mustn't; don't have to — «не обязательно».
+12ee5e5d | Возможно, она занята. | She {might|may|could} be busy. // {Maybe|Perhaps|Possibly} {she's|she is} busy. // {It's|It is} possible {that |}{she's|she is} busy. | Предположение о настоящем → might / may be, без to.
+0c524764 | Тебе не нужно было покупать цветы. | You {needn't have bought|didn't need to buy|didn't have to buy|needn't have got|didn't need to get|didn't have to get} {|the |any }flowers. | Купил, хотя не требовалось → needn't have bought или didn't need to buy.
+3b245d12 | Я бы с удовольствием поехал с вами. | I'd {love|be happy|be glad|be pleased|be delighted} to {go|come} with you. // I'd {gladly|happily} {go|come} with you. // I'd {love|be happy|be glad} to join you. // I'd have loved to {go|come} with you. // I would have loved to {go|come} with you. | «Я бы с удовольствием» → I'd love to + глагол.
+3e7468d2 | Visitors should to wash their hands before entering the ward. | Visitors should wash their hands before entering the ward. // Visitors ought to wash their hands before entering the ward. | После should — глагол без to: should wash.
+5d39859e | We couldn't found the right bus stop. | We couldn't find the right bus stop. | После couldn't — начальная форма: find, а не found.
+6e065a73 | Tom's light is still on. He ___ be awake. | might // must to // should have | Предположение о настоящем → might + be без to.
+df2a552e | I missed the start of the film. I ___ (should / leave) home earlier. | should have left | Сожаление о прошлом (вышел поздно) → should have left.
+a3cc7ebb | Ему не может быть сорок лет! | He {can't|couldn't} be forty{| years old}! | Уверен, что это не так → can't be; mustn't значит «нельзя».
+
+## A5
+9f3dd44c | She says she ___ (сократи: will not) be late again. | won't | will not сокращается в won't, а не willn't.
+b883f923 | ___ (сократи: we are) ready to order, thanks. | We're | we are → we're: апостроф вместо a; were — другое слово.
+52781fd1 | Every country has ___ own flag. | its | Флаг страны — «её, свой» → its без апострофа.
+a2aec8b2 | "Are your parents at home?" — "Yes, they ___." | are // 're // do | В конце краткого ответа «да» глагол не сокращается: Yes, they are.
+87be51a0 | I'm next in the queue, ___? | aren't I // amn't I // am not I | Хвостик к I'm → aren't I?, формы amn't в стандартном английском нет.
+b44f7462 | Я бы хотел стакан воды. | I'd like a glass of water{|, please}. // I would like a glass of water{|, please}. // I'd like to have a glass of water{|, please}. | Вежливое желание → I'd like, где 'd = would.
+9b6b60c1 | Он уже поел. | {He's|He has} already eaten. // {He's|He has} eaten already. // He already ate. // He ate already. | Результат сейчас → He's already eaten; 's здесь = has.
+0e781245 | Ты ошибаешься! | {You're|You are} {wrong|mistaken}! // {You've|You have} got it wrong! // {You're|You are} making a mistake! | «Ошибаешься» → You're wrong: you're = you are.
+2b9b4ecc | I think their still at the library. | I think {|that }{they're|they are} still at the library. | Нужен глагол «они (есть)» → they're; their — «их».
+b9a33643 | Who's phone is ringing? | Whose phone is ringing? | «Чей телефон?» → whose; who's = who is.
+5c3d63f0 | If I'd ___ a taxi, I would have arrived on time. | taken // take // took | Здесь 'd = had, после него 3-я форма: taken.
+ade3062f | "Are you coming with us tonight?" — "Yes, I ___." | am | Краткий ответ «да» не сокращается: Yes, I am.
+3656fa18 | Its too cold to swim today. | {It's|It is} too cold to swim today. | Нужно it is, коротко it's с апострофом; its — «его, её».
+
+## A6
+174dc539 | The baby often ___ (cry) at night. | cries | Согласная + y (cr-y) → y меняется на -ies: cries.
+87db9036 | Emma is ___ (drive) to work right now. | driving | Немая e в drive перед -ing выпадает: driving, одна v.
+b92b6c0d | He ___ (drop) his phone in the bath yesterday. | dropped | drop: одна гласная + одна согласная → удваиваем p: dropped.
+2a9b2724 | Our team is ___ 2–1! | winning // wining // winnning | win: краткая гласная + одна n → удваиваем: winning.
+b274e4bb | The plant is ___ because nobody waters it. | dying // dieing // diing | die кончается на -ie → перед -ing меняем на y: dying.
+64580492 | Она сейчас режет лук. | She's {cutting|chopping|slicing} {onions|an onion|the onions|the onion} {right now|now|at the moment}. // She's {currently|now} {cutting|chopping|slicing} {onions|an onion|the onions|the onion}. | Действие сейчас → is + -ing; cut → cutting с двумя t.
+49161bd6 | Он самый ленивый студент в группе. | {He's|He is} the laziest student in {the|our|his} {group|class}. | lazy: y после согласной → i, и нужно the: the laziest.
+65bdb8d6 | Stop hiting your brother! | Stop hitting your brother! | hit: краткая гласная + одна t → удваиваем: hitting.
+63ee22f3 | Two new pharmacys opened on our street. | Two new pharmacies opened on our street. | pharmacy: согласная + y → во множественном числе -ies: pharmacies.
+dca12dc8 | (BrE) All the medicine bottles are clearly ___. | labelled // labeled // labelied | В британском l удваивается и без ударения: labelled (в американском labeled).
+7cbb45af | My suitcase is ___ (heavy) than yours. | heavier | Согласная + y → i перед -er: heavy → heavier.
+4cc7f7b5 | He is diging a hole in the garden. | He is digging a hole in the garden. | dig: одна гласная + одна g → удваиваем: digging.
+
+## A7
+04ecde13 | In American English: The gym is closed ___ weekends. | on | По-американски on weekends; по-британски at weekends.
+411d3593 | In American English, "autumn" is "___". | fall | Осень: autumn (BrE) = fall (AmE).
+0a7bafe2 | British spelling: "humor" → "___". | humour | Американское -or по-британски часто пишется -our: humour.
+c252296b | In American English, "trousers" are "___". | pants // shorts // tights | Брюки: trousers (BrE) = pants (AmE); shorts — шорты.
+5fe87853 | In British English, the trunk of a car is the ___. | boot // bonnet // hood | Багажник: trunk (AmE) = boot (BrE); bonnet — капот.
+e466f481 | Мне нужно зайти в аптеку. (американский вариант) | I {need|have} to {go to|stop by|stop at|run to|drop by|swing by|stop in at} the {pharmacy|drugstore}. // I {need|have} to {go to|stop at} a {pharmacy|drugstore}. | Аптека в AmE — pharmacy или drugstore; chemist's — британское слово.
+08f074db | Они в отпуске в Турции. (британский вариант) | {They're|They are} on holiday in {Turkey|Türkiye}. | Отпуск по-британски — on holiday; on vacation — американский вариант.
+177793d8 | Они уже уехали? (американский вариант) | Did they leave yet? // Did they already leave? // Did they leave already? // Have they left yet? // Have they already left? // Have they left already? // Have they gone {yet|already}? // Have they already gone? // Did they already go? // Did they go already? | В AmE с yet / already часто Past simple: Did they leave yet?
+bd858772 | (AmE) We went hiking at the weekend. | We went hiking on the weekend. // We went hiking over the weekend. | В американском — on the weekend; at the weekend говорят британцы.
+c6730f25 | (AmE) Our new neighbours have a gray cat. | Our new neighbors have a gray cat. | В американском написании -or вместо -our: neighbors. gray уже американское.
+2fb66b68 | (AmE) It has ___ a lot colder since yesterday. | gotten // got // getted | «Стало холоднее»: в американском 3-я форма get — gotten.
+e93a362c | (AmE) People in London rent a flat; people in Chicago rent an ___. | apartment | Квартира по-американски → apartment; flat — британское слово.
+f01fc358 | Мы стояли в очереди за билетами целый час. (американский вариант) | We {stood|waited|were|were standing|were waiting} in line for tickets for {a whole|an|a full} hour. // We {stood|waited|were|were standing|were waiting} in line for {a whole|an|a full} hour for tickets. // We {stood|waited|were standing|were waiting} in line for {a whole|an|a full} hour to {get|buy} tickets. // We {stood|waited} in line for the tickets for {a whole|an|a full} hour. | Очередь в AmE — line: stood in line; queue — британское слово.
