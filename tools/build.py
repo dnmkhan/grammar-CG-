@@ -63,6 +63,8 @@ def check_syntax(html):
 def copy_tree(dst):
     for d in ('data', 'audio'):
         shutil.copytree(os.path.join(ROOT, d), os.path.join(dst, d))
+    units = json.load(open(os.path.join(ROOT, 'data', 'units.json'), encoding='utf-8'))   # one card per line in git, compact for the phone
+    open(os.path.join(dst, 'data', 'units.json'), 'w', encoding='utf-8').write(json.dumps(units, ensure_ascii=False, separators=(',', ':')))
     shutil.copytree(os.path.join(ROOT, 'static', 'fonts'), os.path.join(dst, 'fonts'))
     twins_parse.write(os.path.join(dst, 'data', 'twins.json'))   # content/twins*.txt, see tools/twins_parse.py
     blocks_parse.write(os.path.join(dst, 'data', 'blocks.json')) # content/blocks.txt, see tools/blocks_parse.py
@@ -137,6 +139,7 @@ if __name__ == '__main__':
     html, order = bundle()
     if '--check' in sys.argv:
         check_syntax(html)
+        subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'units_fmt.py'), '--check'], check=True)
     a = build_app(html)
     s, ver = build_site(html)
     size = lambda d: sum(os.path.getsize(os.path.join(p, f)) for p, _, fs in os.walk(d) for f in fs) / 2**20
