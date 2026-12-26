@@ -74,7 +74,7 @@ async def main():
         ok('145 topics on the map',len(await pg.query_selector_all('.bmap .bm-g > span'))==145)
         ok('no buttons inside the map',not await pg.query_selector('.bmap button, .bmap [data-mu]'))
         ok('the legend comes before the map',await pg.evaluate("(()=>{const l=document.querySelector('.bmap .st-leg'),g=document.querySelector('.bmap .bm-g');return !!(l&&g&&(l.compareDocumentPosition(g)&Node.DOCUMENT_POSITION_FOLLOWING))})()"))
-        ok('the map tells its counts to a screen reader',await pg.evaluate("(()=>{const g=document.querySelector('.bmap .bm-g');return g.getAttribute('role')==='img'&&/в работе 1/.test(g.getAttribute('aria-label'))})()"))
+        ok('the map tells its counts to a screen reader',await pg.evaluate("(()=>{const g=document.querySelector('.bmap .bm-g');return g.getAttribute('role')==='img'&&/учу 1/.test(g.getAttribute('aria-label'))})()"))
         same="""(()=>{const g=document.querySelector('.bmap .bm-g'),l=document.querySelector('.bmap .st-leg'),bad=[];
           for(const k of ['m','y','l','k','n']){const c=document.createElement('span'),i=document.createElement('i');c.className=k;i.className=k;g.appendChild(c);l.appendChild(i);
             const a=getComputedStyle(c).backgroundColor,b=getComputedStyle(i).backgroundColor;if(a!==b)bad.push([k,a,b]);c.remove();i.remove();}return bad;})()"""
