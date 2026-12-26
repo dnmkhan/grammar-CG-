@@ -14,7 +14,23 @@ def cq_audit():
             if len(set(c['o'])) != len(c['o']) or not 0 <= c['k'] < len(c['o']): out.append(at + ': options / k')
             if any((j == c['k']) == bool(c['ow'][j]) for j in range(len(c['o']))): out.append(at + ': every wrong option needs its own reason, the right one none')
             if EMPTY & {o.strip().lower() for o in c['o']}: out.append(at + ': an option nobody would choose')
+        # a «double» topic: the two questions after the rule check both halves, and neither repeats a sentence of the unit
+        if u['id'] in HALVES:
+            t0, t1 = [(c['q'] + ' ' + ' '.join(c['o'])).lower() for c in u['cq']]
+            h1, h2 = HALVES[u['id']]
+            if not ((re.search(h1, t0) and re.search(h2, t1)) or (re.search(h1, t1) and re.search(h2, t0))):
+                out.append(f"u-{u['id']} cq: the two questions don't check both halves of «{u['t']}»")
+            seen = {norm(e[0]) for p in u['p'] for e in p['e']} | {norm(c.get('full') or c['f']) for c in u['c']}
+            for i, c in enumerate(u['cq']):
+                filled = norm(re.sub(r'[(（].*$|[А-Яа-яЁё].*$', '', c['q']).replace('___', c['o'][c['k']]))
+                if filled and filled in seen: out.append(f"u-{u['id']} cq[{i}]: repeats a sentence of the lesson")
     return out
+
+# unit → a mark of each half of its title; each half must be asked by its own question (#87)
+HALVES = {'12': (r'начала|since', r'how long'), '25': (r'будущее|will', r'\bif\b'), '40': (r'знал|\bif\b', r'\bwish\b'),
+          '51': (r'\bdid\b', r'think so'), '121': (r'\bon\b.*\bat\b', r'\bin\b'), '122': (r'on time', r'in the end'),
+          '123': (r'\bon\b', r'\bat\b')}
+def norm(s): return re.sub(r'\s+', ' ', re.sub(r'[^a-z0-9 ]', '', s.replace('**', '').lower().replace("'", ''))).strip()
 
 async def main():
     errs = cq_audit()
