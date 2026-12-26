@@ -17,6 +17,7 @@
     window.__eguTalk={parse:t=>tkParse(t),prompt:(tp,un,len)=>tkPrompt(tp,un,len)};window.__eguCard=id=>CARD[id]?Object.assign({},CARD[id]):null;
     window.__eguTouch=()=>touchMeta();window.__eguBack=()=>{S.at=0;document.dispatchEvent(new Event('visibilitychange'));};
     window.__eguMs=id=>masteryOf(UB[id]);window.__eguMsCheck=id=>msCheckQuiz([id]).items.map(i=>({id:i,u:CARD[i].u,y:CARD[i].y}));window.__eguStat=(u,g,w)=>{statAdd(u,'c',g,w);touchUnit(u);};window.__eguQz=()=>QZ&&QZ.items&&CARD[QZ.items[QZ.i]]?{u:CARD[QZ.items[QZ.i]].u}:{};
+    window.__eguSwap=a=>phraseSwap(a); // test hook: the accepted answer with its two last phrases turned round ('' = none)
     window.__eguHeard=(f,t)=>heardGap(f,t);window.__eguGlDel=w=>glDel(w); // test hook
     window.__eguSoft=()=>softRender(); // test hook: what a background sync (db / Gist) triggers
     window.__eguHint=id=>{const c=CARD[id];return c?{hint:workedHint(c),words:workedAnsWords(c),x:plain(c.x||'')}:null;};
