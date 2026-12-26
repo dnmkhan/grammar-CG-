@@ -79,10 +79,15 @@ function msMissing(m){const e=m.ev,o=[];
   if(e.days<2)o.push(e.days?'занятие в другой день':'занятия в два разных дня');
   if(e.w>=3&&e.acc<MS.ACC)o.push(`точность ${Math.floor(e.acc*100)}% → 90%`);
   return o;}
-function msLabel(u,m){m=m||masteryOf(u);
-  if(m.level===2)return{c:'ms2',s:m.ready?'✓ Пора проверить':'✓ Освоено',l:'Освоено: правило держится спустя время'};
-  if(m.level===1)return{c:'ms1',s:m.ready?'Пора проверить':'Закреплено, проверка '+msDate(m.due),l:'Закреплено. Останется доказать, что правило помнится спустя время'};
-  if(m.started)return{c:'ms0',s:m.ev.w>=3?`Учу, ${Math.floor(m.ev.acc*100)}%`:'Учу',l:'До «закреплено»: '+(msMissing(m).join(', ')||'ещё немного')};
+/* one word and one colour for a topic's level on «Темы», in the topic header and on the map of «Прогресс» (the same as .bm-g y / m);
+   «пора проверить» is not a level but an action: a cobalt tail after the level */
+const MSTAT=[{c:'ms0',w:'Учу'},{c:'ms1',w:'Закреплено'},{c:'ms2',w:'Освоено'}];
+const msDue=m=>m.level&&m.ready?' · <span class="ms-due">пора проверить</span>':'';
+function msChip(m,lc){const s=MSTAT[m.level];return `<span class="ms ${s.c}">${lc?s.w.toLowerCase():s.w}${msDue(m)}</span>`;}
+function msLabel(u,m){m=m||masteryOf(u);const S=MSTAT[m.level];
+  if(m.level===2)return{c:S.c,s:m.ready?S.w+msDue(m):'✓ '+S.w,l:'Освоено: правило держится спустя время'};
+  if(m.level===1)return{c:S.c,s:m.ready?S.w+msDue(m):S.w+', проверка '+msDate(m.due),l:'Закреплено. Останется доказать, что правило помнится спустя время'};
+  if(m.started)return{c:S.c,s:m.ev.w>=3?`${S.w}, ${Math.floor(m.ev.acc*100)}%`:S.w,l:'До «закреплено»: '+(msMissing(m).join(', ')||'ещё немного')};
   return{c:'msn',s:'Не начат',l:'Начни с теории и карточек'};
 }
 function msInfo(u){u=u&&u.id?u:UB[VIEW.uid];const m=u?masteryOf(u):{level:0,ev:{w:0,days:0,acc:0},n:0};const miss=msMissing(m);
@@ -102,4 +107,4 @@ function msSessionNote(u){const m=masteryOf(u),L=esc(unitLabel(u));
 }
 /* «Прогресс»: the nearest checks */
 function msNextHTML(){const L=U.map(u=>({u,m:masteryOf(u)})).filter(x=>x.m.level).sort((a,b)=>a.m.due-b.m.due);if(!L.length)return'';
-  return `<div class="panel" style="margin-top:14px"><h3 class="st-h">Проверки через время</h3>${L.length?`<p class="small muted" style="margin:0 0 8px">Тема становится освоенной, если правило помнится спустя недели. Проверки сами придут в план.</p>${L.slice(0,6).map(({u,m})=>`<a class="ms-row" href="${unitHash(u)}"><span class="ms ${m.level===2?'ms2':'ms1'}">${m.level===2?'освоено':'закреплено'}</span><span class="ms-row-t"><b>${esc(unitLabel(u))}</b> ${esc(shortT(u))}</span><span class="small ${m.ready?'warn-t':'muted'}">${msDate(m.due)}</span></a>`).join('')}${L.length>6?`<p class="small muted" style="margin:8px 0 0">И ещё ${L.length-6}.</p>`:''}`:'<p class="muted small">Здесь появятся темы, в которых ты держишь 90% верных ответов в разные дни.</p>'}</div>`;}
+  return `<div class="panel" style="margin-top:14px"><h3 class="st-h">Проверки через время</h3>${L.length?`<p class="small muted" style="margin:0 0 8px">Тема становится освоенной, если правило помнится спустя недели. Проверки сами придут в план.</p>${L.slice(0,6).map(({u,m})=>`<a class="ms-row" href="${unitHash(u)}">${msChip({level:m.level},1)}<span class="ms-row-t"><b>${esc(unitLabel(u))}</b> ${esc(shortT(u))}</span><span class="small ${m.ready?'ms-due':'muted'}">${msDate(m.due)}</span></a>`).join('')}${L.length>6?`<p class="small muted" style="margin:8px 0 0">И ещё ${L.length-6}.</p>`:''}`:'<p class="muted small">Здесь появятся темы, в которых ты держишь 90% верных ответов в разные дни.</p>'}</div>`;}

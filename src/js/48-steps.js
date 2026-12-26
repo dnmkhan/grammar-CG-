@@ -30,7 +30,7 @@ function sheetWrap(box,c,r){const f=$('.sess .fc.flipped',box);if(!f||$('.sheet'
   const a=$('.ans',s),u=$('.full>span',s);if(a&&u&&normBase(a.textContent)===normBase(u.textContent))a.classList.add('dup');}
 
 /* ---------- 145 topics at one look ---------- */
-const MAPL=[['m','освоено'],['y','закреплено'],['l','в работе'],['k','знакомо'],['n','впереди']];
+const MAPL=[['m','освоено'],['y','закреплено'],['l','учу'],['k','знакомо'],['n','впереди']];
 function mapCls(u){const m=masteryOf(u).level,x=P.us[u.id]||{};return m===2?'m':m===1?'y':x.on||unitStats(u).seen?'l':x.kn?'k':'n';}
 function bookMapHTML(){const us=U.filter(u=>/^\d+$/.test(u.id)),n={};const cells=us.map(u=>{const k=mapCls(u);n[k]=(n[k]||0)+1;return `<span class="${k}">${esc(u.id)}</span>`;}).join('');
   const st=us.length-(n.n||0),L=MAPL.filter(x=>n[x[0]]);return `<section class="panel bmap"><h2>${st?`${plural(st,'тема','темы','тем')} из ${us.length} уже в деле`:`${us.length} тем впереди`}</h2><div class="st-leg">${L.map(([k,l])=>`<span><i class="${k}"></i>${l} ${n[k]}</span>`).join('')}</div><div class="bm-g" role="img" aria-label="Карта ${us.length} тем: ${L.map(([k,l])=>`${l} ${n[k]}`).join(', ')}">${cells}</div></section>`;}
