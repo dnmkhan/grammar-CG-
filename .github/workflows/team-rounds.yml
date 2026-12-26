@@ -236,9 +236,10 @@ jobs:
           include-hidden-files: true
           path: .ai-out/gemini-out.txt
 
+  # No answer from the Mac: it was asleep from the start, or fell asleep in the middle and the retry gave nothing either.
   gemini_api:
-    needs: [gate, research_apply, mac]
-    if: ${{ !cancelled() && needs.research_apply.result == 'success' && needs.mac.outputs.awake != 'true' }}
+    needs: [gate, research_apply, gemini_mac, gemini_retry]
+    if: ${{ !cancelled() && needs.research_apply.result == 'success' && needs.gemini_mac.result != 'success' && needs.gemini_retry.result != 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -277,6 +278,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: gemini-out
+          overwrite: true
           include-hidden-files: true
           path: .ai-out/gemini-out.txt
 

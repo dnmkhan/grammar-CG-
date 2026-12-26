@@ -154,9 +154,10 @@ jobs:
           name: gemini-out
           path: .ai-out/gemini-out.txt
 
+  # No answer from the Mac: it was asleep from the start, or fell asleep in the middle and the retry gave nothing either.
   gemini_api:
-    needs: [tests, mac]
-    if: ${{ !cancelled() && needs.tests.result == 'success' && needs.mac.outputs.awake != 'true' }}
+    needs: [tests, gemini_mac, gemini_retry]
+    if: ${{ !cancelled() && needs.tests.result == 'success' && needs.gemini_mac.result != 'success' && needs.gemini_retry.result != 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -195,6 +196,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: gemini-out
+          overwrite: true
           path: .ai-out/gemini-out.txt
 
   claude_review:
