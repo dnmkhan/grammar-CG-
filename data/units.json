@@ -7407,8 +7407,8 @@
  ],
  "in":{"ru":"Есть устойчивые сочетания, которые проще запомнить: in a photo, in a queue, on the left, on the second floor, at the top, at the end of the street.","en":"She's **in** the photo **on** the left. My office is **on** the second floor.","tr":"Она на фото слева. Мой кабинет на втором этаже."},
  "cq":[
-  {"q":"Our flat is ___ the third floor.","o":["in","on"],"k":1,"x":"on the third floor: этаж → on. В Британии счёт идёт от ground floor, поэтому third floor там — это четвёртый этаж по-нашему.","ow":["Этаж для английского — поверхность.",""]},
-  {"q":"«в небе, на фото, в очереди». Какой предлог общий?","o":["on","in"],"k":1,"x":"in the sky, in the photo, in a queue.","ow":["По-русски «на фото», но по-английски фото — пространство: in the photo.",""]}
+  {"q":"The lab results are ___ the end of the report.","o":["in","at"],"k":1,"x":"at the end (of): конец, край → at.","ow":["Конец → at the end (of). in the end — это «в итоге».",""]},
+  {"q":"«на фото, на небе, на картинке». Какой предлог общий?","o":["on","in"],"k":1,"x":"in the photo, in the sky, in the picture.","ow":["По-русски «на», но фото, картинку и небо английский видит как пространство: in.",""]}
  ],
  "v":"place"
 },
@@ -7472,7 +7472,7 @@
  "in":{"ru":"in bed, in hospital — человек лежит / лечится. at home, at work, at university — место деятельности. at a party, at a concert — событие.","en":"He's **in hospital**. I'm **at work**. We met **at** a party.","tr":"Он в больнице (лечится). Я на работе. Мы познакомились на вечеринке."},
  "cq":[
   {"q":"He's in hospital. He's at the hospital. Кто точно пациент?","o":["первый","второй"],"k":0,"x":"in hospital без the = лежит в больнице.","ow":["","at the hospital = находится там: может, работает или навещает."]},
-  {"q":"I'm at Dana's. Где он?","o":["у Даны дома","рядом с Даной на улице"],"k":0,"x":"at Dana's = at Dana's house.","ow":["","at + имя с 's = у неё дома."]}
+  {"q":"I'm already ___ the bus, see you in ten minutes.","o":["in","on"],"k":1,"x":"on the bus: автобус → on.","ow":["В автобусе можно встать и пройти → on. in — машина, такси.",""]}
  ],
  "v":"place"
 },
@@ -7534,8 +7534,8 @@
  ],
  "in":{"ru":"to — движение куда-то (go to the bank). at и in — нахождение где-то (be at the bank, be in Almaty). into — движение внутрь (go into the room). После arrive не ставим to: arrive in — в город или страну, arrive at — в здание или на событие. Перед home предлог не нужен: go home.","en":"I'm going **to** the library. She walked **into** the room. I'm **at** the library now.","tr":"Я иду в библиотеку. Она вошла в комнату. Я сейчас в библиотеке."},
  "cq":[
-  {"q":"I've been to the pharmacy. Он сейчас в аптеке?","o":["да","нет, сходил и вернулся"],"k":1,"x":"been to = сходил и вернулся.","ow":["Уже вернулся. Был бы там: He's gone to the pharmacy.",""]},
-  {"q":"«Пойдём домой!» Как сказать?","o":["Let's go to home","Let's go home!"],"k":1,"x":"go, come, get home — без to.","ow":["Перед home предлог не нужен.",""]}
+  {"q":"Our train arrives ___ Shymkent at nine.","o":["to","in"],"k":1,"x":"arrive in + город, arrive at + здание или событие.","ow":["arrive to не говорят: город → arrive in.",""]},
+  {"q":"«Пойдём домой!» Как сказать?","o":["Let's go to home.","Let's go home."],"k":1,"x":"go, come, get home — без to.","ow":["Перед home предлог не нужен.",""]}
  ],
  "v":"motion"
 },
