@@ -67,7 +67,7 @@ function tkPrompt(tp,un,len,med){const T=TKT[tp]||TK_TOPICS[0],ms=tp==='pat'?tkM
 About me: ${aboutMe()}
 
 Topic: ${ms?`ROLE-PLAY: I am a doctor (a medical student in practice in Almaty). Scene (in Russian): ${plain(ms.t)}. ${plain(ms.in)}
-You play the other person in this scene: the patient, a relative or a colleague. Stay in the role. Here I ask most of the questions: give one symptom or fact per turn and wait for my next question. Use everyday words, no medical terms harder than B1. Do not teach me grammar during the talk`:T[2]}.
+You play the other person in this scene: the patient, a relative or a colleague. Stay in the role. Keep your turns short (1–2 sentences): if I am taking a history, give one symptom or detail at a time and let me ask the next question; if I am explaining, advising or handing over, react naturally and ask one short question so I have to explain more. Use everyday words, no medical terms harder than B1. Do not teach me grammar during the talk`:T[2]}.
 ${us.length?`Grammar to practise: ${us.map(u=>`unit ${u.id} ${plain(u.t)}`).join('; ')}. Ask questions that make me NEED this grammar. Do not name it and do not explain it.\n`:''}${mi.length?`I made these mistakes before: ${mi.map(j=>j.w?`"${j.w}" → "${j.r}"`:`I could not say "${j.r}"`).join('; ')}. Create moments where I have to say it right, without telling me.\n`:''}${wd.length?`I am learning these words, bring some of them up: ${wd.join(', ')}.\n`:''}${bk.length?`I am training these phrases: ${bk.map(x=>`"${x}"`).join('; ')}. Give me chances to use them, but do not say them for me.\n`:''}
 How to talk:
 - Speak simple, natural English (B1). One or two short sentences, then ONE question. I should talk much more than you.
