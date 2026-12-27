@@ -82,10 +82,25 @@ async def walk(b,w,h,mode,units,errs):
                       const f=v('#flip,#qskip,#selfNo,[data-primary]');if(f)f.click();}""",s); await pg.wait_for_timeout(40)
             await go(pg,'home',60)
     await ctx.close()
+# SMALL: a control on a topic page lower or narrower than 44 px on a phone (links inside text are allowed, as in WCAG 2.5.5)
+TAP=r"""()=>{const a=document.querySelector('#app');return [...a.querySelectorAll('button,a,input,select,textarea,summary')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('p,li,.rt,.ls-toc')&&e.type!=='checkbox'&&e.type!=='radio').map(e=>[e,e.getBoundingClientRect()]).filter(([e,r])=>r.height<43.5||r.width<43.5).map(([e,r])=>e.tagName.toLowerCase()+'.'+String(e.className).split(' ').slice(0,2).join('.')+' '+Math.round(r.width)+'×'+Math.round(r.height)+' '+(e.textContent||e.getAttribute('aria-label')||'').trim().slice(0,24))}"""
+async def taps(b,errs):
+    for scheme in ('light','dark'):
+        ctx=await b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,reduced_motion='reduce',color_scheme=scheme)
+        await ctx.add_init_script("if(!localStorage.getItem('egu5.progress.v1'))localStorage.setItem('egu5.progress.v1',"+json.dumps(json.dumps(learner(0)))+")")
+        pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
+        await pg.goto(APP+'#home'); await pg.wait_for_selector('.plan-home')
+        for u in ('1','27'):
+            for lm in ('full','sum'):
+                await go(pg,'home',60); await go(pg,'u-'+u,300)
+                if lm=='sum': await pg.click('[data-lm=sum]'); await pg.wait_for_timeout(150)
+                for x in await pg.evaluate(TAP): bad.setdefault(('SMALL',x),[]).append((390,f'u-{u} {lm} {scheme}',''))
+        await ctx.close()
 async def main():
     errs=[]
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
+        await taps(b,errs)
         await asyncio.gather(walk(b,402,760,0,IDS[::4],errs),walk(b,320,568,1,IDS[1::6],errs),walk(b,375,667,2,IDS[2::9],errs)); await walk(b,820,1100,3,IDS[3::30],errs); await walk(b,1280,800,4,IDS[5::30],errs)
         await b.close()
     for (k,el),v in sorted(bad.items()): print('FAIL',k,el,len(v),v[:2])

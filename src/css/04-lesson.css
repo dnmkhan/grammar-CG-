@@ -5,7 +5,7 @@
 .uh .ru{font-size:18px;color:var(--mute);margin-bottom:12px}
 .tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:6px 0 18px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tabs button{appearance:none;background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;font-weight:600;cursor:pointer;color:var(--mute);flex:none;min-height:44px}
+.tabs button{appearance:none;background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;font-weight:600;cursor:pointer;color:var(--mute);flex:none;min-height:44px;min-width:44px}
 .tabs button.on{color:var(--ink);border-bottom-color:var(--blue2)}
 .key{font-size:clamp(18px,3.4vw,21px);line-height:1.45;padding:18px 20px;border-radius:var(--r2);background:var(--warnbg);border:1px solid var(--line);margin-bottom:16px}
 .key small{display:block;font-size:12.5px;font-weight:700;color:var(--warn);margin-bottom:4px;letter-spacing:.3px}
@@ -15,7 +15,7 @@
 .pt{margin:26px 0 8px}
 .pt h3{font-size:21px;margin-bottom:6px}
 .pt p{margin:6px 0}
-.ex{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
 .ex:first-of-type{border-top:0}
 .ex .en{font-size:17px}
 .ex .rt{font-size:14.5px;color:var(--mute);margin-top:2px}
@@ -25,7 +25,7 @@ table.tb{width:100%;border-collapse:collapse;margin:8px 0 6px;font-size:15px}
 .tb th{text-align:left;font-size:13px;color:var(--mute);font-weight:700;padding:8px;border-bottom:2px solid var(--line)}
 .tb td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 .tb td .rt{font-size:13px}
-.tb td .spk{width:36px;height:36px;margin-left:6px;vertical-align:middle}
+.tb td .spk{width:44px;height:44px;margin-left:6px;vertical-align:middle}
 .tb td .spk svg{width:15px;height:15px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips>span{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:14px}
