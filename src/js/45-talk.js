@@ -3,7 +3,9 @@
    trainer prepares the task (topic, the learner's grammar, his recent mistakes and words), the learner talks in the app,
    then pastes the report here. The report is plain text with labels (ERROR / RIGHT / WHY / RU / UNIT …): tkParse() reads it.
    P.m.tk [{h,ts,tp,n}] finished talks (h = hash of the report, so the same one is never counted twice).
-   localStorage egu5.talk {ts,tp,un,len}: a talk that was started and waits for its report (this device only). */
+   localStorage egu5.talk {ts,tp,un,len,med}: a talk that was started and waits for its report (this device only).
+   TK.med = id of a #med scenario («Разыграть вслух» on its page): the role-play 'pat' then plays that scene, with its units and
+   the learner's mistakes in its tasks; choosing another topic drops it. */
 const TK_TOPICS=[
  ['day','Мой день','my day today and yesterday: what I did, what went wrong, what I usually do'],
  ['uni','Учёба в меде','studying medicine: classes, exams, the hardest subject, teachers, practice in the hospital'],
@@ -18,7 +20,7 @@ const TK_TOPICS=[
 const TKT={};TK_TOPICS.forEach(t=>{TKT[t[0]]=t;});
 /* units whose mistakes are typical for speech at A2–B2: the report names one of them */
 const TK_UNITS='1 2 3 5 6 7 9 12 13 17 18 19 20 21 25 26 31 33 38 39 42 47 49 50 53 54 55 60 69 71 72 73 74 79 84 85 87 92 98 100 103 105 107 108 109 110 119 121 123 126 130 132'.split(' ');
-const TK={tp:null,un:null,len:5,txt:'',err:'',res:null,sr:null,paste:false,say:false};
+const TK={tp:null,un:null,med:null,len:5,txt:'',err:'',res:null,sr:null,paste:false,say:false};
 const TKKEY='egu5.talk';
 function tkPend(v){try{if(v===undefined){const p=JSON.parse(localStorage.getItem(TKKEY)||'null');return p&&Date.now()-p.ts<3*864e5?p:null;}
   if(v)localStorage.setItem(TKKEY,JSON.stringify(v));else localStorage.removeItem(TKKEY);}catch(e){}return null;}
@@ -31,6 +33,14 @@ function tkUnits(){const on=id=>UB[id]&&P.us[id]&&P.us[id].on;const out=[];const
   Object.entries(P.ut).sort((a,b)=>b[1]-a[1]).forEach(([id])=>add(id));return out.slice(0,5);}
 /* recent own mistakes to meet again, one per rule */
 function tkMist(){const seen=new Set(),out=[];for(const j of P.m.wj||[]){if(!j||!j.w||!j.r||seen.has(j.u||j.w))continue;seen.add(j.u||j.w);out.push(j);if(out.length>=3)break;}return out;}
+/* a #med scenario: its units; its tasks the learner got wrong (as right sentences), then journal mistakes in its units */
+const tkMed=id=>id&&MEDB[id]||null;
+const tkMedUnits=s=>s.units.filter(id=>UB[id]);
+function tkCardSent(c){const f=String(c.f||''),x=fullOf(c)||(c.y==='c'&&Array.isArray(c.o)&&f.split('___').length===2?f.replace('___',()=>c.o[c.k]):'');return x&&!/___/.test(x)?plain(x).trim():'';}
+function tkMedMist(s){const out=[],seen=new Set(),add=j=>{if(j.r&&!seen.has(j.r)&&out.length<3){seen.add(j.r);out.push(j);}};
+  (s.cards||[]).filter(c=>P.c[c.id]&&P.c[c.id][4]>0).sort((a,b)=>(P.c[b.id][5]||0)-(P.c[a.id][5]||0)).forEach(c=>add({r:tkCardSent(c)}));
+  (P.m.wj||[]).forEach(j=>{if(j&&j.w&&j.r&&s.units.includes(j.u))add(j);});
+  return out.length?out:tkMist();}
 function tkWords(){return glList().filter(x=>x.w&&x.b<4).slice().sort((a,b)=>(a.due||0)-(b.due||0)).slice(0,4).map(x=>x.w);}
 /* speech blocks the learner already knows but does not use yet */
 function tkBlocks(){return Object.keys(P.m.bl||{}).filter(id=>BLB[id]&&!blMine(id)&&BLB[id].j!=='pat').sort((a,b)=>blS(b).x-blS(a).x).slice(0,4).map(id=>BLB[id].t);}
@@ -52,12 +62,13 @@ BLOCKS: the phrases from my list that I said myself, separated by ;
 END
 Only real mistakes in grammar, word choice or word order. My words come from speech recognition, so ignore punctuation, capital letters, fillers, self-corrections and words that were clearly misheard. If there are no mistakes, write no ERROR lines.
 Units: ${ids.map(id=>id+' '+tkShort(UB[id])).join('; ')}`;}
-function tkPrompt(tp,un,len){const T=TKT[tp]||TK_TOPICS[0],us=un.map(id=>UB[id]).filter(Boolean),mi=tkMist(),wd=tkWords(),bk=tkBlocks();
+function tkPrompt(tp,un,len,med){const T=TKT[tp]||TK_TOPICS[0],ms=tp==='pat'?tkMed(med):null,us=un.map(id=>UB[id]).filter(Boolean),mi=ms?tkMedMist(ms):tkMist(),wd=tkWords(),bk=tkBlocks();
   return `You are my English speaking partner. After this message I will switch to voice mode.
 About me: ${aboutMe()}
 
-Topic: ${T[2]}.
-${us.length?`Grammar to practise: ${us.map(u=>`unit ${u.id} ${plain(u.t)}`).join('; ')}. Ask questions that make me NEED this grammar. Do not name it and do not explain it.\n`:''}${mi.length?`I made these mistakes before: ${mi.map(j=>`"${j.w}" → "${j.r}"`).join('; ')}. Create moments where I have to say it right, without telling me.\n`:''}${wd.length?`I am learning these words, bring some of them up: ${wd.join(', ')}.\n`:''}${bk.length?`I am training these phrases: ${bk.map(x=>`"${x}"`).join('; ')}. Give me chances to use them, but do not say them for me.\n`:''}
+Topic: ${ms?`ROLE-PLAY: I am a doctor (a medical student in practice in Almaty). Scene (in Russian): ${plain(ms.t)}. ${plain(ms.in)}
+You play the other person in this scene: the patient, a relative or a colleague. Stay in the role. Here I ask most of the questions: give one symptom or fact per turn and wait for my next question. Use everyday words, no medical terms harder than B1. Do not teach me grammar during the talk`:T[2]}.
+${us.length?`Grammar to practise: ${us.map(u=>`unit ${u.id} ${plain(u.t)}`).join('; ')}. Ask questions that make me NEED this grammar. Do not name it and do not explain it.\n`:''}${mi.length?`I made these mistakes before: ${mi.map(j=>j.w?`"${j.w}" → "${j.r}"`:`I could not say "${j.r}"`).join('; ')}. Create moments where I have to say it right, without telling me.\n`:''}${wd.length?`I am learning these words, bring some of them up: ${wd.join(', ')}.\n`:''}${bk.length?`I am training these phrases: ${bk.map(x=>`"${x}"`).join('; ')}. Give me chances to use them, but do not say them for me.\n`:''}
 How to talk:
 - Speak simple, natural English (B1). One or two short sentences, then ONE question. I should talk much more than you.
 - Give me time. If my answer is very short, ask me for a detail. If I use a Russian word, give me the English one and let me repeat the sentence.
@@ -116,33 +127,36 @@ function vTalk(app){
   if(TK.res)return tkResult(app);
   const p=tkPend();
   if(p||TK.paste)return tkWait(app,p);
-  const cand=tkUnits();if(!TK.tp)TK.tp=tkTopic();if(!TK.un)TK.un=cand.slice(0,2);TK.un=TK.un.filter(id=>cand.includes(id));
-  const mi=tkMist(),n=tkList().length;
+  if(!TK.tp)TK.tp=tkTopic();const ms=TK.tp==='pat'?tkMed(TK.med):null;if(!ms)TK.med=null;
+  const cand=ms?[]:tkUnits();if(ms)TK.un=tkMedUnits(ms);else{if(!TK.un)TK.un=cand.slice(0,2);TK.un=TK.un.filter(id=>cand.includes(id));}
+  const mi=ms?tkMedMist(ms):tkMist(),n=tkList().length;
   app.innerHTML=`<div class="kick">Говорение</div><h1>Разговор с Claude</h1>
   <p class="muted tk-lead">Claude говорит с тобой голосом и подводит к нужной грамматике. Ошибки из разговора вернутся сюда карточками.</p>
   <div class="panel tk">
    <h2 class="tk-q" id="tkQ1">О чём поговорим?</h2>
    <div class="chips tk-tp" role="group" aria-labelledby="tkQ1">${TK_TOPICS.map(t=>`<button class="chip ${TK.tp===t[0]?'on':''}" data-tkt="${t[0]}" aria-pressed="${TK.tp===t[0]}">${esc(t[1])}</button>`).join('')}</div>
+   ${ms?`<div class="tk-med"><span class="small muted">Сценарий из «Медицинского английского»</span><b>${esc(ms.t)}</b><span class="small sit-u">${unitsShort(ms.units)}</span></div>`:''}
    ${cand.length?`<h2 class="tk-q" id="tkQ2">Что потренируем?</h2><div class="tk-un" role="group" aria-labelledby="tkQ2">${cand.map(id=>`<button class="tk-u ${TK.un.includes(id)?'on':''}" data-tku="${esc(id)}" aria-pressed="${TK.un.includes(id)}"><i aria-hidden="true">${TK.un.includes(id)?IC.ok:''}</i><span><b>${esc(unitLabel(UB[id]))}</b> ${esc(tkShort(UB[id]))}</span></button>`).join('')}</div>`:''}
-   ${mi.length?`<div class="tk-mi"><span class="small muted">Claude незаметно вернёт тебя к прошлым ошибкам:</span>${mi.map(j=>`<div class="diff small"><del>${esc(j.w)}</del> → <ins>${esc(j.r)}</ins></div>`).join('')}</div>`:''}
+   ${mi.length?`<div class="tk-mi"><span class="small muted">Claude незаметно вернёт тебя к прошлым ошибкам:</span>${mi.map(j=>`<div class="diff small">${j.w?`<del>${esc(j.w)}</del> → `:''}<ins>${esc(j.r)}</ins></div>`).join('')}</div>`:''}
    <div class="tk-len"><span>Сколько</span><div class="seg">${[5,10].map(k=>`<button class="chip ${TK.len===k?'on':''}" data-tkl="${k}" aria-pressed="${TK.len===k}">${k} минут</button>`).join('')}</div></div>
    <a class="btn pri tk-main" id="tkGo" href="https://claude.ai/new" target="_blank" rel="noopener" data-primary>Скопировать и открыть Claude</a>
    <p class="small muted tk-note">Задание для Claude уже собрано под тебя, останется вставить его в чат. Нужен аккаунт Claude, разговор идёт в счёт его обычного лимита.</p>
   </div>
   <div class="row tk-foot"><button class="lnk" id="tkHave">У меня уже есть отчёт</button>${n?`<span class="small muted">Разговоров: ${n}</span>`:''}</div>`;
-  $$('[data-tkt]',app).forEach(b=>b.addEventListener('click',()=>{TK.tp=b.dataset.tkt;tkSet(app,'[data-tkt]',x=>x.dataset.tkt===TK.tp);}));
+  $$('[data-tkt]',app).forEach(b=>b.addEventListener('click',()=>{TK.tp=b.dataset.tkt;if(TK.med&&TK.tp!=='pat'){TK.med=null;TK.un=null;vTalk(app);return;}tkSet(app,'[data-tkt]',x=>x.dataset.tkt===TK.tp);}));
   $$('[data-tkl]',app).forEach(b=>b.addEventListener('click',()=>{TK.len=+b.dataset.tkl;tkSet(app,'[data-tkl]',x=>+x.dataset.tkl===TK.len);}));
   $$('[data-tku]',app).forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.tku;if(TK.un.includes(id))TK.un=TK.un.filter(x=>x!==id);else TK.un=[...TK.un,id].slice(-2);
     tkSet(app,'[data-tku]',x=>TK.un.includes(x.dataset.tku));$$('[data-tku] i',app).forEach(i=>{i.innerHTML=TK.un.includes(i.parentNode.dataset.tku)?IC.ok:'';});}));
-  $('#tkGo',app).addEventListener('click',e=>tkOpen(e,{ts:Date.now(),tp:TK.tp,un:TK.un.slice(),len:TK.len}));
+  $('#tkGo',app).addEventListener('click',e=>tkOpen(e,{ts:Date.now(),tp:TK.tp,un:TK.un.slice(),len:TK.len,med:ms?ms.id:null}));
   $('#tkHave',app).addEventListener('click',()=>{TK.paste=true;vTalk(app);window.scrollTo(0,0);});
 }
 function tkSet(app,sel,f){$$(sel,app).forEach(x=>{const on=!!f(x);x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on));});}
-function tkOpen(e,p){const t=tkPrompt(p.tp,p.un,p.len);tkPend(p);TK.err='';
+function tkOpen(e,p){const t=tkPrompt(p.tp,p.un,p.len,p.med);tkPend(p);TK.err='';
   if(!copyNow(t)){e.preventDefault();tkManual(t);}else toast('Задание скопировано, вставь его в чат Claude',3500);
   setTimeout(()=>{if(VIEW.r==='talk'&&!TK.res)vTalk($('#app'));},400);}
 function tkWait(app,p){
-  app.innerHTML=`<div class="kick">Говорение${p&&TKT[p.tp]?' · '+esc(TKT[p.tp][1]):''}</div><h1>${p?'Поговори и вернись с отчётом':'Вставь отчёт'}</h1>
+  const pm=p&&p.tp==='pat'?tkMed(p.med):null;
+  app.innerHTML=`<div class="kick">Говорение${p&&TKT[p.tp]?' · '+esc(pm?pm.t:TKT[p.tp][1]):''}</div><h1>${p?'Поговори и вернись с отчётом':'Вставь отчёт'}</h1>
   ${p?`<ol class="panel tk-steps"><li><b>Вставь задание в новый чат Claude и отправь</b><span class="small muted">Оно уже скопировано. Если открылся сайт, можно открыть приложение Claude.</span></li>
    <li><b>Нажми значок звуковой волны ${TK_WAVE} и говори</b><span class="small muted">Не бойся ошибок и пауз: Claude подождёт и поможет.</span></li>
    <li><b>В конце напиши в том же чате «Отчёт»</b><span class="small muted">Скопируй ответ целиком и вставь его ниже.</span></li></ol>`:`<p class="muted tk-lead">Подойдёт отчёт из любого разговора по нашему заданию.</p>`}
@@ -159,7 +173,7 @@ function tkWait(app,p){
   $('#tkAdd',app).addEventListener('click',run);
   const ps=$('#tkPaste',app);if(ps)ps.addEventListener('click',async()=>{try{const t=await navigator.clipboard.readText();if(!t.trim())throw 0;inp.value=t;TK.txt=t;if(tkParse(t).ok)run();else inp.focus();}catch(e){inp.focus();toast('Нажми на поле и выбери «Вставить»');}});
   const cp=(b,f)=>{const x=$(b,app);if(x)x.addEventListener('click',()=>{const t=f();if(copyNow(t))toast('Скопировано, вставь в чат Claude');else tkManual(t);});};
-  cp('#tkForm',()=>'Write the report about our conversation. '+tkReportSpec(((p||{}).un||[]).filter(id=>UB[id])));cp('#tkAgain',()=>tkPrompt(p.tp,p.un,p.len));
+  cp('#tkForm',()=>'Write the report about our conversation. '+tkReportSpec(((p||{}).un||[]).filter(id=>UB[id])));cp('#tkAgain',()=>tkPrompt(p.tp,p.un,p.len,p.med));
   $('#tkBack',app).addEventListener('click',()=>{tkPend(null);TK.paste=false;TK.err='';TK.txt='';vTalk(app);window.scrollTo(0,0);});
 }
 function tkResult(app){const R=TK.res,n=R.err.length;
@@ -176,5 +190,5 @@ function tkResult(app){const R=TK.res,n=R.err.length;
   myRowsBind(app,R.err);if(n&&TK.say)bindSayR(app,TK.sr);
   const sy=$('#tkSay',app);if(sy)sy.addEventListener('click',()=>{TK.say=true;tkResult(app);const x=$('#sayR',app);if(x)x.scrollIntoView({block:'start'});});
   $$('[data-tkw]',app).forEach(b=>b.addEventListener('click',()=>{const w=R.words[+b.dataset.tkw];glSave({w:w.w,tr:w.tr});b.disabled=true;b.textContent='В словаре';}));
-  $('#tkNew',app).addEventListener('click',()=>{TK.res=null;TK.tp=null;TK.un=null;vTalk(app);window.scrollTo(0,0);});
+  $('#tkNew',app).addEventListener('click',()=>{TK.res=null;TK.tp=null;TK.un=null;TK.med=null;vTalk(app);window.scrollTo(0,0);});
 }
