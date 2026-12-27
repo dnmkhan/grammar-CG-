@@ -14,17 +14,23 @@ def cq_audit():
             if len(set(c['o'])) != len(c['o']) or not 0 <= c['k'] < len(c['o']): out.append(at + ': options / k')
             if any((j == c['k']) == bool(c['ow'][j]) for j in range(len(c['o']))): out.append(at + ': every wrong option needs its own reason, the right one none')
             if EMPTY & {o.strip().lower() for o in c['o']}: out.append(at + ': an option nobody would choose')
-        # a «double» topic: the two questions after the rule check both halves, and neither repeats a sentence of the unit
+            # the options look alike: one end mark for all, so the answer can't be seen by «!» (#92)
+            if len({re.search(r'[.!?…]?$', o.strip()).group() for o in c['o']}) > 1: out.append(at + ': options end with different marks')
+        # a «double» topic: the two questions after the rule check both halves
         if u['id'] in HALVES:
             t0, t1 = [(c['q'] + ' ' + ' '.join(c['o'])).lower() for c in u['cq']]
             h1, h2 = HALVES[u['id']]
             if not ((re.search(h1, t0) and re.search(h2, t1)) or (re.search(h1, t1) and re.search(h2, t0))):
                 out.append(f"u-{u['id']} cq: the two questions don't check both halves of «{u['t']}»")
-            seen = {norm(e[0]) for p in u['p'] for e in p['e']} | {norm(c.get('full') or c['f']) for c in u['c']}
-            for i, c in enumerate(u['cq']):
-                filled = norm(re.sub(r'[(（].*$|[А-Яа-яЁё].*$', '', c['q']).replace('___', c['o'][c['k']]))
-                if filled and filled in seen: out.append(f"u-{u['id']} cq[{i}]: repeats a sentence of the lesson")
+        # no question, filled with its answer, repeats an example or a card of the unit: the rule is asked, not a phrase recalled (#92)
+        seen = {norm(e[0]) for p in u['p'] for e in p['e']} | {norm(c.get('full') or c['f']) for c in u['c']}
+        for i, c in enumerate(u['cq']):
+            filled = norm(re.sub(r'[(（].*$|[А-Яа-яЁё].*$', '', c['q']).replace('___', c['o'][c['k']]))
+            if filled and filled in seen and f"{u['id']}:{i}" not in REPEAT_OK: out.append(f"u-{u['id']} cq[{i}]: repeats a sentence of the lesson")
     return out
+
+# questions that still repeat a sentence of their lesson: they wait for the next «Теория» round (#92). Don't add to this list.
+REPEAT_OK = {'60:0', '89:1', '102:1', '115:1'}
 
 # unit → a mark of each half of its title; each half must be asked by its own question (#87)
 HALVES = {'12': (r'начала|since', r'how long'), '25': (r'будущее|will', r'\bif\b'), '40': (r'знал|\bif\b', r'\bwish\b'),
