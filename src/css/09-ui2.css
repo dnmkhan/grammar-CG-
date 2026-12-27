@@ -16,11 +16,11 @@
   .uh .ru{font-size:15px;margin-bottom:8px}
   .uh .row{gap:8px}
   .uh .row>.small.muted{display:none}
-  .uh #addRev{padding:6px 12px;min-height:34px;font-size:13.5px;white-space:nowrap}
+  .uh #addRev{padding:6px 12px;min-height:44px;font-size:13.5px;white-space:nowrap}
   .tabs{margin:2px 0 12px}
   .ls-bar{margin-bottom:8px}
   .ls-bar .seg{display:flex;gap:6px}
-  .ls-bar .chip{padding:6px 11px;min-height:34px;font-size:13.5px;white-space:nowrap}
+  .ls-bar .chip{padding:6px 11px;min-height:44px;font-size:13.5px;white-space:nowrap}
 }
 /* ===== UI refresh 2: answer feedback, run counter, celebration ===== */
 .prog .bar i{transition:width .35s cubic-bezier(.2,.8,.2,1)}
