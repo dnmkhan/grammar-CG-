@@ -85,6 +85,7 @@
 .tk-u i{width:24px;height:24px;border-radius:7px;border:1.5px solid var(--mute);display:grid;place-items:center;color:#fff}.tk-u i svg{width:16px;height:16px}
 .tk-u.on{border-color:var(--blue2)}.tk-u.on i{background:var(--blue);border-color:var(--blue)}
 .tk-u:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+.tk-med{display:flex;flex-direction:column;gap:2px;margin-top:16px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r1)}.tk-med b{font-size:17px}
 .tk-mi{margin-top:16px;padding:10px 12px;border-radius:var(--r1);background:var(--soft)}.tk-mi .diff{margin:4px 0 0;padding:0;background:none}
 .tk-len{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 14px;font-weight:600}
 .tk-main{display:flex;width:100%;justify-content:center;text-align:center;min-height:52px}

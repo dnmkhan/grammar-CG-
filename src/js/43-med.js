@@ -28,6 +28,9 @@ function medScPage(app,s){const st=medScStat(s),r=medScRec(s.id),ids=medScIds(s)
   <p style="margin:8px 0 12px">${esc(s.in)}</p>
   <div class="panel med-act"><div><b>${st.seen?'Пройти ещё раз':'Начать сценарий'}</b><div class="small muted">${plural(ids.length,'задание','задания','заданий')}: вставь форму, выбери вариант, переведи, найди ошибку. Ошибся — задание вернётся через пару карточек.${r?` Лучший результат: <b>${r.b}%</b>.`:''}</div>${medProgHTML(s)}</div>
    <button class="btn pri" id="mscGo" data-primary ${ids.length?'':'disabled'}>${st.seen?'Ещё раз':'Начать'} · ${ids.length}</button></div>
+  ${st.seen?`<div class="panel med-act med-talk"><div><b>Приём вслух</b><div class="small muted">Ты врач, Claude голосом играет того, с кем ты говоришь в этой сцене. Ошибки из разговора вернутся карточками.</div></div><button class="btn" id="mscTalk">Разыграть вслух</button></div>`:''}
   <div class="med-units"><div class="small muted">Правила — в юнитах:</div>${s.units.map(id=>UB[id]).filter(Boolean).map(u=>`<a href="${unitHash(u)}"><b>${esc(unitLabel(u))}</b> ${esc(u.t)}</a>`).join('')}</div>`;
   $('#mscGo',app).addEventListener('click',()=>{SESS=newSess('msc',medScIds(s),{msc:s.id});vMed(app);window.scrollTo(0,0);});
+  /* the same scene as a voice role-play in #talk (45-talk.js): a new history entry, so «Назад» comes back here */
+  const tb=$('#mscTalk',app);if(tb)tb.addEventListener('click',()=>{tkPend(null);Object.assign(TK,{tp:'pat',med:s.id,un:tkMedUnits(s),res:null,paste:false,err:'',txt:''});location.hash='#talk';});
 }

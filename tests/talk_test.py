@@ -1,6 +1,7 @@
 """«Разговор»: the task for the Claude app, the pasted report, own mistakes as cards (mend ↔ say from Russian).
 Checks: the prompt holds the learner's units and mistakes and stays short; messy reports are read; nothing is counted twice;
-a card comes tomorrow, can be removed and put back; a mistake of an unknown unit does not mark that unit as started."""
+a card comes tomorrow, can be removed and put back; a mistake of an unknown unit does not mark that unit as started.
+«Разыграть вслух» on #med/<id> (issue #50): the role-play plays that scene with its units and own mistakes, «Назад» returns to #med/<id>."""
 import os, sys, json, datetime, asyncio
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 from common import CHROME, APP
@@ -109,6 +110,47 @@ async def main():
         ok(c['y']=='t' and c['f']=='Вчера я ходил в больницу.','then the right one is said from Russian'); await shot('card-t')
         await pg.fill('#inp','Yesterday I went to the hospital'); await pg.press('#inp','Enter'); await pg.wait_for_selector('.fc.flipped'); ok(await pg.is_visible('.res.ok'),'and checked')
         w=await pg.evaluate('document.documentElement.scrollWidth'); ok(w<=390,'no sideways scroll')
+        await med_roleplay(b,errs)
         await b.close()
     print('errors',errs[:5]); sys.exit(1 if fails or errs else 0)
+
+# «Разыграть вслух» on a #med scenario page (issue #50): the role-play 'pat' plays that scene with its units and own mistakes
+MSEED={'c':{'med:anam:1':[T+3,3,250,1,0,T-1],'med:anam:3':[T,1,250,2,1,T-1]},'ut':{},'us':{'5':{'on':1}},'vb':{},'vts':0,
+ 'm':{'newPerDay':15,'days':{},'ts':1,'wj':[{'ts':NOW,'u':'72','w':'He have a exam','r':'He has an exam','why':'x'},
+  {'ts':NOW-1,'u':'12','w':'I have a cough since Monday','r':"I've had a cough since Monday",'why':'x'}]}}
+MREPORT='REPORT\nGOOD: Хорошо расспросил.\nUSED: 12=partly\nERROR: How long you have this pain?\nRIGHT: How long have you had this pain?\nWHY: Боль началась раньше и есть сейчас.\nRU: Как долго у вас эта боль?\nUNIT: 11\nEND'
+async def med_roleplay(b,errs):
+    ctx=await b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,color_scheme=os.environ.get('SCHEME','light'))
+    await ctx.grant_permissions(['clipboard-read','clipboard-write'])
+    await ctx.add_init_script("if(!sessionStorage.getItem('s')){sessionStorage.setItem('s','1');localStorage.setItem('egu5.progress.v1',"+json.dumps(json.dumps(MSEED))+");}")
+    await ctx.route('https://claude.ai/**',lambda r:r.fulfill(body='claude'))
+    pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
+    async def shot(n):
+        if SHOT: await pg.wait_for_timeout(250); await pg.screenshot(path=f'{SHOT}/{n}.png',full_page=True)
+    await pg.goto(APP+'#med/rx'); await pg.wait_for_selector('#mscGo'); ok(not await pg.query_selector('#mscTalk'),'a scenario not started yet has no role-play')
+    await pg.goto(APP+'#med/anam'); await pg.wait_for_selector('#mscTalk'); await shot('med-page')
+    h=await pg.eval_on_selector('#mscTalk','e=>e.getBoundingClientRect().height'); ok(h>=44,f'the button is big enough: {h}')
+    await pg.click('#mscTalk'); await pg.wait_for_selector('#tkGo'); await shot('med-talk')
+    ok(await pg.evaluate('location.hash')=='#talk','the button opens #talk')
+    ok(await pg.get_attribute('[data-tkt="pat"]','aria-pressed')=='true','the role-play topic is chosen')
+    ok('Сбор анамнеза' in await pg.inner_text('.tk-med'),'the scenario is shown')
+    mi=await pg.inner_text('.tk-mi')
+    ok('How long have you had these headaches?' in mi and "I've had a cough since Monday" in mi and 'He has an exam' not in mi,'own mistakes of this scenario, not of other units')
+    async with ctx.expect_page() as np: await pg.click('#tkGo')
+    pop=await np.value; await pop.close(); await pg.bring_to_front()
+    t=await pg.evaluate('navigator.clipboard.readText()')
+    ok(all(f'unit {u} ' in t for u in ('5','6','7','8','11','12','13')),'the prompt holds every unit of the scenario')
+    ok('Сбор анамнеза' in t and 'You play the other person' in t and 'common, harmless' not in t,'the prompt plays the scene')
+    ok('How long have you had these headaches?' in t and 'He has an exam' not in t and 'BLOCKS:' in t and 'ERROR:' in t,'own mistakes and the report form')
+    await pg.wait_for_selector('.tk-steps'); ok('Сбор анамнеза' in await pg.inner_text('.kick'),'the waiting page names the scenario')
+    await pg.go_back(); await pg.wait_for_selector('#mscGo'); ok(await pg.evaluate('location.hash')=='#med/anam','«Назад» returns to the scenario')
+    await pg.go_forward(); await pg.wait_for_selector('#tkTxt'); await pg.fill('#tkTxt',MREPORT); await pg.click('#tkAdd'); await pg.wait_for_selector('.tk-errs .my-r')
+    await pg.wait_for_timeout(400); s=await pg.evaluate("()=>JSON.parse(localStorage.getItem('egu5.progress.v1'))")
+    ok(len(s['m']['tk'])==1 and s['m']['tk'][0]['tp']=='pat' and any(m.get('id') for m in s['us'].get('11',{}).get('my',[])),'the report becomes cards')
+    await pg.click('#tkNew'); ok(not await pg.query_selector('.tk-med'),'a new talk forgets the scenario')
+    await pg.goto(APP+'#med/anam'); await pg.wait_for_selector('#mscTalk'); await pg.click('#mscTalk'); await pg.wait_for_selector('.tk-med')
+    await pg.click('[data-tkt="day"]'); await pg.click('[data-tkt="pat"]'); ok(not await pg.query_selector('.tk-med'),'another topic drops the scenario')
+    p0=await pg.evaluate("window.__eguTalk.prompt('pat',[],5)"); ok('common, harmless' in p0 and 'Сбор анамнеза' not in p0,'the plain role-play is unchanged')
+    w=await pg.evaluate('document.documentElement.scrollWidth'); ok(w<=390,'no sideways scroll')
+    await ctx.close()
 asyncio.run(main())
