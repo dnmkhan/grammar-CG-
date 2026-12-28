@@ -25,13 +25,14 @@ async def main():
     ok('each has a model sentence',not [c['id'] for c in Q if not c.get('full')],[c['id'] for c in Q if not c.get('full')])
     ok('the model is English',not [c['id'] for c in Q if re.search('[а-яё_/]',c.get('full',''),re.I)])
     ok('the model is recorded',not [c['id'] for c in Q if fnv(c.get('full','')) not in IX],[c['id'] for c in Q if fnv(c.get('full','')) not in IX])
-    # issue #97: «Как образуется / Какое время / Какой предлог…?» became «Скажи по-английски: „…“»
+    # issue #97: «Как образуется / Какое время / Какой предлог…?» became «Скажи по-английски: «…»»
     S=[c for u in U for c in u['c'] if c['id'] in SAY97]
     ok('#97: all 30 cards are there',len(S)==30,len(S))
     ok('#97: each is a q card with an English model',not [c['id'] for c in S if c['y']!='q' or not c.get('full') or re.search('[а-яё_/]',c['full'],re.I)])
     ok('#97: the task asks to say a Russian phrase',not [c['id'] for c in S if not c['f'].startswith('Скажи по-английски')])
     leak=[c['id'] for c in S for w in re.findall(r'\*\*(.+?)\*\*',c['full']) if re.search(r'\b'+re.escape(w.lower())+r'\b',c['f'].lower())]
     ok('#97: the task has no word of the answer',not leak,leak)
+    ok('#97: the task quotes the phrase in «…»',not [c['id'] for c in S if '„' in c['f'] or '“' in c['f'] or not c['f'].endswith('»')])
     ok('#97: the answer is «sentence — rule»',not [c['id'] for c in S if not c['b'].startswith(c['full'].replace('**','')+' — ')])
     left=[c for u in U for c in u['c'] if c['y']=='q' and re.match('(Как образуется|Какое время|Какой предлог)',c['f'])]
     ok('#97: no «how is it formed / which tense / which preposition» left',not left,[c['id'] for c in left])
