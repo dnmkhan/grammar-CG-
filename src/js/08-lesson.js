@@ -40,10 +40,15 @@ function lessonRelHTML(u){
   return `<div class="box ls-rel"><div class="ls-rel-h"><b>Сравни с похожими темами</b><span class="small muted">Чтобы не путать формы в реальной речи</span></div><div class="chips" style="margin-top:8px">${ds.map(d=>`<a class="chip" href="#compare-${esc(d.id)}">⇄ ${esc(duelHeads(d).join(' vs '))}</a>`).join('')}${hasTense?'<a class="chip" href="#tenses">Карта 12 времён</a>':''}</div></div>`;
 }
 const LSEC=[['sit','Ситуация'],['core','Суть'],['form','Форма'],['use','Употребление'],['mean','Смысл'],['work','Разбор'],['check','Проверь себя'],['mist','Ошибки'],['self','Объясни'],['sum','Шпаргалка']];
+/* «Урок» or «Шпаргалка» of the open topic: kept in memory until another topic or page opens (render() resets it; P.m.lmode is no longer read).
+   Fixed on the first render, so a topic marked as read while you scroll its lesson does not jump to the cheat sheet. */
+let LS_PICK={u:null,m:null};
 function tabTheory(u,tab){
   document.body.classList.toggle('hide-ru',!P.m.showRu);
   let root=$('.lsn-root',tab);if(!root){tab.innerHTML='<div class="lsn-root"></div>';root=$('.lsn-root',tab);}
-  const mode=P.m.lmode==='sum'?'sum':'full';
+  /* a read topic on its own page opens as the cheat sheet; a new one (and the plan's theory step) opens as the lesson */
+  if(LS_PICK.u!==u.id)LS_PICK={u:u.id,m:(P.us[u.id]||{}).th&&tab.id==='tab'?'sum':'full'};
+  const mode=LS_PICK.m==='sum'?'sum':'full';
   const I=u.in||null;let n=0;const num=()=>++n;const PQ=[];const pqFulls=new Set();
   const chkReserve=u.c.find(c=>c.y==='c')||null;
   const reserveSet=new Set(chkReserve?[chkReserve.id]:[]);
@@ -61,8 +66,9 @@ function tabTheory(u,tab){
    <div class="ls-bar"><div class="seg"><button class="chip ${mode==='full'?'on':''}" data-lm="full">Урок · ${readMin(u)} мин<span class="ls-read" id="lsRead" role="img" aria-label="прочитано" title="Прочитано" ${(P.us[u.id]||{}).th?'':'hidden'}>${IC.ok}</span></button><button class="chip ${mode==='sum'?'on':''}" data-lm="sum">Шпаргалка</button></div>
    ${mode==='full'?`<button class="chip ${P.m.showRu?'':'on'}" id="ruT" aria-pressed="${!P.m.showRu}">Без перевода</button>`:''}</div>${(()=>{const sid=(P.m.lsPos||{})[u.id];const L=LSEC.find(([k])=>'ls-'+k===sid);return mode==='full'&&!(P.us[u.id]||{}).th&&L&&sid!=='ls-sit'&&sid!=='ls-sum'?`<button class="chip ls-resume" id="lsResume" data-go="${sid}">↓ Продолжить с раздела «${L[1]}»</button>`:'';})()}`;
   /* one main button, by what the topic needs now: a new topic → the lesson, a read one → cards, a consolidated one that is due → its check */
-  if(mode==='full'){const m=masteryOf(u),read=(P.us[u.id]||{}).th;
-    h+=!read?`<button class="btn pri big ls-go" id="lsGo" type="button" data-primary>Пройти урок по шагам</button>`:`<div class="ls-next"><button class="btn pri big ls-go" id="lsNext" type="button" data-primary data-k="${m.ready?'check':'cards'}">${m.ready?'Проверить тему':'К карточкам'}</button><button class="btn ghost" id="lsGo" type="button">Пройти по шагам</button></div>`;}
+  {const m=masteryOf(u),read=(P.us[u.id]||{}).th,nxt=`<button class="btn pri big ls-go" id="lsNext" type="button" data-primary data-k="${m.ready?'check':'cards'}">${m.ready?'Проверить тему':'К карточкам'}</button>`;
+    if(mode==='sum'){if(read)h+=nxt;}
+    else h+=!read?`<button class="btn pri big ls-go" id="lsGo" type="button" data-primary>Пройти урок по шагам</button>`:`<div class="ls-next">${nxt}<button class="btn ghost" id="lsGo" type="button">Пройти по шагам</button></div>`;}
   if(mode==='full')h+=`<div class="ls-sticky"><nav class="ls-toc" aria-label="Разделы урока">${LSEC.filter(([k])=>!(k==='sit'&&!I)&&!(k==='form'&&!u.f.length)&&!(k==='mist'&&!u.m.length)&&!(k==='mean'&&!_mi)&&!(k==='work'&&!_we)&&!(k==='check'&&!chk.length)).map(([k,l],i)=>`<a href="#" data-go="ls-${k}"><i>${i+1}</i>${l}</a>`).join('')}</nav><div class="ls-prog"><i id="lsProg"></i></div></div>`;
   if(mode==='full')h+=_pre;
   if(mode==='full'&&I){h+=`<section class="ls-sec ls-hero" id="ls-sit"><div class="ls-k"><i>${num()}</i>Ситуация</div><p class="ls-story">${md(I.ru)}</p>
@@ -93,14 +99,14 @@ function tabTheory(u,tab){
      <ol class="sum-l">${u.p.map(p=>`<li><b>${md(p.h)}</b>${p.e[0]?`<div class="sum-e"><span>${md(p.e[0][0])}</span>${spkBtn(p.e[0][0])}</div>`:''}</li>`).join('')}</ol>
      ${u.sw.length?`<div class="sum-w"><span class="muted small">Подсказки:</span> ${u.sw.map(w=>`<span class="sw">${nbs(esc(w))}</span>`).join(' ')}</div>`:''}
      ${u.m.length?`<div class="sum-m small"><b>Не путай</b>${u.m.slice(0,2).map(([w,r])=>`<div class="sm-p"><span class="sm-w">${md(w)}</span><span class="sm-a" aria-hidden="true">→</span><span class="sm-r">${md(r)}</span></div>`).join('')}</div>`:''}</div>
-     <div class="row" style="margin-top:10px"><button class="btn" id="lsCopy">Скопировать шпаргалку</button>${mode==='sum'?'<button class="btn ghost" data-lm="full">Открыть полный урок</button>':''}</div></section>`;
+     <div class="row" style="margin-top:10px"><button class="btn" id="lsCopy">Скопировать шпаргалку</button></div></section>`;
   h+=`</div>`;
   root.innerHTML=h;
   {const nx=$('#lsNext',root);if(nx)nx.addEventListener('click',()=>{if(nx.dataset.k==='check'){msStartCheck(u.id);return;}const t=$('.tabs button[data-t="cards"]');if(t)t.click();});}
   {const g=$('#lsGo',root);if(g)g.addEventListener('click',()=>lsStart(u,root,()=>{const t=$('.tabs button[data-t="cards"]');if(t)t.click();}));}
   const ruBtn=$('#ruT',root);
   if(ruBtn)ruBtn.addEventListener('click',()=>{P.m.showRu=!P.m.showRu;touchMeta();document.body.classList.toggle('hide-ru',!P.m.showRu);ruBtn.classList.toggle('on',!P.m.showRu);ruBtn.setAttribute('aria-pressed',String(!P.m.showRu));if(P.m.showRu)$$('.rt.show',root).forEach(el=>el.classList.remove('show'));});
-  $$('[data-lm]',root).forEach(b=>b.addEventListener('click',()=>{P.m.lmode=b.dataset.lm;touchMeta();tabTheory(u,tab);const t=$('.lsn',tab);if(t)t.scrollIntoView({block:'start'});}));
+  $$('[data-lm]',root).forEach(b=>b.addEventListener('click',()=>{LS_PICK={u:u.id,m:b.dataset.lm};tabTheory(u,tab);const t=$('.lsn',tab);if(t)t.scrollIntoView({block:'start'});}));
   $$('.rt',root).forEach(el=>{el.tabIndex=0;el.addEventListener('click',()=>el.classList.toggle('show'));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.classList.toggle('show');}});});
   $$('.ls-mb',root).forEach(b=>{b.dataset.t=b.textContent;b.addEventListener('click',()=>{const m=b.previousElementSibling;m.hidden=!m.hidden;b.textContent=m.hidden?b.dataset.t:'Скрыть';});});
   $$('.ls-toc a',root).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const el=document.getElementById(a.dataset.go);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}));

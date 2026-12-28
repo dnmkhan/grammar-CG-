@@ -16,6 +16,7 @@ function softRender(){updateBadge();if(busyNow())return;const ae=document.active
 function render(){
   $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===VIEW.r||(VIEW.r==='unit'&&a.dataset.r==='units')||(VIEW.r==='plan'&&a.dataset.r==='home')));
   $$('#nav a').forEach(a=>{if(a.classList.contains('on'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  if(VIEW.r!=='unit')LS_PICK={u:null,m:null};
   shellSync();updateBadge();const app=$('#app');
   ({home:vHome,plan:vPlan,units:vUnits,unit:vUnit,review:vReview,test:vTest,weak:vWeak,audio:vAudio,verbs:vVerbs,search:vSearch,prefs:vPrefs,diag:vDiag,stats:vStats,compare:vCompare,tenses:vTenses,glossary:vGlossary,situation:vSituation,med:vMed,talk:vTalk,blocks:vBlocks,speak:vSpeakHub,hear:vHear}[VIEW.r]||vHome)(app);
 }
