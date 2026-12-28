@@ -62,8 +62,10 @@ async def walk(b,w,h,mode,units,errs):
     for q in ('appointment','feel','otolaryngologist','карточка'): await pg.evaluate("q=>__eguDx.open(q)",q); await pg.wait_for_timeout(120); await look(pg,w,'card '+q); await pg.keyboard.press('Escape')
     for n,u in enumerate(units):
         await go(pg,'u-'+u.lower()); await look(pg,w,'u-'+u)
-        if n%6==0: await pg.click('[data-lm=sum]'); await look(pg,w,'u-'+u+' Шпаргалка'); await pg.click('[data-lm=full]')
+        if n%3==0: # a read topic opens as the cheat sheet, a new one as the lesson: look at the other one too
+            sm=await pg.query_selector('[data-lm=sum].on'); await pg.click('[data-lm=full]' if sm else '[data-lm=sum]'); await look(pg,w,'u-'+u+(' Урок' if sm else ' Шпаргалка'))
         if n%8==0: # the lesson by steps
+            await pg.click('[data-lm=full]')
             await pg.click('#lsGo')
             for s in range(30):
                 await pg.evaluate("document.querySelectorAll('.lsn .chip[data-o]').forEach(b=>b.getClientRects().length&&b.click())"); await pg.wait_for_timeout(30); await look(pg,w,f'u-{u} step {s}')
