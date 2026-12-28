@@ -86,10 +86,12 @@ function altPick(a0,rest,n){if(rest.length<=n)return rest;const W=s=>new Set(nor
   const out=[],seen=[W(a0)],L=rest.map(x=>[x,W(x)]);
   while(out.length<n){let best=null,bd=-1;for(const e of L){if(out.includes(e[0]))continue;const d=Math.min(...seen.map(s=>gap(s,e[1])));if(d>bd){bd=d;best=e;}}if(!best)break;out.push(best[0]);seen.push(best[1]);}
   return out;}
+/* «Скажи по-английски» (q with full): b = «the sentence — the rule»; the sentence already stands below with its voice, so the answer line keeps the rule */
+function qRule(c){const b=c.b,i=b.indexOf(' — ');return c.full&&i>0&&normBase(plain(b.slice(0,i)))===normBase(plain(c.full))?b.slice(i+3):b;}
 function backHTML(c,r,ai){
   let h=verdictHTML(c,r)+whyHTML(c,r),alt='';
   if(r&&!r.ok&&!r.ov&&r.given&&c.y!=='c'&&!r.same&&String(r.given).trim())h+=diffFar(r.given,r.best)?`<div class="diff"><span class="muted small">Твой ответ:</span> <span class="d-own">${esc(r.given)}</span></div>`:`<div class="diff"><span class="muted small">Твой ответ → правильный:</span><br>${diffHTML(r.given,plain(r.best||''))}</div>`;
-  if(c.y==='q')h+=`<div class="ans">${md(c.b)}</div>`;
+  if(c.y==='q')h+=`<div class="ans">${md(qRule(c))}</div>`;
   else if(c.y!=='c'&&c.y!=='b'){const [a0,...rest]=c.a;h+=`<div class="ans">${isEmptyAns(a0)?'— (ничего не нужно)':md(a0)}</div>`;if(rest.length){const L=altPick(a0,rest,isWrite(c)?2:3);alt=`<div class="alt">Также верно: ${L.map(x=>isEmptyAns(x)?'—':esc(plain(x))).join(' · ')}${rest.length>L.length?` и ещё ${plural(rest.length-L.length,'вариант','варианта','вариантов')}`:''}</div>`;}}
   const full=fullOf(c);
   if(full)h+=`<div class="full"><span>${md(full)}</span>${spkBtn(full)}</div>`;
