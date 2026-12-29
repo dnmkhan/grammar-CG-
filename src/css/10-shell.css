@@ -138,7 +138,9 @@ body.focus .toast,body.quiet .toast{top:calc(56px + env(safe-area-inset-top));bo
 .sheet .ans.dup,.sheet .ans.dup+.alt{order:0}.sheet .ans.dup{display:none}.sheet .full{background:none;border:0;padding:0;margin:0 0 6px}.sheet .full>span{font-size:20px;font-weight:600;line-height:1.35}.sheet .rl-row{margin:4px 0 0 -6px}.sheet .nx{margin-top:4px}
 body.focus .fc:not(.flipped)>.act{flex-wrap:nowrap}body.focus .fc:not(.flipped)>.act>.big{flex:1 1 0;min-width:0}body.focus .fc:not(.flipped)>.act>.btn.ghost{flex:none;padding:10px 12px}
 .uh .ms{min-height:44px;padding:5px 12px;font-size:13px}.ls-k+.small,.du-vs i,.tn-ch span,.tn-rh span,.we-n,.tb.stack th{font-size:13px}.mi .spk,.mi-s .spk,.we .spk{width:44px;height:44px}
-input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--blue);flex:none}.form summary,.panel summary{min-height:40px;display:flex;align-items:center}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--blue);flex:none}.form summary,.panel summary{min-height:44px;display:flex;align-items:center}
+/* a switch row in the settings: the whole line is pressed, ≥ 44 px (AGENTS.md §5) */
+.tgl{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent}.tgl input[type=checkbox]{width:22px;height:22px;margin:0;cursor:pointer}.field .seg .chip{min-width:44px}
 .u-cont{flex-wrap:wrap;gap:2px 10px;position:relative;padding-right:46px}.u-cont>.small{flex:1 0 100%}.u-cont b{white-space:normal;overflow:visible;font-size:18px}.u-cont>span:last-child{position:absolute;right:18px;top:50%;transform:translateY(-50%)}
 @media(max-width:374px){.tw-c{grid-template-columns:1fr 1fr}.ls-bar,.ls-bar .seg{flex-wrap:wrap}.ls-bar .chip{flex:1 0 auto}.ls-bar .seg{flex:1 1 100%}}
 @media(max-height:480px){body.focus .fr{font-size:24px;margin-bottom:8px}body.focus .fc .ty{margin-bottom:8px}body.focus .fc{padding-top:2px}.act .btn.big,.lsb-b .btn.big,.lsb-b .btn.ghost{min-height:48px}.lsb-b{padding:6px 20px 8px}.lsb-t{padding:2px 20px}body.lsm main{padding-top:56px;padding-bottom:76px}body.lsm .ls-model .en{font-size:24px}.sheet>.act{padding:8px 0}.nav a.m{min-height:44px;gap:0}}
@@ -167,8 +169,10 @@ input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(-
 @media(max-width:374px){.uh #addRev{margin-left:0!important}.tabs{gap:0}.tabs button{font-size:14px;padding-left:6px;padding-right:6px}}
 .combo{flex:none}
 @media(max-width:340px){.tabs button{font-size:13px;padding-left:3px;padding-right:3px}}
+/* the quick tiles on the home page: a long duel head («Прилагательное», «Неисчисляемые») fits a 320 px tile without breaking */
+@media(max-width:340px){.v6-t{padding:14px 10px}.v6-t b{font-size:13.5px}}
 .nb{white-space:nowrap}.gl-b{white-space:nowrap;flex:none}.tn-t span{font-family:var(--fh)}
-.field>label:has(>input[type=checkbox]){display:flex;align-items:flex-start;gap:10px}.field>label>input[type=checkbox]{margin:1px 0 0}
+.field>label:not(.tgl):has(>input[type=checkbox]){display:flex;align-items:flex-start;gap:10px}.field>label:not(.tgl)>input[type=checkbox]{margin:1px 0 0}
 main>.row>.btn.ghost{padding-left:0;padding-right:0;margin-right:16px}
 /* session header on a phone: the bar never shrinks to a dot; the rule link names the topic in one line */
 .prog .bar{min-width:56px}@media(max-width:599px){.undo .u-t{display:none}.prog .undo{min-width:44px;min-height:44px;margin:-10px -8px;font-size:20px;text-decoration:none;text-align:center}}
