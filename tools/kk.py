@@ -197,7 +197,7 @@ class UI:
                 return ru
             self.used.add(key); kk = self.P[key]
             a, b = sorted(set(re.findall(r'\{\d+\}', ru))), sorted(set(re.findall(r'\{\d+\}', kk)))
-            if a != b and not ru.startswith('/'):
+            if a != b and q != 'rx':
                 sys.exit(f'ui.txt: values {a} and {b} differ: {ru[:80]}')
             return kk if q == 'rx' else quote_ok(kk, q)
         return f
@@ -279,6 +279,8 @@ def todo(name):
         import twins_parse
         T = twins_parse.parse(); u = name.partition('/')[2]
         _, m, dead = data('twins', {k: v for k, v in T.items() if not u or twins_parse.CARD[k]['u'] == u}); return [('', x) for x in m], [] if u else dead
+    if name == 'verbs':
+        _, m, dead = data('verbs', json.load(open(os.path.join(ROOT, 'data', 'verbs.json'), encoding='utf-8'))); return [('', x) for x in m], dead
     if name == 'extra':
         u = UI()
         for p in SRCJS():
@@ -366,7 +368,7 @@ def main():
         for k, (m, dd) in rep.items():
             if dd or (m and os.path.exists(os.path.join(KK, 'units', k + '.txt'))):
                 print(f'unit {k}: {len(m)} phrases without Kazakh, {len(dd)} dead')
-        more = [(n, r) for n in ('extra', 'blocks') for _, r in todo(n)[0]]
+        more = [(n, r) for n in ('extra', 'blocks', 'verbs', 'units/_titles') for _, r in todo(n)[0]]
         for n, r in more[:30]:
             print('no Kazakh:', n, '|', r[:120])
         L = L + more

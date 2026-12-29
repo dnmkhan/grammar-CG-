@@ -56,7 +56,7 @@ def bundle(ui=None):
 
 
 # the first script of the page: which language this device has chosen (a direct link to kk.html chooses Kazakh)
-LANG_RU = "try{if(!window.claude&&localStorage.getItem('egu5.lang')==='kk')location.replace('kk.html'+location.hash)}catch(e){}"
+LANG_RU = "try{var l=localStorage.getItem('egu5.lang');if(!window.claude&&(l==='kk'||!l&&/^kk/i.test(navigator.language)))location.replace('kk.html'+location.hash)}catch(e){}"
 LANG_KK = """window.EGU_KK=1;try{localStorage.setItem('egu5.lang','kk')}catch(e){}
 /* Chrome has no Kazakh dates («M12 29, Tue»): the names are written here */
 (()=>{const P=Date.prototype,D='жексенбі дүйсенбі сейсенбі сәрсенбі бейсенбі жұма сенбі'.split(' '),M='қаңтар ақпан наурыз сәуір мамыр маусым шілде тамыз қыркүйек қазан қараша желтоқсан'.split(' '),
