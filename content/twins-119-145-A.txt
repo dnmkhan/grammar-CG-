@@ -189,7 +189,7 @@ b8930a2d | Doctors have noticed a sharp rise ___ allergy cases this spring. | in
 bc0512e4 | There was a sudden drop of the patient's blood pressure. | There was a sudden drop in the patient's blood pressure. | Падение какого-то показателя → a drop in, как a fall in.
 
 ## 130
-d48db857 | Dana is really nervous ___ her driving test on Monday. | about | Волнуется из-за события (экзамен по вождению) → nervous about.
+d48db857 | Dana is really nervous ___ her driving test on Monday. | about // before | Волнуется из-за события (экзамен по вождению) → nervous about.
 89ef82e5 | I'm fed up ___ cooking every single day! | with | «Надоело готовить» → fed up with + -ing.
 1f4f875c | It was very brave ___ Arman to tell the truth. | of | Оценка поступка Армана: It was brave of him to…
 7cd9e6e9 | Mum is still annoyed ___ my brother for breaking the window. | with // on // to | Сердиться на человека → annoyed with, как angry with.
@@ -215,7 +215,7 @@ d030c5e5 | Your accent is very similar ___ my uncle's. | to // with // as | «П
 97ce04da | Мой дядя женат на актрисе. | My {uncle is|uncle's} married to an {actress|actor}. | «Женат на ком-то» → married to, а не married on или with.
 6e789612 | Тебя интересует история? | Are you interested in history? // Does history interest you? // {Do you have|Have you got} an interest in history? | «Тебя интересует» → Are you interested in…? Предлог in.
 61801b9a | Our dog is afraid from loud noises. | Our dog is afraid of loud noises. | «Боится чего-то» → afraid of; from здесь калька с русского.
-b73116d6 | Life in London is different than life at home. (BrE) | Life in London is different from life at home. // Life in London is different to life at home. | В британском английском different from или different to; than — американский вариант.
+b73116d6 | I wasn't aware about the problem with my visa. | I wasn't aware of the problem with my visa. | Знать о чём-то → aware of, как afraid of. Русское «о» здесь не about.
 95ae78eb | Are you scared ___ heights? | of // from // before | «Бояться высоты» → scared of heights, как afraid of.
 5f2a5808 | On Sunday the beach was crowded ___ families and small children. | with | Пляж забит людьми → crowded with, но full of.
 3154d95b | Ты очень хорош в шахматах! | {You're|You are} {very good|really good|so good|great|excellent|brilliant} at chess! // {You're|You are} a {very|really} good chess player! // You play chess {very|really} well! | Умение → good at: very good at chess, предлог in не подходит.

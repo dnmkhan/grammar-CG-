@@ -2,6 +2,11 @@
 
 Новые записи — сверху. Формат: `## ГГГГ-ММ-ДД — кратко`, затем 2–6 строк: что и зачем.
 
+## 2026-12-29 — юниты 130–132: нормальный английский больше не «Неверно», «Найди ошибку» без пометки (BrE) (#111)
+- 131/b73116d6 и её близнец: было «different than … (BrE)» (в AmE это норма, а пометка внутри фразы мешала переписать её), стало «Are you aware about the risks of this operation?» → aware of: настоящая калька с «знать о».
+- 130/d48db857 и близнец: принимается и «nervous before the exam». В пять переводов добавлены верные ключи: I'm sorry to be late / for arriving late, Present Perfect «has explained», married to a software engineer, so good at chemistry, worried about my exam tomorrow.
+- `cards_audit_test.py` теперь проверяет 130–132: все ключи принимаются, ловушки отклоняются, в «Найди ошибку» нет пометок (BrE)/(AmE). Без записи 30 фраз (+2: новый ответ b73116d6 и её близнец), пока звучит запасной голос.
+
 ## 2026-12-29 — юниты 130–132: проверки после правила без угадывания, чипы 132 по одному (#107)
 - 130: вместо «Что грубо?» и «На кого она злится?» (ответ угадывался по смыслу) — «The receptionist was really rude ___ us.» [of / to] и «Are you still angry ___ me?» [on / with].
 - 131: вместо «I'm not very good at names» с абсурдным вариантом — «Our parents are very proud ___ us.» [with / of]: теперь вторая проверка из первого раздела темы. В ловушках «зависит ОТ» = dependent on (глагол: depend on), раньше там был глагол depends on.
