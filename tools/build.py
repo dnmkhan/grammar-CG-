@@ -49,17 +49,20 @@ def bundle(ui=None):
     s = '\n'.join(out)
     lang = LANG_KK if ui else LANG_RU
     s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<script>' + lang + '</script>', 1)
-    return (s.replace("fetchJSON('data/verbs.json')", "fetchJSON('data/verbs.kk.json')").replace("fetchJSON('data/units.json'", "fetchJSON('data/units.kk.json'").replace('href="data/units.json"', 'href="data/units.kk.json"') if ui else s), order
+    if ui:
+        for n in ('units', 'verbs', 'twins', 'blocks'):   # the data in Kazakh, see copy_tree
+            s = s.replace("fetchJSON('data/%s.json'" % n, "fetchJSON('data/%s.kk.json'" % n).replace('href="data/%s.json"' % n, 'href="data/%s.kk.json"' % n)
+    return s, order
 
 
 # the first script of the page: which language this device has chosen (a direct link to kk.html chooses Kazakh)
-LANG_RU = "try{if(localStorage.getItem('egu5.lang')==='kk')location.replace('kk.html'+location.hash)}catch(e){}"
+LANG_RU = "try{if(!window.claude&&localStorage.getItem('egu5.lang')==='kk')location.replace('kk.html'+location.hash)}catch(e){}"
 LANG_KK = """window.EGU_KK=1;try{localStorage.setItem('egu5.lang','kk')}catch(e){}
 /* Chrome has no Kazakh dates («M12 29, Tue»): the names are written here */
 (()=>{const P=Date.prototype,D='жексенбі дүйсенбі сейсенбі сәрсенбі бейсенбі жұма сенбі'.split(' '),M='қаңтар ақпан наурыз сәуір мамыр маусым шілде тамыз қыркүйек қазан қараша желтоқсан'.split(' '),
   S='қаң. ақп. нау. сәу. мам. мау. шіл. там. қыр. қаз. қар. жел.'.split(' '),z=n=>String(n).padStart(2,'0');
   for(const f of ['toLocaleDateString','toLocaleString']){const o=P[f];P[f]=function(l,q){if(l!=='kk-KZ'||isNaN(this))return o.apply(this,arguments);q=q||{};
-    const u=q.timeZone==='UTC'?'getUTC':'get',d=this[u+'Date'](),m=this[u+'Month'](),t=z(this.getHours())+':'+z(this.getMinutes());
+    const u=q.timeZone==='UTC'?'getUTC':'get',d=this[u+'Date'](),m=this[u+'Month'](),t=z(this[u+'Hours']())+':'+z(this[u+'Minutes']());
     if(!q.month&&!q.day&&!q.weekday)return z(d)+'.'+z(m+1)+'.'+this[u+'FullYear']()+(f==='toLocaleString'?', '+t:'');
     return(q.weekday?D[this[u+'Day']()]+', ':'')+(/^(?:numeric|2-digit)$/.test(q.month)?z(d)+'.'+z(m+1):d+' '+(q.month==='short'?S:M)[m])+(q.hour?', '+t:'');};}})();"""
 
@@ -87,6 +90,8 @@ def copy_tree(dst):
     open(os.path.join(dst, 'data', 'units.kk.json'), 'w', encoding='utf-8').write(json.dumps(kk.units(units)[0], ensure_ascii=False, separators=(',', ':')))
     vk = kk.data('verbs', json.load(open(os.path.join(ROOT, 'data', 'verbs.json'), encoding='utf-8')))[0]
     open(os.path.join(dst, 'data', 'verbs.kk.json'), 'w', encoding='utf-8').write(json.dumps(vk, ensure_ascii=False, separators=(',', ':')))
+    wj = lambda n, o: open(os.path.join(dst, 'data', n), 'w', encoding='utf-8').write(json.dumps(o, ensure_ascii=False, separators=(',', ':')))
+    wj('twins.kk.json', kk.twins(twins_parse.parse())); wj('blocks.kk.json', kk.data('blocks', blocks_parse.parse())[0])
     shutil.copytree(os.path.join(ROOT, 'static', 'fonts'), os.path.join(dst, 'fonts'))
     twins_parse.write(os.path.join(dst, 'data', 'twins.json'))   # content/twins*.txt, see tools/twins_parse.py
     blocks_parse.write(os.path.join(dst, 'data', 'blocks.json')) # content/blocks.txt, see tools/blocks_parse.py
@@ -144,12 +149,12 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventLis
         k = s.rindex('</body>'); return s[:k] + reg + s[k:]
     pages = {'index.html': page(html, head), 'kk.html': page(html_kk, head.replace('Тренажёр английской грамматики: уроки, карточки, тесты, озвучка и интервальное повторение.', 'Ағылшын грамматикасының тренажёры: сабақтар, карточкалар, тесттер, дыбыс және аралатып қайталау.'))}
     h = hashlib.sha1(''.join(pages.values()).encode())
-    for f in ('data/units.json', 'data/units.kk.json', 'data/verbs.kk.json', 'data/verbs.json', 'data/twins.json', 'data/blocks.json', 'data/dict.json', 'audio/dict.json', 'audio/index.json'):
+    for f in ('data/units.json', 'data/units.kk.json', 'data/verbs.kk.json', 'data/twins.kk.json', 'data/blocks.kk.json', 'data/verbs.json', 'data/twins.json', 'data/blocks.json', 'data/dict.json', 'audio/dict.json', 'audio/index.json'):
         h.update(open(os.path.join(dst, f), 'rb').read())
     ver = h.hexdigest()[:10]
     for f, s in pages.items():
         open(os.path.join(dst, f), 'w', encoding='utf-8').write(s.replace('__BUILD__', ver))
-    shell = ['./', 'index.html', 'kk.html', 'manifest.webmanifest', 'data/units.json', 'data/units.kk.json', 'data/verbs.kk.json', 'data/verbs.json', 'data/twins.json', 'data/blocks.json', 'data/dict.json', 'audio/dict.json', 'audio/index.json', 'favicon.png',
+    shell = ['./', 'index.html', 'kk.html', 'manifest.webmanifest', 'data/units.json', 'data/units.kk.json', 'data/verbs.kk.json', 'data/twins.kk.json', 'data/blocks.kk.json', 'data/verbs.json', 'data/twins.json', 'data/blocks.json', 'data/dict.json', 'audio/dict.json', 'audio/index.json', 'favicon.png',
              'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
              'fonts/golos-cyrillic.woff2', 'fonts/golos-latin.woff2', 'fonts/literata-latin.woff2', 'fonts/literata-cyrillic.woff2', 'fonts/golos-kazakh.woff2', 'fonts/literata-kazakh.woff2']
     sw = rd(os.path.join(ROOT, 'static', 'sw.template.js')).replace('__VER__', ver).replace('__SHELL__', json.dumps(shell))

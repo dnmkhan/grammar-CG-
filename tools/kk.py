@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Kazakh version of the trainer: the Russian source stays the master, the build swaps the phrases.
 
-  python3 tools/kk.py todo [ui|extra|units/21|units/_titles]   what has no Kazakh yet (numbered)
+  python3 tools/kk.py todo [ui|extra|blocks|twins/21|units/21|units/_titles]   what has no Kazakh yet (numbered)
   python3 tools/kk.py add NAME FILE [LIST]  put «number<TAB>Kazakh» lines (numbers of `todo NAME` or of its saved output LIST) into content/kk/NAME.txt
   python3 tools/kk.py check             fails if the interface lacks a phrase; lists dead pairs (the Russian phrase has changed)
 
@@ -10,7 +10,7 @@ content/kk/*.txt, content/kk/units/<id>.txt hold pairs:
     > қазақша фраза
 A pair belongs to the Russian TEXT, not to a place, so a changed Russian phrase simply loses its Kazakh pair and shows up in `todo`.
 In the interface a phrase is the text between two tags; {0} {1} are the inserted values: they may change places, but none may vanish.
-In a unit file `+ cardId | answer` adds an accepted English answer that is right only for the Kazakh task («ол» = he / she).
+`> -` drops a line of a list (a rule, a hint) that Kazakh does not need. In a unit file `+ cardId | answer` adds an accepted English answer that is right only for the Kazakh task («ол» = he / she).
 Rules of the language: content/kk/README.md.
 """
 import glob, json, os, re, sys
@@ -19,6 +19,7 @@ KK = os.path.join(ROOT, 'content', 'kk')
 rd = lambda p: open(p, encoding='utf-8').read()
 CY = re.compile('[А-Яа-яЁё]')
 KZ = 'ӘәІіҢңҒғҮүҰұҚқӨөҺһ'
+DROP = '-'
 NEED = lambda s: bool(CY.search(s) or re.search(r'\bRussian\b|ru-RU', s))
 esc1 = lambda s: s.replace('\n', '⏎')
 
@@ -226,7 +227,7 @@ def swap(o, P, miss, used):
             used.add(o); return P[o]
         miss.append(o); return o
     if isinstance(o, list):
-        return [swap(x, P, miss, used) for x in o]
+        return [y for y in (swap(x, P, miss, used) for x in o) if y != DROP]
     if isinstance(o, dict):
         return {k: swap(v, P, miss, used) for k, v in o.items()}
     return o
@@ -256,7 +257,28 @@ def data(name, o):
     return swap(o, P, miss, used), list(dict.fromkeys(miss)), [x for x in P if x not in used]
 
 
+def twins(T):
+    """second sentences of the cards: one without Kazakh is left out, the card then shows its own sentence"""
+    P = load(os.path.join(KK, 'twins.txt'))[0]; out = {}
+    for c, L in T.items():
+        good = []
+        for t in L:
+            miss = []; v = swap(t, P, miss, set())
+            if not miss:
+                good.append(v)
+        if good:
+            out[c] = good
+    return out
+
+
 def todo(name):
+    if name == 'blocks':
+        import blocks_parse
+        _, m, dead = data('blocks', blocks_parse.parse()); return [('', x) for x in m], dead
+    if name.startswith('twins'):      # twins or twins/4 = of one unit
+        import twins_parse
+        T = twins_parse.parse(); u = name.partition('/')[2]
+        _, m, dead = data('twins', {k: v for k, v in T.items() if not u or twins_parse.CARD[k]['u'] == u}); return [('', x) for x in m], [] if u else dead
     if name == 'extra':
         u = UI()
         for p in SRCJS():
@@ -304,8 +326,26 @@ def main():
             print(f'{i}\t{esc1(r)}')
         for d in dead:
             print('DEAD', esc1(d))
+    elif a[0] == 'set':   # a better Kazakh for pairs that exist: «number<TAB>Kazakh» with the numbers of LIST, or «= Russian» / «> Kazakh» lines
+        p = os.path.join(KK, a[1] + '.txt'); new = {}
+        if len(a) > 3:
+            L = saved(a[3])
+            for l in rd(a[2]).split('\n'):
+                m = re.match(r'(\d+)[\t ]+(.*)', l)
+                if m:
+                    new[esc1(L[int(m[1])][1])] = m[2]
+        else:
+            new = {esc1(k): esc1(v) for k, v in load(a[2])[0].items()}
+        out, k, n = [], None, 0
+        for l in rd(p).split('\n'):
+            if l.startswith('= '):
+                k = l[2:]
+            elif l.startswith('> ') and k in new:
+                l = '> ' + new.pop(k); n += 1
+            out.append(l)
+        open(p, 'w', encoding='utf-8').write('\n'.join(out)); print('changed', n, 'not found', list(new)[:5])
     elif a[0] == 'add':
-        L = todo(a[1])[0] if len(a) < 4 else saved(a[3]); p = os.path.join(KK, a[1] + '.txt'); new = [];f0 = None
+        L = todo(a[1])[0] if len(a) < 4 else saved(a[3]); p = os.path.join(KK, ('twins' if a[1].startswith('twins') else a[1]) + '.txt'); new = [];f0 = None
         for l in rd(a[2]).split('\n'):
             if not l.strip():
                 continue
@@ -326,7 +366,11 @@ def main():
         for k, (m, dd) in rep.items():
             if dd or (m and os.path.exists(os.path.join(KK, 'units', k + '.txt'))):
                 print(f'unit {k}: {len(m)} phrases without Kazakh, {len(dd)} dead')
-        print(f'interface: {len(L)} missing · units in Kazakh: {len(done)} of {len(U)}')
+        more = [(n, r) for n in ('extra', 'blocks') for _, r in todo(n)[0]]
+        for n, r in more[:30]:
+            print('no Kazakh:', n, '|', r[:120])
+        L = L + more
+        print(f'interface and sections: {len(L)} missing · units in Kazakh: {len(done)} of {len(U)}')
         sys.exit(1 if L or any(m and os.path.exists(os.path.join(KK, 'units', k + '.txt')) for k, (m, _) in rep.items()) else 0)
 
 

@@ -22,7 +22,7 @@ async def main():
             over = await g.evaluate("""()=>{const o=[];if(document.documentElement.scrollWidth>innerWidth+1)o.push('page is wider than the screen');
               document.querySelectorAll('button,.chip,.btn').forEach(e=>{if(e.offsetWidth&&e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).overflow!=='hidden')o.push(e.textContent.trim().slice(0,40))});return o}""")
             for o in over: errs.append(f'{n}: does not fit «{o}»')
-        for h in ('#home', '#units', '#u-1', '#u-2', '#u-3', '#review', '#weak', '#test', '#tenses', '#hear', '#verbs', '#speak', '#talk', '#audio', '#stats', '#prefs', '#plan', '#diag'):
+        for h in ('#home', '#units', *('#u-%d' % i for i in range(1, 13)), '#compare', '#compare-ps-pc', '#situation', '#med', '#blocks', '#review', '#weak', '#test', '#tenses', '#hear', '#verbs', '#speak', '#talk', '#audio', '#stats', '#prefs', '#plan', '#diag'):
             await go(h); await clean(h)
         await go('#u-1')
         if 'қазір' not in await g.inner_text('#app') or await g.locator('#app .kk-n').count(): errs.append('unit 1 is not in Kazakh')
@@ -31,6 +31,10 @@ async def main():
         if a[0] is not True or a[1] is not False or 'she' not in a[2]: errs.append(f'grading {a}')
         await go('#u-50')
         if not await g.locator('#app .kk-n').count(): errs.append('a unit without Kazakh has no note')
+        # repeated cards and speech blocks speak Kazakh too
+        t = await g.evaluate("fetch('data/twins.kk.json').then(r=>r.text()).then(t=>t+' ')") + await g.evaluate("fetch('data/blocks.kk.json').then(r=>r.text())")
+        m = re.search(r'.{30}\b(?:это|что|как|или|если|потому|чтобы|нужен|сейчас)\b.{30}', t)
+        if m: errs.append('Russian in twins or blocks: ' + m[0])
         # progress is common: started in Kazakh, seen in Russian
         await go('#u-1'); await g.click('#addRev'); await g.click('#hbLang'); await g.wait_for_url('**/index.html*'); await g.wait_for_selector('#addRev')
         if 'В повторении' not in await g.inner_text('#addRev'): errs.append('progress is not common')

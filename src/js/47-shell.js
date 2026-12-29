@@ -18,7 +18,6 @@ const placeOf=r=>r==='unit'?1:r==='hear'?2:r==='plan'||r==='diag'?0:PLACES.findI
 $('#nav').innerHTML=PLACES.map(([n,xs])=>`<div class="ng" role="group" aria-label="${n}">${xs.map(([r,l],i)=>`<a href="#${r}" data-r="${r}" class="${i?'mx':'m'}">${icn(r)}<span>${l}</span>${r==='review'?'<span class="badge" id="dueBadge"></span>':''}</a>`).join('')}</div>`).join('');
 function shellSync(){lsStop();sameHash=location.hash;const g=placeOf(VIEW.r),s=$('#strip');
   $$('#nav .ng').forEach((e,i)=>e.classList.toggle('on',i===g));
-  {const n=$('#kkN'),on=KKL&&/^(?:compare|situation|med|blocks)$/.test(VIEW.r)&&!document.body.matches('.focus');if(n)n.hidden=!on;else if(on)$('#app').insertAdjacentHTML('beforebegin','<p class="kk-n kk-s" id="kkN">Задания этого раздела пока на русском.</p>');}
   if(!s)return;const ps=g>=0?PLACES[g][1]:[];
   s.hidden=!ps.length||['home','plan','unit','diag'].includes(VIEW.r);
   s.innerHTML=s.hidden?'':ps.map(([r,l],i)=>`<a href="#${r}" class="${VIEW.r===r?'on':''}" ${VIEW.r===r?'aria-current="page"':''}>${i===0&&g===2?'Всё':g===0&&i===0?'План':l}</a>`).join('');
