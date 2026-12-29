@@ -137,7 +137,7 @@
 = Момент в прошлом (called) → had, а не has.
 > called — «шақырды», өтіп кетті → has емес, had.
 = Мы шли два часа, прежде чем нашли кафе.
-> Кафе тапқанша екі сағат жаяу жүрдік.
+> Кафе тапқанға дейін екі сағат жаяу жүрдік.
 = Длительность (two hours) до момента в прошлом (found) → had been walking. С before также верно had walked или walked.
 > Кафеге дейін екі сағат жүргенсіңдер → had been walking. before тұр ғой, had walked не жай walked десең де дұрыс.
 = С for two hours до момента в прошлом → had been walking.

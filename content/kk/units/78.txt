@@ -1,0 +1,218 @@
+= Без the: улицы, площади, парки; составные названия «место / имя + здание» (Almaty Airport, Harvard University); магазины с -'s; компании. С the: отели, театры, музеи, большинство зданий, названия с of, газеты и многие организации.
+> the-сіз: көше, алаң, саябақ; «жер / адам аты + ғимарат» (Almaty Airport, Harvard University); -'s-пен біткен дүкендер; компаниялар. the-мен: қонақүй, театр, музей, ғимараттардың көбі, of бар атаулар, газеттер мен көп ұйым.
+= Без the: Abay Avenue, Republic Square, Central Park, Astana Airport, Oxford University, McDonald's, Samsung
+> the-сіз: Abay Avenue, Republic Square, Central Park, Astana Airport, Oxford University, McDonald's, Samsung
+= С the: the Hilton, the Bolshoi Theatre, the Louvre, the White House, the University of Oxford, the BBC, the UN
+> the-мен: the Hilton, the Bolshoi Theatre, the Louvre, the White House, the University of Oxford, the BBC, the UN
+= Улицы, площади, парки — без the
+> Көше, алаң, саябақ — the-сіз
+= Названия улиц, площадей и парков обычно без артикля: Tole Bi Street, Gorky Park, Times Square.
+> Көше, алаң, саябақ атауы көбіне артикльсіз жүреді: Tole Bi Street, Gorky Park, Times Square.
+= Исключения запоминаются отдельно, например the High Street, the Mall.
+> Бірен-саран бөлек тұрғандары бар, оларды жаттап аласың: the High Street, the Mall.
+= Наше общежитие на улице Толе би.
+> Жатақханамыз Төле би көшесінде.
+= Давай встретимся в парке Горького.
+> Горький саябағында кездесейік.
+= На Таймс-сквер всегда людно.
+> Таймс-скверде әрқашан адам көп.
+= «Место / человек + здание» — без the
+> «Жер / адам аты + ғимарат» — the-сіз
+= Если первое слово — название места или имя человека: Almaty Airport, Victoria Station, Harvard University, Edinburgh Castle. Но если первое слово — прилагательное (the Royal Palace, the Central Mosque) — с the.
+> Бірінші сөз жердің не адамның аты болса: Almaty Airport, Victoria Station, Harvard University, Edinburgh Castle. Ал «қандай?» деген сөз тұрса (the Royal Palace, the Central Mosque) — the-мен.
+= Я встречу тебя в аэропорту Алматы.
+> Сені Алматы әуежайынан күтіп аламын.
+= Он учился в Кембриджском университете.
+> Ол Кембридж университетінде оқыған.
+= **The Royal** Palace is closed today. (Royal — прилагательное)
+> **The Royal** Palace is closed today. (Royal — «қандай?» деген сөз)
+= Королевский дворец сегодня закрыт.
+> Корольдік сарай бүгін жабық.
+= Отели, театры, музеи, здания — с the
+> Қонақүй, театр, музей — the-мен
+= Отели, рестораны, театры, кинотеатры, музеи, галереи и известные сооружения обычно с the: the Hilton, the Bolshoi Theatre, the Louvre, the Eiffel Tower.
+> Қонақүй, мейрамхана, театр, кинотеатр, музей, галерея, атақты ғимараттар көбіне the-мен: the Hilton, the Bolshoi Theatre, the Louvre, the Eiffel Tower.
+= Слово hotel / theatre часто опускают, а the остаётся: the Hilton (Hotel).
+> hotel / theatre деген сөзді жиі айтпай кетеді, ал the қалады: the Hilton (Hotel).
+= Некоторые здания называются только the + имя: the Kremlin, the Pentagon.
+> Кейбір ғимарат жай ғана the + аты: the Kremlin, the Pentagon.
+= Мы остановились в Rixos.
+> Rixos-қа тоқтадық.
+= Ты был в Лувре?
+> Луврда болып көрдің бе?
+= Эйфелева башня построена в 1889 году.
+> Эйфель мұнарасы 1889 жылы салынған.
+= Кремль находится в Москве.
+> Кремль Мәскеуде орналасқан.
+= Названия с of — с the
+> of болса — the-мен
+= Если в названии есть of, обычно нужен the: the University of Oxford, the Museum of Modern Art, the Great Wall of China.
+> Атауында of тұрса, көбіне the керек: the University of Oxford, the Museum of Modern Art, the Great Wall of China.
+= Сравни: the University of Oxford — но Oxford University (без of и без the).
+> Салыстыр: the University of Oxford — бірақ Oxford University (of жоқ, the да жоқ).
+= Оксфордский университет
+> Оксфорд университеті
+= Музей современного искусства находится в Нью-Йорке.
+> Қазіргі заман өнері музейі Нью-Йоркте орналасқан.
+= Великая Китайская стена
+> Ұлы Қытай қорғаны
+= Магазины с -'s, компании — без the; газеты и организации — с the
+> Дүкен, компания — the-сіз; газет, ұйым — the-мен
+= Магазины и рестораны по имени владельца с -'s или -s — без the: McDonald's, Harrods. Так же церкви святых: St Paul's.
+> Иесінің атымен аталып, -'s не -s-пен бітсе, the керек емес: McDonald's, Harrods. Әулиелердің атындағы шіркеулер де сондай: St Paul's.
+= Компании и авиакомпании — без the: Google, Lenovo, Air Astana.
+> Компаниялар мен әуе компаниялары — the-сіз: Google, Lenovo, Air Astana.
+= Газеты и многие организации — с the: the Guardian, the United Nations, the Red Cross.
+> Газеттер мен көп ұйым — the-мен: the Guardian, the United Nations, the Red Cross.
+= Сокращения, которые читают по буквам, обычно с the: the WHO, the BBC, the USA. Сокращения, которые читают как одно слово, — без the: NATO, UNESCO.
+> Қысқартуды әріптеп оқысаң, көбіне the-мен: the WHO, the BBC, the USA. Бір сөздей оқысаң, the-сіз: NATO, UNESCO.
+= Давай возьмём бургер в Макдоналдсе.
+> Макдоналдстан бургер алайық.
+= Мой ноутбук — Lenovo. / Он работает в «Эйр Астане».
+> Ноутбугім — Lenovo. / Ол Air Astana-да жұмыс істейді.
+= Я прочитал это в «Гардиан».
+> Мұны Guardian-нан оқыдым.
+= Всемирная организация здравоохранения (ВОЗ) была основана в 1948 году.
+> Дүниежүзілік денсаулық сақтау ұйымы (ДДСҰ) 1948 жылы құрылған.
+= ООН / Евросоюз / Красный Крест
+> БҰҰ / Еуроодақ / Қызыл Крест
+= **NATO** was founded in 1949. (читается как слово — без the)
+> **NATO** was founded in 1949. (бір сөздей оқылады, сондықтан the-сіз)
+= НАТО была основана в 1949 году.
+> НАТО 1949 жылы құрылған.
+= Я часто слушаю Би-би-си, чтобы практиковать английский.
+> Ағылшынымды жаттықтыру үшін Би-би-си-ді жиі тыңдаймын.
+= streets, squares, parks, X Airport, X University, shops with -'s, companies — без the · hotels, museums, theatres, of-names, newspapers, organizations — the
+> streets, squares, parks, X Airport, X University, shops with -'s, companies — the-сіз · hotels, museums, theatres, of-names, newspapers, organizations — the
+= «Работает в Google» → works for / at Google (без the). «Учится в Гарварде» → studies at Harvard (University). «ВОЗ» → the WHO.
+> «Google-да істейді» → works for / at Google (the-сіз). «Гарвардта оқиды» → studies at Harvard (University). «ДДСҰ» → the WHO.
+= «На проспекте Абая» → on Abay Avenue (не on the Abay Avenue): улицы и проспекты — без the.
+> «Абай даңғылында» → on Abay Avenue (on the Abay Avenue емес): көше мен даңғылға the керек емес.
+= «Мы жили в Хилтоне» → We stayed at the Hilton (не at Hilton): отели — с the.
+> «Хилтонға тоқтадық» → We stayed at the Hilton (at Hilton емес): қонақүйге the керек.
+= Компании → без the.
+> Компания → the керек емес.
+= Парки → без the.
+> Саябақ → the керек емес.
+= Названия с of → the.
+> Атауында of бар → the.
+= Название с -'s → без the.
+> -'s-пен бітеді → the керек емес.
+= Есть «of» в названии — почти всегда the. Имя / город + Airport, Station, University, Castle — обычно без the. Но отели, музеи и башни — с the: the Hilton, the Eiffel Tower.
+> Атауында of бар ма? Дерлік әрқашан the. Адам / қала аты + Airport, Station, University, Castle — көбіне the-сіз. Ал қонақүй, музей, мұнара — the-мен: the Hilton, the Eiffel Tower.
+= Как правильно: Almaty Airport или the Almaty Airport?
+> Қайсысы дұрыс: Almaty Airport па, the Almaty Airport па?
+= Almaty Airport (место + здание → без the).
+> Almaty Airport (жер аты + ғимарат → the керек емес).
+= Разница: Cambridge University / the University of Cambridge?
+> Cambridge University мен the University of Cambridge дегеннің айырмасы не?
+= Оба верны: без of — без the, с of — с the.
+> Екеуі де дұрыс: of жоқ — the-сіз, of бар — the-мен.
+= Нужен ли the перед названиями газет и организаций?
+> Газет пен ұйымның алдына the керек пе?
+= Обычно да: the Times, the BBC, the WHO, the UN.
+> Көбіне керек: the Times, the BBC, the WHO, the UN.
+= Отели — с the: the Hilton (слово Hotel можно опустить).
+> Хилтон — қонақүй → the Hilton (Hotel сөзін айтпасаң да болады).
+= Названия отелей идут с the.
+> Қонақүйдің алды бос қалды: the Hilton.
+= a Hilton — «какой-то Hilton»; конкретный отель → the.
+> a Hilton — «бір Хилтон». Ал бұл дәл сол, Астанадағы қонақүй → the.
+= Названия компаний — без артикля: works for Samsung.
+> Samsung — компания, оған артикль керек емес: works for Samsung.
+= Компании без the: Samsung.
+> Компанияға the қоймаймыз: Samsung.
+= В названии есть of → нужен the: The Museum of Modern Art.
+> Ішінде of бар → The Museum of Modern Art.
+= Названия с of почти всегда с the.
+> of тұр ғой, the керек: The Museum of Modern Art.
+= Музей конкретный, имя собственное → The.
+> Ондай музей біреу-ақ, «бір музей» емес → The.
+= Названия улиц и проспектов — без артикля: Abay Avenue.
+> Abay Avenue — даңғылдың аты, артикль керек емес.
+= Улицы и проспекты — без the.
+> Көше мен даңғыл the-сіз жүреді: Abay Avenue.
+= Название улицы не идёт с an.
+> «Бір Абай даңғылы» демейміз ғой, an артық.
+= Названия музеев (с прилагательным British) → the British Museum.
+> Музей болса, the қос → the British Museum.
+= Музеи обычно с the.
+> Музейдің алдында the тұрады: the British Museum.
+= Это конкретный музей с именем, a не подходит.
+> British Museum біреу-ақ, a келмейді.
+= Встретимся в Starbucks на улице Абая.
+> Абай көшесіндегі Starbucks-та кездесейік.
+= Компания и улица — без the; the Starbucks возможно, если имеем в виду конкретное кафе.
+> Компания да, көше де the-сіз. Дәл сол кофеханасын айтсаң, the Starbucks десең де болады.
+= Названия улиц — без the.
+> Starbucks дұрыс, бірақ көшеге the керек емес.
+= Он учится в Гарвардском университете.
+> Ол (he) Гарвард университетінде оқиды.
+= Название места/имени + University → без the.
+> Harvard + University, ішінде of жоқ → the керек емес.
+= Имя + University — без the.
+> Harvard — ат, ол тұрса, the керек емес: Harvard University.
+= Учиться в университете → at, не in.
+> «Университетте оқиды» десең, in емес, at.
+= Всемирная организация здравоохранения дала новые рекомендации.
+> Дүниежүзілік денсаулық сақтау ұйымы жаңа ұсыныстар берді.
+= Названия организаций — с the: the World Health Organization / the WHO (аббревиатуру WHO часто пишут и без the).
+> Ұйымға the керек: the World Health Organization / the WHO (WHO-ны the-сіз де жиі жазады).
+= Организации идут с the.
+> Алдында the қалып қойды: the World Health Organization.
+= «рекомендации» — мн. ч.: recommendations.
+> «Ұсыныстар» — бірнешеу: recommendations.
+= Названия компаний — без the: She works at Microsoft.
+> Microsoft — компания, the керек емес: She works at Microsoft.
+= Компании без артикля.
+> the орнына a қойсаң да болмайды: компанияға артикль керек емес.
+= Названия парков — без the: Hyde Park.
+> Hyde Park — саябақ, the керек емес.
+= Парк — имя собственное, без артикля.
+> Саябақтың аты ғой, оған ешқандай артикль керек емес.
+= Многие организации — с the: the Red Cross.
+> Қызыл Крест — ұйым → the Red Cross.
+= Организации такого типа идут с the.
+> Мұндай ұйымның алды бос тұрмайды: the Red Cross.
+= Организация одна, конкретная — a не подходит.
+> Қызыл Крест біреу-ақ, a келмейді → the.
+= Город + Airport → без the.
+> Қала аты + Airport → the керек емес.
+= Место + здание (Almaty Airport) — без the.
+> Almaty — қаланың аты, сондықтан Almaty Airport the-сіз.
+= Названия компаний — без the: works for Apple.
+> Apple — компания, алма емес. The керек емес: works for Apple.
+= Компания — имя собственное, без артикля.
+> an Apple десең, алма сияқты болып кетеді. Компания артикльсіз: Apple.
+= Название с of (Institute of …, University of …) → с the.
+> Institute of …, University of … — of бар, демек the керек.
+= Название построено с of → нужен the.
+> Ішінде of тұр ғой → the керек.
+= Это конкретное учреждение с названием, a невозможно.
+> Бұл «бір институт» емес, аты бар, дәл сол институт → the.
+= Первое слово — имя (St Mary's) → без the, как Victoria Station, Harvard University.
+> Басында адамның аты тұр (St Mary's) → the керек емес, Victoria Station, Harvard University сияқты.
+= Если название начинается с имени и -'s, the не ставят.
+> Атауы адамның атынан басталып, -'s тұрса, the керек емес.
+= Название конкретной больницы не бывает с a.
+> «Бір St Mary's» демейміз ғой: аурухананың өз аты бар, a артық.
+= Улицы, парки, аэропорты (Almaty Airport) — без the. Отели, театры, музеи (the Rixos Hotel, the British Museum) — обычно с the.
+> Көше, саябақ, әуежай (Almaty Airport) — the-сіз. Қонақүй, театр, музей (the Rixos Hotel, the British Museum) — көбіне the-мен.
+= Мы встретились в парке Горького и пошли к Казахскому театру оперы.
+> Горький саябағында кездесіп, Қазақ опера театрына бардық.
+= «Встретимся на улице Абая.» Как сказать?
+> «Абай көшесінде кездесейік.» Қалай айтамыз?
+= Улицы, площади, парки — обычно без the.
+> Көше, алаң, саябақ көбіне the-сіз.
+= Улицы, площади и парки — без the.
+> Көшеге the керек емес, алаң мен саябаққа да.
+= We stayed at the Hilton. Где они жили?
+> We stayed at the Hilton. Олар қайда тоқтады?
+= в отеле
+> қонақүйге
+= у человека по фамилии Хилтон
+> Хилтон деген кісінің үйіне
+= Отели, музеи и театры обычно с the.
+> Қонақүй, музей, театр көбіне the-мен.
+= the перед названием подсказывает: это отель, а не человек.
+> Алдында the тұр: демек бұл қонақүй, адам емес.
