@@ -37,7 +37,7 @@
 = Nurses **have to** work night shifts. (факт)
 > Nurses **have to** work night shifts. (жұмысы сондай)
 = Медсёстрам приходится работать в ночные смены.
-> Медбикелерге түнгі кезекке шығуға тура келеді.
+> Медбикелерге түнгі кезекшілікке шығуға тура келеді.
 = Gloves **must** be worn in the laboratory. (правило)
 > Gloves **must** be worn in the laboratory. (ереже)
 = В лаборатории необходимо носить перчатки.

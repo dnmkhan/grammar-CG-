@@ -224,3 +224,5 @@
 > this month деді ғой, уақытша → -ing.
 = «Всегда» выразили бы simple; this month и is learning — временный период.
 > Өмір бойы болса, learns дер еді. this month — тек осы ай.
++ 521aa15e | He's always losing his key!
++ 521aa15e | He is always losing his key!

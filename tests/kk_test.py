@@ -57,6 +57,17 @@ async def main():
         await g.goto(SITE); await g.wait_for_selector('#nav a'); await g.wait_for_timeout(300)
         if 'kk.html' in g.url: errs.append('Russian choice is not kept')
         await g.click('#hbLang'); await g.wait_for_url('**/kk.html*'); await g.goto(SITE + '#units'); await g.wait_for_url('**/kk.html*')
+        # a phone in Kazakh: a newcomer gets Kazakh, a learner with progress is not moved
+        for seed, want in (('', 'kk.html'), ("localStorage.setItem('egu5.progress.v1','{}')", 'index')):
+            c2 = await b.new_context(viewport={'width': 390, 'height': 844}, locale='kk-KZ')
+            if seed: await c2.add_init_script(seed)
+            g2 = await c2.new_page(); await g2.goto(SITE); await g2.wait_for_selector('#nav a'); await g2.wait_for_timeout(500)
+            if ('kk.html' in g2.url) != (want == 'kk.html'): errs.append(f'Kazakh phone, seed «{seed[:20]}»: {g2.url}')
+            await c2.close()
+        # a double tap switches once
+        await go('#home', 300); await g.dblclick('#hbLang'); await g.wait_for_url('**/index.html*'); await g.wait_for_selector('#hbLang')
+        if await g.evaluate("document.querySelector('#hbLang').classList.contains('kz')"): errs.append('switch shows the wrong language')
+        await g.click('#hbLang'); await g.wait_for_url('**/kk.html*')
         # offline
         await g.wait_for_timeout(2500); await go('#home'); await c.set_offline(True)
         await g.reload(); await g.wait_for_selector('#nav a', timeout=15000)
