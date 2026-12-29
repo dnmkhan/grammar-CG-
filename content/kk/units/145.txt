@@ -1,0 +1,242 @@
+= away — прочь, от (go away, run away, give away, throw away, put away). back — обратно, в ответ (come back, give back, call back, pay back, smile back).
+> away — «кету, аулақ» (go away, run away, give away, throw away, put away). back — «қайту, қайтару, жауап беру» (come back, give back, call back, pay back, smile back).
+= away = из дома / от места: go away, drive / fly / run / walk / look away, take away
+> away = үйден, бір жерден кету: go away, drive / fly / run / walk / look away, take away
+= back = обратно: be back, come / go / get back, give / put / take back
+> back = қайту, қайтару: be back, come / go / get back, give / put / take back
+= away — прочь
+> away: кету, аулақ
+= away = «прочь, вдаль»: go away (уехать), fly away (улететь), blow away (сдуть ветром), run away (убежать).
+> Бізде «кету» бар ғой: ұшып кетті, қашып кетті. Сол «кету» — away: go away (бір жаққа кету), fly away (ұшып кету), blow away (жел ұшырып кетсе), run away (қашып кету).
+= Мы уезжаем на выходные.
+> Демалыс күндері бір жаққа кетеміз.
+= Птица улетела, когда я подошёл ближе.
+> Жақындағанымда, құс ұшып кетті.
+= Мои записи унесло ветром.
+> Жазбаларымды жел ұшырып кетті.
+= Ребёнок сбежал из дома.
+> Бала үйден қашып кетті.
+= Я не мог смотреть — я отвернулся.
+> Қарай алмадым, теріс бұрылып кеттім.
+= back — обратно
+> back: қайту, қайтару
+= back = «обратно, назад»: be back (вернуться), come back, give back (вернуть вещь), call back (перезвонить).
+> back — «қайт»: be back, come back (қайтып келу), give back (затын қайтарып беру), call back (қайта звондау).
+= Я вернусь через десять минут.
+> Он минуттан кейін қайтып келемін.
+= Когда ты вернёшься из Турции?
+> Түркиядан қашан қайтасың?
+= Можешь вернуть мне зарядку?
+> Зарядкамды қайтарып бересің бе?
+= Поставь книгу обратно на полку, пожалуйста.
+> Кітапты сөреге қайта қойып қойшы.
+= Мне нужно вернуть эти туфли в магазин — они малы.
+> Мына аяқ киімді дүкенге қайтаруым керек, кішкентай екен.
+= Другие с away
+> away-мен тағы
+= get away (сбежать, скрыться), get away with (остаться безнаказанным), keep away from (держаться подальше).
+> get away (қашып құтылу), get away with (жазасыз құтылып кету), keep away from (аулақ жүру).
+= Грабители скрылись на чёрной машине.
+> Тонаушылар қара көлікпен қашып кетті.
+= Пожалуйста, уберите телефоны на время экзамена.
+> Емтихан кезінде телефондарыңызды алып қойыңыздар.
+= Храните все лекарства в недоступном для детей месте.
+> Барлық дәріні балалардан аулақ ұстаңыз.
+= Глагол
+> Етістік
+= Значение
+> Мағына
+= сбежать, скрыться: The thief **got away**.
+> қашып құтылу: The thief **got away**.
+= Вор скрылся.
+> Ұры қашып кетті.
+= остаться безнаказанным: He cheated and **got away with** it.
+> жазасыз құтылып кету: He cheated and **got away with** it.
+= Он списал, и ему это сошло с рук.
+> Ол көшірді, бірақ ештеңе болған жоқ, құтылып кетті.
+= держаться подальше: **Keep away from** the edge!
+> аулақ жүру: **Keep away from** the edge!
+= Держись подальше от края!
+> Шетінен аулақ тұр!
+= отдать (бесплатно): I **gave away** my old clothes.
+> біреуге тегін беріп жіберу: I **gave away** my old clothes.
+= Я отдал свою старую одежду.
+> Ескі киімдерімді беріп жібердім.
+= убрать на место: **Put** your toys **away**.
+> орнына жинап қою: **Put** your toys **away**.
+= Убери игрушки на место.
+> Ойыншықтарыңды жинап қой.
+= выбросить: Don't **throw** it **away**!
+> лақтырып тастау: Don't **throw** it **away**!
+= Не выбрасывай это!
+> Мұны лақтырып тастама!
+= Другие с back
+> back-пен тағы
+= call / phone back (перезвонить), get back to somebody (ответить позже), look back on (вспоминать, оглядываться на прошлое).
+> call / phone back (қайта звондау), get back to somebody (кейін жауап беру), look back on (артқа қарап, еске алу).
+= Можешь перезвонить мне после лекции?
+> Лекциядан кейін маған қайта звондайсың ба?
+= Я проверю и отвечу тебе.
+> Тексеріп көріп, саған жауап беремін.
+= Она помахала мне в ответ из автобуса.
+> Ол да маған автобустан қол бұлғады.
+= перезвонить: I'll **call** you **back** in five minutes.
+> қайта звондау: I'll **call** you **back** in five minutes.
+= Я перезвоню через пять минут.
+> Бес минуттан кейін қайта звондаймын.
+= ответить (позже): I'll **get back to** you tomorrow.
+> жауап беру (кейінірек): I'll **get back to** you tomorrow.
+= Я отвечу тебе завтра.
+> Саған ертең жауап беремін.
+= вспоминать, оглядываться назад: **Looking back**, I'm glad I chose medicine.
+> еске алу, артқа қарау: **Looking back**, I'm glad I chose medicine.
+= Оглядываясь назад, я рад, что выбрал медицину.
+> Қазір артқа қарап, медицинаны таңдағаныма қуанамын.
+= вернуть долг: I'll **pay** you **back** next week.
+> қарызды қайтару: I'll **pay** you **back** next week.
+= Я верну тебе деньги на следующей неделе.
+> Ақшаңды келесі аптада қайтарамын.
+= помахать / улыбнуться / крикнуть в ответ: I smiled at her and she **smiled back**.
+> өзің де қол бұлғау / күлімдеу / айқайлау: I smiled at her and she **smiled back**.
+= Я улыбнулся ей, и она улыбнулась в ответ.
+> Мен оған күлімдедім, ол да маған күлімдеді.
+= «Перезвоню» = I'll call you back. «Верну долг» = I'll pay you back. «Выбросить» = throw away. «Убрать на место» = put away. «Сошло с рук» = get away with it.
+> «Қайта звондаймын» = I'll call you back. «Қарызымды қайтарамын» = I'll pay you back. «Лақтырып тастау» = throw away. «Орнына жинап қою» = put away. «Жазасыз құтылды» = get away with it.
+= «Убери телефон» → Put your phone away (не Take away your phone — это «забери телефон»).
+> «Телефоныңды алып қой» → Put your phone away. Take away your phone десең, «телефоныңды алып кет» болып шығады.
+= «Уходи!» → Go away! (не Go out! — это «выйди на улицу»).
+> «Кет әрі!» → Go away! Go out! десең, «далаға шық» болып шығады.
+= Местоимение в середине.
+> it ортада тұрады.
+= return уже значит «вернуться».
+> return-ның өзі «қайту», оған back керек емес.
+= return = come back / go back — не говори return back (масло масляное).
+> return = come back / go back. return back десең, «қайтып қайту» болып шығады.
+= Что значит get away with something?
+> get away with something дегені не?
+= Сделать что-то плохое и остаться безнаказанным.
+> Жаман іс істеп, жазасыз құтылып кету.
+= Разница give away / give back?
+> give away мен give back дегеннің айырмасы не?
+= give away — отдать насовсем (бесплатно). give back — вернуть (владельцу).
+> give away — біржола, тегін беріп жіберу. give back — иесіне қайтару.
+= Как сказать «Я тебе перезвоню»?
+> «Саған қайта звондаймын» дегенді қалай айтасың?
+= Перезвонить — call (sb) back: Can I call you back later? back = «в ответ, обратно».
+> Қайта звондау — call (sb) back: Can I call you back later? back — «қайта».
+= call away — отозвать, вызвать куда-то; перезвонить — call back.
+> call away — біреуді бір жаққа шақырып әкету. Қайта звондау — call back.
+= Выбросить — throw away (или throw out). Существительное может стоять в середине: throw that box away.
+> Лақтырып тастау — throw away (throw out та болады). «Нені?» ортаға кіре алады: throw that box away.
+= throw off — сбросить с себя (одежду); выбросить — throw away.
+> throw off — үстіңнен сыпырып тастау (киімді). Лақтырып тастау — throw away.
+= throw back — бросить обратно; выбросить — throw away.
+> throw back — кері лақтыру. Қоқысқа лақтыру — throw away.
+= Вернуть долг — pay (sb) back. Местоимение me стоит между: paid me back.
+> Қарызды қайтару — pay (sb) back. me ортаға кіреді: paid me back.
+= pay off — полностью погасить кредит; вернуть деньги человеку — pay me back.
+> pay off — несиені толық жабу. Адамға ақшасын қайтару — pay me back.
+= pay out — выплатить (страховку, выигрыш); вернуть долг — pay back.
+> pay out — сақтандыру, ұтыс ақшасын төлеу. Қарызды қайтару — pay back.
+= Убрать вещи на место (в шкаф) — put away: put the dishes away.
+> Кепкен ыдысты орнына жинап қою — put away: put the dishes away.
+= put back on — снова надеть (одежду); посуду убирают — put away.
+> put back on — киімді қайта кию. Ыдысты жинап қою — put away.
+= give away — отдать кому-то бесплатно, а не убрать на место.
+> give away — біреуге тегін беріп жіберу, орнына қою емес.
+= Сделать что-то плохое и остаться безнаказанным — get away with it. Перед дополнением (it) нужен with.
+> Ережені бұзды, бірақ оған ештеңе болған жоқ — get away with it. it тұр ғой, алдында with қалмасын.
+= got away — сбежать, скрыться; перед it нужно with: got away with it.
+> got away — қашып кетті. it болса, with керек: got away with it.
+= got back — вернулся; к безнаказанности не относится.
+> got back — қайтып келді. Жазасыз құтылуға қатысы жоқ.
+= Я верну тебе книгу завтра.
+> Кітапты саған ертең қайтарамын.
+= Вернуть вещь владельцу — give back: give you the book back. Можно и return the book to you (без back!).
+> Затты иесіне қайтару — give back: give you the book back. return the book to you десең де болады, бірақ back қоспа!
+= return уже значит «вернуть», back лишнее.
+> return-ның өзі «қайтару», back артық.
+= back не ставят перед you: give you the book back.
+> back you-дың алдында тұрмайды: give you the book back.
+= Держись подальше от собаки.
+> Иттен аулақ жүр.
+= Держаться подальше — keep away from (или stay away from). from обязателен перед тем, от чего держаться.
+> Аулақ жүру — keep away from (stay away from да болады). Біздегі «иттен» дегеннің «-тен»-і — from, қалдырып кетпе.
+= Без from смысл другой («не подпускай собаку»); нужно keep away from.
+> from қалса, «итті жолатпа» болып кетеді. Дұрысы: keep away from.
+= hold away не используют; держаться подальше — keep / stay away from.
+> hold away демейміз. Аулақ жүру — keep / stay away from.
+= Я отвечу тебе позже.
+> Саған кейінірек жауап беремін.
+= Ответить позже (на вопрос, письмо) — get back to sb: I'll get back to you later. После get back нужен to.
+> Сұраққа, хатқа кейін жауап беру — get back to sb: I'll get back to you later. get back-тен кейін to керек.
+= Пропущен to: get back to you.
+> to қалып қойды: get back to you.
+= answer без предлога: I'll answer you (или get back to you).
+> answer-ге to керек емес: I'll answer you (не get back to you).
+= return уже значит «вернуться», поэтому back лишнее. Либо returned, либо went / came back.
+> return-ның өзі «қайту», back артық. Не returned де, не went / came back де.
+= back всё ещё лишнее, и пропал to: She returned to Almaty.
+> back әлі тұр, ал to түсіп қалды: She returned to Almaty.
+= Местоимение (them, it) ставим между глаголом и частицей: put them away. С существительным — оба варианта.
+> them, it ортаға кіреді: put them away. Заттың атын айтсаң, екі жолы да дұрыс.
+= Нужен объектный падеж them, и он стоит в середине: put them away.
+> «Оларды» — they емес, them. Орны — ортада: put them away.
+= Сбежать, скрыться — get away. with нужен только перед тем, что сошло с рук: got away with it.
+> Ұры полиция келгенше қашып кетті — get away. Артында it сияқты бірдеңе тұрса ғана with керек: got away with it.
+= with нужен перед дополнением (got away with the money); здесь его нет — got away.
+> with артында тағы бір сөз күтеді (got away with the money). Мұнда ондай сөз жоқ — got away.
+= gave away — отдал бесплатно, а не сбежал.
+> gave away — тегін беріп жіберді, қашқан жоқ.
+= Вернуть долг — pay (sb) back. Местоимение you стоит между pay и back.
+> Қарызды қайтару — pay (sb) back. you екеуінің ортасында тұрады.
+= pay off — погасить кредит полностью; вернуть другу деньги — pay you back.
+> pay off — несиені толық жабу. Досыңа ақшасын қайтару — pay you back.
+= После pay you return не ставят: I'll pay you back или I'll return the money.
+> pay you мен return қатар жүрмейді: I'll pay you back не I'll return the money.
+= Не выбрасывай эти письма.
+> Бұл хаттарды лақтырып тастама.
+= Выбросить — throw away (или throw out). С существительным частица может стоять до или после него.
+> Лақтырып тастау — throw away (throw out та болады). Заттың аты away-дың алдында да, артында да тұра береді.
+= Без away значит «не бросай (не кидай)»; выбросить — throw away.
+> away жоқ болса, «лақтырма, атпа» болып қалады. Лақтырып тастау — throw away.
+= back — обратно; выбросить — throw away.
+> back — «қайта, кері». Лақтырып тастау — throw away.
+= Выбросить → throw away (BrE также throw out).
+> Қолданылған инені қоқысқа лақтыру → throw away (британдықтар throw out деп те айтады).
+= throw back = бросить обратно; выбросить → throw away.
+> throw back = кері лақтыру. Лақтырып тастау → throw away.
+= throw off = сбросить с себя; выбросить → throw away.
+> throw off = үстіңнен сыпырып тастау. Лақтырып тастау → throw away.
+= Доктор перезвонит вам после обеда.
+> Дәрігер сізге түстен кейін қайта звондайды.
+= Перезвонить → call / phone / ring back. Местоимение — между глаголом и back: call you back.
+> Қайта звондау → call / phone / ring back. you back-тің алдында: call you back.
+= местоимение ставим между глаголом и частицей: call you back.
+> you ортаға кіреді: call you back.
+= back идёт после глагола: call you back.
+> back етістіктен кейін тұрады: call you back.
+= away — прочь (go away, throw away, give away). back — обратно, в ответ (come back, call back, pay back).
+> away — «кету, аулақ» (go away, throw away, give away). back — «қайту, қайтару» (come back, call back, pay back).
+= Выброси этот старый телефон. Я тебе перезвоню.
+> Ана ескі телефонды лақтырып таста. Саған қайта звондаймын.
+= Don't throw the receipt away. Чек ещё нужен?
+> Don't throw the receipt away. Чек әлі керек пе?
+= да
+> иә
+= нет
+> жоқ
+= throw away = выбросить. Здесь просят сохранить.
+> throw away = лақтырып тастау. Мұнда сақтап қой деп тұр.
+= Don't throw away = не выбрасывай.
+> Don't throw away = лақтырып тастама.
+= I'll pay you back on Friday. Кто кому должен?
+> I'll pay you back on Friday. Кім кімге қарыз?
+= говорящий должен слушателю
+> айтып тұрған адам тыңдап тұрғанға
+= слушатель должен говорящему
+> тыңдап тұрған адам айтып тұрғанға
+= back = обратно: call back, pay back, give back.
+> back — қайтару: call back, pay back, give back.
+= pay back = вернуть долг: вернёт говорящий.
+> pay back = қарызды қайтару. I'll деп тұр, демек өзі қайтарады.
