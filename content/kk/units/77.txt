@@ -1,0 +1,232 @@
+= Без the: люди, континенты, большинство стран, города, острова, отдельные горы и озёра. С the: океаны, моря, реки, пустыни, мн. ч. (the Alps, the Philippines), «республики / королевства / штаты».
+> the-сіз: адамдар, құрлықтар, елдердің көбі, қалалар, аралдар, жеке таулар мен көлдер. the-мен: мұхиттар, теңіздер, өзендер, шөлдер, «-лар» деп тұрған атаулар (the Alps, the Philippines), «республика / корольдік / штат».
+= Без the: Asia, Kazakhstan, Almaty, Cyprus, Mount Everest, Lake Balkhash, Dr Smith
+> the-сіз: Asia, Kazakhstan, Almaty, Cyprus, Mount Everest, Lake Balkhash, Dr Smith
+= С the: the Pacific, the Caspian Sea, the Ili, the Sahara, the Alps, the UK, the USA, the UAE, the Netherlands
+> the-мен: the Pacific, the Caspian Sea, the Ili, the Sahara, the Alps, the UK, the USA, the UAE, the Netherlands
+= the north of Kazakhstan, но northern Kazakhstan · North America, South Korea (без the)
+> the north of Kazakhstan, бірақ northern Kazakhstan · North America, South Korea (the-сіз)
+= Без the
+> the-сіз
+= Без артикля обычно: имена людей (Aliya), континенты (Asia, Europe), большинство стран (Kazakhstan, France), штаты и регионы (Texas), города (Almaty).
+> Адамның аты (Aliya), құрлық (Asia, Europe), елдердің көбі (Kazakhstan, France), штат пен өңір (Texas), қала (Almaty) — бәрі көбіне артикльсіз.
+= Тоже без the: отдельные острова (Sicily) и отдельные горы (Khan Tengri).
+> Жеке арал (Sicily) мен жеке тауға (Khan Tengri) да the керек емес.
+= Казахстан — крупнейшая страна мира, не имеющая выхода к морю.
+> Қазақстан — теңізге шыға алмайтын елдердің ең үлкені.
+= Ты был в Японии?
+> Жапонияда болып көрдің бе?
+= Хан-Тенгри — одна из самых высоких вершин Центральной Азии.
+> Хан Тәңірі — Орталық Азиядағы ең биік шыңдардың бірі.
+= Я родился в Алматы, но учусь в Астане.
+> Алматыда туғанмын, бірақ Астанада оқимын.
+= «Республика / королевство / штаты» — с the
+> Республика, корольдік, штат — the-мен
+= Если в названии есть Republic, Kingdom, States, Union, Emirates — нужен the.
+> Атауында Republic, Kingdom, States, Union, Emirates болса, the керек.
+= Она учится в Великобритании.
+> Ол Ұлыбританияда оқиды.
+= Ты был в США или в ОАЭ?
+> АҚШ-та немесе БАӘ-де болып көрдің бе?
+= Чехия находится в центральной Европе.
+> Чехия Орталық Еуропада орналасқан.
+= Титулы, Mount, Lake — без the
+> Doctor, Mount, Lake — the-сіз
+= Перед титулом с именем артикль не ставят: Doctor Akhmetova, President Lincoln, Queen Elizabeth. Так же без the — Mount Everest, Lake Kaindy, а также названия улиц и большинство отдельных гор.
+> Doctor, President, Queen сөзінен кейін аты тұрса, the керек емес: Doctor Akhmetova, President Lincoln, Queen Elizabeth. Mount Everest, Lake Kaindy, көшелер мен жеке таулардың көбі де сондай.
+= Но если титул без имени — нужен артикль: the president, the doctor.
+> Ал аты айтылмаса, артикль керек: the president, the doctor.
+= У меня запись к доктору Ахметовой.
+> Дәрігер Ахметоваға жазылғанмын.
+= Президент Линкольн родился в 1809 году.
+> Президент Линкольн 1809 жылы туған.
+= Мы ходили в поход рядом с озером Каинды.
+> Қайыңды көлінің маңына жорыққа шықтық.
+= Мы вызвали врача. / Мы позвонили доктору Смиту.
+> Дәрігер шақырдық. / Доктор Смитке звондадық.
+= Вода и пустыни — с the
+> Су мен шөл — the-мен
+= Названия водных пространств и пустынь — с the: the Pacific (океан), the Caspian Sea, the Ili River, the Suez Canal, the Sahara. Часто слово ocean / river можно опустить, а the остаётся: the Pacific.
+> Мұхит, теңіз, өзен, канал, шөл болса, the қос: the Pacific, the Caspian Sea, the Ili River, the Suez Canal, the Sahara. Ocean / River деген сөзді жиі айтпай кетеді, ал the қалады: the Pacific.
+= Озёра — исключение: Lake Balkhash без the.
+> Тек көл бөлек: Lake Balkhash, the-сіз.
+= Каспийское море на самом деле самое большое озеро в мире.
+> Каспий теңізі шын мәнінде әлемдегі ең үлкен көл.
+= Река Или впадает в озеро Балхаш.
+> Іле өзені Балқаш көліне құяды.
+= Тихий океан — самый большой.
+> Тынық мұхиты — ең үлкен мұхит.
+= Пустыня Гоби находится в Монголии и Китае.
+> Гоби шөлі Моңғолия мен Қытайда жатыр.
+= Множественное число — с the
+> Атауы бірнешеу болса — the-мен
+= Семьи (the Smiths), страны во мн. ч. (the Netherlands, the Philippines), группы островов (the Maldives), горные хребты (the Alps, the Tian Shan, the Altai).
+> Отбасы (the Smiths — Смиттер), атауында «-лар» бар елдер (the Netherlands, the Philippines), көп арал (the Maldives), тау жоталары (the Alps, the Tian Shan, the Altai) — бәрі the-мен.
+= Мы провели отпуск на Мальдивах.
+> Демалысымызды Мальдив аралдарында өткіздік.
+= Горы Тянь-Шаня тянутся через пять стран.
+> Тянь-Шань таулары бес елге созылып жатыр.
+= **The** Akhmetovs have invited us to dinner. (= семья Ахметовых)
+> **The** Akhmetovs have invited us to dinner. (= Ахметовтар отбасы)
+= Ахметовы пригласили нас на ужин.
+> Ахметовтар бізді кешкі асқа шақырды.
+= Стороны света
+> Солтүстік, оңтүстік…
+= Сторона света + of — с the: the north of Italy, the south of Kazakhstan.
+> «Қазақстанның оңтүстігі» десең, the керек: the south of Kazakhstan, the north of Italy.
+= Прилагательное на -ern — без the: northern Italy, southern Kazakhstan.
+> «Оңтүстік Қазақстан» десең, -ern қосасың, the түсіп қалады: southern Kazakhstan, northern Italy.
+= Если сторона света — часть названия региона, the не нужен: North America, South Africa, Southeast Asia. Но запомни: the Middle East, the Far East.
+> Атаудың өзі солай болса да, the керек емес: North America, South Africa, Southeast Asia. Бірақ мына екеуін жаттап ал: the Middle East, the Far East.
+= Петропавловск — на севере Казахстана.
+> Петропавл Қазақстанның солтүстігінде.
+= Он путешествует по Южной Америке.
+> Ол Оңтүстік Американы аралап жүр.
+= Шымкент находится на юге Казахстана.
+> Шымкент Қазақстанның оңтүстігінде орналасқан.
+= Мой двоюродный брат живёт на востоке Казахстана.
+> Бөлем Қазақстанның шығысында тұрады.
+= Мексика — часть Северной Америки.
+> Мексика — Солтүстік Американың бір бөлігі.
+= countries, cities, Mount, Lake — без the · oceans, seas, rivers, deserts, plural names, Republic / Kingdom / States — с the
+> countries, cities, Mount, Lake — the-сіз · oceans, seas, rivers, deserts, plural names, Republic / Kingdom / States — the-мен
+= Россия = Russia, но Великобритания = the UK, США = the USA. Каспий = the Caspian (Sea), Балхаш = Lake Balkhash.
+> Ресей — жай Russia, ал Ұлыбритания — the UK, АҚШ — the USA. Каспий — the Caspian (Sea), ал Балқаш — Lake Balkhash.
+= «Река Сырдарья / Иртыш» → the Syr Darya / the Irtysh (не просто Syr Darya): перед названием реки нужен the.
+> Біз «Сырдария», «Ертіс» дей саламыз, ал ағылшында өзеннің алдында the тұрады: the Syr Darya / the Irtysh (жай Syr Darya емес).
+= «В Нидерландах / на Филиппинах» → in the Netherlands / in the Philippines (не in Netherlands): название во мн. ч. = the.
+> «Нидерландта», «Филиппинде» → in the Netherlands / in the Philippines (in Netherlands емес). Ағылшыншасы «жерлер», «аралдар» дегендей бірнешеу, сондықтан the керек.
+= Страна → без the.
+> Жай ел → the керек емес.
+= States → с the.
+> States бар → the керек.
+= Моря → с the.
+> Теңіз → the керек.
+= Mount + название → без the.
+> Mount + аты → the керек емес.
+= Вода (кроме озёр) и пустыни — the; суша (страна, город, гора, остров) — без the; множественное и «союзы» — the.
+> Су (көлден басқасы) мен шөл — the. Құрлық (ел, қала, тау, арал) — the-сіз. Атауы бірнешеу болса немесе States, Union сияқты сөз тұрса — the.
+= Нужен ли the: Kazakhstan, Netherlands, United States, Caspian Sea, Lake Baikal?
+> Қайсысына the керек: Kazakhstan, Netherlands, United States, Caspian Sea, Lake Baikal?
+= Kazakhstan (нет), the Netherlands, the United States, the Caspian Sea, Lake Baikal (нет).
+> Kazakhstan (жоқ), the Netherlands, the United States, the Caspian Sea, Lake Baikal (жоқ).
+= Как сказать «на севере Казахстана» двумя способами?
+> «Қазақстанның солтүстігінде» дегенді екі түрлі қалай айтамыз?
+= Почему Mount Everest без the, а the Himalayas с the?
+> Неге Mount Everest the-сіз, ал the Himalayas the-мен?
+= Отдельная гора с Mount — без the; горный хребет во мн. ч. — с the.
+> Mount — жалғыз тау, the керек емес. Ал the Himalayas — тізілген көп тау, оған the керек.
+= Названия рек — всегда с the: The Nile.
+> Ніл — өзен, өзен the-сіз жүрмейді: The Nile.
+= Реки идут с the: The Nile.
+> the қалып қойды. Өзен ғой: The Nile.
+= Нил — одна конкретная река, a не подходит.
+> Ніл біреу-ақ, «бір Ніл» демейміз → The Nile.
+= Название страны во мн. ч. (Netherlands) → the.
+> Netherlands — «төмен жерлер» дегендей, бірнешеу → the.
+= Страны с названием во мн. ч. требуют the.
+> Жай ел болса, the керек емес еді. Ал Netherlands атауының өзі бірнешеу → the.
+= Титул + имя (Doctor Kim) — без артикля.
+> Doctor-дан кейін аты тұр (Kim) → артикль керек емес.
+= Перед титулом с именем the не ставят: Doctor Kim.
+> Аты айтылып тұр, the артық: Doctor Kim.
+= Названия океанов — с the (слово Ocean можно опустить): The Atlantic.
+> Мұхит → the керек. Ocean сөзін айтпаса да, the қалады: The Atlantic.
+= Океаны всегда с the.
+> Мұхиттың алды бос тұрмайды: The Atlantic.
+= Атлантический океан один, a не подходит.
+> Атлант мұхиты біреу-ақ, «бір Атлант» болмайды → The Atlantic.
+= Названия пустынь — с the: the Sahara.
+> Сахара — шөл, шөлге the керек: the Sahara.
+= Пустыни идут с the.
+> Шөлдің алдында the тұрады: the Sahara.
+= Сахара одна конкретная пустыня, a не подходит.
+> Дүниеде Сахара біреу-ақ, a келмейді → the Sahara.
+= Я никогда не был в Великобритании.
+> Ұлыбританияда ешқашан болған емеспін.
+= Kingdom в названии → the UK / the United Kingdom (Britain / Great Britain — без the).
+> Атауында Kingdom бар → the UK / the United Kingdom (ал Britain / Great Britain — the-сіз).
+= В названии есть Kingdom → the UK.
+> UK дегеннің K-сі — Kingdom → the UK.
+= Great Britain — без the (в отличие от the UK).
+> the UK дейміз, ал Great Britain — the-сіз.
+= Мы отдыхали на озере Алаколь.
+> Алакөл көлінде демалдық.
+= Lake + название → без the: Lake Alakol.
+> Lake + аты → the керек емес: Lake Alakol.
+= Lake + название — без артикля.
+> Көлдің алдына the қоймаймыз: Lake Alakol.
+= Калька с «отдыхали»; лучше had a holiday at.
+> «Демалдық» дегенді rested деп сөзбе-сөз аударма, had a holiday at деген дұрысырақ.
+= Волга впадает в Каспийское море.
+> Волга Каспий теңізіне құяды.
+= Реки и моря → с the: the Volga, the Caspian Sea.
+> Бірі өзен, бірі теңіз, екеуіне де the керек: the Volga, the Caspian Sea.
+= И реки, и моря требуют the.
+> the екі жерде де қалып қойды: өзенге де, теңізге де керек.
+= Моря тоже с the: the Caspian Sea.
+> Өзенге қойдың, енді теңізге де қой: the Caspian Sea.
+= Большинство стран (Italy) — без the.
+> Italy — жай ел, елдердің көбіне the керек емес.
+= Названия стран без артикля.
+> «Бір Италия» демейміз ғой, an да артық: Italy.
+= Lake + название → без the: Lake Kapchagay.
+> Lake + аты, алдында ештеңе жоқ: Lake Kapchagay.
+= Порядок Lake + название и без the: Lake Kapchagay.
+> Алдымен Lake, сосын аты, the-сіз: Lake Kapchagay.
+= Горный хребет (мн. ч.) → the Alps.
+> Альпі — бір тау емес, тізілген көп тау → the Alps.
+= Горные хребты во мн. ч. требуют the.
+> Тау тізбегіне the керек: the Alps.
+= an не ставят с мн. ч.
+> Alps — көп тау, an («біреу») келмейді.
+= the south of + страна; но southern Kazakhstan — без the.
+> «Қазақстанның оңтүстігі» → the south of Kazakhstan. Ал southern Kazakhstan — the-сіз.
+= В обороте the south of … артикль обязателен.
+> of тұр ғой, алдында the болуы керек: the south of …
+= Сторона света в этой конструкции — только с the.
+> Қазақстанның оңтүстігі біреу-ақ → a емес, the.
+= Мы летали в ОАЭ на неделю.
+> Бір аптаға Біріккен Араб Әмірліктеріне ұштық.
+= Emirates в названии (мн. ч.) → the UAE.
+> Emirates — «әмірліктер», бірнешеу → the UAE.
+= В названии есть Emirates (мн. ч.) → the UAE.
+> UAE дегеннің E-сі — Emirates → the UAE.
+= Направление → to: flew to the UAE.
+> «Қайда ұштың?» десе, in емес, to: flew to the UAE.
+= В названии есть States (штаты) → с the: the United States. Almaty — город, без the.
+> States бар → the United States. Ал Almaty — қала, оған the керек емес.
+= United States — название со словом «штаты» → нужен the.
+> States деген сөз тұр ғой → the керек.
+= Название страны не употребляют с a.
+> Ел біреу-ақ, оған a қойылмайды: the United States.
+= Большинство стран — без the: Germany, Kazakhstan. the — только у названий с Republic, States, Kingdom и во мн. ч.
+> Елдердің көбі the-сіз: Germany, Kazakhstan. the тек Republic, States, Kingdom болса немесе атауы бірнешеу болса керек.
+= Перед названием страны не ставят и a.
+> the орнына a қойсаң да болмайды, ешқайсысы керек емес: Germany.
+= Имена людей тоже без the; ошибка осталась.
+> Мәдина — адам, оған да the керек емес. Ал Germany-дің the-сі орнында қалып қойды.
+= Без the — люди, города, большинство стран, континенты. С the — моря, реки, океаны, пустыни и названия во множественном числе.
+> Адам, қала, елдердің көбі, құрлық — the-сіз. Теңіз, өзен, мұхит, шөл және бірнешеу болып тұрған атаулар — the-мен.
+= Казахстан находится в Центральной Азии. Или впадает в озеро Балхаш.
+> Қазақстан Орталық Азияда орналасқан. Іле Балқаш көліне құяды.
+= «Она живёт в США и ездит в Канаду.» Где нужен the?
+> «Ол АҚШ-та тұрады, Канадаға барып тұрады.» the қайсысына керек?
+= только с США
+> тек АҚШ-қа
+= и там и там
+> екеуіне де
+= the USA (там есть слово States), но Canada, Kazakhstan без the.
+> the USA — ішінде States бар. Ал Canada, Kazakhstan the-сіз.
+= Обычная страна — без the: Canada.
+> Canada — жай ел, the керек емес.
+= Mount Everest, the Alps. Почему the только у Альп?
+> Mount Everest, the Alps. Неге the тек Альпіде тұр?
+= Альпы выше
+> Альпі биігірек
+= это цепь гор, а не одна гора
+> ол бір тау емес, тау тізбегі
+= Одна гора — без the, горная цепь — с the.
+> Бір тау — the-сіз, тау тізбегі — the-мен.
+= Высота ни при чём: у одной горы the нет, у цепи гор есть.
+> Биіктігінде тұрған ештеңе жоқ: бір тау the-сіз, тау тізбегі the-мен.

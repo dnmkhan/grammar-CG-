@@ -1,0 +1,250 @@
+= Пересказывая чужие слова, обычно сдвигаем время «на шаг назад» в прошлое, если глагол-вводка в прошлом (said, told).
+> Біз сөзін сол күйі айтып, «деді» дейміз: «шаршадым» деді. Ағылшын олай істемейді: said, told тұрса, шақты бір қадам артқа жылжытады.
+= Past simple → Past simple или Past perfect
+> Past simple → Past simple не Past perfect
+= that можно опустить: She said (that) she was tired
+> that-ты айтпасаң да болады: She said (that) she was tired
+= Прямая и косвенная речь
+> Сол күйі ме, өз сөзіңмен бе
+= Прямая — повторяем слова в кавычках. Косвенная — пересказываем: глагол-вводка (said, told) обычно в прошлом, и время дальше тоже сдвигается.
+> Не сөзін тырнақшаға салып, сол күйі айтасың, не өз сөзіңмен жеткізесің. Өз сөзіңмен айтсаң, said, told — өткен шақ, артындағы шақ та артқа жылжиды.
+= Если вводный глагол в настоящем (says, has said), время не сдвигается: Dana says she's tired.
+> says, has said десең, шақ орнында қалады: Dana says she's tired.
+= Айдар сказал, что устал.
+> Айдар шаршадым деді.
+= Она сказала, что не любит фильмы ужасов.
+> Ол қорқынышты киноларды ұнатпаймын деді.
+= Алия сказала, что живёт рядом с больницей.
+> Әлия аурухананың жанында тұрамын деді.
+= Dana **says** she**'s** tired. (сейчас — без сдвига)
+> Dana **says** she**'s** tired. (қазір айтып тұр, шақ жылжымайды)
+= Дана говорит, что устала.
+> Дана шаршадым дейді.
+= Таблица сдвига времён
+> Шақ қалай жылжиды
+= В косвенной речи после said время обычно «сдвигается на шаг в прошлое»: am → was, have → had, will → would, can → could, Past simple → Past perfect.
+> said-тен кейін шақ көбіне бір қадам артқа кетеді: am → was, have → had, will → would, can → could, Past simple → Past perfect.
+= Если сказанное всё ещё верно, сдвиг не обязателен: He said he is a doctor — он и сейчас врач.
+> Айтқаны әлі де рас болса, жылжытпасаң да болады: He said he is a doctor — ол қазір де дәрігер.
+= must → обычно had to (или остаётся must). may → might. would, could, should, might не меняются.
+> must → көбіне had to (must күйі де қала береді). may → might. would, could, should, might өзгермейді.
+= Она сказала, что ей нужно уйти пораньше.
+> Ол ертерек кетуім керек деді.
+= Они сказали, что могут опоздать.
+> Олар кешігіп қалуымыз мүмкін деді.
+= Врач сказал, что мне следует отдохнуть.
+> Дәрігер демалғаның жөн деді.
+= Прямая речь
+> Өз аузынан
+= «Я занимаюсь».
+> «Сабақ оқып жатырмын».
+= Он сказал, что занимается.
+> Ол сабақ оқып жатырмын деді.
+= «Я потерял ключи».
+> «Кілттерімді жоғалтып алдым».
+= Она сказала, что потеряла ключи.
+> Ол кілттерімді жоғалтып алдым деді.
+= «Я позвоню тебе».
+> «Саған звондаймын».
+= Он сказал, что позвонит мне.
+> Ол маған звондаймын деді.
+= «Я не смогу прийти».
+> «Келе алмаймын».
+= Она сказала, что не сможет прийти.
+> Ол (she) келе алмаймын деді.
+= «Я хочу новый телефон».
+> «Жаңа телефон алғым келеді».
+= Он сказал, что хочет новый телефон.
+> Ол жаңа телефон алғым келеді деді.
+= «Мы уезжаем».
+> «Біз кетіп барамыз».
+= Они сказали, что уезжают.
+> Олар кетіп барамыз деді.
+= Past simple — можно оставить
+> Past simple орнында қала алады
+= Прошедшее простое в прямой речи может остаться или стать Past perfect.
+> Past simple-ды сол күйі қалдырсаң да, Past perfect қылсаң да болады.
+= Past continuous обычно тоже не меняется: "I was sleeping" → He said he was sleeping.
+> Past continuous та көбіне өзгермейді: "I was sleeping" → He said he was sleeping.
+= Он сказал, что опоздал на автобус.
+> Ол автобустан қалып қойдым деді.
+= Она сказала, что не пошла на лекцию, потому что болела.
+> Ол ауырып қалып, лекцияға бармадым деді.
+= Они сказали, что познакомились в 2020 году.
+> Олар 2020 жылы таныстық деді.
+= Меняются и местоимения, и слова времени
+> I, my, today да өзгереді
+= Кроме времён, по смыслу меняются местоимения: I → he / she, my → his / her.
+> Шақ қана емес, «кім» де ауысады: I → he / she, my → his / her.
+= Меняются и слова времени и места: today → that day, tomorrow → the next day, yesterday → the day before, next week → the following week, here → there.
+> Уақыт пен орын да ауысады: today → that day, tomorrow → the next day, yesterday → the day before, next week → the following week, here → there.
+= Если пересказываешь в тот же день и в том же месте, эти слова не меняются.
+> Сол күні, сол жерде айтып тұрсаң, бұл сөздерге тиіспейсің.
+= Она сказала, что увидится со мной на следующий день.
+> Ол келесі күні кездесеміз деді.
+= Он сказал, что занят в тот день.
+> Ол сол күні бос емеспін деді.
+= Она сказала, что видела его накануне.
+> Ол оны бір күн бұрын көрдім деді.
+= Они сказали, что уезжают на следующей неделе.
+> Олар келесі аптада кетеміз деді.
+= В русском время не сдвигается: «Он сказал, что устал». В английском после said — сдвиг: He said he was tired (не is tired, если это уже неактуально).
+> Бізде оның «мен»-і де, шағы да орнында: «Шаршадым» деді. Ағылшында екеуі де өзгереді: "I'm tired" → He said he was tired (бұрын айтқан болса, is tired емес).
+= «Он сказал, что…» → He said that… — без запятой перед that (в русском запятая нужна, в английском нет).
+> Біз «деді»-ні соңына қоямыз, ағылшын басынан бастайды: He said that… that-тың алдына үтір қойма.
+= said без me; told + me.
+> said-тен кейін me жоқ, told-тан кейін me бар.
+= will → would: обещание уже в прошлом.
+> will → would: уәдесі бұрын айтылған, келмей де қойған.
+= He said he would see me tomorrow. (неделю назад)
+> He said he would see me tomorrow. (бір апта бұрын айтқан)
+= «Завтра» того дня уже прошло → the next day.
+> Ол айтқан «ертең» әлдеқашан өтіп кетті → the next day.
+= «Сдвиг на шаг назад»: настоящее → прошедшее, перфект → предпрошедшее, will → would, can → could.
+> «Бір қадам артқа»: am → was, do → did, have done → had done, will → would, can → could.
+= Как меняются времена в косвенной речи после said?
+> said-тен кейін шақ қалай өзгереді?
+= На шаг в прошлое: is → was, do → did, have done → had done, will → would, can → could.
+> Бір қадам артқа: is → was, do → did, have done → had done, will → would, can → could.
+= Можно ли опустить that в косвенной речи?
+> that-ты айтпай кетуге бола ма?
+= Да: She said (that) she was tired.
+> Болады: She said (that) she was tired.
+= Что происходит с Past simple в косвенной речи?
+> Біреудің сөзін жеткізгенде Past simple не болады?
+= Может остаться (He said he missed the bus) или стать Past perfect (He said he had missed the bus).
+> Сол күйі қалады (He said he missed the bus) не Past perfect болады (He said he had missed the bus).
+= Пересказываем после said → сдвиг на шаг назад: am/is → **was**.
+> «Қарным ашты» деді → said-тен кейін бір қадам артқа: am/is → **was**.
+= С she используется was, а не were.
+> she болса, were емес, was.
+= Сдвиг для am/is — в Past simple: was.
+> am/is артқа жылжыса, жай Past simple болады: was.
+= had — это сдвиг для have/has; am → was.
+> had — have/has-тың жылжығаны. Ал am → was.
+= После said будущее сдвигается: will → **would**.
+> «Көмектесемін» деді → said-тен кейін will → **would**.
+= После would частица to не ставится: would help.
+> would тұрса, to керек емес: would help.
+= will сдвигается в would, а не в was.
+> will was болмайды, would болады.
+= could — сдвиг от can; здесь было will → would.
+> could — can-нің жылжығаны. Мұнда will тұр ғой → would.
+= Present perfect после told сдвигается в Past perfect: have finished → **had** finished.
+> told-тан кейін Present perfect те жылжиды, Past perfect болады: have finished → **had** finished.
+= С she нужно has/had; после told — сдвиг → had.
+> she-ге have келмейді, оның үстіне told тұр → had.
+= did не образует перфект с finished; have → had.
+> did мен finished қатар жүрмейді. have → had.
+= Сдвиг для have — had, а не was.
+> have was болмайды, had болады.
+= Пересказ после said: can → **could**.
+> «Айдай аламын» деді, said тұр → can → **could**.
+= will меняет смысл: он сказал «умею», а не «поеду» → could.
+> will десең, «айдаймын» болып кетеді. Ал ол «айдай аламын» деген → could.
+= После could частица to не ставится.
+> could тұрса, to керек емес.
+= Пересказ после said: are → **were** (they — множественное).
+> «Кетіп барамыз» деді: are → **were** (they — бірнешеу).
+= have leaving — такой формы нет; are leaving → were leaving.
+> have leaving деген болмайды. are leaving → were leaving.
+= С they используем were, а не was.
+> they — бірнешеу, was емес, were.
+= Он сказал, что живёт в Шымкенте.
+> Ол (he) Шымкентте тұрамын деді.
+= После said обычно сдвиг: lives → **lived**. Если он и сейчас там живёт, можно оставить lives.
+> said-тен кейін көбіне жылжиды: lives → **lived**. Қазір де сонда тұрса, lives қала берсе де болады.
+= said без «кому»: He said he lived… или He told me he lived…
+> said-тен кейін бірден me қойылмайды: He said he lived… не He told me he lived…
+= После told нужен человек: He told me… или просто He said…
+> told «кімге?» дегенді күтіп тұрады: He told me… Әйтпесе жай He said… де.
+= Нужен глагол в личной форме: lived.
+> living жалғыз жүрмейді. Жай ғана lived де.
+= После said: can't → **couldn't** (или won't be able → wouldn't be able).
+> «Келе алмаймын» деді: can't → **couldn't** (won't be able → wouldn't be able десең де болады).
+= После can/could частица to не ставится.
+> can/could тұрса, to керек емес.
+= said без «кому»; или She told me…
+> said me деген болмайды. me керек болса: She told me…
+= После told нужен человек: She told me… или She said…
+> Кімге айтты? She told me… Айтқың келмесе: She said…
+= Он сказал, что позвонит завтра.
+> Ол (he) ертең звондаймын деді.
+= will → **would**. Если «завтра» ещё не наступило — tomorrow (можно и will); если рассказ о прошлом — the next day.
+> will → **would**. Ол айтқан «ертең» әлі келмесе — tomorrow (will де болады), өтіп кетсе — the next day.
+= the next day — рассказ о прошлом; тогда сдвиг будущего: would call.
+> the next day деп тұрсың, демек бұрынғыны айтып отырсың. Онда will де жылжиды: would call.
+= После told нужен человек: He told me… или He said…
+> told-тан кейін адам керек: He told me… не He said…
+= После would частица to не ставится.
+> would тұр ғой, to керек емес.
+= say не берёт «кому» без to; с человеком → **tell**: Ali told me…
+> say адамды to-сыз қабылдамайды. «Маған айтты» → **tell**: Ali told me…
+= После told нужен человек: told me.
+> told деп алып, «кімге?» қалып қойды: told me.
+= После tell человек без to: told me.
+> tell-ден кейін to жоқ, бірден адам: told me.
+= Опоздание уже случилось (and she was) → после said сдвиг: will → **would**.
+> Кешігіп те қойған (and she was) → said-тен кейін will → **would**.
+= Сдвиг для will — would: she would be late.
+> will артқа жылжыса, would болады: she would be late.
+= После would — начальная форма: would be late.
+> would тұр ғой, been емес, be керек: would be late.
+= Пересказ после said: Present continuous → **Past continuous** (am working → was working).
+> said тұр, бір қадам артқа: Present continuous → **Past continuous** (am working → was working).
+= is work — неверная форма; и после said нужен сдвиг → was working.
+> is work деген болмайды. said-тен кейін: was working.
+= has worked меняет смысл (уже отработала); am working → was working.
+> has worked десең, «істеп бітірді» болып шығады. Ал am working → was working.
+= После said обычно сдвиг: don't → **didn't** (Present → Past simple). Если это всё ещё так, можно doesn't feel.
+> said-тен кейін көбіне don't → **didn't** (Present → Past simple). Әлі де жазылмаса, doesn't feel десең де болады.
+= После does/did — начальная форма; и нужен сдвиг → didn't feel.
+> does/did тұрса, етістікті сөздіктегідей қалдыр. Шақты да жылжыт → didn't feel.
+= Это сдвиг от Past simple; don't feel → didn't feel.
+> hadn't felt — didn't feel-дің жылжығаны. Мұнда don't feel тұр → didn't feel.
+= После didn't — начальная форма: didn't feel.
+> didn't тұр ғой, етістікті сөздіктегідей қалдыр: didn't feel.
+= said me нельзя: say без адресата или say to me; с адресатом обычно → **told me**.
+> said me болмайды: не жай said, не said to me. Кімге айтқанын қоссаң, көбіне → **told me**.
+= После said время сдвигается, как и breathed: Present simple → Past simple: hurts → **hurt**.
+> breathe breathed болып кетті, hurts та артқа жылжиды: Present simple → Past simple: hurts → **hurt**.
+= После said нужен сдвиг, как в breathed: hurt.
+> Артында breathed тұр, мұны да жылжыт: hurt.
+= hurt — неправильный глагол: hurt — hurt — hurt.
+> hurt — бұрыс етістік, үшеуі де бірдей: hurt — hurt — hurt.
+= was hurt — пассив («была ранена»); нужно просто hurt (болела).
+> was hurt — «жарақат алды» дегендей. Ал кеудесі жай ауырып тұрған: hurt.
+= Медсестра сказала, что врач придёт через час.
+> Медбике дәрігер бір сағаттан кейін келеді деді.
+= После said: will → **would** (the doctor would come). Если врач ещё не пришёл, можно оставить will.
+> said-тен кейін will → **would** (the doctor would come). Дәрігер әлі келмесе, will қала берсе де болады.
+= После told нужен адресат (told me); без него — said.
+> told-қа адам керек (told me). Адамды айтпасаң, said.
+= О будущем нужно would (или will), не Present simple.
+> «Келеді» — алда ғой, Present simple емес, would (не will) керек.
+= said без «кому»: said … или told me …
+> said me болмайды: said … не told me …
+= Подруга сказала: «Я устала». Пересказывая позже, ты говоришь: «Она сказала, что устала» — и время сдвигается на шаг назад: am → was.
+> Құрбың «Шаршадым» деді. Кейін біреуге айтасың: «Ол шаршадым деді». Бізде сөзі сол күйі қалды, ал ағылшында шақ бір қадам артқа кетеді: am → was.
+= «Я устала». → Она сказала, что устала.
+> «Шаршадым». → Ол шаршадым деді.
+= Мы цитируем её дословно?
+> Ағылшынша оның сөзі сол күйі тұр ма?
+= да
+> иә
+= нет, пересказываем
+> жоқ, өз сөзімізбен жеткіздік
+= Пересказ → сдвиг времени.
+> Өз сөзіңмен жеткізсең, шақ жылжиды.
+= Дословно — в кавычках ("I'm tired."); She said she was tired — пересказ.
+> Сол күйі болса, тырнақшада тұрар еді ("I'm tired."). She said she was tired — өз сөзімізбен айтқанымыз.
+= She said she was tired. Кто устал?
+> She said she was tired. Кім шаршаған?
+= она сама
+> өзі
+= тот, с кем она говорила
+> онымен сөйлескен адам
+= I из прямой речи стало she: она говорила о себе.
+> Ол I деген, біз she дедік: өзін айтып тұр.
+= Прямая речь была «I'm tired», а I здесь — это она.
+> Ол «I'm tired» деген, ондағы I — өзі.
