@@ -6,6 +6,10 @@
   Cache-Control: no-cache
 /index.html
   Cache-Control: no-cache
+/kk.html
+  Cache-Control: no-cache
+/kk
+  Cache-Control: no-cache
 /
   Cache-Control: no-cache
 /data/*

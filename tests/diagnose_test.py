@@ -63,7 +63,7 @@ async def main():
         t=next(c for c in C.values() if c['y']=='t' and re.search(r"\bdidn't \w+",c['a'][0]) and len(c['a'][0])<60); wrong=re.sub(r"didn't (\w+)","didn't to $1",t['a'][0]).replace('$1',re.search(r"didn't (\w+)",t['a'][0])[1])
         pg=await fresh(b,{'c':[[t['id'],1,2,5]]}); await review(pg); await pg.fill('#inp',wrong); await pg.press('#inp','Enter'); await pg.wait_for_selector('.fixh'); h=await pg.inner_text('.fixh')
         ok(t['a'][0] not in h,'the reason first, the answer later',h); await pg.screenshot(path=SH+'hint.png')
-        await pg.fill('#inp',t['a'][0]); await pg.press('#inp','Enter'); await pg.wait_for_selector('.res'); ok('со второй попытки' in await pg.inner_text('.res'),'mended by himself'); errs+=pg.errs; await pg.context.close()
+        await pg.fill('#inp',t['a'][0]); await pg.press('#inp','Enter'); await pg.wait_for_selector('.res'); r2=await pg.inner_text('.fc'); ok('со второй попытки' in r2,'mended by himself',r2); errs+=pg.errs; await pg.context.close()
         # --- «find the error» with a Russian note: the note is not in the field; an honest «mine is right too» costs nothing; the same answer twice is not «mended»
         pg=await fresh(b,{'c':[['8a28cadb',1,2,5]]}); await review(pg); ok(await pg.input_value('#inp')=='I was very boring at the party.','no Russian note in the field',await pg.input_value('#inp'))
         await pg.fill('#inp','I was very bored at the party.'); await pg.press('#inp','Enter'); await pg.wait_for_selector('.res.ok'); ok(True,'and it can be answered'); errs+=pg.errs; await pg.context.close()

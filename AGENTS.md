@@ -24,8 +24,12 @@ or the presence of `window.claude`.
 
 ## 2. Non-negotiable content rules
 
-- **UI language is Russian**, addressing the learner with «ты». Short, friendly, concrete. No English UI text
+- **UI language is Russian** (the master), addressing the learner with «ты». Short, friendly, concrete. No English UI text
   except the grammar itself.
+- **Kazakh version** (`kk.html`, switch «Қаз / Рус»): never written in `src/`. A Russian phrase has its Kazakh pair in `content/kk/`
+  (`= русская` / `> қазақша`), the build swaps them. Changed or added a Russian phrase of the interface, or of a unit that has a file in
+  `content/kk/units/`? Change its pair in the same PR: `kk_test` fails and names the phrase. Relaxed spoken Kazakh with «сен», compared with
+  Kazakh and not with Russian: read `content/kk/README.md` first. In code: `KKL` / `window.EGU_KK` = the Kazakh page.
 - **All explanations and example sentences are original.** Never copy wording, examples or characters from
   the Murphy book (or any book). Structure (unit numbers, topics, lettered sections) may follow the book.
 - Examples are natural modern English; some from student / medical / IT life, Almaty context welcome.
@@ -50,6 +54,7 @@ data/verbs.json     irregular verbs
 audio/*.mp3, audio/index.json   recorded phrases (Kokoro voice «Heart»), packed per unit
 content/twins*.txt  «twins» of cards; the build turns them into data/twins.json (tools/twins_parse.py, not kept in git)
 content/duels.txt, content/tenses.txt, content/situations.txt, content/med.txt, content/hear.txt   source text for «Не путай!», the tense map, «Ситуация дня», medical scenarios, «Слышу сокращения»
+content/kk/         Kazakh phrases, one pair = one Russian phrase (README.md inside: style, terms, workflow); tools/kk.py puts them into the build
 static/             icons, favicon, service-worker template, _headers (site only)
 tools/build.py      builds dist/app and dist/site (stdlib only)
 tools/extra_parse.py  content/*.txt -> src/js/29-extra-data.js

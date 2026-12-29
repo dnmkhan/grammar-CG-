@@ -57,7 +57,7 @@ const rowHTML=(h,ic,t,d,cls='')=>`<a class="rw ${cls}" href="${h}"><span class="
 const lenHTML=p=>`<div class="seg pl-len" role="group" aria-label="Сколько времени есть">${[10,15,25].map(n=>`<button class="chip ${(p.len||15)===n?'on':''}" data-len="${n}" aria-pressed="${(p.len||15)===n}">${n} мин</button>`).join('')}<button class="chip qt ${isQuiet()?'on':''}" data-quiet aria-pressed="${isQuiet()}" aria-label="Без звука до конца дня" title="Без звука до конца дня">${icn(isQuiet()?'mute':'sound')}</button></div>`;
 function planRun(i){PLC=null;SESS=null;QZ=null;planRun.i=i;if(location.hash==='#plan')go();else location.hash='#plan';}
 function planHomeHTML(){const p=curPlan(),g=planProgress(p),done=g.d===g.n,nx=p.steps.findIndex(s=>!s.done);
-  const min=done?0:Math.max(1,g.min),d=new Intl.DateTimeFormat('ru',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+  const min=done?0:Math.max(1,g.min),d=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
   return `<section class="plan-home ${done?'done-all':''}"><div class="ph-a"><div class="ph-d">${d[0].toUpperCase()+d.slice(1)}</div>
    <h1>${done?'План выполнен':`<b>${min}</b> ${plural(min,'минута','минуты','минут').replace(/^\d+ /,'')} ${!g.d?'на сегодня':min%10===1&&min%100!==11?'осталась':'осталось'}`}</h1>
    ${done?'':planSay(p)}<p>${done?`Планов подряд: ${planStreak()}. Завтра соберётся новый.`:''}</p>
