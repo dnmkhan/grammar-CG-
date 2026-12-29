@@ -19,7 +19,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   Promise.resolve(dxSay(slow?b.dataset.dxsl:b.dataset.dxs,slow)).catch(()=>{}).then(()=>b.classList.remove('on'));});
 
 /* ---------- translation ---------- */
-const DX_TC='egu5.dict.tr';
+const DX_TC=window.EGU_KK?'egu5.dict.trk':'egu5.dict.tr';
 const dxIsRu=t=>(t.match(/[А-Яа-яЁё]/g)||[]).length>(t.match(/[A-Za-z]/g)||[]).length;
 function dxTrCache(k,v){let a=[];try{a=JSON.parse(localStorage.getItem(DX_TC)||'[]');if(!Array.isArray(a))a=[];}catch(e){}
   if(v===undefined)return(a.find(x=>x[0]===k)||[])[1];a=[[k,v],...a.filter(x=>x[0]!==k)].slice(0,150);try{localStorage.setItem(DX_TC,JSON.stringify(a));}catch(e){}}
@@ -29,7 +29,7 @@ function dxParts(t){const size=s=>new TextEncoder().encode(s).length,o=[];for(co
     if(o.length&&size(o[o.length-1]+r)<=440)o[o.length-1]+=r;else o.push(r);}
   return o.map(x=>x.trim()).filter(Boolean);}
 async function dxMM(q,ru){const c=new AbortController(),tm=setTimeout(()=>c.abort(),12000);
-  try{const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(q)+'&langpair='+(ru?'ru|en':'en|ru'),{signal:c.signal,referrerPolicy:'no-referrer',credentials:'omit'});
+  try{const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(q)+'&langpair='+(ru?(window.EGU_KK?'kk|en':'ru|en'):window.EGU_KK?'en|kk':'en|ru'),{signal:c.signal,referrerPolicy:'no-referrer',credentials:'omit'});
     if(r.status===429)throw{dx:'limit'};if(!r.ok)throw{dx:'net'};const j=await r.json(),d=j&&j.responseData;let t=d&&d.translatedText||'';
     if(j.quotaFinished||/MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID/i.test(t))throw{dx:'limit'};
     const M=Array.isArray(j.matches)?j.matches:[],mt=M.find(x=>/^MT/.test(x['created-by']||''));if(mt&&mt.translation&&!(d.match>=.99))t=mt.translation; // other people's near matches are often about another sentence

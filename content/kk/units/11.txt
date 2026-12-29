@@ -1,0 +1,208 @@
+= Если ситуация началась в прошлом и продолжается сейчас, а мы говорим «как долго» — нужен Present perfect, а не Present simple.
+> Бұрын басталды, әлі солай, сен қашаннан бері екенін айтасың. «Бес жылдан бері тұрамын» десең, I live емес, I've lived.
+= I haven't + V3 + since / for … — «не делал с тех пор / уже …»
+> I haven't + V3 + since / for … — «содан бері істеген жоқпын»
+= Настоящее → Present perfect с «как долго»
+> «Қазір» ме, «содан бері» ме
+= Сравни: факт сейчас — Present simple; как долго это длится — Present perfect.
+> «Ауруханада жатыр» десең, Present simple. «Дүйсенбіден бері жатыр» деп қоссаң, Present perfect.
+= Не путай: How long are you here for? — «Надолго ты здесь?» (о будущем). How long have you been here? — «Как давно ты здесь?»
+> Шатастырма: How long are you here for? — «Қанша уақытқа келдің?» (алда қанша боласың). How long have you been here? — «Келгеніңе қанша болды?»
+= Надолго ты приехал? — На две недели.
+> Қанша уақытқа келдің? — Екі аптаға.
+= Как давно ты здесь? — С понедельника.
+> Қашаннан бері осындасың? — Дүйсенбіден бері.
+= Сейчас
+> Қазір
+= Как долго (до сейчас)
+> Қашаннан бері
+= Они женаты.
+> Олар үйленген.
+= Они женаты уже десять лет.
+> Олардың үйленгеніне он жыл болды.
+= Он в больнице.
+> Ол ауруханада жатыр.
+= Он в больнице с понедельника.
+> Ол дүйсенбіден бері ауруханада жатыр.
+= У тебя есть машина?
+> Көлігің бар ма?
+= Как давно у тебя эта машина?
+> Бұл көлік сенде қашаннан бері?
+= Я её хорошо знаю.
+> Оны жақсы танимын.
+= Я знаю её много лет.
+> Оны көп жылдан бері танимын.
+= Simple или continuous с how long
+> How long болса, -ing керек пе?
+= С how long чаще используется continuous (I've been learning). Но глаголы состояния (know, have, like, be) — только simple.
+> Көбіне керек: I've been learning. Бірақ know, have, like, be болса, -ing жоқ: I've known.
+= Я изучаю медицину три года.
+> Медицинада оқып жүргеніме үш жыл болды.
+= Как долго ты ждёшь?
+> Күтіп отырғаныңа қанша болды?
+= Как давно ты знаешь соседа по комнате?
+> Бөлмелесіңді қашаннан бері танисың?
+= У меня этот рюкзак с первого курса.
+> Бұл рюкзак менде бірінші курстан бері.
+= live и work: можно оба; always → только simple
+> live мен work: екеуі де болады; always: тек simple
+= С live и work разницы почти нет: I've lived / I've been living. Но с always — только simple.
+> I've lived десең де, I've been living десең де, айырмасы жоқтың қасы. Бірақ always тұрса, тек I've always lived.
+= Как долго ты здесь живёшь?
+> Мұнда қашаннан бері тұрасың?
+= Моя тётя работает в этой больнице 20 лет.
+> Апайым осы ауруханада 20 жылдан бері істейді.
+= Я всегда хотел быть хирургом.
+> Өмір бойы хирург болғым келеді.
+= Отрицание с since / for — сколько времени прошло с последнего раза. Здесь Present perfect simple.
+> «Таңнан бері тамақ ішкен жоқпын» дейміз ғой: соңғы рет сонда ішкенсің. Ағылшынша да солай: haven't + V3.
+= Я ничего не ел с завтрака.
+> Таңғы астан бері ештеңе жеген жоқпын.
+= Мы не разговаривали уже несколько месяцев.
+> Бірнеше айдан бері сөйлескен жоқпыз.
+= Я не был в кино с лета.
+> Жаздан бері киноға барған жоқпын.
+= Она не звонила мне уже две недели.
+> Оның маған звондамағанына екі апта болды.
+= Ловушка: по-русски мы говорим в настоящем («Я живу здесь 5 лет»), а по-английски — Present perfect: I've lived / I've been living here for five years.
+> Тұзақ: біз «мұнда бес жылдан бері тұрамын» деп осы шақпен айтамыз. Сондықтан тілге I live түсе береді. Дұрысы: I've lived / I've been living here for five years.
+= «Он болеет уже неделю» → He's been ill for a week (не He is ill a week).
+> «Ол бір аптадан бері ауырып жүр» → He's been ill for a week. He is ill a week демейді.
+= «Мы женаты пять лет» → We've been married for five years (не We are married five years).
+> «Үйленгенімізге бес жыл болды» → We've been married for five years. We are married five years демейді.
+= Как долго до сейчас → Present perfect.
+> «Бес жылдан бері» болса → Present perfect.
+= how long + до сейчас.
+> «Қашаннан бері?» деп сұрасаң, have been керек.
+= Видишь for / since + ситуация продолжается → НЕ Present simple. Это главная ошибка русскоговорящих.
+> for немесе since тұр, әрі әлі солай ма? Онда Present simple емес, Present perfect. Біз ең жиі осыдан сүрінеміз.
+= Как сказать «Я знаю его 10 лет»?
+> «Оны 10 жылдан бері танимын» дегенді қалай айтасың?
+= I've known him for ten years. (know — без continuous)
+> I've known him for ten years. (know-ға -ing қоспа)
+= Почему нельзя сказать I am here since Monday?
+> Неге I am here since Monday деуге болмайды?
+= Ситуация началась в прошлом и продолжается — нужен Present perfect: I've been here since Monday.
+> am — тек «қазір». Ал сен дүйсенбіде келгенсің, әлі осындасың. Мұндайда Present perfect: I've been here since Monday.
+= how long + be до сейчас → Present perfect: How long have you been…?
+> «Қашаннан бері студентсің?» деп сұрап тұр → have you been.
+= How long are you…? так не говорят; нужен Present perfect: have you been.
+> are — тек «қазір». «Қашаннан бері?» болса: have you been.
+= После have — V3: been.
+> have-тен кейін 3-форма: been.
+= for 25 years — брак длится до сейчас → have been married.
+> Үйленгендеріне 25 жыл болды, әлі бірге → have been married.
+= Present simple не передаёт «уже 25 лет» → have been married.
+> are — тек «қазір». «25 жылдан бері» болса → have been married.
+= parents — они → have been.
+> parents — олар, has емес → have been.
+= Отрицание + since: сколько прошло с последнего раза → haven't seen (Present perfect simple).
+> Жаздан бері көрген жоқ → haven't seen.
+= since + до сейчас → Present perfect: haven't seen.
+> don't see — «жалпы көрмеймін». «Жаздан бері» болса → haven't seen.
+= После have — V3: seen.
+> haven't-тен кейін 3-форма: seen.
+= always + до сейчас → Present perfect simple: have always liked (like — глагол состояния).
+> Бұрыннан ұнайды, әлі де ұнайды. like-қа -ing қоспаймыз → have always liked.
+= like — глагол состояния, без continuous.
+> like-қа -ing қоспаймыз: have always liked.
+= С I нужен have.
+> I болса, have керек.
+= have = владеть, с прошлого до сейчас → Present perfect simple: How long have you had…?
+> Велосипед әлі сенде, қашаннан бері екенін сұрап тұр → How long have you had…?
+= Present simple не передаёт «с прошлого до сейчас».
+> Мұнда «қазір» ғана емес, «содан бері» деп тұр. Present simple жетпейді, Present perfect керек.
+= have (= иметь) не ставят в continuous.
+> «Менде бар» деген have-ке -ing қоспаймыз: have you had.
+= since 2018 — с прошлого до сейчас → Present perfect: has lived.
+> 2018 жылдан бері тұрады, әлі сонда → has lived.
+= lives — Present simple не сочетается с since.
+> lives — «тұрады», бар болғаны сол. since тұрса → has lived.
+= is living + since — неверно; нужен Present perfect: has lived.
+> is living — «қазір тұрып жатыр». since тұрса → has lived.
+= Я учу английский с января.
+> Қаңтардан бері ағылшын үйреніп жүрмін.
+= since January — учёба началась в прошлом и идёт сейчас → Present perfect continuous.
+> Қаңтарда бастадың, әлі үйреніп жүрсің → have been learning.
+= С since нужен Present perfect, а не Present simple.
+> since тұр ғой, I learn жетпейді: I've been learning.
+= since + до сейчас → have been learning.
+> I'm learning — тек «қазір». «Қаңтардан бері» болса: I've been learning.
+= Как давно вы знаете друг друга?
+> Бір-біріңді қашаннан бері танисыңдар?
+= know — глагол состояния; с how long → Present perfect simple: have you known.
+> «Қашаннан бері?» деп сұрап тұрсың. know-ға -ing қоспаймыз → have you known.
+= know не ставится в continuous.
+> know-ға -ing қоспаймыз: have you known.
+= Я не был у стоматолога уже два года.
+> Тіс дәрігеріне бармағаныма екі жыл болды.
+= Отрицание + for: сколько прошло с последнего визита → haven't been to (Present perfect).
+> Екі жылдан бері барған жоқсың → haven't been to.
+= Калька с русского; нужен Present perfect: I haven't been to the dentist.
+> I'm not at the dentist десең, «қазір тіс дәрігерінде емеспін» болып шығады. Керегі: I haven't been to the dentist.
+= two years — период → for, а не since.
+> Екі жыл — қанша уақыт екені, сондықтан since емес, for.
+= Как долго — с прошлого до сейчас; have = владеть → How long have you had…?
+> Көлік әлі сенде, қашаннан бері екенін сұрап тұр → How long have you had…?
+= Нужен Present perfect simple: How long have you had…?
+> Бұл have-ке -ing қоспаймыз: How long have you had…?
+= since childhood — дружба длится до сейчас → Present perfect: have been friends.
+> Бала кезден дос, әлі де дос → have been friends.
+= С since нужен Present perfect: have been friends.
+> are — тек «қазір». «Бала кезден бері» болса: have been friends.
+= Он и сейчас в больнице; спрашиваем, как долго до сейчас → has he been.
+> Ол әлі ауруханада, қашаннан бері екенін сұрап тұр → has he been.
+= Present simple не передаёт «с какого времени до сейчас».
+> is he — тек «қазір». «Қашаннан бері?» болса → has he been.
+= be о состоянии не ставят в continuous; нужно has he been.
+> Мұндайда be-ге -ing қоспаймыз: has he been.
+= since + отрицание: выходного не было до сейчас → haven't had.
+> Ай басынан бері бір күн де демалмаған → haven't had.
+= since + до сейчас → Present perfect: haven't had.
+> don't have — «қазір жоқ». «Ай басынан бері» болса → haven't had.
+= После have — V3: had.
+> haven't-тен кейін 3-форма: had.
+= Мы живём в этой квартире три года.
+> Бұл пәтерде үш жылдан бері тұрып жатырмыз.
+= Ситуация началась в прошлом и продолжается: live → Present perfect (simple или continuous) + for.
+> Үш жыл бұрын көшіп келген, әлі сонда → have lived немесе have been living, артынан for.
+= Главная ловушка: с for + до сейчас нужен Present perfect.
+> «Тұрып жатырмыз» деген соң тілге we live түседі. Бірақ «үш жылдан бері» болса: we've lived.
+= Present continuous не передаёт «уже три года».
+> are living — тек «қазір». «Үш жылдан бері» болса: we've been living.
+= Как давно у вас эта боль в спине?
+> Арқаңыз қашаннан бері ауырып жүр?
+= «Как давно» о ситуации, которая длится до сейчас → Present perfect: How long have you had…?
+> Әлі ауырып жүр, қашаннан бері екенін сұрайсың → How long have you had…?
+= «Как давно» до сейчас → Present perfect: have you had.
+> do you have — «қазір бар ма?». «Қашаннан бері?» болса: have you had.
+= have (иметь) — глагол состояния; нужно How long have you had.
+> are you having емес, «қашаннан бері?» болса: How long have you had.
+= Ситуация началась в прошлом и длится до сейчас (since) → Present perfect: has had.
+> Отыз жасынан бері ауырады, әлі де солай → has had.
+= Present simple не выражает «с тех пор и до сейчас» → has had.
+> has — «қазір бар». «Отыз жасынан бері» болса → has had.
+= have в значении «иметь» (болезнь) — глагол состояния, обычно не в continuous.
+> «Ауруы бар» деген have-ке көбіне -ing қоспаймыз: has had.
+= Он болеет до сих пор → Present perfect, а не Past simple.
+> had десең, «ауырған, жазылып кеткен» болып шығады. Ал ол әлі ауырады → has had.
+= Тебя спрашивают: «Как давно ты учишь английский?» По-русски — «учишь» (настоящее), но ситуация началась в прошлом и длится до сих пор, поэтому в английском — Present perfect.
+> Біреу сенен: «Ағылшынды қашаннан бері үйреніп жүрсің?» — деп сұрады. Біз «үйреніп жүрсің» деп осы шақпен айтамыз. Ал ағылшындар «бұрын бастағансың, әлі жүрсің ғой» деп Present perfect алады.
+= Как долго ты учишь английский?
+> Ағылшынды қашаннан бері үйреніп жүрсің?
+= Человек учит английский сейчас?
+> Ол қазір де ағылшын үйреніп жүр ме?
+= да
+> иә
+= нет
+> жоқ
+= Да, и начал в прошлом.
+> Иә, бұрын бастаған, әлі үйреніп жүр.
+= Учит и сейчас: процесс продолжается до сих пор.
+> Тастап кеткен жоқ, әлі үйреніп жүр.
+= Можно ли сказать How long do you learn English?
+> How long do you learn English? деуге бола ма?
+= Нет: «как долго до сейчас» → have (been)…
+> Жоқ, «қашаннан бері?» болса, have (been)… керек.
+= Нельзя: «как долго до сейчас» → How long have you been learning?
+> Болмайды. «Қашаннан бері?» болса: How long have you been learning?
