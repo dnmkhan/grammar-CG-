@@ -1,0 +1,242 @@
+= on и off встречаются в четырёх группах. Техника: turn on, turn off. События: go on (происходить), call off (отменить), put off (отложить). Одежда: put on, try on, take off. Отъезд: set off (отправиться), see off (проводить), take off (взлететь — о самолёте).
+> on мен off төрт жерде керек. Техника: turn on, turn off. Жоспар: go on (болып жату), call off (болдырмай тастау), put off (кейінге қалдыру). Киім: put on, try on, take off. Жолға шығу: set off (жолға шығу), see off (шығарып салу), take off (ұшақтың көтерілуі).
+= Техника: turn / switch on / off, put the kettle / music on, leave the light on
+> Техника: turn / switch on / off, put the kettle / music on, leave the light on
+= События: go on (происходить), call off (отменить), put off (отложить)
+> Жоспар: go on (болып жату), call off (болдырмай тастау), put off (кейінге қалдыру)
+= Одежда: put on, try on, take off · put on weight (набрать вес)
+> Киім: put on, try on, take off · put on weight (салмақ қосу)
+= off = прочь: be off, set off (отправиться), drive / run off, take off (взлететь), see somebody off (провожать)
+> off — «кетіп қалу»: be off, set off (жолға шығу), drive / run off, take off (ұшақ көтерілу), see somebody off (шығарып салу)
+= Техника и свет
+> Техника мен жарық
+= on / off с техникой и светом: switch / turn on — включить, switch / turn off — выключить. leave something on — оставить включённым.
+> Жарықты, техниканы қоссаң — switch / turn on, өшірсең — switch / turn off. Өшірмей кетсең — leave something on.
+= put the kettle on — поставить чайник.
+> put the kettle on — шәйнек қою.
+= Можешь включить кондиционер?
+> Кондиционерді қосып жібересің бе?
+= Не оставляй свет включённым, когда уходишь.
+> Кеткенде жарықты жанған күйі қалдырма.
+= Я поставлю чайник.
+> Шәйнек қояйын.
+= Давай включим музыку.
+> Музыка қосайық.
+= События
+> Не болып жатыр
+= С событиями: go on — происходить, call off — отменить, put off — отложить.
+> Матч, лекция, кездесу туралы айтсаң: go on — болып жату, call off — болдырмай тастау, put off — кейінге қалдыру.
+= После put off действие стоит в форме -ing: put off going.
+> put off-тан кейін етістікке -ing қос: put off going.
+= Местоимение — в середине: call it off, put it off.
+> it болса, ортаға тығасың: call it off, put it off.
+= В клинике происходит что-то странное.
+> Клиникада бір түсініксіз нәрсе болып жатыр.
+= Лекцию отменили из-за бури.
+> Дауылдан лекцияны болдырмай тастады.
+= Мы отложили поездку до весны.
+> Сапарды көктемге дейін қалдырдық.
+= Глагол
+> Етістік
+= Значение
+> Мағына
+= происходить: What's **going on**?
+> болып жату: What's **going on**?
+= Что происходит?
+> Не болып жатыр?
+= отменить: The match was **called off** because of the snow.
+> болдырмай тастау: The match was **called off** because of the snow.
+= Матч отменили из-за снега.
+> Қардың кесірінен матч болмай қалды.
+= отложить: Don't **put off** going to the dentist.
+> кейінге қалдыру: Don't **put off** going to the dentist.
+= Не откладывай поход к стоматологу.
+> Тіс дәрігеріне баруды кейінге қалдырма.
+= Одежда
+> Киім
+= С одеждой: put on — надеть, take off — снять, try on — примерить.
+> Киім болса: put on — кию, take off — шешу, try on — киіп көру.
+= Сравни: put on (надеть, действие) — wear (носить, быть одетым).
+> Шатастырма: put on — киіп жатырсың, wear — киіп жүрсің.
+= Надень пальто — очень холодно.
+> Пальтоңды киіп ал, далада аяз.
+= Можно примерить эти джинсы?
+> Мына джинсыны киіп көрсем бола ма?
+= Пожалуйста, разуйтесь.
+> Аяқ киіміңізді шешіңізші.
+= С начала сессии я набрал три кило.
+> Емтихандар басталғалы үш кило қостым.
+= off = прочь, отправиться
+> off — кетіп қалу
+= off часто значит «прочь, отправиться в путь»: be off (уезжать), set off (отправиться), take off (взлететь).
+> Мұнда off «кеттік», «жолға шықтық» деп тұрады: be off (кету), set off (жолға шығу), take off (ұшақтың көтерілуі).
+= Я пошёл! Увидимся завтра.
+> Мен кеттім! Ертең көріскенше.
+= Завтра нам нужно выехать рано.
+> Ертең жолға ерте шығуымыз керек.
+= Пристегните ремни — мы сейчас взлетаем.
+> Белдіктеріңізді тағыңыздар, қазір көтерілеміз.
+= уезжать: I'm **off** to Turkey tomorrow!
+> кету: I'm **off** to Turkey tomorrow!
+= Завтра я уезжаю в Турцию!
+> Ертең Түркияға кетемін!
+= отправиться в путь: We **set off** at 5 a.m. to avoid traffic.
+> жолға шығу: We **set off** at 5 a.m. to avoid traffic.
+= Мы выехали в 5 утра, чтобы избежать пробок.
+> Кептеліске тап болмас үшін, таңғы бесте жолға шықтық.
+= взлететь: The plane **took off** late.
+> көтерілу (ұшақ): The plane **took off** late.
+= Самолёт взлетел с опозданием.
+> Ұшақ кешігіп көтерілді.
+= проводить: My parents **saw** me **off** at the airport.
+> шығарып салу: My parents **saw** me **off** at the airport.
+= Родители проводили меня в аэропорту.
+> Ата-анам мені әуежайдан шығарып салды.
+= уехать / убежать: The thief **ran off** with my bag.
+> айдап кету / қашып кету: The thief **ran off** with my bag.
+= Вор убежал с моей сумкой.
+> Ұры сөмкемді алып қашты.
+= «Включить / выключить» = turn / switch on / off. «Надеть / снять» = put on / take off. «Отменить» = call off. «Отложить» = put off. «Проводить» = see off.
+> Қосу / өшіру — turn / switch on / off. Кию / шешу — put on / take off. Болдырмай тастау — call off. Кейінге қалдыру — put off. Шығарып салу — see off.
+= «Носить очки» → wear glasses (не put on glasses — это «надеть»).
+> «Көзілдірік тағып жүремін» → I wear glasses. put on glasses десең, дәл қазір тағып жатқандай боласың.
+= «Перенести встречу на потом» → put off / postpone the meeting (не transfer the meeting).
+> «Жиналысты кейінге қалдыру» → put off / postpone the meeting. transfer the meeting демейді.
+= Включить → turn / switch on (не open).
+> Жарықты қоссаң → turn / switch on (open емес).
+= Выключить → turn / switch off (не close).
+> Теледидарды өшірсең → turn / switch off (close емес).
+= Надеть → put on.
+> Кисең → put on.
+= Свет, телевизор, компьютер — только turn / switch on / off. Open и close здесь не говорят.
+> Open мен close — есік пен терезеге. Жарық, теледидар, компьютер болса, тек turn / switch on / off.
+= Как сказать «включить / выключить свет»?
+> «Жарықты қосу / өшіру» дегенді қалай айтасың?
+= turn on / off the light (или switch on / off).
+> turn on / off the light (switch on / off десең де болады).
+= Разница call off / put off?
+> call off пен put off-тың айырмасы не?
+= call off — отменить совсем. put off — отложить на потом.
+> call off — мүлде болмайды. put off — болады, бірақ кейін.
+= Что значит see somebody off?
+> see somebody off не дегені?
+= Проводить (в аэропорт, на вокзал).
+> Шығарып салу (әуежайға, вокзалға).
+= Надеть (действие) → put on. wear — носить, быть одетым.
+> Суық, «бас киіміңді ки» деп тұр → put on. wear — киіп жүру.
+= put off — отложить; надеть → put on.
+> put off — кейінге қалдыру. Кисең → put on.
+= put in — вставить; надеть шапку → put on.
+> put in — ішіне салу. Бас киім кисең → put on.
+= Отменить событие → call off (= cancel).
+> Әнші ауырып, концерт болмай қалған → call off (= cancel).
+= call out — выкрикнуть; отменить → call off.
+> call out — айқайлап шақыру. Концерт болмай қалса → call off.
+= call down не значит «отменить»; правильно call off.
+> call down мұнда келмейді, call off керек.
+= Отправиться в путь → set off (или set out).
+> Ертең ерте жолға шығамыз → set off (set out десең де болады).
+= set on — напасть; отправиться → set off.
+> set on — біреуге тап беру. Жолға шықсаң → set off.
+= set up — основать, настроить; отправиться → set off.
+> set up — ашу, құру, баптау. Жолға шықсаң → set off.
+= Примерить одежду → try on. (Просто надеть — put on.)
+> Дүкенде киіп көрсең → try on. Жай кисең — put on.
+= try off не существует; примерить → try on.
+> try off деген жоқ. Киіп көрсең → try on.
+= put off — отложить; примерить → try on.
+> put off — кейінге қалдыру. Киіп көрсең → try on.
+= Откладывать на потом → put off. После stop → -ing: stop putting off.
+> Үй жұмысын кейінге қалдыра берген → put off. stop-тан кейін -ing: stop putting off.
+= putting on — надевать; «откладывать» → putting off.
+> putting on — кию. Кейінге қалдырса → putting off.
+= calling off — отменять совсем; домашку откладывают → put off.
+> calling off — мүлде болдырмай тастау. Үй жұмысын кейінге қалдырса → putting off.
+= Выключи телевизор, пожалуйста.
+> Теледидарды өшірші, өтінемін.
+= Выключить технику → turn off / switch off. Не close.
+> Техниканы өшіру → turn off / switch off. close емес.
+= Калька «закрой телевизор»; выключить → turn off.
+> close — есікті жабу. Теледидарды өшірсең → turn off.
+= turn down — сделать тише; выключить → turn off.
+> turn down — дауысын ақырындату. Мүлде өшірсең → turn off.
+= Что здесь происходит?
+> Мұнда не болып жатыр?
+= «Что происходит?» → What's going on? (или What's happening?). Сейчас → Continuous.
+> «Не болып жатыр?» → What's going on? What's happening? десең де болады. Дәл қазір ғой → Continuous.
+= В момент речи → Continuous: What's going on?
+> «Болып жатыр», дәл қазір → Continuous: What's going on?
+= Пропущено on: going on.
+> on қалып қойды: going on.
+= Самолёт взлетел вовремя.
+> Ұшақ уақытында көтерілді.
+= Взлететь (о самолёте) → take off; прошедшее — took off. Вовремя = on time.
+> Ұшақ көтерілсе → take off, болып қойған соң — took off. Уақытында — on time.
+= Взлететь → take off; fly up так не говорят.
+> fly up ұшаққа айтылмайды, take off керек.
+= take up — занять / начать хобби; взлететь → take off.
+> take up — жаңа хобби бастау не орын алу. Ұшақ көтерілсе → take off.
+= Включить технику → turn on / switch on. open the TV — калька.
+> Теледидарды қосу → turn on / switch on. open — есік ашу, теледидарға келмейді.
+= Без on — «поверни телевизор»; включить → turn on.
+> on қалып қойса, «теледидарды бұр» болып шығады. Қоссаң → turn on.
+= Местоимение them — между глаголом и частицей: take them off.
+> Шешу → take off, them ортаға кіреді: take them off.
+= Объект — them, и он стоит в середине: take them off.
+> Екі нәрсе қате: they емес, them, әрі ол ортада тұрады: take them off.
+= Отменить событие → call off.
+> Жаңбыр құйып тұр, матч болмайды → call off.
+= put on — надеть или устроить (шоу); из-за дождя матч отменяют → call off.
+> put on — кию не концерт қою. Жаңбырдан матч болмай қалса → call off.
+= set off — отправиться в путь; отменить → call off.
+> set off — жолға шығу. Матчты болдырмаса → call off.
+= Выключить свет → switch off (= turn off).
+> Жарықты өшіру → switch off (= turn off).
+= Со switch так не говорят (turn out the lights — можно); правильно switch off.
+> turn out the lights деуге болады, бірақ switch out деген жоқ → switch off.
+= switch down не существует; выключить → switch off.
+> switch down деген жоқ. Өшірсең → switch off.
+= Не откладывай визит к врачу.
+> Дәрігерге баруды кейінге қалдырма.
+= Откладывать → put off; действие после него — в форме -ing: put off going.
+> Кейінге қалдыру → put off. Артынан етістік келсе, -ing қос: put off going.
+= После put off — -ing: put off going.
+> put off тұр ғой, to емес, -ing керек: put off going.
+= put on — надевать; откладывать → put off.
+> put on — кию. Кейінге қалдырсаң → put off.
+= Набрать вес → put on weight.
+> Спортты қойып, салмақ қосып алған → put on weight.
+= put off = отложить; набрать вес → put on.
+> put off — кейінге қалдыру. Салмақ қосса → put on.
+= try on = примерить одежду; набрать вес → put on.
+> try on — киіп көру. Салмақ қосса → put on.
+= Снять одежду или обувь → take off. put on — надеть, put off — отложить.
+> Киім, аяқ киім шешу → take off. put on — кию, put off — кейінге қалдыру.
+= put out = потушить / выставить; снять обувь → take off.
+> put out — от сөндіру не сыртқа шығарып қою. Аяқ киім шешсең → take off.
+= put away = убрать на место; снять обувь → take off.
+> put away — орнына жинап қою. Аяқ киім шешсең → take off.
+= on / off для техники: turn on / off. Для событий: call off — отменить, put off — отложить. Для одежды: put on — надеть, take off — снять.
+> Техника болса: turn on / off. Матч, кездесу болса: call off — болдырмай тастау, put off — кейінге қалдыру. Киім болса: put on — кию, take off — шешу.
+= Выключишь свет? Матч отменили.
+> Жарықты өшіресің бе? Матч болмай қалды.
+= They put off the exam until May. Экзамен отменили?
+> They put off the exam until May. Емтихан мүлде болмай ма?
+= да, насовсем
+> иә, мүлде болмайды
+= нет, перенесли
+> жоқ, кейінге қалды
+= put off = отложить, call off = отменить.
+> put off — кейінге қалдыру, call off — болдырмай тастау.
+= Отменить = call off.
+> Мүлде болдырмаса — call off.
+= Put on your coat, it's cold. Что сделать с пальто?
+> Put on your coat, it's cold. Пальтоны не істеу керек?
+= снять
+> шешу
+= надеть
+> кию
+= put on = надеть, take off = снять.
+> put on — кию, take off — шешу.
+= Снять = take off.
+> Шешу — take off.
