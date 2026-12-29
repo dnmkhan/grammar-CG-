@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE);
 from common import CHROME, APP
 from playwright.async_api import async_playwright
 
-UNITS = [str(i) for i in range(1, 16)] + ['109', '110', '111', '115', '116', '117', '118', '119', '120']
+UNITS = [str(i) for i in range(1, 16)] + ['109', '110', '111', '115', '116', '117', '118', '119', '120', '130', '131', '132']
 ALL_UNITS = [u['id'] for u in json.load(open(os.path.join(ROOT, 'data', 'units.json'), encoding='utf-8'))]
 
 # correct answers that must be accepted (card id -> answers); found in the audit of units 1–15
@@ -68,6 +68,14 @@ MUST_ACCEPT = {
     'bc93a444': ["As I've already said, everything is OK.", 'As I already said, everything is OK.'],
     '6379cd9e': ['He acts like a kid.', "He's behaving like a kid."],
     '917fcd86': ['I work as a volunteer in a hospital.', 'I volunteer in a hospital.'],
+    # units 130–132 (issue #111): normal English that was marked wrong
+    'd48db857': ['before', 'Are you nervous before the exam?'],
+    'aa9d84f7': ["I'm sorry to be late.", 'Sorry for arriving late.', "I'm sorry for arriving late."],
+    '95c20c71': ['The doctor has explained the diagnosis to the patient.'],
+    '97ce04da': ["She's married to a software engineer.", 'She is married to a programmer.'],
+    '3154d95b': ["He's so good at chemistry.", 'He is so good at chemistry.'],
+    '612662b6': ["I'm very worried about my exam tomorrow.", "I'm so worried about the exam tomorrow.", "I'm really worried about my exam tomorrow."],
+    'b73116d6': ['Are you aware of the risks of this operation?'],
 }
 # typical mistakes that must stay wrong
 MUST_REJECT = {
@@ -86,7 +94,15 @@ MUST_REJECT = {
     '5bdec802': ["Don't take this medicine unless the doctor tells you.", "Don't take this medicine if the doctor doesn't tell you."],
     '91658af4': ['Because it was late, so we got a taxi.'],
     '6379cd9e': ['He acts as a kid.'],
+    'd48db857': ['on', 'from'],
+    'b73116d6': ['Are you aware about the risks of this operation?'],
+    '97ce04da': ["She's married with a software engineer."],
+    '3154d95b': ["He's so good in chemistry."],
 }
+# «find the error» in 130–132: the task carries no (BrE)/(AmE) label — a label inside the sentence is a trap
+# (rewrite it with the label → rejected), and a variant that is normal in one country is not an error (#111)
+ERROR_LABEL = [f"u-{u['id']} {c['id']}: label in «{c['f']}»" for u in json.load(open(os.path.join(ROOT, 'data', 'units.json'), encoding='utf-8'))
+               if u['id'] in ('130', '131', '132') for c in u['c'] if c['y'] == 'e' and re.search(r'\((BrE|AmE)\b', c['f'])]
 
 # hint «(a / b / …)» joined in the given order = an answer → spoiler (all units, generated and medical cards too)
 SPOILERS = r"""(units)=>{const out=[];let n=0;
@@ -147,7 +163,7 @@ GLUED = {'id': 'e4d8ee5b', 'y': 'c', 'gen': 0, 'f': "Here's my number in case of
          'w': [["Here's my number in case of you will need anything.", 'Убери of и will: in case you need anything.']]}
 
 async def main():
-    errs = []
+    errs = list(ERROR_LABEL)
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
         pg = await b.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
