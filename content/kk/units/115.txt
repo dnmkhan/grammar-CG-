@@ -1,0 +1,210 @@
+= unless = если не (= except if). as long as / so long as / provided / providing = при условии, что; только если. О будущем после них — настоящее время.
+> unless — «-маса, -месе». as long as / so long as / provided / providing — «тек … болса»: сол шарт орындалса ғана. Бұлардан кейін, алдағыны айтсаң да, Present тұрады.
+= unless + утвердительное предложение = if … not
+> unless + not-сыз сөйлем = if … not
+= as long as / so long as / provided (that) / providing (that) + предложение — условие
+> as long as / so long as / provided (that) / providing (that) + сөйлем — шарт
+= О будущем — Present simple (не will)
+> Алдағы туралы — Present simple (will емес)
+= unless = если не
+> unless — «-маса»
+= unless = if … not: «если не», «кроме случая, когда».
+> unless = if … not: «-маса, -месе». «Сұрамаса, айтпа» — Don't tell him unless he asks.
+= You can't enter unless you have a pass = если у тебя нет пропуска, войти нельзя.
+> You can't enter unless you have a pass — рұқсатнамаң болмаса, кіре алмайсың.
+= После unless глагол в утвердительной форме — отрицание уже внутри unless.
+> unless-тен кейін not қоймайсың: «-ма» оның өз ішінде тұр.
+= unless можно поставить в начало или в середину. Если unless в начале — после этой части ставим запятую.
+> unless басында да, ортасында да тұра береді. Басында тұрса, сол бөлігінен кейін үтір қоясың.
+= Обида, радость, удивление из-за того, что чего-то НЕ будет, — это if … not, а не unless: I'll be sad if you don't come.
+> Бірдеңе БОЛМАСА, ренжисің, қуанасың не таңғаласың ба? Онда unless емес, if … not: I'll be sad if you don't come.
+= Ты не сможешь войти, если у тебя нет пропуска.
+> Рұқсатнамаң болмаса, кіре алмайсың.
+= Увидимся в 8, если моя смена не затянется.
+> Кезекшілігім созылып кетпесе, сегізде көрісеміз.
+= Если у тебя нет машины, туда трудно добраться.
+> Көлігің болмаса, онда жету қиын.
+= Не говори ему, если он сам не спросит.
+> Өзі сұрамаса, оған айтпа.
+= Если мы сейчас не выйдем, мы опоздаем.
+> Қазір шықпасақ, кешігеміз.
+= Не принимай антибиотики, если их не назначил врач.
+> Дәрігер жазып бермесе, антибиотик ішпе.
+= Я расстроюсь, если ты мне не позвонишь.
+> Маған звондамасаң, ренжимін.
+= as long as / provided — при условии, что
+> as long as / provided — тек … болса
+= as long as, so long as, provided (that), providing (that) — «при условии, что».
+> as long as, so long as, provided (that), providing (that) — «тек … болса», «… болса ғана».
+= Они подчёркивают: условие обязательно. По смыслу это сильнее, чем просто if: «только если».
+> Жай if-тен күштірек: шарт орындалмаса, келісім жоқ. «Көлігімді ал, бірақ ақырын айда, әйтпесе бермеймін».
+= as long as / so long as — разговорные. provided / providing — более официальные: правила, договоры, инструкции.
+> as long as / so long as — достармен сөйлескенде. provided / providing — ресмилеу: ереже, келісімшарт, нұсқаулық.
+= that после provided / providing можно не говорить.
+> provided / providing-тен кейінгі that-ты айтпаса да болады.
+= Можешь взять мою машину при условии, что будешь ехать осторожно.
+> Көлігімді ала бер, тек абайлап айдасаң болды.
+= Мне всё равно, где есть, лишь бы не слишком дорого.
+> Қайда тамақтансақ та маған бәрібір, тек тым қымбат болмаса болды.
+= При условии, что ты закончишь курс, получишь сертификат.
+> Курсты бітірсең ғана, сертификат аласың.
+= Если погода будет хорошей, пойдём в поход.
+> Ауа райы жақсы болса, жорыққа шығамыз.
+= Можешь пользоваться лабораторией, если будешь в перчатках.
+> Қолғап киіп жүрсең, зертхананы пайдалана аласың.
+= О будущем — настоящее время
+> Алдағы туралы — Present
+= После unless, as long as, provided о будущем говорят в настоящем времени, как и после if: unless you come, as long as you study.
+> unless, as long as, provided болса, ертеңді де Present-пен айтасың, if-тегідей: unless you come, as long as you study.
+= will после этих слов не ставят.
+> Бұлардан кейін will тұрмайды.
+= Я не пойду, если ты не пойдёшь со мной.
+> Менімен бірге бармасаң, мен бармаймын.
+= Если будешь заниматься регулярно, сдашь.
+> Үнемі оқып жүрсең, өтіп кетесің.
+= Я одолжу тебе конспекты, если завтра вернёшь.
+> Ертең қайтарып берсең, конспектілерімді беріп тұрамын.
+= Если автобус скоро не придёт, я возьму такси.
+> Автобус жақында келмесе, таксиге отырамын.
+= Если не будет дождя, мы пойдём пешком на Кок-Тобе.
+> Жаңбыр жаумаса, Көктөбеге жаяу барамыз.
+= unless = «если не», но в английском после unless глагол утвердительный: unless you hurry (= if you don't hurry). Двойного отрицания нет!
+> «Асықпасаң, кешігесің» дегендегі «-па» unless-тің ішінде тұр: unless you hurry (= if you don't hurry). Тағы don't қоссаң, «-ма» екі рет болып кетеді.
+= «При условии, что…» → provided (that) / as long as / on condition that (не with condition that).
+> «Тек … болса» → provided (that) / as long as / on condition that. Соңғысы with емес, on-мен басталады.
+= «Если только не…» → unless (не if only not: if only значит «если бы только»).
+> «-маса» → unless (if only not емес: if only — «шіркін, … болса ғой»).
+= unless уже содержит отрицание.
+> unless-тің ішінде «жоқ» бар.
+= Без will.
+> will керек емес.
+= Подставь «кроме случая, если…» — если подходит, это unless.
+> unless-тің орнына «-маса, -месе» қойып көр. Келсе, дұрыс.
+= Что значит unless?
+> unless деген не?
+= Если не / кроме случая, если (= except if): unless you're busy = if you aren't busy.
+> «-маса, -месе» (= except if): unless you're busy = if you aren't busy — «шаруаң болмаса».
+= Чем as long as отличается от if?
+> as long as жай if-тен несімен бөлек?
+= as long as = при условии, что / лишь бы (подчёркивает условие).
+> as long as — «тек … болса»: шартты баса айтасың, онсыз болмайды.
+= Скажи по-английски с unless и as long as: «Пойдём в горы, если не будет дождя. Бери машину, только верни её завтра»
+> unless пен as long as қосып, ағылшынша айт: «Жаңбыр жаумаса, тауға барамыз. Көлігімді ала бер, тек ертең қайтарып бер»
+= We'll go to the mountains unless it rains. You can take my car as long as you bring it back tomorrow. — после unless / as long as: Present simple
+> We'll go to the mountains unless it rains. You can take my car as long as you bring it back tomorrow. — unless / as long as-тен кейін Present simple
+= «Не позвоню, если не будет проблемы» → unless = if … not. Глагол после unless утвердительный.
+> «Бірдеңе болып қалмаса, звондамаймын» → unless = if … not. Артына not қоспайсың.
+= if перевернёт смысл: «не позвоню, если будет проблема».
+> if десең, керісінше шығады: «бірдеңе болса, звондамаймын».
+= as long as = «при условии, что» — получится наоборот.
+> as long as — «тек бірдеңе болса болды». Мүлде керісінше.
+= После as long as о будущем — Present simple: as long as you are careful (не will be).
+> «Абайласаң болды» → as long as. Артынан Present simple: as long as you are careful (will be емес).
+= После as long as will не ставят: you are.
+> as long as тұр ғой, will қоймайсың: you are.
+= Нужна личная форма глагола: you are.
+> be осы күйінде тұрмайды, you-мен are болады: you are.
+= «Если не поторопишься» → Unless you hurry. Отрицание уже внутри unless.
+> «Асықпасаң, қалып қоясың» → Unless you hurry. «-ма» unless-тің ішінде.
+= If you hurry, you'll miss — нелогично; нужно unless (= if not).
+> If you hurry, you'll miss — «асықсаң, қалып қоясың» болып тұр. Керісінше ғой → unless.
+= as long as = «при условии» — смысл противоположный.
+> as long as — «асықсаң болды». Мұнда керісінше керек.
+= Пойдём на пляж, если не будет дождя → unless = if not.
+> «Жаңбыр жаумаса, жағажайға барамыз» → unless = if … not.
+= if it rains = «если пойдёт дождь» — нелогично для пляжа.
+> if it rains — «жаңбыр жауса». Жаңбырда жағажайға кім барады?
+= as long as it rains = «лишь бы шёл дождь» — нелогично.
+> as long as it rains — «тек жаңбыр жауса болды». Жағажайға ондай тілек жүрмейді.
+= Можешь остаться при условии, что будешь вести себя тихо → as long as.
+> «Тыныш отырсаң, қала бер» → as long as.
+= unless = «если не»: «можешь остаться, если не будешь тихим» — нелогично.
+> unless десең, «тыныш отырмасаң, қала бер» болып шығады.
+= in case = «на случай, если»; здесь нужно условие → as long as.
+> in case — «болып қалса деп» алдын ала дайындалу. Ал мұнда шарт қойып тұр → as long as.
+= «Если не» = unless + утвердительный глагол: unless you come (без don't).
+> «Бармасаң» → unless + not-сыз етістік: unless you come (don't жоқ).
+= unless уже содержит «не»: unless you come.
+> «-ма» unless-те бар, don't артық: unless you come.
+= После unless о будущем — Present: you come.
+> Алдағыны айтсаң да, unless-тен кейін will емес, Present: you come.
+= Можешь взять мою книгу при условии, что вернёшь её завтра.
+> Ертең қайтарып беретін болсаң, кітабымды ала аласың.
+= «При условии, что» = as long as / provided (that) + Present simple (без will).
+> «Қайтаратын болсаң» → as long as / provided (that) + Present simple (will жоқ).
+= После as long as will не ставят: you return it.
+> Ертең болса да, as long as-тен кейін will тұрмайды: you return it.
+= unless = «если не» — смысл противоположный.
+> unless десең, «қайтармасаң, ала бер» болып кетеді.
+= Если ты не будешь заниматься, ты не сдашь.
+> Оқымасаң, өтпейсің.
+= «Если не» = unless + утвердительный глагол или if + don't.
+> «Оқымасаң» → unless + жай етістік немесе if + don't.
+= Двойное отрицание: unless уже значит «если не».
+> unless-тің өзі «-маса», тағы don't қоссаң, екі рет болады.
+= После if о будущем — Present: If you don't study.
+> if-тен кейін де will қоймайсың: If you don't study.
+= unless уже содержит отрицание, поэтому don't после него не нужен.
+> «Билетің болмаса» дегендегі «-ма» unless-те тұр, don't керек емес.
+= Отрицание лишнее: Unless you have a ticket.
+> not та артық: Unless you have a ticket.
+= После provided о будущем — Present simple, без will: provided you help me.
+> provided-тен кейін will емес, Present simple: provided you help me.
+= Говорим о будущем: Present simple help.
+> Бұл болып өткен жоқ, алда: helped емес, help.
+= Не даст результаты, если не покажешь удостоверение → unless (= if not).
+> Құжатыңды көрсетпесең, бермейді → unless (= if … not).
+= as long as = «при условии»: «не даст, при условии что покажешь» — нелогично.
+> as long as десең, «көрсетсең болды, бермейді» болып, ешқандай қисын қалмайды.
+= if: «не даст, если покажешь» — смысл наоборот.
+> if десең, «көрсетсең, бермейді» болып кетеді. Керісінше ғой.
+= После as long as о будущем — Present simple: you are home (не will be).
+> «Он бірде үйде болсаң болды» → as long as, артынан Present simple: you are home (will be емес).
+= После as long as will не ставят.
+> will-ді алып таста, as long as оны көтермейді.
+= Говорим о будущем, нужно Present: are.
+> tonight — әлі алда, were емес, Present керек: are.
+= Я не приду, если меня не пригласят.
+> Мені шақырмаса, келмеймін.
+= «Если не» = unless + утвердительный глагол: unless I'm invited (Present, без will).
+> «Шақырмаса» → unless + not-сыз етістік: unless I'm invited (Present, will жоқ).
+= unless уже содержит «не»: unless I'm invited.
+> «-ма» екі рет болып кетті: unless I'm invited.
+= После unless о будущем — Present: they invite me.
+> Әлі шақырған жоқ, бірақ unless-тен кейін бәрібір Present: they invite me.
+= После as long as / provided / unless о будущем — Present simple, не will: as long as it stays normal.
+> as long as / provided / unless болса, will емес, Present simple: as long as it stays normal.
+= unless = «если не» — смысл меняется на противоположный; ошибка была в will.
+> unless десең, «қысымың қалыпты болмаса, үйге қайт» болады. Мұнда қате will-де еді, соны ғана түзе.
+= would тоже лишнее: после as long as — Present simple (stays).
+> would та керек емес, as long as-тен кейін Present simple (stays).
+= Не принимайте это лекарство, если врач вам не скажет.
+> Дәрігер сізге айтпаса, бұл дәріні ішпеңіз.
+= «Если не» → unless + утвердительный глагол (unless the doctor tells you). После unless — Present, не will.
+> «Айтпаса» → unless + not-сыз етістік (unless the doctor tells you to). Present, will жоқ.
+= unless уже значит «если не» — второе отрицание лишнее.
+> unless-тің өзі «-маса», doesn't артық.
+= после unless о будущем — Present simple, не will.
+> unless-пен will жүрмейді, Present simple керек.
+= tell в значении «велеть» не обходится без to: unless the doctor tells you to (= to take it). Или: unless the doctor says so.
+> «Іш деп айтпаса» десең, tell-ден кейін to қалады: unless the doctor tells you to (= to take it). Немесе: unless the doctor says so.
+= unless = если не: «Ты не сдашь, если не будешь заниматься». as long as / provided = при условии, что.
+> unless — «-маса»: «Оқымасаң, өтпейсің». as long as / provided — «тек … болса».
+= Ты не сдашь, если не будешь заниматься. Можешь взять машину, если будешь ехать осторожно.
+> Оқымасаң, өтпейсің. Абайлап айдасаң, көлігімді ала аласың.
+= I'll come unless I have to work. Работы нет. Он придёт?
+> I'll come unless I have to work. Жұмыс шықпады. Ол келе ме?
+= да
+> иә
+= нет
+> жоқ
+= unless = если не: помешать может только работа.
+> unless — «-маса»: жұмыс шықпаса, келеді. Жұмыс шыққан жоқ.
+= unless I have to work = если не придётся работать. Не пришлось — значит, придёт.
+> unless I have to work — «жұмысқа шығуға тура келмесе». Тура келген жоқ, демек келеді.
+= You can stay as long as you're quiet. Гость шумит. Ему можно остаться?
+> You can stay as long as you're quiet. Қонақ шулап отыр. Оған қалуға бола ма?
+= as long as = только если: тишина — условие.
+> as long as — «тек тыныш отырсаң»: шарты осы.
+= as long as = при условии, что. Условие нарушено.
+> as long as — «тек … болса». Ал ол шулап отыр, шартты бұзды.

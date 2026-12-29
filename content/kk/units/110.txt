@@ -1,0 +1,236 @@
+= Наречия always, usually, often, never, also, just, already, still, probably, even, all, both стоят в середине: ПЕРЕД обычным глаголом, но ПОСЛЕ be и после первого вспомогательного.
+> always, usually, often, never, also, just, already, still, probably, even, all, both ортада тұрады: жай етістіктің АЛДЫНДА, бірақ am / is / are-дан КЕЙІН, can, have, will сияқты сөздің біріншісінен КЕЙІН.
+= подлежащее + наречие + глагол: She always walks to work
+> кім + always… + етістік: She always walks to work
+= am / is / are / was / were + наречие: He is always late
+> am / is / are / was / were + always…: He is always late
+= вспомогательный (can / will / have / don't) + наречие + глагол: I have never been…
+> can / will / have / don't + always… + етістік: I have never been…
+= probably, still — перед отрицанием: I probably won't come, I still don't know
+> probably, still — «жоқ» деген сөздің алдында: I probably won't come, I still don't know
+= Один глагол — наречие перед ним
+> Бір етістік: соның алдына
+= Наречия частоты и некоторые другие (always, often, never, almost, also, just) ставят перед основным глаголом, если глагол один: Dana always takes the bus. Но после am / is / are / was / were: She's always late.
+> Етістік біреу болса, always, often, never, almost, also, just соның алдына барады: Dana always takes the bus. Ал am / is / are / was / were болса, артына: She's always late.
+= По-русски их можно ставить куда угодно, по-английски место фиксированное.
+> Біз «әрқашан»-ды қалаған жерімізге қоя саламыз: «Ол әрқашан кешігеді», «Әрқашан ол кешігеді». Ағылшында оның тұрақты орны бар.
+= sometimes, usually, often можно поставить и в начало предложения: Sometimes I walk to work. always и never в начало повествовательного предложения не ставим (но в повелительном можно: Always wash your hands. Never give up!).
+> sometimes, usually, often басында да тұра алады: Sometimes I walk to work. always пен never олай тұрмайды. Тек бірдеңе істет, не істеме деп айтсаң болады: Always wash your hands. Never give up!
+= Дана всегда ездит на автобусе.
+> Дана әрқашан автобуспен жүреді.
+= Я чуть не опоздал на поезд.
+> Пойыздан қалып қоя жаздадым.
+= Я убрал в комнате и ещё сходил за покупками.
+> Бөлмені жинадым, оған қоса дүкенге барып келдім.
+= Он редко завтракает.
+> Ол таңғы асты сирек ішеді.
+= I **always** have to remind him. (наречие перед have to)
+> I **always** have to remind him. (always have to-ның алдында)
+= Мне всегда приходится ему напоминать.
+> Оған үнемі еске салып отыруым керек.
+= Иногда я хожу в университет пешком.
+> Кейде университетке жаяу барамын.
+= После be
+> am / is / are-дан кейін
+= После be эти наречия ставят после глагола: You're always late, We were also hungry.
+> am, is, are, was, were тұрса, бұл сөздер солардан кейін келеді: You're always late, We were also hungry.
+= Правило: перед обычным глаголом, но после am / is / are / was / were.
+> Жай етістік болса — алдында, am / is / are / was / were болса — артында.
+= Ты вечно опаздываешь!
+> Сен үнемі кешігесің!
+= Мы устали и к тому же проголодались.
+> Шаршадық, оған қоса қарнымыз да ашты.
+= Обычно пробки не такие сильные.
+> Әдетте кептеліс мұндай қатты болмайды.
+= Два и более глагола — после первого
+> Екі-үш сөз: біріншіден кейін
+= Если в предложении есть вспомогательный или модальный глагол, наречие ставят после него — между ним и основным глаголом: I can never remember, She doesn't usually drive.
+> can, have, will, don't сияқты көмекші сөз болса, always соның артына, етістіктің алдына сыяды: I can never remember, She doesn't usually drive.
+= Исключение — probably и still в отрицании: стоят перед won't / don't / haven't: I probably won't come. I still don't know.
+> Тек probably мен still басқаша: won't / don't / haven't-тың алдында тұрады: I probably won't come. I still don't know.
+= Ты всё ещё живёшь в общежитии?
+> Әлі жатақханада тұрасың ба?
+= Он не умеет готовить. Даже яйцо сварить не может.
+> Ол тамақ жасай алмайды. Тіпті жұмыртқа да пісіре алмайды.
+= Я, вероятно, не приду.
+> Мен келмейтін шығармын.
+= вспомогательный
+> көмекші
+= наречие
+> ортадағы сөз
+= основной глагол
+> етістік
+= Я никак не могу запомнить его имя.
+> Оның атын еш есіме сақтай алмаймын.
+= Обычно она не ездит на работу на машине.
+> Ол әдетте жұмысқа көлікпен бармайды.
+= Встречу, вероятно, отменят.
+> Жиналыс болмай қалатын шығар.
+= Я всегда хотел побывать в Японии.
+> Қашаннан бері Жапонияға барғым келеді.
+= all и both в середине
+> all мен both ортада
+= all и both в значении «все / оба» стоят в той же позиции, что и наречия: перед основным глаголом или после be / вспомогательного: We all passed, My parents are both doctors.
+> «Бәріміз», «екеуі де» дегендегі all мен both те сол ортада тұрады: етістіктің алдында, ал am / is / are мен көмекшіден кейін: We all passed, My parents are both doctors.
+= «passed all» в этом значении — ошибка.
+> «Бәріміз өттік» десең, passed all болмайды.
+= Мы все сдали экзамен.
+> Бәріміз емтиханнан өттік.
+= Мои родители оба врачи.
+> Ата-анамның екеуі де дәрігер.
+= Али и Дана оба подали заявки.
+> Әли де, Дана да өтініш берді.
+= Перед «укороченным» вспомогательным
+> Сөйлем am, is, will-ге бітсе
+= Если фраза кончается на am / is / will / do (основную часть не повторяем), наречие стоит ПЕРЕД этим словом, даже перед be: he always is.
+> Кейде етістікті қайталамай, am / is / will / do-мен бітіре саламыз. Сонда always соның АЛДЫНА барады, тіпті is болса да: he always is.
+= Он всегда говорит, что не опоздает, но всегда опаздывает.
+> Ол үнемі кешікпеймін дейді, бірақ үнемі кешігеді.
+= Я никогда этого не делал и никогда не сделаю.
+> Мұны ешқашан істеген емеспін, істемеймін де.
+= «Ты устал?» — «Да, после ночной смены я всегда уставший».
+> «Шаршадың ба?» — «Иә, түнгі кезекшіліктен кейін үнемі шаршаймын».
+= Русские наречия свободны, английские «привязаны» к глаголу: всегда перед смысловым глаголом, но после is / was и после первого вспомогательного.
+> «Әрқашан барамын» — always go, екеуінде де бұл сөз етістіктің алдында. Айырмасы: ағылшында is / was болса — артына, can / have / will болса — солардың біріншісінен кейін.
+= «Я тоже студент» → I'm also a student / I'm a student too (не I also am a student).
+> «Мен де студентпін» → I'm also a student / I'm a student too (I also am a student емес).
+= Наречие перед глаголом.
+> always етістіктің алдында.
+= После be.
+> is тұр → always артында.
+= always ставим перед have to.
+> always have to-ның алдына барады.
+= probably перед отрицанием.
+> probably won't-тың алдында.
+= Формула: «до глагола — после be». А если глаголов несколько — сразу после первого вспомогательного (can, have, will…).
+> Есте сақта: «етістіктің алдында, is-тің артында». Бірнеше сөз болса, біріншісінен кейін (can, have, will…).
+= Где ставится always с обычным глаголом и с be?
+> always жай етістікпен қай жерде, be-мен қай жерде тұрады?
+= Перед обычным: I always walk. После be: I'm always late.
+> Жай етістіктің алдында: I always walk. be-ден кейін: I'm always late.
+= Где ставится наречие в сложном времени (have done, will be)?
+> have done, will be сияқты екі сөз болса, never, probably қай жерге барады?
+= После первого вспомогательного: I have never seen, it will probably rain.
+> Бірінші сөзден кейін: I have never seen, it will probably rain.
+= Как правильно: I won't probably come или I probably won't come?
+> Қайсысы дұрыс: I won't probably come әлде I probably won't come?
+= I probably won't come (probably перед отрицанием).
+> I probably won't come (probably won't-тың алдында).
+= Выбери верный порядок слов: «По воскресеньям я обычно дома».
+> Сөздері дұрыс тұрғанын таңда: «Жексенбі күндері мен әдетте үйде боламын».
+= usually ставим после be: I am usually at home. С обычным глаголом — перед ним: I usually go.
+> am тұр ғой, usually соның артында: I am usually at home. Жай етістік болса, алдында: I usually go.
+= С глаголом be наречие идёт после него: I am usually.
+> usually am-ның алдында емес, артында: I am usually.
+= usually не ставят после at home; место — сразу после am.
+> usually at home-нан кейін қалып қойды. Оның орны — am-нан кейін бірден.
+= Выбери верный порядок слов: «Мы все устали».
+> Сөздері дұрыс тұрғанын таңда: «Бәріміз шаршадық».
+= all в значении «все» стоит после be: We were all tired.
+> «Бәріміз» — all. were тұр, all соның артында: We were all tired.
+= Порядок All we… неверен; all ставим после be: We were all tired.
+> All we… деп бастамайды. all were-ден кейін: We were all tired.
+= all не ставят в конец после прилагательного.
+> all ең соңында тұрмайды: We were all tired.
+= Выбери верный порядок слов: «Мы уже прочитали эту статью».
+> Сөздері дұрыс тұрғанын таңда: «Біз бұл мақаланы оқып қойдық».
+= already ставим после have, а дополнение — сразу после глагола: have already read this article.
+> already have-тен кейін, ал read пен this article қатар тұрады: have already read this article.
+= already разрывает read и this article: глагол и дополнение не разделяют.
+> already read пен this article-дың арасына кіріп кетті. Бұл екеуін ажыратпаймыз.
+= Дополнение не ставят перед причастием: have already read this article.
+> this article read-тің алдында емес, артында: have already read this article.
+= Он никогда не опаздывает.
+> Ол (he) ешқашан кешікпейді.
+= never с глаголом be стоит после него: He is never late.
+> is тұр ғой, never соның артында: He is never late.
+= С be наречие после глагола: He is never late.
+> never is-тің алдында емес, артында: He is never late.
+= Двойное отрицание: never уже отрицание.
+> Біз «ешқашан кешікпейді» деп екі рет «жоқ» дейміз. Ағылшында never-дің өзі жетеді, not артық.
+= Я тоже его знаю.
+> Мен де оны (him) танимын.
+= also ставим перед обычным глаголом (I also know him); too и as well — в конце фразы.
+> also жай етістіктің алдында (I also know him), ал too мен as well ең соңында.
+= also не ставят между глаголом и дополнением.
+> know мен him-нің арасына also кірмейді.
+= Дополнение идёт после глагола: I also know him.
+> him know-дан кейін тұрады: I also know him.
+= Ты всё ещё работаешь в аптеке?
+> Сен әлі дәріханада жұмыс істейсің бе?
+= still ставим после подлежащего перед основным глаголом: Do you still work…? / Are you still working…?
+> «Әлі» — still, you-дан кейін, етістіктің алдында: Do you still work…? / Are you still working…?
+= still стоит перед основным глаголом: Do you still work…?
+> still you мен work-тың ортасында тұрады: Do you still work…?
+= still не ставят в начало вопроса.
+> Сұрақты still-ден бастамайды.
+= Мы все устали.
+> Бәріміз шаршап қалдық.
+= all («все») ставим после be: We were all tired / We're all tired.
+> «Бәріміз» — all, were / are-дан кейін: We were all tired / We're all tired.
+= all не ставят в конец: We were all tired.
+> all соңына барып қалыпты: We were all tired.
+= Порядок All we… неверен: We were all tired или All of us were tired.
+> All we… деп айтпайды: We were all tired немесе All of us were tired.
+= often ставим перед обычным глаголом: I often drink coffee.
+> often жай етістіктің алдында: I often drink coffee.
+= Лишний am: в Present simple be перед смысловым глаголом не нужен.
+> drink тұр ғой, am қайдан келді? Оны алып таста.
+= В сложном времени наречие ставим после первого вспомогательного: has always been.
+> has been — екі сөз, always біріншісінен кейін: has always been.
+= always ставим после has: has always been kind.
+> always has-тан кейін бірден: has always been kind.
+= probably в отрицании стоит перед doesn't / won't: He probably doesn't know.
+> probably doesn't / won't-тың алдына барады: He probably doesn't know.
+= Отрицание в Present simple — через doesn't: He probably doesn't know.
+> not жалғыз тұрмайды, doesn't керек: He probably doesn't know.
+= Выбери верный порядок слов: «Врач обычно приходит в 9».
+> Сөздері дұрыс тұрғанын таңда: «Дәрігер әдетте сағат тоғызда келеді».
+= usually ставим перед обычным глаголом: usually comes.
+> comes — жай етістік, usually соның алдында: usually comes.
+= usually не ставят после обычного глагола: usually comes.
+> usually comes-тен кейін емес, алдында: usually comes.
+= Лишний is: с обычным глаголом be не нужен.
+> comes тұр ғой, is артық.
+= В сложном времени наречие стоит после первого вспомогательного: have never seen.
+> have seen — екі сөз, never ортасында: have never seen.
+= never ставим после вспомогательного have: have never seen.
+> never алдымен емес, have-тен кейін: have never seen.
+= С be наречие also ставим после глагола: we were also hungry.
+> were тұр ғой, also соның артында: we were also hungry.
+= also и too вместе не используют.
+> also да, too да — «де». Біреуі жетеді.
+= Если глагол из двух частей — наречие ставим после первого: has always been.
+> has been — екі сөз, always біріншісінен кейін: has always been.
+= always ставят после первого вспомогательного: has always been.
+> always been-нен кейін емес, has-тан кейін: has always been.
+= Неверный порядок; нужно has always been.
+> has артта қалып қойды, ол бірінші тұрады: has always been.
+= Выбери верный порядок слов: «Мы все сдали экзамен по анатомии».
+> Сөздері дұрыс тұрғанын таңда: «Бәріміз анатомия емтиханынан өттік».
+= all стоит в середине: перед основным глаголом (We all passed), но после be (We were all…).
+> all ортада: жай етістіктің алдында (We all passed), ал were-ден кейін (We were all…).
+= All we… — неверно; можно We all… или All of us…
+> All we… деп айтпайды. We all… немесе All of us… де.
+= all the anatomy exam — «весь экзамен», смысл другой и неверно.
+> all the anatomy exam десең, «бәріміз» емес, «емтиханның бәрі» болып кетеді.
+= Наречия частоты (always, never, often) стоят перед обычным глаголом, но после be: I always drink tea, but I'm always late.
+> always, never, often жай етістіктің алдында, ал am / is / are-дан кейін: I always drink tea, but I'm always late.
+= Я всегда пью чай утром. Она никогда не опаздывает.
+> Таңертең әрқашан шай ішемін. Ол ешқашан кешікпейді.
+= «Я часто опаздываю.» Как сказать?
+> «Мен жиі кешігемін». Қалай айтасың?
+= С be — после, с остальными глаголами — перед: I often forget.
+> be болса — артында, басқа етістік болса — алдында: I often forget.
+= С be слово often обычно идёт после: I'm often late.
+> am тұр ғой, often көбіне соның артында: I'm often late.
+= I have never been there. Где стоит never?
+> I have never been there. never қай жерде тұр?
+= после have, перед been
+> have-тен кейін, been-нің алдында
+= в конце
+> соңында
+= Если есть have, can, will, слово стоит сразу после него.
+> have, can, will тұрса, never бірден соның артында.
+= В конце never не ставят.
+> never соңында тұрмайды.

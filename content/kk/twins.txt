@@ -3144,3 +3144,1623 @@
 > «Қан құю» → blood transfusion. Реті қазақшадай, басты сөз transfusion соңында.
 = Число + существительное перед placement: дефис и ед. ч. → a two-week placement.
 > «Екі апталық практика» → дефис бар, -s жоқ: a two-week placement.
+= My ___ (grandparents, оба) house is in a small village.
+> My ___ (grandparents, ата мен әже) house is in a small village.
+= grandparents — мн. ч. на -s → добавляем только апостроф: grandparents' house.
+> Ата мен әже екеу, grandparents -s-ке бітеді → апостроф жетеді: grandparents' house.
+= Книга — предмет, поэтому «название книги» = the title of that book.
+> Кітап — зат, «кітаптың аты» = the title of that book.
+= «Завтрашний экзамен»: слово времени + -'s → tomorrow's exam.
+> «Ертеңгі емтихан»: уақыт айтқан сөзге -'s қос → tomorrow's exam.
+= the Wilsons = вся семья, мн. ч. на -s → только апостроф: the Wilsons' place.
+> the Wilsons — бүкіл отбасы, -s-і бар → тек апостроф: the Wilsons' place.
+= Низ — часть страницы → the bottom of the page, обязательно с the.
+> Беттің төменгі жағы — беттің бір бөлігі → the bottom of the page. the-ны ұмытпа.
+= Это велосипед моего друга.
+> Бұл — досымның велосипеді.
+= Чей велосипед? Друга, то есть человека → -'s: my friend's bike.
+> Велосипед кімдікі? Досыңдікі, адамдікі → -'s: my friend's bike.
+= Мне не понравилось начало книги.
+> Маған кітаптың басы ұнамады.
+= Начало — часть предмета (книги) → обычно of: the beginning of the book.
+> Басы — кітаптың бір бөлігі → көбіне of: the beginning of the book.
+= Мне нужно три недели отдыха.
+> Маған үш апта тынығу керек.
+= Срок + существительное: weeks — мн. ч. на -s → только апостроф: three weeks' rest.
+> Үш апта — weeks, соңында -s бар → апостроф қана қосасың: three weeks' rest.
+= Владелец — человек → -'s: my uncle's car, а не the car of my uncle.
+> Көліктің иесі — адам → my uncle's car, the car of my uncle емес.
+= «Женская обувь»: women — мн. ч. без -s → добавляем -'s: women's shoes.
+> «Әйелдер аяқ киімі»: women — бірнешеу, бірақ -s жоқ → women's shoes.
+= people — мн. ч. без -s на конце → добавляем -'s: other people's messages.
+> people өзі-ақ «адамдар», соңында -s жоқ → -'s қос: other people's messages.
+= middle — часть чего-то → of: in the middle of his forehead.
+> «Маңдайының ортасы» — бір нәрсенің бөлігі → of: in the middle of his forehead.
+= Both doctors — мн. ч. на -s → только апостроф: both doctors' opinions.
+> Дәрігер екеу, doctors -s-ке бітіп тұр → тек апостроф: both doctors' opinions.
+= The ___ (surgeon, один) hands must be completely clean.
+> The ___ (surgeon, біреу) hands must be completely clean.
+= Чьи руки? Одного хирурга, человека → -'s: the surgeon's hands.
+> Кімнің қолы? Бір хирургтың → -'s: the surgeon's hands.
+= Подпись врача — внизу страницы.
+> Дәрігердің қолтаңбасы — беттің төменгі жағында.
+= Чья подпись? Человека → the doctor's signature. Низ страницы — часть предмета → of.
+> Қолтаңба адамдікі → the doctor's signature. Ал «беттің төмені» — заттың бөлігі → of.
+= Том может ушибить сам себя, обращаемся на «ты» → hurt yourself.
+> Том тайып жығылса, өзін ауыртады. Оған «сен» деп тұрмыз → hurt yourself.
+= enjoy oneself = хорошо провести время; подлежащее my grandparents (они) → themselves.
+> enjoy oneself — көңіл көтеру. Ата мен әже — they → themselves.
+= Я пишу ей, она мне, то есть взаимно → each other, а не ourselves.
+> Мен оған жазамын, ол маған жазады → each other, ourselves емес.
+= «Расслабиться» = relax: в английском -self здесь не нужно.
+> «Босаңсу» — relax, соның өзі жетеді, -self қоспа.
+= Подчёркиваем «сама, а не купила» → I sewed it myself.
+> «Сатып алған жоқпын, өзім тіктім» деп тұр → I sewed it myself.
+= Она сама починила компьютер.
+> Ол (she) компьютерді өзі жөндеді.
+= «Сама», а не мастер → усиление herself, обычно в конце предложения.
+> Шебер емес, өзі жөндеген → herself. Орны көбіне сөйлемнің соңында.
+= Чувствуй себя как дома!
+> Өз үйіңдей көр!
+= Устойчивая фраза make yourself at home; «чувствуй» — один человек → yourself.
+> Дайын тіркес: make yourself at home. Бір адамға айтып тұрсың → yourself.
+= Они не разговаривают друг с другом.
+> Олар бір-бірімен сөйлеспейді.
+= «Друг с другом», то есть взаимно → to each other, а не to themselves.
+> «Бір-бірімен» → to each other. to themselves десең, өзімен өзі сөйлескен болады.
+= «Чувствовать себя» = feel без -self: feels tired.
+> «Өзін шаршап тұрғандай сезінеді» десек те, feel -self алмайды: feels tired.
+= «Встретиться» = просто meet, ourselves здесь лишнее.
+> «Кездесеміз» — бір-ақ сөз: meet. ourselves артық.
+= Айдар взвешивает самого себя: подлежащее = дополнение → himself.
+> Таразыға Айдар шығады, өлшейтіні де өзі → himself.
+= The interview is tomorrow. How should I ___ (одеться)?
+> The interview is tomorrow. How should I ___ (киіну)?
+= «Одеться» = dress без -self, хотя русский глагол возвратный.
+> «Киіну» — жай ғана dress, -self қоспайсың.
+= Мальчики, не обожгитесь!
+> Ұлдар, күйіп қалмаңдар!
+= Обращаемся к нескольким мальчикам → мн. ч. yourselves, а не yourself.
+> Ұлдар бірнешеу → yourself емес, yourselves.
+= Эмма ушибла саму себя (подлежащее = дополнение) → herself.
+> Велосипедтен құлаған Эмма, ауыртып алғаны да өзі → herself.
+= Они звонят друг другу, взаимно → each other; call themselves значит «называют себя».
+> Бұл оған, ол бұған звондайды → each other. call themselves — «өздерін … деп атайды» деген сөз.
+= Is Aidar a friend of ___ (ты)?
+> Is Aidar a friend of ___ (сен)?
+= После a friend of нужна форма yours, а не you.
+> a friend of деген соң you емес, yours керек.
+= a chair of its own = своё собственное кресло, больше ничьё.
+> a chair of its own — мысықтың өз креслосы, басқа ешкім отырмайды.
+= «Сам, без помощи» = by + -self; подлежащее he → by himself.
+> Үш жасар ұл өзі киінеді, көмексіз. by-дың жұбы — -self, he болса → by himself.
+= «Одни наши родственники»: после some relatives of нужна форма ours.
+> «Біздің бірнеше туысымыз»: some relatives of тұр ғой, соңы ours.
+= own стоит только после притяжательного слова → your own towel.
+> own жалғыз жүрмейді, алдына your керек → your own towel.
+= Один мой сосед играет на скрипке.
+> Бір көршім скрипкада ойнайды.
+= «Один мой сосед» (один из соседей) → a neighbour of mine.
+> «Бір көршім», көп көршінің бірі → a neighbour of mine.
+= У неё есть своя собственная пекарня.
+> Оның (she) өз наубайханасы бар.
+= «Своя собственная» → her own bakery или a bakery of her own.
+> «Өз наубайханасы» → her own bakery не a bakery of her own.
+= Ты пришёл один?
+> Жалғыз келдің бе?
+= «Один» (без компании) → on your own / by yourself / alone.
+> «Жалғыз», қасыңда ешкім жоқ → on your own / by yourself / alone.
+= an own невозможно: перед own нужно his → his own café.
+> an own болмайды. Кафе ағамның өзінікі → his own café.
+= После a cousin of нужна форма yours, а не you.
+> a cousin of болса, you емес, yours.
+= «Одна, без мужа» → on her own или by herself; смешивать их нельзя.
+> Тойға күйеуінсіз, жалғыз барған → on her own не by herself. Екеуін араластырма.
+= The professor is an old friend of ___ (они).
+> The professor is an old friend of ___ (олар).
+= После an old friend of нужна форма theirs, а не them.
+> an old friend of-тан кейін them емес, theirs тұрады.
+= an own невозможно; больница = it → its own laboratory.
+> Аурухана — it, сондықтан «өз зертханасы» → its own laboratory. an own болмайды.
+= Asel is a cousin of ___ (он) — their mothers are sisters.
+> Asel is a cousin of ___ (ол, he) — their mothers are sisters.
+= a cousin of his = одна из его кузин; после of форма his, а не him.
+> a cousin of his — «оның бір бөлесі». of-тан кейін him емес, his.
+= «Сам, без аппарата» → on his own или by himself; by his own — смесь двух фраз.
+> «Аппаратсыз, өзі» → on his own не by himself. by his own десең, екі тіркес араласып кетеді.
+= Впервые сообщаем, что что-то случилось: пожар, прошлое → There was, а не It was.
+> «Кеше түнде өрт болды» деп алғаш айтып тұр → There was, It was емес.
+= Говорим о расстоянии от одного места до другого → It's.
+> Әуежайдан қонақүйге дейін қанша екенін айтып тұр, ал қашықтық — it → It's.
+= Никто не знает точно → there might / may / could be.
+> Ешкім нақты білмейді, «жауып қалуы мүмкін» → there might / may / could be.
+= Спортзал уже назвали в первой фразе, теперь говорим о нём → It's.
+> Спортзалды алдында айтып қойды, енді қайсысы екені белгілі → It's.
+= It + прилагательное + to: It's important to drink; без подлежащего нельзя.
+> «Су ішу маңызды» → It's important to drink. Басындағы it-ті тастап кетпе.
+= В этом парке есть озеро.
+> Бұл саябақта көл бар.
+= Сообщаем, что есть в этом месте → There's a lake.
+> «Көл бар» → There's a lake.
+= Раньше на этой площади был фонтан.
+> Бұрын бұл алаңда фонтан болған.
+= Раньше был, а теперь нет → there used to be.
+> Болған, қазір жоқ → there used to be.
+= Интересно изучать анатомию.
+> Анатомия оқу қызық.
+= It + прилагательное + to + глагол: It's interesting to study.
+> «Оқу қызық» дегенді it-пен бастайсың → It's interesting to study.
+= Сообщаем, что были люди → there; people — мн. ч. → There were.
+> «Адам көп болды»: «болды» — there, адам бірнешеу → There were.
+= По-русски подлежащего нет («темнеет»), а в английском нужно it: It's getting dark.
+> Біз «қараңғы түсіп барады» дейміз, ал ағылшынға басында it керек: It's getting dark.
+= Впервые сообщаем, что в холодильнике что-то есть → There's.
+> Тоңазытқышта пицца бар екенін алғаш айтып тұр → There's.
+= It + прилагательное + to: It's impossible to study; it заменяет длинное подлежащее.
+> Мына шуда оқу мүмкін емес → It's impossible to study. Ұзын жағы соңында, басында it.
+= Сегодня утром был густой туман.
+> Бүгін таңертең қалың тұман болды.
+= Туман (существительное) был → There was; с прилагательным foggy нужно It was.
+> fog — «тұман», ол болды → There was. foggy — «тұманды», онда It was.
+= Сообщаем, сколько врачей было: мн. ч. и прошлое → There were.
+> Кезекте қанша дәрігер болғанын айтып тұр. Олар үшеу, әрі кеше → There were.
+= Спрашиваем, есть ли что-то → Is there…?
+> «Сүт қалды ма, бар ма?» → Is there…?
+= Нейтральный вопрос, ответа не знаем → any pets.
+> Үйде жануар бар ма, білмейді, жай сұрап тұр → any pets.
+= I can hear ___ (что-то) strange under the bed.
+> I can hear ___ (бірдеңе) strange under the bed.
+= Утвердительное предложение (I can hear) → something, а не anything.
+> «Естіп тұрмын» деді (I can hear), «жоқ» деген жоқ → anything емес, something.
+= Это просьба, ждём «да» → some даже в вопросе.
+> Сүт ала келші деп өтініп тұр, «иә» күтеді → сұрақ болса да some.
+= Отрицание don't → any; no дало бы второе отрицание.
+> don't тұр → any. no қойсаң, екінші «жоқ» болып кетеді.
+= somebody — ед. ч. → has parked, хотя дальше стоит their.
+> somebody — бір адам → has parked, артында their тұрса да.
+= Я ничего не вижу без очков.
+> Көзілдіріксіз ештеңе көрмеймін.
+= Отрицание can't уже есть → anything, а не nothing.
+> can't «жоқ» дегенді айтып қойды → nothing емес, anything.
+= Хочешь что-нибудь почитать?
+> Бірдеңе оқығың келе ме?
+= Предлагаем и ждём «да» → обычно something; anything звучит нейтральнее.
+> Кітап ұсынып тұрсың, «иә» күтесің → көбіне something. anything десең, жай сұрақ болып шығады.
+= Можешь взять любую книгу.
+> Кез келген кітапты ала аласың.
+= «Любую, неважно какую» → any в утвердительном предложении.
+> «Кез келген, қайсысы болса да» → any, «жоқ» деген сөз болмаса да.
+= Два отрицания сразу нельзя: doesn't + anybody или knows nobody.
+> «Жоқ» екі рет айтылып кетті: не doesn't + anybody, не knows nobody.
+= После отрицания aren't нужно any, а не some.
+> aren't, яғни орын жоқ → some емес, any.
+= Нейтральный вопрос с ever, ответа не знаем → any.
+> ever бар, жауабын білмейді, жай сұрап тұр → any.
+= Предлагаем суп и ждём «да» → обычно some; any возможно, но нейтральнее.
+> Сорпа ұсынып тұр, «иә» күтеді → көбіне some. any де болады, бірақ салқындау естіледі.
+= Мы никого там не встретили.
+> Біз ол жерде ешкімді кездестірмедік.
+= Отрицание didn't → anyone; с nobody глагол утвердительный: met.
+> didn't болса — anyone. nobody десең, didn't керек емес: met.
+= The scan didn't show ___ (никаких) changes in his lungs.
+> The scan didn't show ___ (ешқандай) changes in his lungs.
+= Отрицание didn't уже есть → any changes, а не no.
+> didn't бар, бір «жоқ» жетеді → no емес, any changes.
+= Врач ничего мне не сказал.
+> Дәрігер маған ештеңе айтпады.
+= Одно отрицание: didn't tell me anything или told me nothing.
+> Екі жолы бар, екеуінде де «жоқ» бір-ақ рет: didn't tell me anything не told me nothing.
+= Горячей воды нет: перед существительным и с утвердительным is → no.
+> Ыстық су жоқ. Артында зат (hot water) тұр, is-те not жоқ → no.
+= "How many cigarettes do you smoke a day?" — "___ (ни одной). I quit last year."
+> "How many cigarettes do you smoke a day?" — "___ (бірде-біреу). I quit last year."
+= Краткий ответ без существительного («ни одной») → None, а не No.
+> «Бірде-біреу» деп қысқа жауап берді, затын айтпады → None. No десең, жай «жоқ» болып қалады.
+= I'm so bored! There's ___ (нечего) to do here.
+> I'm so bored! There's ___ (ештеңе) to do here.
+= «Нечего делать» = there's nothing to do; глагол is утвердительный.
+> «Істейтін ештеңе жоқ» → there's nothing to do, is-ке not қосылмайды.
+= «Никто из моих…» → none of + my; no и nobody перед of не ставим.
+> «Топтастарымның ешқайсысы» → none of + my. no да, nobody де of-тың алдына келмейді.
+= Глагол saw утвердительный, отрицание должно дать само слово → nothing unusual.
+> saw-да not жоқ, «жоқ» дегенді осы сөздің өзі айтуы керек → nothing unusual.
+= В лифте никого нет.
+> Лифтіде ешкім жоқ.
+= Одно отрицание: there's nobody или there isn't anybody.
+> Бір «жоқ» жетеді: there's nobody не there isn't anybody.
+= Нам негде припарковаться.
+> Көлік қоятын жеріміз жоқ.
+= «Негде» → nowhere to park с утвердительным have или not … anywhere.
+> «Қоятын жер жоқ» → have nowhere to park (not қоспайсың) не not … anywhere.
+= Никто из них не говорит по-английски.
+> Олардың ешқайсысы ағылшынша сөйлемейді.
+= «Никто из них» → None of them; глагол утвердительный, без don't.
+> «Олардың ешқайсысы» → None of them, don't қосылмайды.
+= Двойное отрицание нельзя: can't hear anything или can hear nothing.
+> Екі рет «жоқ» болмайды: can't hear anything не can hear nothing.
+= none стоит без существительного; перед money нужно no.
+> none жалғыз тұрады. Ал мұнда артында money бар → no.
+= На вопрос How many отвечаем «ни одного» без существительного → None.
+> «Нешеу күтіп отыр?» — «Біреуі де». Затын айтпай жауап берсең → None.
+= «Никто не сказал»: глагол told утвердительный → nobody / no one.
+> «Ешкім айтпады», told-та not жоқ → nobody / no one.
+= Два отрицания сразу нельзя: didn't say anything или said nothing.
+> Екі «жоқ» қатар келмейді: didn't say anything не said nothing.
+= The wound showed ___ (никаких) signs of infection, so the nurse removed the stitches.
+> The wound showed ___ (ешқандай) signs of infection, so the nurse removed the stitches.
+= Глагол showed утвердительный, дальше существительное signs → no.
+> showed-та not жоқ, артында зат (signs) тұр → no.
+= «Никто не сдал»: глагол passed утвердительный → nobody / no one, а не anybody.
+> Тест қиын, «ешкім өтпеді». passed-те not жоқ → nobody / no one, anybody емес.
+= salt — неисчисляемое, поэтому How much, а не How many.
+> Тұзды санамайсың → How much, How many емес.
+= students — исчисляемое, их очень мало → very few.
+> Топ кіп-кішкентай, студент өте аз. Студент саналады → very few.
+= Can I have ___ (немного) milk in my coffee? Just a drop.
+> Can I have ___ (аздап) milk in my coffee? Just a drop.
+= milk — неисчисляемое, «немного» → a little или some.
+> Сүт саналмайды, «аздап» → a little не some.
+= patients — исчисляемое → few; после only всегда нужен a: only a few.
+> Науқасты санайсың → few. only тұр ғой, a қалмасын: only a few.
+= Утверждение: вместо much говорим a lot of; many с money нельзя.
+> Жай ғана «көп табады» деп тұр: much емес, a lot of. Ал many ақшамен жүрмейді.
+= Скучно → внимания почти не было; attention неисчисляемое → little без a.
+> Іші пысып, жөнді тыңдамаған. attention саналмайды → little, a керек емес.
+= У нас мало информации об этом пациенте.
+> Бұл науқас туралы ақпаратымыз аз.
+= information — неисчисляемое; «мало» → don't have much или little без a.
+> information саналмайды. «Аз» → don't have much не a-сыз little.
+= На кухне полно еды.
+> Ас үйде тамақ толып жатыр.
+= «Полно, хватит всем» → plenty of; подходят и a lot of, lots of.
+> «Толып жатыр, бәріне жетеді» → plenty of. a lot of, lots of та болады.
+= Я задал врачу несколько вопросов.
+> Дәрігерге бірнеше сұрақ қойдым.
+= «Несколько» с исчисляемым questions → a few.
+> questions саналады, «бірнеше» → a few.
+= water — неисчисляемое, поэтому very little, а не very few.
+> water саналмайды → very little, very few емес.
+= friends — исчисляемое во множественном числе → a lot of или many, не much.
+> Досты санайсың → a lot of не many, much емес.
+= tickets — исчисляемое, осталось всего несколько → only a few, с артиклем a.
+> Билет саналады, бірнешеуі ғана қалған → only a few, a-ны ұмытпа.
+= Пиццы хватит всем, после пропуска стоит of → plenty of.
+> Пицца бәріне жетеді, артында of тұр → plenty of.
+= В бутылке ещё есть немного сока.
+> Бөтелкеде әлі аздап шырын бар.
+= Сок ещё есть, juice — неисчисляемое → a little с артиклем.
+> Шырын әлі бар, ол саналмайды → a little, a-мен.
+= bones — исчисляемое во множественном числе → How many.
+> Сүйекті санайсың: бір, екі, үш → How many.
+= energy — неисчисляемое, в отрицании → much, не many.
+> energy саналмайды, don't тұр → much, many емес.
+= ___ (некоторые) of the questions in the quiz were too easy.
+> ___ (кейбірі) of the questions in the quiz were too easy.
+= Конкретные вопросы (the questions in the quiz) → some of the.
+> Дәл осы викторинаның сұрақтары (the questions in the quiz) → some of the.
+= Dana drank ___ (весь) of the juice, so the carton is empty now.
+> Dana drank ___ (түгел) of the juice, so the carton is empty now.
+= Весь конкретный сок (the juice), пакет пуст → all of the juice.
+> Қорап бос, шырынды түгел ішкен (the juice) → all of the juice.
+= There were ten of us, but ___ (никто) of us saw the accident.
+> There were ten of us, but ___ (ешқайсысы) of us saw the accident.
+= Перед местоимением us нужен of: none of us; глагол saw без отрицания.
+> «Ешқайсымыз көрмедік» → none of us, saw-ға not қосылмайды.
+= Речь о младенцах вообще → Most babies, без of и без the.
+> Жалпы балақайларды айтып тұр → Most babies, of та, the де жоқ.
+= Урок конкретный (the lesson) → most of the lesson.
+> Дәл сол сабақ (the lesson) → most of the lesson.
+= Большинство пациентов уже выздоровели.
+> Науқастардың көпшілігі қазірдің өзінде жазылып кетті.
+= О пациентах вообще → Most patients; о конкретной группе → Most of the patients.
+> Жалпы науқастар → Most patients, дәл осы топ → Most of the patients.
+= Никто из них мне не позвонил.
+> Олардың ешқайсысы маған звондамады.
+= «Никто из них» → None of them, глагол без отрицания: called.
+> «Олардың ешқайсысы» → None of them, етістікте not жоқ: called.
+= Некоторые мои коллеги работают по ночам.
+> Кейбір әріптестерім түнде жұмыс істейді.
+= Конкретные люди (my colleagues) → some of + my.
+> Менің әріптестерім, белгілі адамдар → some of + my.
+= Без the после all слово of не нужно: All children.
+> the жоқ болса, of та керек емес: All children.
+= Перед местоимением it нужен of: half of it.
+> it алдында of керек: half of it.
+= Лифты конкретные (the lifts in this building) → Most of the.
+> Дәл осы үйдің лифтілері (the lifts in this building) → Most of the.
+= Из пяти не ответил ни один → none of them, глагол без отрицания.
+> Бес қонақүйдің біреуі де жауап бермеген → none of them, replied-ке not қосылмайды.
+= Мы все очень рады за тебя.
+> Бәріміз сен үшін өте қуаныштымыз.
+= «Мы все» → we are all или all of us; all us сказать нельзя.
+> «Бәріміз» → we are all не all of us. all us деген болмайды.
+= ___ (большинство) children learn to read before the age of eight.
+> ___ (көбі) children learn to read before the age of eight.
+= О детях вообще → most + существительное, без of.
+> Жалпы балалар туралы → most, of керек емес.
+= Некоторые из этих таблеток нельзя принимать с алкоголем.
+> Мына таблеткалардың кейбірін алкогольмен ішуге болмайды.
+= Таблетки конкретные (these) → some of these tablets, с of.
+> Дәл мына таблеткалар (these) → some of these tablets, of-пен.
+= "Shall we go by bus or by train?" — "___ (ни то, ни другое). Let's walk."
+> "Shall we go by bus or by train?" — "___ (екеуі де емес). Let's walk."
+= Вариантов два, отказ от обоих → Neither.
+> Екеуінен де бас тартты, жаяу барғысы келеді → Neither.
+= ___ (обе) of her sisters work as pharmacists in Astana.
+> ___ (екеуі де) of her sisters work as pharmacists in Astana.
+= Сестёр две, и обе работают → Both of her sisters.
+> Екі қыз да жұмыс істейді → Both of her sisters.
+= The meeting is ___ (либо) on Monday or on Tuesday — I need to check.
+> The meeting is ___ (не) on Monday or on Tuesday — I need to check.
+= Дальше стоит or, вариантов два → пара either … or.
+> Артында or тұр, екі күннің бірі → either … or.
+= Спален две, солнца нет ни в одной → neither of them gets.
+> Жатын бөлме екеу, екеуіне де күн түспейді → neither of them gets.
+= Аптек четыре, больше двух → any; отрицание уже есть в couldn't.
+> Дәріхана төртеу, екеуден көп → any. «Жоқ» дегенді couldn't айтып қойды.
+= Они оба работают в одной больнице.
+> Олардың екеуі де бір ауруханада жұмыс істейді.
+= «Они оба» → they both или both of them; both them нельзя.
+> «Олардың екеуі де» → they both не both of them. both them деген болмайды.
+= Ни Дана, ни Арман не пришли на лекцию.
+> Дана да, Арман да лекцияға келмеді.
+= «Ни … ни» → neither … nor, глагол без отрицания: came.
+> Екеуі де келмеген → neither … nor, етістікте not жоқ: came.
+= Можешь сесть на любой из этих двух стульев.
+> Мына екі орындықтың кез келгеніне отырсаң болады.
+= Любой из двух → either of these chairs или either chair; any — если больше двух.
+> Екеуінің кез келгені → either of these chairs не either chair. any — екеуден көп болса.
+= neither уже отрицание, поэтому doesn't лишнее: neither opens.
+> neither-де «жоқ» бар ғой, doesn't артық: neither opens.
+= both — это две бабушки → глагол во множественном числе: live.
+> both — екі әже, бірнешеу → lives емес, live.
+= Квартир две, отрицание уже есть в couldn't → either.
+> Пәтер екеу, couldn't та тұр → either.
+= The virus affected ___ (и …, и …) her heart and her lungs.
+> The virus affected ___ (… да, … да) her heart and her lungs.
+= Два органа, «и сердце, и лёгкие» → both … and.
+> Жүрегіне де, өкпесіне де әсер еткен → both … and.
+= Можем встретиться либо в субботу, либо в воскресенье.
+> Не сенбіде, не жексенбіде кездесе аламыз.
+= «Либо … либо», вариантов два → either … or.
+> «Не …, не …», екі күннің бірі → either … or.
+= Профессоров двое, ответа нет → neither of them, глагол без отрицания.
+> Профессор екеу, екеуі де жауап бермеген → neither of them, replied-ке not қосылмайды.
+= С neither в паре идёт nor, а or сочетается с either.
+> neither-дің жұбы — nor. or болса, either-мен жүреді.
+= «Все (люди)» без существительного → Everybody или Everyone + was.
+> Бүкіл топ кешіккен, адамдардың бәрі → Everybody не Everyone + was.
+= The ___ (весь) building lost power during the storm.
+> The ___ (бүкіл) building lost power during the storm.
+= building — исчисляемое в единственном числе, the уже стоит → the whole building.
+> Ғимарат біреу, the де тұр → the whole building.
+= My brother goes running ___ (каждый) evening, even in winter.
+> My brother goes running ___ (әр) evening, even in winter.
+= Как часто? Каждый вечер → every evening.
+> Қаншалықты жиі? Кеш сайын → every evening.
+= «Весь день» → all day без the; с whole нужен артикль: the whole day.
+> «Күні бойы» → all day, the жоқ. whole десең, the керек: the whole day.
+= rice — неисчисляемое → all the rice; whole с ним не ставят.
+> Күріш саналмайды → all the rice, whole онымен жүрмейді.
+= Всё готово к операции.
+> Операцияға бәрі дайын.
+= «Всё» без существительного → everything, глагол в единственном числе: is.
+> «Бәрі» жалғыз тұр, зат туралы → everything, етістігі is.
+= Она весь вечер разговаривала по телефону.
+> Ол (she) кеш бойы телефонмен сөйлесіп отырды.
+= «Весь вечер» → all evening без the или the whole evening.
+> «Кеш бойы» → all evening (the жоқ) не the whole evening.
+= Каждый раз, когда я ем орехи, у меня чешется горло.
+> Жаңғақ жеген сайын, тамағым қышиды.
+= «Каждый раз, когда» → every time, слово when не нужно.
+> «Жеген сайын» → every time, when керек емес.
+= «Все (люди)» без существительного → everybody / everyone, а не all.
+> Жалғыз «бәрі», адам туралы → everybody / everyone, all емес.
+= everyone — по форме единственное число → knows.
+> everyone-ды ағылшын «біреу» деп санайды → knows.
+= flight — исчисляемое в единственном числе, «весь полёт» → the whole flight.
+> Рейс біреу, басынан аяғына дейін жылаған → the whole flight.
+= I've been cleaning the flat ___ (всё) morning, and I'm exhausted.
+> I've been cleaning the flat ___ (бүкіл) morning, and I'm exhausted.
+= «Всё утро» → all morning без the или the whole morning.
+> «Таңертеңнен бері, бүкіл таң» → all morning (the жоқ) не the whole morning.
+= everything — по форме единственное число → has changed.
+> everything болса, етістік he / she-дегідей → has changed.
+= My phone was off, so I missed the ___ (весь) conversation.
+> My phone was off, so I missed the ___ (бүкіл) conversation.
+= the уже стоит, conversation в единственном числе → the whole conversation.
+> the тұр, әңгіме біреу → the whole conversation.
+= lights — множественное число → all the lights; whole только с единственным.
+> Шам біреу емес, бірнешеу → all the lights. whole біреуге ғана.
+= There are two operating theatres. ___ (каждая) has its own team of nurses.
+> There are two operating theatres. ___ (әрқайсысы) has its own team of nurses.
+= Операционных две, существительного рядом нет → Each; every один не стоит.
+> Операция бөлмесі екеу, бос орыннан кейін бірден has → Each. every жалғыз тұрмайды.
+= Asel has a driving lesson ___ (каждую) Friday.
+> Asel has a driving lesson ___ (әр) Friday.
+= Регулярно, каждую пятницу → every Friday; each тоже возможно.
+> «Жұма сайын» → every Friday, each те болады.
+= I bought three T-shirts. They were only 2,500 tenge ___ (за штуку).
+> I bought three T-shirts. They were only 2,500 tenge ___ (данасы).
+= Цена за одну вещь → each в конце: 2,500 tenge each.
+> Бір футболканың бағасы → соңына each: 2,500 tenge each.
+= Перед of нужен each, every of нельзя; has подходит к each, но не к all.
+> of-тың алдында each тұрады, every of деген жоқ. all болса, has емес, have керек еді.
+= Каждое из сообщений → every one, два слова; everyone — только о людях.
+> Хабарламалардың әрқайсысы → every one, бөлек жазылады. everyone — тек адамдар.
+= Каждый из нас принёс что-нибудь поесть.
+> Әрқайсымыз жейтін бірдеңе әкелдік.
+= «Каждый из нас» → each of us или we each; every of us нельзя.
+> «Әрқайсымыз» → each of us не we each. every of us болмайды.
+= Я звоню родителям каждую неделю.
+> Ата-анама апта сайын звондаймын.
+= Как часто? Каждую неделю → every week, предлог не нужен.
+> Қаншалықты жиі? «Апта сайын» → every week, предлог керек емес.
+= Каждый вопрос в этом тесте стоит два балла.
+> Бұл тесттегі әр сұрақ — екі ұпай.
+= После each / every существительное и глагол в единственном числе: question is.
+> each / every болса, біреуді айтқандай: question is.
+= every не ставят перед of → every one of these или each of these.
+> every мен of қатар тұрмайды → every one of these не each of these.
+= Частота с числом, «каждые пять минут» → every, не each.
+> «Бес минут сайын», сан бар → each емес, every.
+= Раз в четыре года, есть число → every four years.
+> Олимпиада төрт жылда бір болады, сан тұр → every four years.
+= The examiner spoke to ___ (каждый) of the candidates separately.
+> The examiner spoke to ___ (әрқайсысы) of the candidates separately.
+= С каждым отдельно, дальше of the → each of the candidates.
+> separately деп тұр, бөлек-бөлек сөйлескен, артында of the → each of the candidates.
+= Эти магниты стоят по пятьсот тенге.
+> Бұл магниттер бес жүз теңгеден тұрады.
+= «По пятьсот» за штуку → each в конце: 500 tenge each.
+> «Бес жүзден» → соңына each: 500 tenge each.
+= Интервал с числом, «раз в два дня» → every two days.
+> Екі күнде бір суарасың, сан бар → every two days.
+= Преподаватель задал каждому студенту один вопрос.
+> Оқытушы әр студентке бір сұрақ қойды.
+= После each / every — единственное число: each student; с of — each of the students.
+> «Әр студент» — біреу: each student. of қоссаң: each of the students.
+= colleague — человек, дальше сразу глагол trained → who или that.
+> Әріптес — адам, артында бірден trained → who не that.
+= app — предмет, дальше глагол translates → that или which, не who.
+> Қосымша — зат, артында translates тұр → who емес, that не which.
+= ___ (то, что) I need right now is a strong coffee.
+> ___ (керек нәрсе) I need right now is a strong coffee.
+= Существительного перед пропуском нет, смысл «то, что» → What.
+> Алдында ешқандай сөз жоқ, «маған керегі» деп тұр → What.
+= person — человек → who; which для людей не используют.
+> person — адам → who. which адамға айтылмайды.
+= После nothing ставят that или ничего, но не what.
+> nothing тұрса, that қоясың не бос қалдырасың, what емес.
+= Мне нужен человек, который говорит по-корейски.
+> Маған корейше сөйлейтін адам керек.
+= Человек → who или that; дальше сразу глагол: who speaks, без he.
+> Адам → who не that, артынан бірден етістік: who speaks, he керек емес.
+= Где ключ, который висел у двери?
+> Есіктің жанында ілулі тұрған кілт қайда?
+= Ключ — предмет → that или which; it после них не нужно.
+> Кілт — зат → that не which. Артынан it қоспа.
+= То, что я увидел, меня удивило.
+> Көргенім мені таңғалдырды.
+= «То, что» без существительного → What: What I saw.
+> «Көргенім» → What: What I saw.
+= nurse — человек → who или that, не which.
+> Медбике — адам → which емес, who не that.
+= После everything нужен that или ничего, а не what.
+> everything болса, that не ештеңе, what емес.
+= laptop — предмет → that; what после существительного не ставят.
+> Ноутбук — зат → that. laptop-тан кейін what қойылмайды.
+= people — люди, после пропуска идёт глагол answer → who или that.
+> Жауап бермейтін кім? Адамдар → who не that.
+= Это всё, что я знаю.
+> Бар білетінім — осы.
+= После all / everything ставят that или ничего, но не what.
+> all / everything болса, that не ештеңе, what емес.
+= email — предмет, дальше сразу глагол came → that или which.
+> Хат — зат, артында бірден came → that не which.
+= who уже заменяет «он», поэтому he лишнее.
+> who тұрған жерде he артық.
+= we took — придаточное без that; last year → Past Simple: took.
+> «Біз түсірген суреттер», that түсіп қалған. Былтыр болған → took.
+= sit on a chair → предлог остаётся в конце: the chair you were sitting on.
+> sit on a chair дейміз → on соңында қалады: the chair you were sitting on.
+= Сразу после пропуска глагол delivers → подлежащее, опустить who / that нельзя.
+> Бос орыннан кейін бірден delivers тұр → who / that, түсіруге болмайды.
+= Главное предложение: The soup was delicious; повторять it нельзя.
+> my aunt made-ті алып таста: The soup was delicious. it артық.
+= work for a company → предлог for в конце, it не повторяем.
+> work for a company дейміз → for соңында қалады, it керек емес.
+= Книга, которую ты мне дал, очень интересная.
+> Сен маған берген кітап өте қызық.
+= После «которую» своё подлежащее (you) → that можно опустить.
+> Артында you тұр → that түсіп қалса да болады.
+= Это та девушка, с которой я работаю.
+> Бұл — мен бірге жұмыс істейтін қыз.
+= work with sb → предлог with уходит в конец: the girl I work with.
+> work with a girl дейміз → with соңына кетеді: the girl I work with.
+= Всё, чего я хочу, — это спать.
+> Бар қалайтыным — ұйықтау.
+= «Всё, чего я хочу» → All (that) I want; what после all не ставят.
+> «Бар қалайтыным» → All (that) I want. all-дан кейін what қойылмайды.
+= the song — уже объект для listening to, поэтому it лишнее.
+> Ән басында аталып қойды, listening to-дан кейін it артық.
+= После woman сразу глагол sold → подлежащее who / that опускать нельзя.
+> woman-нан кейін бірден sold, «сатқан кім?» → who / that қалу керек.
+= interested in a flat → предлог in остаётся в конце, it не повторяем.
+> interested in a flat дейміз → in соңында қалады, it керек емес.
+= share a room with sb → предлог with остаётся в конце.
+> Бөлмені біреумен бөлісесің: share a room with → with соңында.
+= the email — уже объект глагола sent, поэтому it лишнее.
+> «Сен жіберген хат» деп тұр, sent-тен кейін it артық.
+= «Которые купил брат»: that можно опустить, порядок прямой, them не повторяем.
+> «Ағам сатып алған аяқкиім»: that түссе де болады, алдымен my brother, сосын bought. them керек емес.
+= nervous about an exam → предлог about (разговорно for) остаётся в конце.
+> nervous about an exam дейміз → about соңында қалады (сөйлегенде for да дейді).
+= «Мальчик, у которого мама…», после пропуска существительное mother → whose.
+> «Анасы атақты актриса бала», mother — сол баланың анасы → whose.
+= room — место, дальше полное предложение we keep the records → where.
+> Бөлме — жер, артында толық сөйлем we keep the records → where.
+= После the year можно when, that или вообще ничего.
+> the year болса, when, that не ештеңе қоймасаң да болады.
+= Чьи сыновья? После пропуска существительное sons → whose.
+> Кімнің ұлдары? Сол кісінің, артында sons → whose.
+= Сразу после предлога with, речь о человеке → whom (формально).
+> Алдында предлог with тұр, айтып тұрғаны — адам → whom (ресми).
+= Это мальчик, чья собака потерялась.
+> Бұл — иті жоғалып кеткен ұл бала.
+= «Чья собака» → whose dog: сразу существительное, без артикля.
+> «Иті» → whose dog: бірден dog, the керек емес.
+= Это парк, где я обычно бегаю.
+> Бұл — мен әдетте жүгіретін саябақ.
+= Парк — место, дальше полное предложение I run → where или предлог in.
+> Саябақ — жер, артында I run тұр → where не предлог in.
+= Причина, по которой я опоздал, — пробки.
+> Кешіккен себебім — кептеліс.
+= «Причина, по которой» → the reason (why / that); because здесь не ставят.
+> «Кешіккен себебім» → the reason (why / that). because мұнда қойылмайды.
+= Чьи лекции? Нужна принадлежность → whose; who's = who is.
+> Кімнің лекциялары? Профессордың → whose. Ал who's = who is.
+= live on a street: which без предлога не работает → where или on в конце.
+> live on a street дейміз, жалаң which аздық етеді → where, не on соңында.
+= canteen — место, дальше полное предложение they serve lagman → where.
+> Асхана — жер, артында they serve lagman тұр → where.
+= «Сосед, у которого машина…», после пропуска существительное car → whose.
+> «Көлігі от алмай қалған көрші», car — сол көршінікі → whose.
+= Это певица, которую все любят.
+> Бұл — бәрі жақсы көретін әнші.
+= После «которую» своё подлежащее everyone → who / that можно опустить.
+> Артында everyone тұр → who / that түсіп қалса да болады.
+= Это город, в котором я вырос.
+> Бұл — мен өскен қала.
+= Город — место → where I grew up или предлог in в конце.
+> Қала — жер → where I grew up, не in соңында.
+= Чья сумка? Дальше существительное bag → whose; who's = who is.
+> Кімнің сөмкесі? Артында bag тұр → whose. Ал who's = who is.
+= Запятые → доп. информация о тёте. Человек → who, that после запятой нельзя.
+> Нағашы апам біреу, жасын үтірмен қоса салды. Адам → who, үтірден кейін that болмайды.
+= Дальше сразу глагол is: слово играет роль подлежащего → which, а не where.
+> Үтірден кейін бірден is тұр → where емес, which.
+= Уточняем, какой ноутбук, запятых нет. Дальше Tom bought → that, which или ничего.
+> «Қай ноутбук?» — «Том алған», үтір жоқ. Артында Tom bought → that, which не ештеңе.
+= Emma и так понятно кто, придаточное в запятых → who, не that.
+> Эмманың кім екені белгілі, үтір тұр → that емес, who.
+= Название музея + запятые → which. that с запятыми не используют.
+> Лувр біреу-ақ, үтір де бар → which. that үтірмен жүрмейді.
+= Мой папа, который работает водителем, обожает шахматы.
+> Жүргізуші болып істейтін әкем шахматты өлердей жақсы көреді.
+= Папа один → это доп. информация: запятые + who, без that.
+> Әкең біреу ғой → үтір + who, that болмайды.
+= Мы посмотрели «Титаник», который мне очень понравился.
+> Біз маған қатты ұнаған «Титаникті» көрдік.
+= Название фильма → доп. информация: запятая + which, опустить его нельзя.
+> Киноның аты айтылып тұр, қалғаны — қосымша сөз → үтір + which, түсіп қалмайды.
+= Пациенты, которые курят, выздоравливают медленнее.
+> Темекі шегетін науқастар баяуырақ жазылады.
+= Уточняем, какие пациенты (только курящие) → без запятых, who / that.
+> Қай науқастар? Тек темекі шегетіндері → үтірсіз, who / that.
+= Придаточное в запятых, речь о человеке → who; that здесь нельзя.
+> Үтір тұр, айтып тұрғаны — адам → who. that мұнда болмайды.
+= Нил один, длина — доп. информация → запятые с обеих сторон придаточного.
+> Ніл біреу-ақ, ұзындығын жай қоса салған → екі жағына да үтір.
+= Имя + запятые → who. that и пропуск слова здесь невозможны.
+> Есімі аталған, үтір тұр → who. that болмайды, бос та қалмайды.
+= Запятые → доп. информация о машине. Предмет → which, опустить его нельзя.
+> Көлігіміз біреу, қашан сатқанымызды қоса айттық. Зат → which, түсіп қалмайды.
+= Марс один, придаточное в запятых → which, а не that.
+> Марс біреу-ақ, үтірмен тұр → that емес, which.
+= Чья жена? Перед существительным wife → whose, с запятыми тоже можно.
+> Кімнің әйелі? Мараттың, артында wife → whose. Үтірмен де болады.
+= Доп. информация о печени стоит в запятых → which, that нельзя.
+> Бауыр туралы үтірмен қоса салған сөз → which, that болмайды.
+= We watched two films, ___ (оба) of which were really funny.
+> We watched two films, ___ (екеуі де) of which were really funny.
+= «Оба из которых» о фильмах → both of which; them без and не подойдёт.
+> Фильм — зат, «екеуі де» → both of which. and жоқ, сондықтан them келмейді.
+= Количество + of + люди → many of whom. После of нельзя who.
+> Студенттер — адам, «олардың көбі» → many of whom. of тұрса, who болмайды.
+= «Что раздражало» — обо всей ситуации (кафе закрыто) → which, не what.
+> Ашуды келтірген — кафенің жабық тұрғаны, бүкіл жағдай → what емес, which.
+= «Что было мило» относится ко всему факту → which после запятой.
+> Туған күнді ұмытпағаны жақсы болды: айтқанның бәрі туралы, үтір де тұр → which.
+= Союза and нет, речь о людях → количество + of whom: all of whom.
+> and жоқ, программистер — адам → all of whom.
+= Том продал машину, что меня удивило.
+> Том көлігін сатып жіберді, бұған таңғалдым. (which / whom)
+= «Что меня удивило» — обо всём факте продажи → , which…, а не what.
+> «Бұған» деп көлігін сатқанын түгел айтып тұрсың → , which… (what емес).
+= В нашей команде восемь человек, большинство из которых — программисты.
+> Біздің командада сегіз адам бар, олардың көбі — программист. (which / whom)
+= «Большинство из которых» о людях → most of whom, не most of them.
+> «Олардың көбі», адамдар туралы → most of them емес, most of whom.
+= Он прислал мне четыре ссылки, ни одна из которых не работает.
+> Ол (he) маған төрт сілтеме жіберді, соның бірде-бірі жұмыс істемейді. (which / whom)
+= «Ни одна из которых» о ссылках → none of which, глагол без not.
+> «Соның бірде-бірі», сілтеме — зат → none of which. Артындағы етістікке not қоспа.
+= Планы испортил весь факт отмены рейса → which, а не what.
+> Жоспарды бүлдірген — рейстің болмай қалғаны, бүкіл жағдай → what емес, which.
+= Одно предложение без and → both of whom. С and можно both of them.
+> and жоқ, сөйлем біреу → both of whom. and қоссаң, both of them де бола береді.
+= Союза нет, добровольцы — люди → после of нужно whom: half of whom.
+> and жоқ, волонтерлер — адам. of тұр ғой, whom керек: half of whom.
+= which относится ко всей ситуации (зарядка осталась дома) → , which meant…
+> Зарядка үйде қалды, содан телефон өшіп қалды. «Содан» → , which meant…
+= Я скачал три приложения, ни одно из которых мне не понравилось.
+> Үш қосымша жүктеп алдым, соның бірде-бірі маған ұнамады. (which / whom)
+= «Ни одно из которых» о вещах → none of which, и глагол без not.
+> «Соның бірде-бірі», қосымша — зат → none of which. not керек емес.
+= Родителей обрадовала вся ситуация → which после запятой («что»).
+> Ата-анасы түні бойы ұйықтағанына қуанды: бүкіл жағдай туралы → үтір, сосын which.
+= Мы пригласили двадцать гостей, половина из которых не пришла.
+> Жиырма қонақ шақырдық, олардың жартысы келмеді. (which / whom)
+= «Половина из которых» о гостях → half of whom, не half of them.
+> «Олардың жартысы», қонақтар — адам → half of them емес, half of whom.
+= Девушка сама играет (активно) → -ing: playing (= who is playing).
+> Пианинода қыз өзі ойнап отыр → -ing: playing (= who is playing).
+= Кофе выращивают фермеры (by small farmers), это пассив → V3: grown (= which is grown).
+> Кофені фермерлер өсіреді (by small farmers) → V3: grown (= which is grown).
+= Кто-то сам стучит → после there's someone ставим -ing: knocking.
+> Біреу өзі қағып тұр → there's someone-нан кейін -ing: knocking.
+= Приложение создали студенты (by two students) → V3: created (= which was created).
+> Қосымшаны екі студент жасаған (by two students) → V3: created (= which was created).
+= Мальчик сам ехал на велосипеде (активно) → -ing: riding.
+> Велосипедті бала өзі теуіп барады → -ing: riding.
+= Кто эта женщина, которая стоит у окна?
+> Терезенің жанында тұрған әйел кім?
+= Женщина сама стоит (активно) → -ing оборот: the woman standing by the window.
+> Әйел өзі тұр → -ing: the woman standing by the window.
+= Это песня, написанная моим братом.
+> Бұл — менің ағам жазған ән. (пассивпен)
+= Песню написал брат (с ней сделали) → V3: a song written by…
+> Ән өзін өзі жазбайды, оны ағаң жазған → V3: a song written by…
+= Осталось всего три минуты.
+> Үш-ақ минут қалды.
+= «Осталось» о времени → left после существительного: three minutes left.
+> Уақыт «қалды» десең де → left, минуттың артында: three minutes left.
+= Торт испекла тётя (by my aunt), это пассив → V3: baked.
+> Тортты апасы пісірген (by my aunt) → V3: baked.
+= Люди сами живут в городах (активно) → living или who live.
+> Адамдар қалада өздері тұрады → living немесе who live.
+= Водители сами пользуются телефоном (активно) → -ing: using.
+> Телефонды жүргізушілер өздері ұстап отыр → -ing: using.
+= Кровь сдают волонтёры (by volunteers), это пассив → V3: donated.
+> Қанды волонтерлер тапсырады (by volunteers) → V3: donated.
+= Посылку отправили родители (с ней сделали) → V3: sent.
+> Сәлемдеме өзі келмейді, оны ата-анасы жіберген → V3: sent.
+= Альпинисты оказались в ловушке (пассив) → V3 без were: trapped.
+> Көшкін альпинистерді қамап қалған → V3, were керек емес: trapped.
+= Вакцины хранят люди (пассивно) → V3: kept (= which are kept).
+> Вакцина өзін өзі сақтамайды, оны біреу сақтайды → V3: kept (= which are kept).
+= Аттракцион сам вызывает страх → -ing: frightening. frightened — о людях.
+> Аттракцион адамды қорқытады → -ing: frightening. Ал frightened — қорыққан адам.
+= We — люди, речь об их чувстве → -ed: shocked.
+> Есеңгіреп қалған — we, адамдардың өзі → -ed: shocked.
+= Погода вызывает тоску → -ing: depressing. depressed — о человеке.
+> Мұндай ауа райы көңілді түсіреді → -ing: depressing. Ал depressed — көңілі түскен адам.
+= Спрашиваем об интересе человека, дальше предлог in → interested in.
+> «Қызығасың ба?» деп өзіңнен сұрап тұр, артында in бар → interested in.
+= Матч сам вызывает восторг → -ing: thrilling. thrilled — о болельщиках.
+> Матч жанкүйердің делебесін қоздырды → -ing: thrilling. Ал thrilled — жанкүйердің өзі.
+= Мне страшно.
+> Қорқып тұрмын.
+= «Мне страшно» — моё чувство → -ed: scared, frightened. frightening — «пугающий».
+> Қорыққан — өзің → -ed: scared, frightened. Ал frightening — «қорқынышты» зат.
+= Твоя работа очень утомительная.
+> Сенің жұмысың қатты шаршатады.
+= Работа сама вызывает усталость → -ing: tiring. tired — тот, кто устал.
+> Жұмыс шаршатады → -ing: tiring. Ал tired — шаршаған адам.
+= Мы были довольны отелем.
+> Қонақүйге көңіліміз толды.
+= Мы испытывали удовольствие (чувство) → -ed + with: pleased with.
+> Көңілі толған — өздерің → -ed + with: pleased with.
+= Речь о моём состоянии после йоги → relaxed. relaxing — сама йога.
+> Йогадан кейін өзім босаңсып қаламын → relaxed. Ал relaxing — йоганың өзі.
+= Конец книги вызывает разочарование → disappointing. disappointed — о читателе.
+> Кітаптың соңы көңілді қалдырды → disappointing. Ал disappointed — оқыған адам.
+= Инструкции сами запутывают → -ing: confusing. confused — тот, кто запутался.
+> Нұсқаулар шатастырады → -ing: confusing. Ал confused — шатасып қалған адам.
+= Спрашиваем о чувстве человека → -ed: satisfied with (= доволен).
+> «Телефоныңа көңілің тола ма?» деп адамның күйін сұрап тұр → -ed: satisfied with.
+= Ты выглядишь удивлённым.
+> Таңғалған сияқты көрінесің.
+= Удивление испытывает человек → -ed: surprised. surprising — «удивительный».
+> Таңғалып тұрған — адамның өзі → -ed: surprised. Ал surprising — «таңғаларлық» зат.
+= После feel речь о чувстве самих студентов → -ed: embarrassed.
+> Ұялатын — студенттердің өзі, feel де соны айтып тұр → -ed: embarrassed.
+= День сам вызывает восторг → -ing: exciting. excited — о человеке.
+> Бірінші күн адамға әсер қалдырады → -ing: exciting. Ал excited — адамның өзі.
+= Сначала мнение (lovely), потом факт (modern) → a lovely modern flat.
+> Әуелі пікір (lovely), сосын факті (modern) → a lovely modern flat.
+= smell здесь — связка: какое молоко по запаху? → прилагательное bad.
+> Сүттің иісі қандай? Жаман → smell + bad, -ly жоқ.
+= Числительное ставят после last: the last three questions, а не наоборот.
+> «Соңғы үш сұрақ» дейміз ғой, ағылшынша да сол ретпен: the last three questions.
+= Длина идёт перед цветом, and между ними не ставим → long white.
+> Ұзындығы түсінен бұрын, ортасында and жоқ → long white.
+= feel здесь — связка: какая подушка на ощупь? → прилагательное soft.
+> Жастықты ұстап көрсең, қандай? Жұмсақ → feel + soft.
+= Этот торт вкусно пахнет.
+> Бұл торттан дәмді иіс шығып тұр.
+= По-русски «вкусно», но smell — связка → прилагательное good / delicious.
+> Торттың иісі қандай? → smell + good / delicious, well емес.
+= Он купил большой чёрный кожаный диван.
+> Ол (he) үлкен қара былғары диван сатып алды.
+= Порядок фактов: размер (big) → цвет (black) → материал (leather).
+> Реті: үлкендігі (big) → түсі (black) → неден (leather).
+= Первые три недели были трудными.
+> Алғашқы үш апта қиын болды.
+= По-английски число стоит после first: the first three weeks.
+> «Алғашқы үш» — реті қазақшадай: the first three weeks.
+= Порядок фактов: размер (big) → форма (round) → материал (wooden).
+> Реті: үлкендігі (big) → пішіні (round) → неден (wooden).
+= taste — связка: описываем саму пиццу → прилагательное delicious.
+> Пиццаның дәмі қандай? → taste + delicious, -ly керек емес.
+= Размер (tiny) идёт перед цветом (red), без and.
+> Кішкентай екені (tiny) түсінен (red) бұрын, and жоқ.
+= sound — связка (какой кажется идея?) → прилагательное perfect.
+> Идея қандай естіледі? Тамаша → sound + perfect.
+= Числительное ставят после next: the next two trains.
+> Сан next-тен кейін тұрады: the next two trains.
+= Порядок: мнение (beautiful) → размер (tall) → материал (glass).
+> Реті: пікір (beautiful) → биіктігі (tall) → неден (glass).
+= Пациентка выглядела испуганной перед уколом.
+> Укол алдында науқас қорқып тұрған сияқты көрінді.
+= После look (= выглядеть) — прилагательное: какой она была? → scared.
+> Науқас қандай көрінді? Қорыққан → looked + scared.
+= Как закрыть? close — действие → наречие quietly.
+> Есікті қалай жап дейді? Ақырын → quietly.
+= Слово усиливает прилагательное free → нужно наречие: completely.
+> Қаншалықты тегін? Толықтай → free-дің алдында -ly: completely.
+= look = «выглядеть», описываем человека (какой?) → прилагательное nervous.
+> look — «көріну». Қандай көрініп тұр? Қобалжулы → nervous, -ly жоқ.
+= Как ждали? wait — действие → наречие patiently.
+> Балалар қалай күтті? Шыдамдылықпен → patiently.
+= furnished — причастие, перед ним нужно наречие → fully furnished.
+> furnished — V3, алдында -ly тұрады → fully furnished.
+= Слушай внимательно, пожалуйста.
+> Мұқият тыңдашы, өтінемін.
+= Как слушать? listen — действие → наречие carefully.
+> Қалай тыңдау керек? Мұқият → carefully.
+= Вода невероятно холодная.
+> Су адам сенгісіз суық.
+= Слово усиливает прилагательное cold → наречие с -ly: incredibly.
+> Қаншалықты суық? cold-ты күшейтіп тұрсың → -ly: incredibly.
+= Эта статья плохо написана.
+> Бұл мақала нашар жазылған.
+= Перед причастием written нужно наречие → badly / poorly, не bad.
+> written — V3, алдында bad емес, badly / poorly тұрады.
+= Как решил? solve — действие → наречие easily (y меняется на i).
+> Қалай шешті? Оңай → easily (y орнына i жазылады).
+= feel — связка: какой плед на ощупь? → прилагательное warm, без -ly.
+> Көрпені ұстап көрсең, қандай? Жылы → feel + warm, -ly жоқ.
+= Как мыл руки? wash — действие → наречие thoroughly (= тщательно).
+> Хирург қолын қалай жуды? Мұқият → thoroughly.
+= Слово усиливает прилагательное contagious → нужно наречие: highly.
+> Қаншалықты жұқпалы? contagious-ты күшейтіп тұр → -ly: highly.
+= Она красиво рисует животных.
+> Ол (she) жануарларды әдемі салады.
+= Как рисует? → наречие beautifully; ставим его после объекта (animals).
+> Қалай салады? Әдемі → beautifully, орны animals-тан кейін.
+= Как дышит? Описываем глагол breathing → наречие normally.
+> Науқас қалай дем алып жатыр? Бұрынғыдай, дұрыс → normally.
+= Как объяснил? Описываем глагол explained → наречие clearly.
+> Қалай түсіндірді? Анық → clearly.
+= Как спал? sleep — действие → наречие от good: well.
+> Қалай ұйықтадың? «Қалай?» болса, good емес → well.
+= I was so nervous I could ___ (почти не) speak.
+> I was so nervous I could ___ (зорға) speak.
+= «Почти не мог говорить» → could hardly speak. hard = «усердно, сильно».
+> Қобалжығаннан зорға сөйледі → could hardly speak. hard — «қатты, тырысып».
+= You look tired. Have you been working a lot ___ (в последнее время)?
+> You look tired. Have you been working a lot ___ (соңғы кезде)?
+= «В последнее время» + Present perfect → lately. late значило бы «поздно».
+> «Соңғы кезде» + Present perfect → lately. late десең, «кеш» болып кетеді.
+= «Сильно лил дождь» → rained hard, без -ly. hardly = «почти не».
+> Көшені су басқан, демек қатты жауған → rained hard, -ly жоқ. hardly — «жоқтың қасы».
+= «Почти не было машин» → hardly any. С any сочетается hardly, не almost.
+> Таңғы бесте көлік жоқтың қасы → hardly any. any-мен almost емес, hardly жүреді.
+= Моя бабушка хорошо готовит.
+> Әжем тамақты жақсы пісіреді.
+= Как готовит? → наречие well. Или прилагательное перед существительным: a good cook.
+> Қалай пісіреді? → well. Немесе адамның өзін мақта: a good cook.
+= Я почти не пью кофе.
+> Мен кофе ішпеймін дерлік.
+= «Почти не» → hardly перед глаголом: I hardly drink, без don't.
+> «Ішпеймін дерлік» → hardly етістіктің алдында: I hardly drink, don't керек емес.
+= Почти никто не заметил ошибку.
+> Қатені ешкім дерлік байқамады.
+= «Почти никто» → hardly anybody; отрицание уже в hardly, didn't не нужен.
+> «Ешкім дерлік» → hardly anybody. «Жоқ» hardly-дің ішінде, didn't керек емес.
+= Какое место? Перед существительным place → прилагательное good, не well.
+> Қандай жер? place-тің алдында тұр → well емес, good.
+= hardly ever уже отрицание → doesn't убираем, глагол получает -s.
+> hardly ever-дің ішінде «жоқ» бар → doesn't кетеді, ал етістікке -s қосылады.
+= «Толкай сильно» → push hard, наречие без -ly. hardly = «почти не».
+> Есік ауыр, қатты итер дейді → push hard, -ly жоқ. hardly — «жоқтың қасы».
+= Раз в пять лет = «почти никогда» → hardly ever, отрицание уже в hardly.
+> Бес жылда бір рет — ауырмайды дерлік → hardly ever. «Жоқ» hardly-дің ішінде.
+= Перед причастием behaved нужно наречие well, а не good: well-behaved.
+> behaved — V3, оның алдында good емес, well тұрады: well-behaved.
+= Как прошло собеседование? Описываем глагол went → наречие well.
+> Сұхбат қалай өтті? went-ке «қалай?» деп сұрадың → well.
+= Я вчера поздно лёг спать.
+> Мен кеше кеш жаттым.
+= «Поздно» → late без -ly. lately = «в последнее время».
+> «Кеш» → late, -ly қоспа. lately — «соңғы кезде».
+= Tom has ___ (такой) a strange accent!
+> Tom has ___ (сондай) a strange accent!
+= Дальше a + прилагательное + существительное (a strange accent) → such.
+> Артында a + қандай? + зат тұр (a strange accent) → such.
+= Дальше только прилагательное heavy без существительного → so … that.
+> heavy-ден кейін зат жоқ → so … that.
+= Where did you find ___ (такие) comfortable shoes?
+> Where did you find ___ (мұндай) comfortable shoes?
+= Прилагательное + существительное во мн. ч. (comfortable shoes) → such без a.
+> shoes — бірнешеу, алдында comfortable тұр → such, a жоқ.
+= После loud нет существительного → so loud that…
+> loud-тан кейін зат жоқ → so loud that…
+= Есть существительное city → such a + прилагательное + существительное.
+> city бар → such a + қандай? + зат.
+= Это такой лёгкий вопрос!
+> Бұл — сондай оңай сұрақ!
+= Прилагательное + существительное → such an (easy начинается с гласного звука).
+> Сұрақ туралы айтып тұрсың → such an (easy дауысты дыбыстан басталады).
+= Мне так холодно!
+> Мен сондай тоңып тұрмын!
+= Только прилагательное cold, без существительного → so.
+> Тек cold, артында зат жоқ → so.
+= Было так много снега, что школу закрыли.
+> Қардың көп болғаны сонша, мектепті жауып қойды.
+= snow неисчисляемое, «так много» → so much … (that); или such a lot of snow.
+> snow саналмайды, «көп болғаны сонша» → so much … (that); such a lot of snow десең де болады.
+= Есть существительное dog → such a big dog; a so — ошибка.
+> dog тұр → such a big dog. a so деп айтпайды.
+= После funny нет существительного → so funny. such требует существительного.
+> funny-ден кейін зат жоқ → so funny. such-қа зат керек.
+= Есть существительное advice → such; оно неисчисляемое, поэтому без a.
+> advice тұр → such. Ол саналмайды, сондықтан a жоқ.
+= Дальше a + прилагательное + существительное (a noisy hotel) → such … that.
+> Ары қарай a + қандай? + зат (a noisy hotel) → such … that.
+= Есть существительное voice → such a gentle voice; a so — ошибка.
+> voice бар → such a gentle voice. a so деген қате.
+= После пропуска прилагательное deep без существительного, дальше that → so.
+> Жалғыз deep, зат жоқ, артында that → so.
+= Это была такая скучная лекция!
+> Бұл сондай іш пыстырарлық лекция болды!
+= Прилагательное + существительное → such a boring lecture; без существительного → so boring.
+> Лекцияны атасаң → such a boring lecture; жай «іш пыстырады» десең → so boring.
+= «Недостаточно тёплое» → enough после прилагательного: warm enough.
+> Астананың қысына жылуы жетпейді → enough warm-нан кейін: warm enough.
+= Чашек не хватает → enough перед существительным: enough cups.
+> Кесе жетпей тұр. cups — зат, enough оның алдында: enough cups.
+= too + прилагательное + to + глагол: too salty to eat.
+> «Жеуге тым тұзды» → too + қандай? + to + етістік: too salty to eat.
+= «Слишком маленький, чтобы кататься» → too + прилагательное + to.
+> «Мінуге тым кішкентай» → too + қандай? + to.
+= flour — существительное, поэтому enough стоит перед ним: enough flour.
+> flour — «ұн», зат. enough оның алдында: enough flour.
+= Он недостаточно быстро бегает.
+> Ол (he) жеткілікті жылдам жүгірмейді.
+= fast здесь наречие, enough ставим после него: fast enough.
+> Қалай жүгіреді? fast. enough соның артында: fast enough.
+= Слишком поздно, чтобы ей звонить.
+> Оған (her) звондауға тым кеш.
+= «Слишком поздно, чтобы…» → too + прилагательное + to + глагол: too late to call.
+> «Звондауға тым кеш» → too + қандай? + to + етістік: too late to call.
+= Эта комната недостаточно тёплая для ребёнка.
+> Бұл бөлме балаға жеткілікті жылы емес.
+= Прилагательное + enough + for + кто: warm enough for a child.
+> Қандай? + enough + for + кімге: warm enough for a child.
+= Кровать уже названа подлежащим, поэтому it убираем, а предлог on остаётся.
+> Төсекті басында айттың, it кетеді. Ал on орнында қалады.
+= light — прилагательное, enough ставят после него: light enough.
+> Чемодан қандай? light. enough соның артында: light enough.
+= «Недостаточно чистая, чтобы зашить» → not + прилагательное + enough + to.
+> «Жабатындай таза емес» → not + қандай? + enough + to.
+= Микроскопов не хватает на всех → enough перед существительным: enough microscopes.
+> Микроскоп бәріне жетпейді. Зат болған соң enough алдында: enough microscopes.
+= Эта рубашка слишком маленькая, чтобы её носить.
+> Бұл жейде киюге тым кішкентай.
+= too small to wear: «её» (it) в конце не повторяем, рубашка уже подлежащее.
+> too small to wear: соңына it қоспа, жейдені басында айттың.
+= Sorry, I'm ___ (слишком занят) to help you right now.
+> Sorry, I'm ___ (тым бос емеспін) to help you right now.
+= «Слишком занят, чтобы помочь» → too + прилагательное + to: too busy to help.
+> «Тым бос емеспін, көмектесе алмаймын» → too + қандай? + to: too busy to help.
+= sharp — прилагательное, enough идёт после него: sharp enough.
+> Пышақ қандай? sharp. enough соның артына барады: sharp enough.
+= Дальше артикль an → только quite: quite an achievement. pretty перед артиклем не ставят.
+> Артында an тұр → тек quite: quite an achievement. pretty артикльдің алдына шықпайды.
+= «Не совсем расслышал» → not quite перед глаголом catch; pretty с глаголами не сочетается.
+> Атын толық естімей қалды → not quite, catch-тің алдында. pretty етістікпен жүрмейді.
+= The film was ___ (довольно) boring. I nearly fell asleep.
+> The film was ___ (біршама) boring. I nearly fell asleep.
+= «Довольно скучный» → rather / quite / pretty / fairly boring. О плохом часто говорят rather.
+> «Іш пыстырарлықтау» → rather / quite / pretty / fairly boring. Жақпаған нәрсеге көбіне rather дейді.
+= quite ставят перед артиклем, прилагательное после него: quite a small village.
+> Алдымен quite, сосын a, содан кейін small: quite a small village.
+= «Совершенно достаточно, хватит» → quite в значении «полностью»: quite enough.
+> «Болды, әбден жетер!» → мұнда quite — «әбден»: quite enough.
+= Это довольно трудный вопрос.
+> Бұл — біршама қиын сұрақ.
+= quite ставим перед a, pretty и fairly — после a, rather — и так, и так.
+> quite a-ның алдында, pretty мен fairly — артында, rather — екеуіне де келеді.
+= Асель совершенно согласна с врачом.
+> Әсел дәрігермен толық келіседі.
+= «Совершенно согласна» → quite agrees. agree — глагол, is перед ним не нужен.
+> «Толық келіседі» → quite agrees. agree — етістік, алдына is қойма.
+= Мне вполне нравится моя новая работа.
+> Жаңа жұмысым маған біршама ұнайды.
+= «Вполне нравится» → quite like: quite стоит прямо перед глаголом.
+> «Біршама ұнайды» → quite like: quite етістіктің дәл алдында.
+= quite ставят перед a: quite a long film. pretty и fairly — после a.
+> quite a-ның алдына шығады: quite a long film. pretty мен fairly — a-дан кейін.
+= «Не совсем готов» → quite сразу после not, перед прилагательным ready.
+> «Әлі толық дайын емес» → not-тан кейін бірден quite, сосын ready.
+= «Довольно давно» → for quite a while: quite стоит перед артиклем.
+> «Көптен бері» → for quite a while: quite артикльдің алдында.
+= С «абсолютным» словом impossible quite значит «совершенно»; fairly тут слишком слабое.
+> impossible жартылай болмайды, quite — «мүлде». fairly мұнда тым әлсіз.
+= Квартира была довольно дорогой.
+> Пәтер біршама қымбат болды.
+= «Довольно» перед прилагательным → quite / pretty / fairly / rather expensive.
+> «Біршама» expensive-тің алдында тұрады → quite / pretty / fairly / rather expensive.
+= «Ещё то испытание» → quite a + существительное: quite a challenge.
+> «Оңай шаруа болған жоқ» → quite a + зат: quite a challenge.
+= Новый врач довольно молодой.
+> Жаңа дәрігер біршама жас.
+= «Довольно» → quite / pretty (разговорное) / fairly / rather перед young.
+> «Біршама» → quite / pretty (ауызекі) / fairly / rather, young-ның алдында.
+= slim: одна гласная + одна согласная, поэтому удваиваем m: slimmer. Дальше than.
+> slim: соңы «бір дауысты + бір дауыссыз», m екі рет жазылады: slimmer. Артында than тұр.
+= complicated — длинное слово, поэтому more complicated, без -er.
+> complicated — ұзын сөз → more complicated, -er қоспайсың.
+= good — неправильное прилагательное: good → better; gooder не бывает.
+> good ережеге бағынбайды: good → better. gooder деген жоқ.
+= Как вести машину? Нужно наречие на -ly, сравнение через more: more carefully.
+> Көлікті қалай айда дейді? -ly керек, оған more қосылады: more carefully.
+= bad — неправильное прилагательное: bad → worse, дальше than.
+> bad — бұрыс сөз: bad → worse, артында than.
+= Мой отец ниже меня.
+> Әкемнің бойы менен аласа.
+= О росте говорят short (не low): shorter; после сравнения — than me / than I am.
+> Адамның бойы туралы low емес, short: shorter. «Менен» — than me / than I am.
+= Для меня сон важнее кофе.
+> Мен үшін ұйқы кофеден маңыздырақ.
+= important — длинное слово → more important; «чем кофе» → than coffee.
+> important — ұзын сөз → more important; «кофеден» → than coffee.
+= Пациенту сегодня лучше.
+> Науқас бүгін өзін жақсырақ сезініп жатыр.
+= О самочувствии: feels / is better. Подлежащее — the patient, better от слова well.
+> Денсаулық туралы: feels / is better. Сөйлем the patient-тен басталады, better — well-ден шыққан.
+= light — односложное прилагательное, поэтому lighter, а не more light.
+> light — бір буын, сондықтан more light емес, lighter.
+= good — исключение: сравнительная степень better, а не more good.
+> good — ерекше сөз: more good емес, better.
+= effective — длинное слово, поэтому more effective; -er к нему не добавляют.
+> effective — ұзын сөз → more effective, -er қосылмайды.
+= sad: одна гласная + одна согласная → удваиваем d: sadder, затем than.
+> sad: соңы «бір дауысты + бір дауыссыз» → d екі рет: sadder, сосын than.
+= Этот препарат опаснее, чем тот.
+> Бұл дәрі анадан қауіптірек.
+= dangerous — длинное слово → more dangerous; «чем тот» → than that one.
+> dangerous — ұзын сөз → more dangerous; «анадан» → than that one.
+= slow — короткое прилагательное, дальше than → slower.
+> slow — қысқа сөз, артында than → slower.
+= Наречие hard короткое → harder, а не more hard.
+> hard «қалай?» десең де қысқа → more hard емес, harder.
+= Online courses are ___ (намного) cheaper than private lessons.
+> Online courses are ___ (әлдеқайда) cheaper than private lessons.
+= «Намного» перед сравнительной степенью cheaper → much / a lot / far, но не very.
+> «Әлдеқайда арзан» → cheaper-дің алдына much / a lot / far, very емес.
+= «Больше не работает» → not … any longer / any more.
+> «Енді мұнда істемейді» → not … any longer / any more.
+= «Чем усерднее…, тем сильнее…» → the + сравнительная степень: the harder.
+> «Неғұрлым қатты жаттықсаң, соғұрлым күшті боласың» → the тұр, артынан -er: the harder.
+= «Всё длиннее» → повтор сравнительной степени: longer and longer.
+> Көктем келді, күн барған сайын ұзарып жатыр → longer and longer.
+= О члене семьи перед существительным → elder sister. than тут не нужен.
+> «Әпкесі» деп тұр, адамның алдында → elder sister. than мұнда керек емес.
+= Сегодня намного теплее.
+> Бүгін әлдеқайда жылырақ.
+= «Намного теплее» → much / a lot / far warmer; very warmer — ошибка.
+> «Әлдеқайда жылы» → much / a lot / far warmer, very warmer емес.
+= Чем дольше я жду, тем больше нервничаю.
+> Неғұрлым ұзақ күтсем, соғұрлым көп қобалжимын.
+= «Чем…, тем…» → the longer…, the more nervous: the нужен в обеих частях.
+> «Неғұрлым…, соғұрлым…» → the longer…, the more nervous: екі жақта да the тұрады.
+= Всё больше врачей используют искусственный интеллект.
+> Барған сайын көбірек дәрігер жасанды интеллектті қолданып жатыр.
+= «Всё больше» + существительное → more and more: more and more doctors.
+> «Барған сайын көбірек дәрігер» → more and more doctors.
+= very с shorter не сочетается; усиливаем через much / a lot / far.
+> very мен shorter бірге жүрмейді. much / a lot / far керек.
+= «Чем меньше…, тем хуже…» → the нужен и во второй части: the worse.
+> «Неғұрлым аз…, соғұрлым нашар…» → екінші жаққа да the керек: the worse.
+= Боль постепенно усиливается → повтор сравнительной степени: worse and worse.
+> Арқасы барған сайын қатты ауырып барады → worse and worse.
+= «Чем оживлённее…, тем больше…» → the + сравнительная степень: busy → busier.
+> «Жолда көлік неғұрлым көп болса, апат та соғұрлым көп» → the тұр, артынан -er: busy → busier.
+= Перед heavier вместо very ставим much / a lot / far.
+> heavier-ді very күшейтпейді, much / a lot / far керек.
+= Чем старше пациент, тем выше риск.
+> Науқастың жасы неғұрлым үлкен болса, қауіп соғұрлым жоғары.
+= «Чем…, тем…» → the + сравн. степень в обеих частях: the older…, the higher…
+> «Неғұрлым үлкен…, соғұрлым жоғары…» → екі рет the: the older…, the higher…
+= «Ничуть не легче» → not + any + сравнительная степень: isn't any easier.
+> Дем алуы еш жеңілдеген жоқ → not + any + easier: isn't any easier.
+= «Как только доберёшься» → as soon as + настоящее время.
+> «Үйге жеткен бойда» → as soon as + осы шақ.
+= «Такой же, как» → the same as, а не the same like.
+> «Менікімен бірдей» → the same as, the same like емес.
+= «Не такой смешной, как» → not as funny as; в отрицании можно и so.
+> «Кітаптағыдай күлкілі емес» → not as funny as. «Жоқ» дегенде so да болады.
+= «В два раза больше кофе» → twice as much coffee as.
+> «Әріптестерінен екі есе көп кофе ішеді» → twice as much coffee as.
+= После than в разговорной речи — объектное местоимение: than us (или than we do).
+> than тұр, ауызекіде артынан us келеді: than us (немесе than we do).
+= Мой телефон не такой новый, как твой.
+> Менің телефоным сенікіндей жаңа емес.
+= «Не такой…, как» → not as new as; «твой» без существительного → yours.
+> «Сенікіндей жаңа емес» → not as new as. «Сенікі» десең, артына зат қоймайсың → yours.
+= Позвони врачу как можно скорее.
+> Дәрігерге мүмкіндігінше тезірек звонда.
+= «Как можно скорее» → as soon as possible, as с обеих сторон.
+> «Мүмкіндігінше тезірек» → as soon as possible, as екі жақта да тұрады.
+= Мы с ней одного роста.
+> Ол (she) екеуміздің бойымыз бірдей.
+= «Одного роста» → the same height; если называешь, с кем, добавь as me.
+> «Бойымыз бірдей» → the same height. Кіммен екенін айтсаң, as me қос.
+= «Не такая мягкая, как» → not as / so soft as; like здесь не подходит.
+> «Менікіндей жұмсақ емес» → not as / so soft as. like мұнда жарамайды.
+= После the same + существительное идёт as, а не like: the same gym as.
+> Екеуі бір спортзалға барады. the same gym деп бастадың ғой, арты like емес, as: the same gym as.
+= «В два раза длиннее» → twice as long as: twice + as + прилагательное + as.
+> «Екі есе ұзын» → twice as long as: басында twice, қалғаны кәдімгі as … as.
+= «Не такой строгий, как» → not as strict as; в отрицании можно и so.
+> «Бұрынғысындай қатал емес» → not as strict as. «Жоқ» дегенде so да болады.
+= Её расписание такое же, как наше.
+> Оның (her) кестесі біздікімен бірдей.
+= «Такое же, как» → the same as; «наше» без существительного → ours.
+> «Бірдей» → the same as. «Біздікі» десең, артына зат қоймайсың → ours.
+= «Ещё не такая опытная, как» → not as / so experienced as.
+> «Әлі Әселдей тәжірибелі емес» → not as / so experienced as.
+= «Такая же, как» → the same as; like после the same не ставят.
+> «Өткен аптадағыдай» → the same as. the same тұрса, like айтылмайды.
+= bad — исключение: bad → worse → the worst. Сравниваем со всеми шутками вечера.
+> Кеш бойғы әзілдің ең нашары. bad — өзгеше сөз: bad → worse → the worst.
+= После превосходной степени период времени идёт с of: of the winter.
+> «Қыстың ең суық түні». Қыс — уақыт → of the winter.
+= Старший из четырёх → the oldest; о членах семьи можно и the eldest.
+> Төртеуінің үлкені → the oldest. Отбасы ғой, the eldest десең де болады.
+= После превосходной степени страна идёт с in: in Kazakhstan.
+> «Қазақстандағы ең биік ғимарат». Ел — жер → in Kazakhstan.
+= one of the + превосходная степень + множественное число: oldest paintings.
+> «Ең ескі суреттердің бірі», сурет бірнешеу → one of the oldest paintings.
+= Это самая маленькая страна в мире.
+> Бұл — әлемдегі ең кішкентай ел.
+= small — короткое слово → the smallest; место с предлогом in: in the world.
+> small — қысқа сөз → the smallest. Қайда? → in the world.
+= Это самая скучная книга, которую я когда-либо читал.
+> Бұл — осы күнге дейін оқыған ең қызықсыз кітабым.
+= Превосходная степень + Present perfect с ever: the most boring book I've ever read.
+> «Осы күнге дейін оқыған» → Present perfect пен ever: the most boring book I've ever read.
+= Она одна из самых умных студенток в группе.
+> Ол (she) — топтағы ең ақылды студенттердің бірі.
+= После one of the + превосходная степень нужно множественное число: students.
+> «Студенттердің бірі» → one of the… деп бастайсың, соңы бірнешеу: students.
+= big — короткое слово: the biggest с удвоением g, без most.
+> big — қысқа сөз: the biggest, g екі рет жазылады. most керек емес.
+= Сравниваем со всей командой → превосходная степень the worst, а не worse.
+> Бүкіл команданың ең нашары, «нашарырақ» емес → worse емес, the worst.
+= easy — двусложное на -y → easiest. Сравниваем со всеми вопросами теста.
+> Тесттегі ең оңай сұрақ. easy -y-ге бітеді → easiest.
+= dangerous — длинное слово → the most dangerous; после one of the — diseases.
+> dangerous — ұзын сөз → the most dangerous. one of the тұр, сондықтан diseases — бірнешеу.
+= short — короткое прилагательное: the shortest, без most.
+> short — қысқа сөз: the shortest, most керек емес.
+= Крупнее всех артерий тела → превосходная степень короткого слова: the largest.
+> Денедегі артерияның ең үлкені, large — қысқа сөз → the largest.
+= Это был самый длинный день в моей жизни.
+> Бұл өмірімдегі ең ұзақ күн болды.
+= long → the longest; период после превосходной степени — of my life.
+> long → the longest. «Өмірімдегі» — уақыт → of my life.
+= Дополнение her email сразу после checks, а every hour — в конце.
+> checks пен her email қатар тұрады, every hour соңында.
+= Сначала место (to the pool), потом время (on Saturdays).
+> Алдымен «қайда?» (to the pool), сосын «қашан?» (on Saturdays).
+= Дополнение anatomy сразу после knows, а very well — после дополнения.
+> knows дедің бе, бірден «нені?» айт — anatomy. very well содан кейін.
+= Мне очень нравится эта музыка.
+> Бұл музыка маған қатты ұнайды.
+= very much ставим после дополнения: like this music very much. Можно и really like.
+> very much соңында: like this music very much. really like десең де болады.
+= Я езжу в Астану раз в месяц.
+> Астанаға айына бір рет барамын.
+= Сначала место (to Astana), потом частота (once a month).
+> Алдымен «қайда?» (to Astana), сосын «қанша рет?» (once a month).
+= Он хорошо играет в шахматы.
+> Ол (he) шахматты жақсы ойнайды.
+= Дополнение chess сразу после plays, наречие well — в конце.
+> plays бен chess қатар, well соңында.
+= Вчера я купил эту книгу в аэропорту.
+> Кеше бұл кітапты әуежайда сатып алдым.
+= Порядок: купил + что (this book) + где (at the airport) + когда (yesterday).
+> bought + нені? (this book) + қайда? (at the airport) + қашан? (yesterday).
+= Дополнение her mother стоит сразу после calls; every day — в конце или в начале.
+> calls бен her mother ажырамайды. every day не соңында, не басында.
+= Сначала куда (to Canada), потом когда (last year). Время можно вынести в начало.
+> Алдымен «қайда?» (to Canada), сосын «қашан?» (last year). Уақытты басына шығарсаң да болады.
+= carefully не ставим между глаголом и дополнением: read the instructions carefully.
+> carefully read пен the instructions-дың арасына кірмейді: read the instructions carefully.
+= Порядок: met + кого (Arman) + где (in the library) + когда (this morning).
+> met + кімді? (Arman) + қайда? (in the library) + қашан? (this morning).
+= После глагола движения сначала место (to the lake), потом время (tomorrow).
+> Алдымен «қайда?» (to the lake), сосын «қашан?» (tomorrow).
+= Моя бабушка очень хорошо готовит плов.
+> Әжем палауды өте жақсы жасайды.
+= Дополнение plov сразу после cooks, а very well — в конце.
+> cooks пен plov қатар, very well ең соңында.
+= Глагол и дополнение рядом: finish the report, потом срок — by Friday.
+> finish пен the report қатар тұрады, мерзімі содан кейін — by Friday.
+= Дополнение my temperature сразу после takes; every morning — в конце или в начале.
+> takes пен my temperature қатар. every morning не соңында, не басында.
+= always ставим после be, и сам глагол am не пропускаем: I am always hungry.
+> always am-нан кейін тұрады, ал am-ды тастап кетуге болмайды: I am always hungry.
+= all в значении «все» стоит после be: We were all happy.
+> «Бәріміз» — all, were-ден кейін: We were all happy.
+= already стоит после has, а дополнение — сразу после finished.
+> already has-тан кейін, ал finished-тен кейін бірден «нені?» айтасың.
+= Она никогда не бывает дома.
+> Ол (she) ешқашан үйде болмайды.
+= never ставим после be: She is never at home. Второе отрицание не нужно.
+> is-тен кейін never: She is never at home. never-дің өзі «жоқ» деп тұр, not қоспа.
+= Я тоже говорю по-казахски.
+> Мен де қазақша сөйлеймін.
+= also стоит перед обычным глаголом speak; too и as well — в конце.
+> also speak-тің алдында, ал too мен as well ең соңында.
+= Она всё ещё живёт с родителями?
+> Ол (she) әлі ата-анасымен тұра ма?
+= still ставим после подлежащего, перед основным глаголом: Does she still live…?
+> still she-ден кейін, етістіктің алдында: Does she still live…?
+= Мы все были дома.
+> Бәріміз үйде болдық.
+= all («все») ставим после be: We were all at home.
+> «Бәріміз» — all, were-ден кейін: We were all at home.
+= always ставим перед обычным глаголом: always forgets.
+> forgets — жай етістік, always соның алдында: always forgets.
+= Наречие ставим после первого вспомогательного: have never been.
+> have been — екі сөз, never ортасында: have never been.
+= probably ставим перед won't: It probably won't rain.
+> probably won't-тың алдында: It probably won't rain.
+= always ставим перед обычным глаголом: always checks, без лишнего is.
+> checks — жай етістік, always алдында, is артық: always checks.
+= Наречие стоит после первого вспомогательного: has never broken.
+> has broken — екі сөз, never ортасында: has never broken.
+= С be наречие also ставим после глагола: it was also expensive.
+> was тұр ғой, also соның артында: it was also expensive.
+= Глагол из двух частей → наречие после первой: has never been.
+> has been — екі сөз, never біріншісінен кейін: has never been.
+= all стоит перед основным глаголом: We all know. С be было бы после: We are all…
+> know — жай етістік, all соның алдында: We all know. are болса, артында болар еді: We are all…
+= Обычный вопрос «уже забронировал?» → yet в конце; already возможно, если ты удивлён.
+> «Броньдап қойдың ба?» деп жай сұрап тұр → yet, соңында. Таңғалсаң, already де болады.
+= Кошку покормили раньше, чем ты об этом подумал → already после have.
+> Мысыққа тамақ беріп қойған, енді бермей-ақ қой дейді → already, have-тен кейін.
+= Игра всё продолжается → still; в вопросе с be ставим после подлежащего.
+> Екі сағат өтті, ойын әлі бітпеген → still. Сұрақта you-дан кейін тұрады.
+= Раньше грызла ногти, теперь нет → not … any more в конце.
+> Бұрын тырнағын тістейтін, енді тістемейді → not … any more, соңында.
+= До сих пор нет ответа, и это раздражает → still перед hasn't.
+> Үш күн болды, әлі жауап жоқ, ренжіп отыр → still, hasn't-тың алдында.
+= Она всё ещё на работе.
+> Ол (she) әлі жұмыста.
+= Ситуация продолжается → still, место — сразу после be.
+> Кеткен жоқ, әлі сонда → still, be-ден кейін бірден.
+= Мы ещё не купили билеты.
+> Біз әлі билет алған жоқпыз.
+= «Ещё не» → not … yet: покупку ждём, yet стоит в конце.
+> «Әлі алған жоқпыз» → not … yet: алатын ойымыз бар, yet соңында.
+= Мой брат больше не курит.
+> Ағам енді темекі шекпейді.
+= Раньше курил, теперь нет → not … any more в конце или no longer перед глаголом.
+> Бұрын шегетін, енді қойған → not … any more соңында немесе no longer етістіктің алдында.
+= still стоит перед hasn't: She still hasn't called. Или yet в конце.
+> still hasn't-тың алдында тұрады: She still hasn't called. Немесе соңына yet қой.
+= «Больше не» перед глаголом → no longer, а не no more.
+> «Енді жоқ» етістіктің алдында тұрса, no more емес, no longer.
+= Малышка по-прежнему в реанимации, ситуация не изменилась → still после be.
+> Бөпе әлі реанимацияда жатыр, ештеңе өзгерген жоқ → still, be-ден кейін.
+= Наркоз пока действует, ждём, когда пройдёт → not … yet в конце.
+> Наркоз әлі тараған жоқ, күтіп отырмыз → not … yet, соңында.
+= Я больше не боюсь собак.
+> Мен енді иттерден қорықпаймын.
+= Страх прошёл → not … any more в конце или no longer после be.
+> Бұрын қорқатын, енді қорықпайды → not … any more соңында немесе no longer be-ден кейін.
+= В вопросе yet уходит в конец: seen your X-ray yet? С удивлением можно already.
+> Сұрақта yet соңына кетеді: seen your X-ray yet? «Көріп те қойды ма?» деп таңғалсаң, already.
+= Пациент уже принял таблетки.
+> Науқас таблеткаларды ішіп қойды.
+= «Уже» в утверждении → already между has и taken; yet тут не подходит.
+> «Ішіп қойды» → already, has пен taken-нің ортасында. yet мұнда келмейді.
+= He can sleep anywhere, ___ (даже) on a noisy bus. It's amazing!
+> He can sleep anywhere, ___ (тіпті) on a noisy bus. It's amazing!
+= Спать в шумном автобусе — это неожиданно → even перед on a noisy bus.
+> Шулы автобуста ұйықтай алатын адамға кім таңғалмайды → even, on a noisy bus-тың алдында.
+= «Даже если» стоит целое состояние → even if + предложение.
+> «Құны аспандап тұрса да, аламын» дейді → even if + сөйлем.
+= Today's lecture was ___ (ещё / long) than yesterday's.
+> Today's lecture was ___ (одан да / long) than yesterday's.
+= «Ещё длиннее» → even + сравнительная степень: long → longer.
+> «Одан да ұзақ» → even + салыстыру: long → longer.
+= Дальше предложение she lives, это факт → even though = «хотя».
+> Артында she lives, тұтас сөйлем, оның үстіне рас → even though: «көрші тұрса да».
+= even стоит после вспомогательного couldn't и перед глаголом lift.
+> even couldn't-тан кейін, lift-тің алдында тұрады: «көтере де алмадым».
+= Даже наша собака любит бананы.
+> Тіпті біздің ит те бананды жақсы көреді.
+= Удивляет именно собака → even ставим прямо перед our dog.
+> Бананды ит жейді деп кім ойлаған → even тура our dog-тың алдында.
+= Она даже не открыла моё письмо.
+> Ол (she) тіпті хатымды ашқан да жоқ.
+= «Даже не» → even после didn't и перед глаголом open.
+> «Ашқан да жоқ» → even didn't-тан кейін, open-ның алдында.
+= Мы будем играть, даже если станет холодно.
+> Тіпті күн суытып кетсе де, ойнаймыз.
+= «Даже если» → even if; о будущем после него Present simple: gets, без will.
+> «Суытып кетсе де» → even if. Артынан Present simple: gets, will қоймайсың.
+= Дальше целое предложение he has a car → even though, одного even мало.
+> Артында he has a car, тұтас сөйлем → even though, жалаң even жетпейді.
+= longer уже сравнительная степень, more лишнее → even longer.
+> longer-дің өзі «ұзағырақ», more артық → even longer.
+= earlier — уже сравнительная степень, усиливаем её словом even: «ещё раньше».
+> Әсел ерте келді, Арман «одан да ерте» → earlier-дің алдына even.
+= «Даже не взяла пальто» → even между didn't и глаголом take.
+> «Пальтосын да алмай кетті» → even didn't пен take-тің ортасында.
+= Перед предложением our flight was delayed нужно even though / although, а не even.
+> our flight was delayed — тұтас сөйлем. Оған even емес, even though / although керек.
+= Дальше только существительное my uncle, без глагола → просто even.
+> Артында жай ғана my uncle, етістігі жоқ → жалғыз even жетеді.
+= Даже врачи не заметили эту ошибку.
+> Тіпті дәрігерлер де бұл қатені байқамады.
+= Подчёркиваем подлежащее «врачи» → even в начале, перед the doctors.
+> «Тіпті дәрігерлер де» → even ең басында, the doctors-тың алдында.
+= После пропуска только существительное its high price → Despite / In spite of.
+> Артында its high price ғана, етістік жоқ → Despite / In spite of.
+= Дальше предложение I had set → Although / Though / Even though.
+> Артында I had set, «кім + етістік» → Although / Though / Even though.
+= in spite всегда идёт с of, затем -ing: in spite of having.
+> in spite of-сыз жүрмейді, артынан -ing: in spite of having.
+= objections — существительное, глагола после него нет → despite, без of.
+> objections — жалғыз сөз, артында етістік жоқ → despite, of қоспай.
+= Дальше подлежащее и глагол: the instructions were → Although.
+> the instructions were — тұтас сөйлем → Although.
+= Несмотря на страх, она прыгнула в воду.
+> Қорыққанына қарамастан, ол (she) суға секірді.
+= «Несмотря на страх» — без глагола → despite / in spite of + существительное или -ing.
+> «Қорыққанына қарамастан» → despite / in spite of + жалғыз сөз немесе -ing.
+= Хотя суп был холодный, я его съел.
+> Сорпа суық болса да, оны іштім. (ate)
+= «Хотя» + предложение «суп был холодный» → although / even though the soup was cold.
+> «Суық болса да» → although / even though the soup was cold. Байқа: ағылшындар сорпаны «жейді» — ate.
+= Эта куртка дорогая. Хотя она очень тёплая.
+> Бұл күрте қымбат. Дегенмен ол өте жылы.
+= Второе предложение — оговорка «впрочем» → though в конце фразы.
+> «Дегенмен» деп жақсы жағын қоса салды → though, сөйлемнің соңында.
+= После despite предлог of не нужен; of бывает только в in spite of.
+> despite-ке of керек емес, ол тек in spite of-та бар.
+= he was nervous — предложение → Although; после in spite of нужно being nervous.
+> he was nervous — тұтас сөйлем → Although. in spite of қалсын десең: being nervous.
+= the terrible reviews — существительное без глагола → Despite.
+> the terrible reviews-тің артында етістік жоқ → Despite.
+= Nobody clapped ___ (хотя) the concert was great.
+> Nobody clapped ___ (-са да) the concert was great.
+= Дальше предложение the concert was great → although / though / even though.
+> Артында the concert was great, тұтас сөйлем → although / though / even though.
+= Несмотря на пробки, мы приехали вовремя.
+> Кептелістерге қарамастан, біз уақытында жеттік.
+= «Несмотря на» + существительное «пробки» → despite / in spite of the traffic.
+> «Кептелістерге қарамастан» → despite / in spite of the traffic.
+= После пропуска -ing (having) без подлежащего → Despite / In spite of.
+> Артында having, «кім» жоқ → Despite / In spite of.
+= Несмотря на жару, они играли в футбол.
+> Ыстыққа қарамастан, олар футбол ойнады.
+= the heat — существительное → despite / in spite of; с глаголом: although it was hot.
+> the heat — жалғыз сөз → despite / in spite of. Етістікпен айтсаң: although it was hot.
+= После in case о будущем — Present simple: Dana wakes up, без will.
+> Дана түнде оянып кетсе деп, шамды қосып қояды. Present simple: Dana wakes up, will жоқ.
+= Last night — рассказ о прошлом → после in case Past simple: wanted.
+> Last night — бәрі кеше болған → in case-тен кейін Past simple: wanted.
+= Официальное «в случае плохой погоды» → In case of + существительное.
+> Ресми хабарландыру, «ауа райы бұзылған жағдайда» → In case of + bad weather.
+= Рубашку кладёшь заранее, вдруг прольёшь кофе → in case + предложение.
+> Кофе төгіп алсаң деп, көйлекті алдын ала саласың → in case + сөйлем.
+= Пойдём пешком, только если опоздаем: это условие, а не подготовка → if.
+> Автобустан қалсақ қана жаяу барамыз. Дайындалып жатқан жоқ, жай шарт → if.
+= Возьми тёплую куртку на случай, если похолодает.
+> Күн суытып кетсе деп, жылы күрте ал.
+= «На случай, если» → in case + Present simple: it gets cold, без will.
+> «Суытып кетсе деп» → in case + Present simple: it gets cold, will жоқ.
+= Я сделал копию паспорта на всякий случай.
+> Керек болып қалар деп, паспортымның көшірмесін жасап алдым.
+= «На всякий случай» → just in case, обычно в конце фразы.
+> «Керек болып қалар деп» → just in case, көбіне ең соңында.
+= В случае землетрясения не паникуйте.
+> Жер сілкінген жағдайда паникаға берілмеңіз.
+= Официальная инструкция, дальше существительное earthquake → in case of.
+> Ресми нұсқаулық, артында жалғыз earthquake → in case of.
+= После in case о будущем will не ставим → the café is busy.
+> Орын болмай қалуы алда болса да, will қоймайсың → the café is busy.
+= you feel sick — предложение, поэтому of лишнее → in case you feel sick.
+> you feel sick — тұтас сөйлем, of артық → in case you feel sick.
+= Подписываешь пальто заранее, вдруг кто-то его перепутает → in case.
+> Біреу шатастырып алып кетсе деп, пальтоңа атыңды алдын ала жазасың → in case.
+= Речь о будущем, но после in case — Present simple: the vet calls.
+> Әлі звондаған жоқ, бірақ in case тұр ғой, Present simple: the vet calls.
+= После in case о будущем — настоящее время: you want, без will.
+> Қайтарғың келіп қалса деп, чекті сақтайсың. will жоқ: you want.
+= Запираем заранее, вдруг ребёнок попробует открыть → in case + предложение.
+> Бала ашып жүрмесін деп, алдын ала құлыптап қояды → in case + сөйлем.
+= После in case о будущем — Present simple; a player → gets.
+> Ойыншы жарақат алып қалса деп күтіп тұрады. Present simple, a player — біреу → gets.
+= «Не буди, если это не что-то срочное» → unless = if … not.
+> «Шұғыл бірдеңе болмаса, оятпа» → unless = if … not.
+= После as long as о будущем — Present simple: it is quiet, без will.
+> «Тыныш жүрсе болды» → as long as, артынан Present simple: it is quiet, will жоқ.
+= «Если не забронируем сегодня», будет дороже → Unless, отрицание уже внутри.
+> «Бүгін броньдамасақ», қымбаттап кетеді → Unless, «-ма» оның ішінде.
+= Не слышу, если ты НЕ говоришь громче → unless = if … not.
+> Қаттырақ айтпасаң, естімеймін → unless = if … not.
+= Щенка можно оставить при условии ежедневных прогулок → as long as.
+> Күнде серуендететін болсаң, күшік сенікі. Шарты осы → as long as.
+= Я не усну, если ты не выключишь музыку.
+> Музыканы өшірмесең, ұйықтай алмаймын.
+= «Если не» → unless + утвердительный глагол: unless you turn off, без don't.
+> «Өшірмесең» → unless + жай етістік: unless you turn off, don't жоқ.
+= Можешь пожить у нас при условии, что будешь мыть посуду.
+> Ыдыс жуып жүресің деген шартпен бізде тұра аласың.
+= «При условии, что» → as long as / provided + Present simple, без will.
+> «Жуып жүретін болсаң» → as long as / provided + Present simple, will жоқ.
+= Если ты не извинишься, она уйдёт.
+> Кешірім сұрамасаң, ол (she) кетіп қалады.
+= «Если не извинишься» → unless you apologise или if you don't apologise.
+> «Сұрамасаң» → unless you apologise немесе if you don't apologise.
+= unless уже значит «если не», поэтому второе отрицание don't лишнее.
+> unless-тің өзі «-маса» деп тұр, don't артық.
+= После provided о будущем will не ставим → you keep it tidy.
+> provided тұрса, will керек емес → you keep it tidy.
+= Осмотр невозможен, если Том НЕ откроет рот → unless.
+> Том аузын ашпаса, дәрігер тісін қалай көреді → unless.
+= Условие о будущем после as long as — Present simple; she → looks.
+> Мысықты өзі бақса ғана. as long as-тен кейін Present simple; she → looks.
+= Она не вернётся, если её не попросят.
+> Өзінен біреу сұрамаса, ол (she) қайтып келмейді.
+= «Если не попросят» → unless + утвердительная форма в Present: unless she's asked.
+> «Сұрамаса» → unless + not-сыз Present: unless she's asked.
+= next month — будущее, но после provided Present simple → your doctor agrees.
+> next month — алда, бірақ provided-тен кейін Present simple → your doctor agrees.
+= Не снимайте повязку, если медсестра вас не попросит.
+> Медбике сізге айтпаса, таңғышты шешпеңіз.
+= «Если не попросит» → unless the nurse asks: глагол утвердительный, без will.
+> «Айтпаса» → unless the nurse asks: not та жоқ, will де жоқ.
+= Посреди ужина раздался стук → As / While / When + Past continuous.
+> Тамақ ішіп отырғанда біреу есік қақты → As / While / When + Past continuous.
+= Крошечная квартира — причина → As / Since / Because в начале фразы.
+> Неге көп адам шақырмайды? Пәтері тар. Себебін басында айтып тұр → As / Since / Because.
+= just as = «как раз в тот момент, когда»: дождь начался посреди дела.
+> Кір жайып жатыр еді, дәл сол сәтте жаңбыр басталды → just as.
+= Сначала проснулся, потом сварил кофе — действия по очереди → When.
+> Алдымен оянды, сосын кофе жасады → When.
+= Два изменения идут вместе: чем выше, тем холоднее → As + предложение.
+> Жоғары шыққан сайын ауа суи береді, екеуі қатар → As + сөйлем.
+= Так как было холодно, я надел свитер.
+> Күн суық болғандықтан, свитер кидім.
+= Холод — причина → as / since it was cold в начале фразы.
+> Свитерді неге кидің? Суық болды. Себебі → as / since it was cold.
+= Она порезалась, когда чистила картошку.
+> Ол (she) картоп аршып жатқанда өзін кесіп алды.
+= Порезалась посреди длинного действия → as + Past continuous: she was peeling.
+> Аршып жатыр еді, сол кезде кесіп алды → as + Past continuous: she was peeling.
+= Как только фильм начался, погас свет.
+> Фильм басталысымен, свет сөніп қалды.
+= «Как только» → just as (в тот же момент) или as soon as (сразу после).
+> «Басталысымен» → just as (дәл сол сәтте) не as soon as (артынша).
+= As I opened the letter, I read it twice. (сначала открыл, потом прочитал)
+> As I opened the letter, I read it twice. (алдымен ашты, сосын оқыды)
+= Сначала открыл, потом прочитал — по очереди → when / after, а не as.
+> Хатты алдымен ашасың, сосын оқисың → when / after, as емес.
+= Причину уже показывает as, поэтому so лишнее: оставь что-то одно.
+> as пен so екеуі де себепті айтып тұр. Біреуін ғана қалдыр.
+= Очки упали посреди другого действия (was tying) → As = «пока, когда».
+> Бауын байлап жатқанда (was tying) көзілдірігі түсіп кетті → As.
+= Нет машины — причина ходить пешком → As / Since / Because.
+> Неге жаяу жүреді? Көлігі жоқ → As / Since / Because.
+= As the operation ended, the surgeon called the family. (сначала закончилась, потом позвонил)
+> As the operation ended, the surgeon called the family. (алдымен бітті, сосын звондады)
+= Звонок был уже после операции, действия по очереди → when / after, не as.
+> Операция бітіп қойған, хирург содан кейін звондады → when / after, as емес.
+= Лекарство действовало, и дышать становилось легче — одновременно → As + предложение.
+> Дәрі әсер еткен сайын тыныс алуы жеңілдей берді, екеуі қатар → As + сөйлем.
+= Как раз когда мы садились в автобус, Арман нашёл свой билет.
+> Дәл автобусқа мініп жатқанымызда, Арман билетін тауып алды.
+= «Как раз когда» → just as + Past continuous: we were getting on.
+> «Дәл мініп жатқанда» → just as + Past continuous: we were getting on.
+= После the same (size) для сравнения нужно as, а не like.
+> the same (size) тұр, салыстырсаң as керек, like емес.
+= Голос похож на голос брата → sound like + существительное.
+> Даусың ағаңның даусына ұқсайды → sound like + зат есім.
+= Гид — реальная работа Эммы, а не сравнение → as a tour guide.
+> Эмма шынымен гид болып істеген → as a tour guide.
+= «Как я и ожидал» → As + подлежащее + глагол; how здесь не работает.
+> «Күткенімдей» → As + кім + етістік. how мұнда жүрмейді.
+= Вкус похож на горячую воду, дальше существительное → like.
+> Дәмі ыстық су сияқты, артында зат есім → like.
+= Моя тётя работает переводчиком в больнице.
+> Нағашы апам ауруханада аудармашы болып істейді.
+= Переводчик — её реальная профессия → works as a translator.
+> Мамандығы — аудармашы → works as a translator.
+= Ты говоришь как мой врач.
+> Сен менің дәрігерім сияқты сөйлейсің.
+= Ты не мой врач, только похоже → like + существительное.
+> Сен дәрігерім емессің, тек ұқсайсың → like + зат есім.
+= Как я и обещал, я принёс торт.
+> Уәде еткенімдей, торт әкелдім.
+= «Как» + предложение «я обещал» → as I promised; в разговоре и like.
+> «Уәде еткенімдей» → as I promised. Ауызша like десең де болады.
+= Повар — настоящая профессия дяди → works as a chef, не like.
+> Ағасы шынымен аспаз → works as a chef, like емес.
+= «Как обычно» — готовая фраза as usual, like здесь ошибка.
+> «Әдеттегідей» — дайын тіркес: as usual, like жүрмейді.
+= Переводчик — реальная работа Айдара → as a translator.
+> Айдар шынымен аудармашы болып істейді → as a translator.
+= «Так» = like that: перед this и that ставим только like.
+> «Олай» — like that: this пен that алдында тек like тұрады.
+= Это облако похоже на кролика.
+> Мына бұлт қоянға ұқсайды.
+= Облако похоже на кролика, но им не является → looks like a rabbit.
+> Бұлт қоян емес, тек ұқсайды → looks like a rabbit.
+= «Такой же эффект, как» → the same … as; like после the same не ставим.
+> «Әсері бірдей» → the same … as. the same тұрса, like жүрмейді.
+= Шум похож на звук поезда → sounds like + существительное.
+> Шу пойыздың даусына ұқсайды → sounds like + зат есім.
+= После sounds идёт предложение the neighbours are moving → like / as if / as though.
+> sounds-тан кейін тұтас сөйлем (the neighbours are moving) тұр → like / as if / as though.
+= Кот не хозяин квартиры, это нереально → после as if прошедшее: were / was.
+> Мысық пәтердің иесі емес қой → as if-тен кейін өткен шақ: were / was.
+= После look целое предложение you've been fixing → like / as if / as though.
+> look-тан кейін тұтас сөйлем (you've been fixing) тұр → like / as if / as though.
+= После smell прилагательное ставим сразу: smells wonderful, без like.
+> smell-ден кейін «қандай?» деген сөз бірден тұрады: smells wonderful, like керек емес.
+= Ему десять, а не сорок: ситуация нереальная → as if he were.
+> Он жаста ғой, қырықта емес. Рас емес → as if he were.
+= Похоже, они заблудились.
+> Олар адасып кеткен сияқты.
+= «Похоже, что…» — вывод по ситуации → It looks like / as if + предложение.
+> «… сияқты» деп жағдайға қарап айтып тұрсың → It looks like / as if + сөйлем.
+= Она ведёт себя так, будто она врач (а это не так).
+> Ол (she) өзін дәрігер болғандай ұстайды (бірақ олай емес).
+= Она не врач, ситуация нереальная → после as if прошедшее: were / was.
+> Ол дәрігер емес → as if-тен кейін өткен шақ: were / was.
+= У тебя голос, как будто ты плакал.
+> Даусың жылағандай естіледі.
+= Вывод по голосу → sound like / as if; это возможно, время обычное.
+> Даусына қарап айтып тұрсың → sound like / as if. Рас болуы мүмкін, шақ жылжымайды.
+= delicious — прилагательное, после taste оно идёт сразу, без like.
+> delicious — «қандай?», taste-тен кейін бірден тұрады, like керек емес.
+= like и as if вместе не ставят: выбери что-то одно.
+> like пен as if қатар тұрмайды, біреуін таңда.
+= После sounds предложение he has… → as if; одного as мало.
+> sounds-тан кейін тұтас сөйлем (he has…) тұр → as if. Жалғыз as жетпейді.
+= Кухня общая, а не только его: нереально → were / was после as if.
+> Ас үй ортақ қой, жалғыз онікі емес → as if-тен кейін were / was.
+= Он выглядит так, будто всю ночь работал.
+> Ол (he) түні бойы жұмыс істегендей көрінеді.
+= Впечатление, которое может быть правдой → as if + обычное время: he's been working.
+> Рас болуы мүмкін → as if, шақ жылжымайды: he's been working.
+= Перед предложением the baby is awake одного as мало → as if / like.
+> the baby is awake — тұтас сөйлем, жалғыз as аздық етеді → as if / like.
+= Трёх рук ни у кого нет, это нереально → после as if прошедшее: had.
+> Ешкімнің үш қолы жоқ қой → as if-тен кейін өткен шақ: had.
+= Сколько сайт не работал (сорок минут) → for + период, а не during.
+> Сайт қанша уақыт істемеді? Қырық минут → for, during емес.
+= Дальше подлежащее и глагол (I was washing) → while. during требует существительного.
+> Артында кім + етістік (I was washing) тұр → while. during болса, зат есім керек.
+= The lights went out ___ (во время) the storm.
+> The lights went out ___ (кезінде) the storm.
+= После пропуска существительное (the storm) → during «во время».
+> Артында зат есім (the storm) тұр, «дауыл кезінде» → during.
+= our drive здесь существительное, вопрос «когда?» → during.
+> our drive мұнда зат есім, сұрақ — «қашан?» → during.
+= Дальше предложение (I'm on holiday) → while, и о будущем стоит Present.
+> Артында сөйлем (I'm on holiday) тұр → while. Алда болса да Present.
+= Во время концерта у меня зазвонил телефон.
+> Концерт кезінде телефоным шырылдады.
+= «Во время» + существительное (концерт) → during {the|a} concert.
+> «Концерт кезінде»: кезінде + зат есім → during {the|a} concert.
+= Она говорила по телефону три часа.
+> Ол (she) телефонмен үш сағат сөйлесті.
+= Сколько длился разговор (три часа) → for three hours.
+> Қанша сөйлесті? Үш сағат → for three hours.
+= Пока я готовил ужин, Эмма накрывала на стол.
+> Мен кешкі ас дайындап жатқанда, Эмма дастарқан жайып жатты.
+= «Пока» + подлежащее и глагол → while I was cooking, а не during.
+> «Мен дайындап жатқанда» — кім + етістік → while I was cooking, during емес.
+= Сколько не было света (пять часов) → for + период, не during.
+> Свет қанша уақыт болмады? Бес сағат → for, during емес.
+= Дальше целое предложение (I was waiting) → while, а не during.
+> Артында тұтас сөйлем (I was waiting) тұр → while, during емес.
+= the operation — существительное, вопрос «когда упал пульс?» → during.
+> the operation — зат есім. Пульсі қашан түсіп кетті? → during.
+= Дальше подлежащее и глагол (I buy) → while «пока».
+> Артында кім + етістік (I buy) тұр, «билет алып жатқанда» → while.
+= Сколько она работала (шесть лет) → for + период, а не during.
+> Қанша істеді? Алты жыл → for, during емес.
+= Пока хирург оперировал, семья ждала внизу.
+> Хирург операция жасап жатқанда, отбасы төменде күтті.
+= «Пока» + подлежащее и глагол (хирург оперировал) → while, а не during.
+> «Хирург жасап жатқанда» — кім + етістік → while, during емес.
+= Как долго держать (две-три минуты) → for + период.
+> Қанша уақыт ұстайсың? Екі-үш минут → for.
+= The landlord needs the rent ___ (= не позже) the 5th.
+> The landlord needs the rent ___ (= одан кеш емес) the 5th.
+= Крайний срок оплаты, «не позже 5-го» → by. until означает длительность.
+> Ақшаны бесінен кешіктірмей төлеу керек → by. until десең, созылып кетеді.
+= The gym stays open ___ (= до полуночи, потом закрывается) midnight.
+> The gym stays open ___ (= түн ортасына дейін, сосын жабылады) midnight.
+= Зал открыт всё время до полуночи → until / till, а не by.
+> Зал түн ортасына дейін үзбей ашық → until / till, by емес.
+= Соседи потушили огонь раньше, чем приехали пожарные → Past perfect: had put.
+> Өрт сөндірушілер жеткенше көршілер өздері сөндіріп қойған → Past perfect: had put.
+= Мешаешь и мешаешь, пока соус не загустеет → until + предложение.
+> Соус қойылғанша араластыра бересің → until + сөйлем.
+= Зарегистрироваться нужно не позже 20 июня, это срок → by.
+> 20 маусымнан кешікпей тіркелу керек, дедлайн → by.
+= Оплати счёт до среды (не позже).
+> Шотты сәрсенбіге дейін төле (кешіктірмей).
+= Крайний срок, «не позже среды» → by Wednesday, а не until.
+> Дедлайн, «сәрсенбіден кешіктірмей» → by Wednesday, until емес.
+= Дана будет спать до полудня.
+> Дана талтүске дейін ұйықтамақшы.
+= Сон продолжается до полудня, а потом закончится → until / till.
+> Ұйқысы талтүске дейін созылады, сосын тұрады → until / till.
+= К тому времени, как я проснулся, снег растаял.
+> Мен оянғанша, қар еріп кетіпті.
+= by the time + Past (I woke up); снег растаял раньше → had melted.
+> by the time + Past (I woke up). Қар одан бұрын еріп кеткен → had melted.
+= Забронировать билет нужно не позже воскресенья, это срок → by Sunday.
+> Билетті жексенбіден кешіктірмей алу керек, дедлайн → by Sunday.
+= Остаёшься на линии всё время до ответа врача → until + предложение.
+> Дәрігер жауап бергенше тұтқаны қоймайсың → until + сөйлем.
+= Готово не позже конца июня, это срок → by.
+> Маусымның соңынан кешікпей дайын болады, дедлайн → by.
+= I didn't get home ___ (= только в 2 часа ночи) 2 a.m.
+> I didn't get home ___ (= түнгі екіде бір-ақ) 2 a.m.
+= not … until = «только в»: домой попал лишь в два часа ночи.
+> «Бір-ақ» → not … until: үйге түнгі екіде бір-ақ жеткен.
+= К тому времени, как придёт хирург, мы уже подготовим пациента.
+> Хирург келгенше, біз науқасты дайындап қоямыз.
+= После by the time о будущем Present (arrives), а готовый результат → will have prepared.
+> Алда болса да, by the time-нан кейін Present (arrives). «Дайындап қоямыз» → will have prepared.
+= Гостит всё время до воскресенья, действие длится → until / till, не by.
+> Келесі жексенбіге дейін қонақта бола береді, созылады → until / till, by емес.
+= После by the time о будущем ставим Present: finishes, а не will finish.
+> Алда болса да, by the time-нан кейін Present: finishes, will finish емес.

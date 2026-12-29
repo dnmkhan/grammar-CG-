@@ -22,14 +22,14 @@ async def main():
             over = await g.evaluate("""()=>{const o=[];if(document.documentElement.scrollWidth>innerWidth+1)o.push('page is wider than the screen');
               document.querySelectorAll('button,.chip,.btn').forEach(e=>{if(e.offsetWidth&&e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).overflow!=='hidden')o.push(e.textContent.trim().slice(0,40))});return o}""")
             for o in over: errs.append(f'{n}: does not fit «{o}»')
-        for h in ('#home', '#units', *('#u-%d' % i for i in range(1, 81, 4)), '#compare', '#compare-ps-pc', '#situation', '#med', '#blocks', '#review', '#weak', '#test', '#tenses', '#hear', '#verbs', '#speak', '#talk', '#audio', '#stats', '#prefs', '#plan', '#diag'):
+        for h in ('#home', '#units', *('#u-%d' % i for i in range(1, 121, 6)), '#compare', '#compare-ps-pc', '#situation', '#med', '#blocks', '#review', '#weak', '#test', '#tenses', '#hear', '#verbs', '#speak', '#talk', '#audio', '#stats', '#prefs', '#plan', '#diag'):
             await go(h); await clean(h)
         await go('#u-1')
         if 'қазір' not in await g.inner_text('#app') or await g.locator('#app .kk-n').count(): errs.append('unit 1 is not in Kazakh')
         # Kazakh prompts are graded like the Russian ones
         a = await g.evaluate("[__eguJudge('dbe1c124','She usually gets up at 6 in the morning.').ok,__eguJudge('dbe1c124','She usually get up at 6 in the morning.').ok,__eguCard('dbe1c124').f]")
         if a[0] is not True or a[1] is not False or 'she' not in a[2]: errs.append(f'grading {a}')
-        await go('#u-100')
+        await go('#u-130')
         if not await g.locator('#app .kk-n').count(): errs.append('a unit without Kazakh has no note')
         # repeated cards and speech blocks speak Kazakh too
         t = await g.evaluate("fetch('data/twins.kk.json').then(r=>r.text()).then(t=>t+' ')") + await g.evaluate("fetch('data/blocks.kk.json').then(r=>r.text())")
