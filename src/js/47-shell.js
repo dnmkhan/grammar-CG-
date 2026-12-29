@@ -18,6 +18,7 @@ const placeOf=r=>r==='unit'?1:r==='hear'?2:r==='plan'||r==='diag'?0:PLACES.findI
 $('#nav').innerHTML=PLACES.map(([n,xs])=>`<div class="ng" role="group" aria-label="${n}">${xs.map(([r,l],i)=>`<a href="#${r}" data-r="${r}" class="${i?'mx':'m'}">${icn(r)}<span>${l}</span>${r==='review'?'<span class="badge" id="dueBadge"></span>':''}</a>`).join('')}</div>`).join('');
 function shellSync(){lsStop();sameHash=location.hash;const g=placeOf(VIEW.r),s=$('#strip');
   $$('#nav .ng').forEach((e,i)=>e.classList.toggle('on',i===g));
+  {const n=$('#kkN'),on=KKL&&/^(?:compare|situation|med|blocks)$/.test(VIEW.r)&&!document.body.matches('.focus');if(n)n.hidden=!on;else if(on)$('#app').insertAdjacentHTML('beforebegin','<p class="kk-n kk-s" id="kkN">Задания этого раздела пока на русском.</p>');}
   if(!s)return;const ps=g>=0?PLACES[g][1]:[];
   s.hidden=!ps.length||['home','plan','unit','diag'].includes(VIEW.r);
   s.innerHTML=s.hidden?'':ps.map(([r,l],i)=>`<a href="#${r}" class="${VIEW.r===r?'on':''}" ${VIEW.r===r?'aria-current="page"':''}>${i===0&&g===2?'Всё':g===0&&i===0?'План':l}</a>`).join('');
@@ -57,7 +58,7 @@ const rowHTML=(h,ic,t,d,cls='')=>`<a class="rw ${cls}" href="${h}"><span class="
 const lenHTML=p=>`<div class="seg pl-len" role="group" aria-label="Сколько времени есть">${[10,15,25].map(n=>`<button class="chip ${(p.len||15)===n?'on':''}" data-len="${n}" aria-pressed="${(p.len||15)===n}">${n} мин</button>`).join('')}<button class="chip qt ${isQuiet()?'on':''}" data-quiet aria-pressed="${isQuiet()}" aria-label="Без звука до конца дня" title="Без звука до конца дня">${icn(isQuiet()?'mute':'sound')}</button></div>`;
 function planRun(i){PLC=null;SESS=null;QZ=null;planRun.i=i;if(location.hash==='#plan')go();else location.hash='#plan';}
 function planHomeHTML(){const p=curPlan(),g=planProgress(p),done=g.d===g.n,nx=p.steps.findIndex(s=>!s.done);
-  const min=done?0:Math.max(1,g.min),d=new Intl.DateTimeFormat('ru',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+  const min=done?0:Math.max(1,g.min),d=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
   return `<section class="plan-home ${done?'done-all':''}"><div class="ph-a"><div class="ph-d">${d[0].toUpperCase()+d.slice(1)}</div>
    <h1>${done?'План выполнен':`<b>${min}</b> ${plural(min,'минута','минуты','минут').replace(/^\d+ /,'')} ${!g.d?'на сегодня':min%10===1&&min%100!==11?'осталась':'осталось'}`}</h1>
    ${done?'':planSay(p)}<p>${done?`Планов подряд: ${planStreak()}. Завтра соберётся новый.`:''}</p>

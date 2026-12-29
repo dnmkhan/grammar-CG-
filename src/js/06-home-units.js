@@ -34,7 +34,7 @@ function vUnit(app){
   app.innerHTML=`<div class="uh ${VIEW.tab==='theory'?'':'compact'}"><div class="kick">${esc(unitLabel(u))} · ${esc(u.lv)} · ${esc(u.sr)}</div><h1>${slash(u.t)}</h1><div class="ru">${nbs(esc(u.r))}</div>
     <div class="row"><button class="ms ${L.c}" id="msBtn" title="${esc(L.l)}">${L.s}</button><span class="small muted">${st.total} карточек · выучено ${st.mature} · в изучении ${st.learn}</span>
     <button class="btn ${on?'':'pri'}" id="addRev" style="margin-left:auto">${on?'В повторении ✓':'Добавить в повторение'}</button></div></div>
-  <div class="tabs" role="tablist">${[['theory','Теория'],['cards','Карточки'],['quiz','Тест'],['listen','Слушать'],['speak','Скажи своё']].map(([k,l])=>`<button role="tab" aria-selected="${VIEW.tab===k}" data-t="${k}" class="${VIEW.tab===k?'on':''}">${l}</button>`).join('')}</div>
+  ${u.nokk?'<p class="kk-n">Эта тема пока на русском. Казахский перевод готовится.</p>':''}<div class="tabs" role="tablist">${[['theory','Теория'],['cards','Карточки'],['quiz','Тест'],['listen','Слушать'],['speak','Скажи своё']].map(([k,l])=>`<button role="tab" aria-selected="${VIEW.tab===k}" data-t="${k}" class="${VIEW.tab===k?'on':''}">${l}</button>`).join('')}</div>
   <div id="tab" role="tabpanel"></div>
   <div class="pager">${prev?`<a class="btn ghost" href="${unitHash(prev)}">← ${esc(unitLabel(prev))}</a>`:'<span></span>'}${next?`<a class="btn ghost" href="${unitHash(next)}">${esc(unitLabel(next))} →</a>`:''}</div>`;
   {const mb=$('#msBtn');if(mb)mb.addEventListener('click',()=>msInfo(u));}
