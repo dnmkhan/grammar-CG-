@@ -22,7 +22,7 @@ async def main():
             over = await g.evaluate("""()=>{const o=[];if(document.documentElement.scrollWidth>innerWidth+1)o.push('page is wider than the screen');
               document.querySelectorAll('button,.chip,.btn').forEach(e=>{if(e.offsetWidth&&e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).overflow!=='hidden')o.push(e.textContent.trim().slice(0,40))});return o}""")
             for o in over: errs.append(f'{n}: does not fit «{o}»')
-        for h in ('#home', '#units', *('#u-%d' % i for i in range(1, 146, 7)), *('#u-A%d' % i for i in range(1, 8)), '#compare', '#compare-ps-pc', '#situation', '#med', '#blocks', '#review', '#weak', '#test', '#tenses', '#hear', '#verbs', '#speak', '#talk', '#audio', '#stats', '#prefs', '#plan', '#diag'):
+        for h in ('#home', '#units', *('#u-%d' % i for i in range(1, 146, 7)), *('#u-a%d' % i for i in range(1, 8)), '#compare', '#compare-ps-pc', '#situation', '#med', '#blocks', '#review', '#weak', '#test', '#tenses', '#hear', '#verbs', '#speak', '#talk', '#audio', '#stats', '#prefs', '#plan', '#diag'):
             await go(h); await clean(h)
         await go('#u-1')
         if 'қазір' not in await g.inner_text('#app') or await g.locator('#app .kk-n').count(): errs.append('unit 1 is not in Kazakh')
