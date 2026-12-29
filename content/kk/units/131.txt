@@ -132,12 +132,6 @@
 > afraid for — біреу ҮШІН қорқасың, соны уайымдайсың. Ал өрмекшіден қорықсаң — of.
 = О страхе говорят afraid of, не about.
 > Бірдеңеден қорықсаң, about емес, afraid of.
-= В британском английском — different from (или разговорное different to); different than типично для американского.
-> Британдықтар different from дейді (ауызекіде different to). different than — көбіне америкалықтардың сөзі.
-= different of — ошибка; «отличается от» → different from.
-> different of болмайды. «Содан басқаша» → different from.
-= with здесь невозможен; нужно different from (BrE также to).
-> with мұнда келмейді: different from (британдықтарда to да болады).
 = scared / afraid / frightened + of: бояться чего-то.
 > scared / afraid / frightened + of: бәрі «қорқу», бәрінде of.
 = Калька с «боится ОТ»; после scared нужен of.
@@ -180,3 +174,7 @@
 > «Бізбен мақтанады» дейміз, бірақ -мен мұнда with емес, proud of.
 = По-русски «замужем за», но по-английски to.
 > «Дәрігерге тұрмысқа шыққан»: -ге тұр ғой, ағылшынша да to.
+= Знать о чём-то → aware of (как afraid of, proud of). Русское «о» здесь не about.
+> Бірдеңеден хабарың болса → aware of (afraid of, proud of сияқты). Мұнда about емес.
+= aware in не говорят → aware of.
+> aware in демейді → aware of.
