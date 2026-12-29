@@ -3,7 +3,7 @@ The learner found «прочитан/о» and a button text outside its pill on 
 Here: a learner with every status a topic can have, all pages, topics, lesson steps, cards and tests; `LOOK` measures each line of text on the screen."""
 import os, sys, json, time, random, datetime, asyncio
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE); sys.path.insert(0,HERE)
-from common import CHROME, APP
+from common import CHROME, APP, SITE
 from playwright.async_api import async_playwright
 U=json.load(open(os.path.join(ROOT,'data','units.json'),encoding='utf-8')); IDS=[u['id'] for u in U]
 T=(datetime.date.today()-datetime.date(1970,1,1)).days
@@ -84,8 +84,9 @@ async def walk(b,w,h,mode,units,errs):
                       const f=v('#flip,#qskip,#selfNo,[data-primary]');if(f)f.click();}""",s); await pg.wait_for_timeout(40)
             await go(pg,'home',60)
     await ctx.close()
-# SMALL: a control on a topic page lower or narrower than 44 px on a phone (links inside text are allowed, as in WCAG 2.5.5)
-TAP=r"""()=>{const a=document.querySelector('#app');return [...a.querySelectorAll('button,a,input,select,textarea,summary')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&!(e.tagName==='A'&&e.closest('p,li,.rt,.ls-toc'))&&e.type!=='checkbox'&&e.type!=='radio').map(e=>[e,e.getBoundingClientRect()]).filter(([e,r])=>r.height<43.5||r.width<43.5).map(([e,r])=>e.tagName.toLowerCase()+'.'+String(e.className).split(' ').slice(0,2).join('.')+' '+Math.round(r.width)+'×'+Math.round(r.height)+' '+(e.textContent||e.getAttribute('aria-label')||'').trim().slice(0,24))}"""
+# SMALL: a control on a topic page or in the settings lower or narrower than 44 px on a phone (links inside text are allowed, as in WCAG 2.5.5).
+# A checkbox in a switch row (label.tgl) is pressed by the whole row: the row is measured. Other checkboxes and radios are not measured.
+TAP=r"""()=>{const a=document.querySelector('#app');return [...a.querySelectorAll('button,a,input,select,textarea,summary')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&!(e.tagName==='A'&&e.closest('p,li,.rt,.ls-toc'))&&e.type!=='file'&&!((e.type==='checkbox'||e.type==='radio')&&!e.closest('label.tgl'))).map(e=>[e,(e.type==='checkbox'||e.type==='radio'?e.closest('label.tgl'):e).getBoundingClientRect()]).filter(([e,r])=>r.height<43.5||r.width<43.5).map(([e,r])=>e.tagName.toLowerCase()+'.'+String(e.className).split(' ').slice(0,2).join('.')+' '+Math.round(r.width)+'×'+Math.round(r.height)+' '+(e.textContent||e.getAttribute('aria-label')||'').trim().slice(0,24))}"""
 async def taps(b,errs):
     for scheme in ('light','dark'):
         ctx=await b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,reduced_motion='reduce',color_scheme=scheme)
@@ -98,6 +99,19 @@ async def taps(b,errs):
                 await pg.click(f'[data-lm={lm}]'); await pg.wait_for_timeout(150)
                 for x in await pg.evaluate(TAP): bad.setdefault(('SMALL',x),[]).append((390,f'u-{u} {lm} {scheme}',''))
         await ctx.close()
+        for side,url in (('app',APP),('site',SITE+'index.html')): # the settings: the artifact, and the site with the AI key, Gist and offline blocks
+            ctx=await b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,reduced_motion='reduce',color_scheme=scheme,service_workers='block')
+            await ctx.add_init_script("if(!localStorage.getItem('egu5.progress.v1'))localStorage.setItem('egu5.progress.v1',"+json.dumps(json.dumps(learner(0)))+")")
+            pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
+            await pg.goto(url+'#home'); await pg.wait_for_selector('.plan-home'); await go(pg,'prefs',400)
+            for x in await pg.evaluate(TAP): bad.setdefault(('SMALL',x),[]).append((390,f'prefs {side} {scheme}',''))
+            await pg.evaluate("document.querySelectorAll('#app details').forEach(d=>d.open=true)")
+            for x in await pg.evaluate(TAP): bad.setdefault(('SMALL',x),[]).append((390,f'prefs {side} {scheme} open',''))
+            n=await pg.evaluate("document.querySelectorAll('#app input[type=checkbox]').length"); rows=await pg.evaluate("document.querySelectorAll('#app label.tgl input[type=checkbox]').length")
+            if n!=rows or n<6: bad.setdefault(('SMALL','prefs: a checkbox outside a switch row'),[]).append((390,f'{side} {scheme}',f'{rows}/{n}'))
+            was=await pg.evaluate("document.querySelector('#pTw').checked"); await pg.click('label:has(#pTw)',position={'x':300,'y':22}) # far from the box: the row itself
+            if await pg.evaluate("document.querySelector('#pTw').checked")==was: bad.setdefault(('SMALL','prefs: a press on the row does not switch'),[]).append((390,f'{side} {scheme}',''))
+            await ctx.close()
 async def main():
     errs=[]
     async with async_playwright() as p:
