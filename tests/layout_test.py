@@ -86,7 +86,7 @@ async def walk(b,w,h,mode,units,errs):
     await ctx.close()
 # SMALL: a control on a topic page or in the settings lower or narrower than 44 px on a phone (links inside text are allowed, as in WCAG 2.5.5).
 # A checkbox in a switch row (label.tgl) is pressed by the whole row: the row is measured. Other checkboxes and radios are not measured.
-TAP=r"""()=>{const a=document.querySelector('#app');return [...a.querySelectorAll('button,a,input,select,textarea,summary')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&!(e.tagName==='A'&&e.closest('p,li,.rt,.ls-toc'))&&e.type!=='file'&&!((e.type==='checkbox'||e.type==='radio')&&!e.closest('label.tgl'))).map(e=>[e,(e.type==='checkbox'?e.closest('label.tgl'):e).getBoundingClientRect()]).filter(([e,r])=>r.height<43.5||r.width<43.5).map(([e,r])=>e.tagName.toLowerCase()+'.'+String(e.className).split(' ').slice(0,2).join('.')+' '+Math.round(r.width)+'×'+Math.round(r.height)+' '+(e.textContent||e.getAttribute('aria-label')||'').trim().slice(0,24))}"""
+TAP=r"""()=>{const a=document.querySelector('#app');return [...a.querySelectorAll('button,a,input,select,textarea,summary')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&!(e.tagName==='A'&&e.closest('p,li,.rt,.ls-toc'))&&e.type!=='file'&&!((e.type==='checkbox'||e.type==='radio')&&!e.closest('label.tgl'))).map(e=>[e,(e.type==='checkbox'||e.type==='radio'?e.closest('label.tgl'):e).getBoundingClientRect()]).filter(([e,r])=>r.height<43.5||r.width<43.5).map(([e,r])=>e.tagName.toLowerCase()+'.'+String(e.className).split(' ').slice(0,2).join('.')+' '+Math.round(r.width)+'×'+Math.round(r.height)+' '+(e.textContent||e.getAttribute('aria-label')||'').trim().slice(0,24))}"""
 async def taps(b,errs):
     for scheme in ('light','dark'):
         ctx=await b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,reduced_motion='reduce',color_scheme=scheme)
@@ -111,8 +111,6 @@ async def taps(b,errs):
             if n!=rows or n<6: bad.setdefault(('SMALL','prefs: a checkbox outside a switch row'),[]).append((390,f'{side} {scheme}',f'{rows}/{n}'))
             was=await pg.evaluate("document.querySelector('#pTw').checked"); await pg.click('label:has(#pTw)',position={'x':300,'y':22}) # far from the box: the row itself
             if await pg.evaluate("document.querySelector('#pTw').checked")==was: bad.setdefault(('SMALL','prefs: a press on the row does not switch'),[]).append((390,f'{side} {scheme}',''))
-            await pg.evaluate("document.querySelector('#autoSay').scrollIntoView({block:'start'});scrollBy(0,-90)"); await pg.wait_for_timeout(120)
-            await pg.screenshot(path=os.path.join(HERE,'shots',f'prefs_tgl_{side}_{scheme}.png'))
             await ctx.close()
 async def main():
     errs=[]

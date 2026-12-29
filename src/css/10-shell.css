@@ -172,7 +172,7 @@ input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(-
 /* the quick tiles on the home page: a long duel head («Прилагательное», «Неисчисляемые») fits a 320 px tile without breaking */
 @media(max-width:340px){.v6-t{padding:14px 10px}.v6-t b{font-size:13.5px}}
 .nb{white-space:nowrap}.gl-b{white-space:nowrap;flex:none}.tn-t span{font-family:var(--fh)}
-.field>label:has(>input[type=checkbox]){display:flex;align-items:flex-start;gap:10px}.field>label>input[type=checkbox]{margin:1px 0 0}
+.field>label:not(.tgl):has(>input[type=checkbox]){display:flex;align-items:flex-start;gap:10px}.field>label:not(.tgl)>input[type=checkbox]{margin:1px 0 0}
 main>.row>.btn.ghost{padding-left:0;padding-right:0;margin-right:16px}
 /* session header on a phone: the bar never shrinks to a dot; the rule link names the topic in one line */
 .prog .bar{min-width:56px}@media(max-width:599px){.undo .u-t{display:none}.prog .undo{min-width:44px;min-height:44px;margin:-10px -8px;font-size:20px;text-decoration:none;text-align:center}}
