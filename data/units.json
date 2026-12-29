@@ -7780,8 +7780,8 @@
  ],
  "in":{"ru":"«Мило с твоей стороны» — nice of you (оценка поступка). «Он добр ко мне» — kind to me (отношение). «Злюсь на тебя» — angry with you, «злюсь из-за этого» — angry about it.","en":"It was **nice of you** to help. She's always **kind to** her patients.","tr":"Очень мило, что ты помог. Она всегда добра к своим пациентам."},
  "cq":[
-  {"q":"It was rude of him not to answer. Что грубо?","o":["вопрос, который ему задали","то, что он не ответил"],"k":1,"x":"rude / kind / nice of him = оценка его поступка.","ow":["of him указывает на его поступок.",""]},
-  {"q":"She's angry with me about the car. На кого она злится?","o":["на меня","на машину"],"k":0,"x":"angry with + человек, about + причина.","ow":["","Машина — причина: about the car."]}
+  {"q":"The receptionist was really rude ___ us.","o":["of","to"],"k":1,"x":"rude / kind / nice to + человек — как он с нами обращался; of you — оценка поступка: It was rude of him to…","ow":["of + человек оценивает поступок: It was rude of him to leave. Здесь речь о том, как она с нами обращалась → to.",""]},
+  {"q":"Are you still angry ___ me?","o":["on","with"],"k":1,"x":"angry with + человек (AmE at), about + причина.","ow":["«Злиться на» — по-английски angry with, не on.",""]}
  ]
 },
 {
@@ -7805,7 +7805,7 @@
  ],
  "sw":["afraid of","proud of","aware of","full of","good at","married to","similar to","different from","interested in","keen on","dependent on","famous for","responsible for"],
  "ru":[
-  "Ловушки: «хорош В чём-то» = good at (не in), «женат НА» = married to (не with / on), «похож НА» = similar to, «отличается ОТ» = different from, «зависит ОТ» = depends on.",
+  "Ловушки: «хорош В чём-то» = good at (не in), «женат НА» = married to (не with / on), «похож НА» = similar to, «отличается ОТ» = different from, «зависит ОТ» = dependent on (глагол: depend on).",
   "«Я горжусь тобой» (твор. падеж) → I'm proud of you (не proud with you).",
   "«Я боюсь собак» → I'm afraid of dogs (не I afraid dogs / afraid from dogs)."
  ],
@@ -7840,7 +7840,7 @@
  ],
  "in":{"ru":"Ещё пары, которые запоминаются вместе: afraid of, proud of, good at, interested in, married to, different from, famous for.","en":"I'm **interested in** cardiology. She's **good at** chemistry.","tr":"Меня интересует кардиология. Она хорошо знает химию."},
  "cq":[
-  {"q":"I'm not very good at names. Что это значит?","o":["моё имя некрасивое","плохо запоминаю имена"],"k":1,"x":"good / bad at = хорошо / плохо получается.","ow":["good at = хорошо справляться с чем-то.",""]},
+  {"q":"Our parents are very proud ___ us.","o":["with","of"],"k":1,"x":"proud of + кто-то / что-то.","ow":["«Гордиться кем-то» (твор. падеж) — всё равно proud of, не with.",""]},
   {"q":"She's married ___ a doctor.","o":["with","to"],"k":1,"x":"married to someone.","ow":["По-русски «замужем за», но по-английски to.",""]}
  ]
 },
@@ -7864,7 +7864,7 @@
   {"h":"Глагол + at","d":["at — когда направляешь взгляд, смех или жест на кого-то: look at, laugh at, point at, stare at."],"e":[["Why are you **looking at** me like that?","Почему ты так на меня смотришь?"],["Don't **laugh at** me!","Не смейся надо мной!"],["He **pointed at** the map.","Он указал на карту."],["The hunter **shot at** the bird but missed.","Охотник выстрелил в птицу, но промахнулся."]],"x":[]},
   {"h":"at или to — разный смысл","d":["С некоторыми глаголами at и to дают разный смысл. at — действие направлено против кого-то или в цель (крикнул на меня, бросил в окно). to — чтобы человек услышал или поймал."],"e":[["Please don't **shout at** the patients.","Пожалуйста, не кричите на пациентов."],["I **shouted to** my friend to wait.","Я крикнул другу, чтобы он подождал."],["The kids were **throwing** snowballs **at** each other.","Дети бросались друг в друга снежками."]],"x":[[["at — агрессивно / в цель",""],["to — чтобы услышал / поймал",""]],[["She got angry and **shouted at** me.","Она разозлилась и накричала на меня."],["She **shouted to** me from across the street.","Она крикнула мне с другой стороны улицы."]],[["Someone **threw** a stone **at** the window.","Кто-то бросил камень в окно."],["He **threw** the keys **to** me.","Он бросил мне ключи (чтобы я поймал)."]]]}
  ],
- "sw":["talk to, listen to, apologise to, explain to, reply to · call somebody, answer somebody, ask somebody, thank somebody · look at, laugh at, point at, shout at / to, throw at / to"],
+ "sw":["talk to","listen to","apologise to","explain to","reply to","call somebody","answer somebody","ask somebody","thank somebody","look at","laugh at","point at","shout at / to","throw at / to"],
  "ru":[
   "«Позвонить кому-то» = call somebody (без to). «Ответить на письмо» = answer the email / reply to the email. «Объяснить мне» = explain to me (не explain me).",
   "«Смотри на меня» → Look at me (не Look on me).",
@@ -7901,7 +7901,7 @@
  ],
  "in":{"ru":"listen to, explain to, apologise to — с to. А phone, call, answer, ask — без предлога: «позвонить кому-то» = call somebody (не call to somebody).","en":"**Listen to** me! I'll **phone** you later.","tr":"Послушай меня! Я позвоню тебе позже."},
  "cq":[
-  {"q":"«Слушаю музыку.» Как сказать?","o":["I'm listening music.","I'm listening to music."],"k":1,"x":"listen to + что слушаем.","ow":["После listen нужен to.",""]},
+  {"q":"Can you explain ___ how this works?","o":["me","to me"],"k":1,"x":"explain + to + кому: explain to me how… / explain it to me.","ow":["После explain нельзя сразу me: explain TO me.",""]},
   {"q":"She shouted at me. She shouted to me. В какой фразе она злится?","o":["в первой","во второй"],"k":0,"x":"at = на меня, со злостью; to = мне, чтобы я услышал.","ow":["","shout to = крикнуть издалека, чтобы услышали."]}
  ]
 },
