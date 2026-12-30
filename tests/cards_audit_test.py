@@ -76,6 +76,8 @@ MUST_ACCEPT = {
     '3154d95b': ["He's so good at chemistry.", 'He is so good at chemistry.'],
     '612662b6': ["I'm very worried about my exam tomorrow.", "I'm so worried about the exam tomorrow.", "I'm really worried about my exam tomorrow."],
     'b73116d6': ['Are you aware of the risks of this operation?'],
+    # unit 134 (issue #106): «сильная головная боль» is also terrible / awful
+    '293bf682': ['The patient complains of a terrible headache.', 'The patient is complaining of an awful headache.'],
 }
 # typical mistakes that must stay wrong
 MUST_REJECT = {
@@ -103,6 +105,19 @@ MUST_REJECT = {
 # (rewrite it with the label → rejected), and a variant that is normal in one country is not an error (#111)
 ERROR_LABEL = [f"u-{u['id']} {c['id']}: label in «{c['f']}»" for u in json.load(open(os.path.join(ROOT, 'data', 'units.json'), encoding='utf-8'))
                if u['id'] in ('130', '131', '132') for c in u['c'] if c['y'] == 'e' and re.search(r'\((BrE|AmE)\b', c['f'])]
+
+# issue #106: «Как правильно: A или B?» / «Нужен ли…?» / «Какие предлоги…?» became translation cards with the same id —
+# the learner says one phrase, the judge checks it, the old wrong form (the trap) lands in `w` and is rejected
+SAY106 = ['49bc7ff9', 'd7a549bf', '9d0fd9d4', '6d15d0c6', '05dee9f0', '54f6740c', '52a03abe', 'ec40f64d', 'a5c46465', '71bb01a5',
+          'f150d529', '900a6147', 'ae43490f', '99714f6c', 'a957df7d', 'fda8a134', '7f9b9cbf', 'bf3c814b', '7bdfdbe1', 'ca71e7cc',
+          '7153758e', 'f578f1ff', 'ee993ded', 'f339ca6e', '1d055328', '25eddcf1', 'c1914bef', 'd8bae34d']
+_U = json.load(open(os.path.join(ROOT, 'data', 'units.json'), encoding='utf-8'))
+_C106 = {c['id']: c for u in _U for c in u['c'] if c['id'] in SAY106}
+SAY106_BAD = [f'#106 {i}: missing' for i in SAY106 if i not in _C106]
+SAY106_BAD += [f"#106 {i}: should be a translation card with a and w" for i, c in _C106.items()
+               if c['y'] != 't' or not c.get('a') or not c.get('w') or 'b' in c or re.search('[A-Za-z]{3}', re.sub(r'\([a-z]+\)\.?$', '', c['f']))]
+SAY106_BAD += [f"#106 {u['id']} {c['id']}: «{c['f']}» left" for u in _U for c in u['c']
+               if c['y'] == 'q' and re.match('(Как правильно:|Как правильно извиниться|Нужен ли|Какие предлоги)', c['f'])]
 
 # hint «(a / b / …)» joined in the given order = an answer → spoiler (all units, generated and medical cards too)
 SPOILERS = r"""(units)=>{const out=[];let n=0;
@@ -163,7 +178,7 @@ GLUED = {'id': 'e4d8ee5b', 'y': 'c', 'gen': 0, 'f': "Here's my number in case of
          'w': [["Here's my number in case of you will need anything.", 'Убери of и will: in case you need anything.']]}
 
 async def main():
-    errs = list(ERROR_LABEL)
+    errs = list(ERROR_LABEL) + SAY106_BAD
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
         pg = await b.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
@@ -195,6 +210,15 @@ async def main():
                 j = await pg.evaluate('([i,v])=>window.__eguJudge(i,v)', [cid, a])
                 if not j or j['ok']: errs.append(f'{cid}: should reject «{a}»')
         print('regression: accept', sum(len(v or []) for v in MUST_ACCEPT.values()), '| reject', sum(map(len, MUST_REJECT.values())))
+        n106 = 0
+        for cid, c in _C106.items():
+            for a in c['a']:
+                j = await pg.evaluate('([i,v])=>window.__eguJudge(i,v)', [cid, a]); n106 += 1
+                if not j or not j['ok']: errs.append(f'#106 {cid}: should accept «{a}»')
+            for w in c['w']:
+                j = await pg.evaluate('([i,v])=>window.__eguJudge(i,v)', [cid, w[0]]); n106 += 1
+                if not j or j['ok']: errs.append(f'#106 {cid}: the trap «{w[0]}» is accepted')
+        print('#106 cards:', len(_C106), '| judged', n106, '| problems', len(SAY106_BAD))
         await b.close()
     print('errors', errs)
     sys.exit(1 if errs else 0)

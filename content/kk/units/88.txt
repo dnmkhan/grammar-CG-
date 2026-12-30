@@ -98,10 +98,12 @@
 > some of people деуге бола ма?
 = Нет: some people (вообще) или some of the people (конкретные).
 > Болмайды. Не some people (жалпы), не some of the people (дәл осылар).
-= Нужен ли of в all us / all of us?
-> Қайсысы дұрыс: all us ма, all of us па?
-= Перед местоимениями of обязателен: all of us, none of them, half of it.
-> us, them, it алдында of міндетті: all of us, none of them, half of it.
+= Нам всем нужен отдых.
+> Бәрімізге демалыс керек.
+= Перед местоимением (us, them, it) нужен **of**: all of us. Или иначе: we all.
+> us, them, it алдында **of** керек: all of us. Не басқаша: we all.
+= Перед us нужен of: all of us.
+> us алдында of керек: all of us.
 = ___ (некоторые) of my friends are doctors.
 > ___ (кейбірі) of my friends are doctors.
 = Конкретная группа (my friends) → some of + my: Some of my friends…

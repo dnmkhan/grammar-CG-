@@ -98,14 +98,22 @@
 > Нөмір → the жоқ.
 = Номер после существительного «съедает» артикль: room 5, page 20, bus 32.
 > Сөздің соңында нөмір тұрса, артикль түсіп қалады: room 5, page 20, bus 32.
-= Нужен ли the перед превосходной степенью?
-> «Ең жақсы», «ең қызық» дегенге the керек пе?
-= Да: the best, the most interesting.
-> Керек: the best, the most interesting.
-= Как правильно: watch TV или watch the TV? listen to radio или to the radio?
-> Қайсысы дұрыс: watch TV ме, watch the TV ма? listen to radio ма, to the radio ма?
-= watch TV (без the), listen to the radio (с the).
-> watch TV (the жоқ), listen to the radio (the бар).
+= Это лучшая кофейня в Алматы.
+> Бұл — Алматыдағы ең жақсы кофехана.
+= Превосходная степень (лучший, самый…) идёт с **the**: the best, the most popular.
+> «Ең жақсы», «ең…» десең — **the** керек: the best, the most popular.
+= Перед превосходной степенью нужен the: the best.
+> «Ең…» алдында the тұрады: the best.
+= Лучшая бывает только одна → the best, не a.
+> Ең жақсысы біреу ғана → the best, a емес.
+= По утрам я слушаю радио.
+> Таңертең радио тыңдаймын.
+= listen to **the** radio — с the. А телевизор без the: watch TV.
+> listen to **the** radio — the-мен. Ал теледидар the-сіз: watch TV.
+= Радио — с the: listen to the radio.
+> Радионы the-мен айтамыз: listen to the radio.
+= После listen нужен to: listen to the radio.
+> listen-нен кейін to керек: listen to the radio.
 = Почему room 214, а не the room 214?
 > Неге the room 214 емес, room 214?
 = Существительное + номер обычно без артикля: page 5, platform 3, size 40.

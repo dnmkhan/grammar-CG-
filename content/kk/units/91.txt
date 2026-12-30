@@ -88,10 +88,14 @@
 > each пен every-дің басты айырмасы не?
 = each — каждый по отдельности (и для двух). every — каждый как часть группы (≈ all), и для частоты.
 > each — әрқайсысы бөлек-бөлек (екеуге де болады). every — бәрі бірге (≈ all), «күн сайын» дегенде де осы.
-= Как правильно: every of them или every one of them?
-> Қайсысы дұрыс: every of them бе, every one of them бе?
-= every one of them (или each of them).
-> every one of them (each of them десең де болады).
+= Я позвонил каждому из них.
+> Олардың әрқайсысына звондадым.
+= every не ставят перед of: **every one of** them или **each of** them.
+> every-ден кейін бірден of тұрмайды: **every one of** them не **each of** them.
+= После every нельзя of: every one of или each of.
+> every-ден кейін of болмайды: every one of не each of.
+= «Из них» — не from: every one of them.
+> «Олардың ішінен» десек те, from емес: every one of them.
 = Разница everyone / every one?
 > everyone мен every one-ның айырмасы не?
 = everyone — все люди (= everybody). every one — каждый (из группы людей или вещей).
