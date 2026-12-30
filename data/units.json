@@ -567,7 +567,7 @@
   {"h":"Как долго vs сколько / сколько раз","d":["How long → continuous. How much / how many / how many times → simple (законченные порции результата)."],"e":[["She**'s been writing** her thesis since March.","Она пишет диплом с марта."],["She**'s written** two chapters so far.","Пока она написала две главы."],["I**'ve been reading** this book for a week.","Я читаю эту книгу уже неделю."],["I**'ve read** 200 pages.","Я прочитал 200 страниц."],["We**'ve played** football four times this month.","В этом месяце мы играли в футбол четыре раза."],["Your mum **has been calling** you all morning.","Твоя мама звонит тебе всё утро."],["She**'s called** you three times.","Она звонила тебе три раза."]],"x":[]},
   {"h":"Глаголы состояния — только simple","d":["know, have (= иметь), like, believe и др. — только Present perfect simple. Исключение: want и mean можно в continuous: I've been meaning to… (давно собираюсь)."],"e":[["I**'ve known** Aidar since school. (not been knowing)","Я знаю Айдара со школы."],["How long **have** you **had** this laptop?","Как давно у тебя этот ноутбук?"],["I**'ve been meaning** to call you for weeks.","Я уже несколько недель собираюсь тебе позвонить."]],"x":[]}
  ],
- "sw":["Continuous: how long, for, since, all day · Simple: how much, how many, how many times, already, so far, (number)"],
+ "sw":["Continuous: how long, for, since, all day · Simple: how much, how many, how many times, already, so far, (число)"],
  "ru":[
   "«Я читаю эту книгу месяц» → I've been reading (процесс). «Я прочитал 3 книги в этом месяце» → I've read (результат, количество).",
   "«Я тут подумал…» → I've been thinking… (так часто начинают предложение, не I thought here)."
@@ -976,7 +976,7 @@
   {"h":"Вопросы и отрицания","d":["Спрашиваем так: Do you have…? или Have you got…? Вариант без do и без got (Have you a car?) звучит устаревшим. В прошлом — Did you have…? / I didn't have.","В прошедшем got в значении «было» не используем: I had a car (не I had got a car).","Короткие ответы: Have you got…? — Yes, I have. / No, I haven't. Do you have…? — Yes, I do. / No, I don't."],"e":[["**Did** you **have** a laptop at school?","У тебя был ноутбук в школе?"],["I **didn't have** my phone, so I couldn't call.","У меня не было телефона, поэтому я не мог позвонить."],["**Has** your brother **got** a car?","У твоего брата есть машина?"],["I **haven't got** any cash. Can I pay by card?","У меня нет наличных. Можно картой?"]],"x":[[["do-форма",""],["got-форма",""],["редко",""]],[["Do you have any questions?",""],["Have you got any questions?",""],["Have you any questions?",""]],[["She doesn't have a car.",""],["She hasn't got a car.",""],["She hasn't a car.",""]]]},
   {"h":"have как действие (только have, без got)","d":["Have бывает и действием — тогда got не добавляем. Это устойчивые выражения: еда и напитки (have breakfast, have a coffee), отдых и уход за собой (have a shower, have a rest, have a break), события (have a party, have a good time, have an accident), разговор (have a look, have a chat). Такое have можно ставить в continuous (We're having lunch), а вопросы строим с do / does / did."],"e":[["We**'re having** lunch. Can I call you back?","Мы обедаем. Могу перезвонить?"],["I usually **have** a quick breakfast. (not I've got)","Я обычно быстро завтракаю."],["**Did** you **have** a good time at the party?","Хорошо провёл время на вечеринке?"],["Let's **have** a short break.","Давай сделаем короткий перерыв."],["I **had** trouble finding the hospital.","Я с трудом нашёл больницу."]],"x":[]}
  ],
- "sw":["have got: possession, family, illness, appointments · have (action): breakfast, a shower, a break, fun, a look, trouble"],
+ "sw":["have got: что у тебя есть, семья, болезнь, встречи · have (действие): breakfast, a shower, a break, fun, a look, trouble"],
  "ru":[
   "«У меня есть…» — I have / I've got. «Я завтракаю» — I'm having breakfast (I'm eating breakfast тоже возможно, но с have звучит естественнее).",
   "«У меня болит голова» → I have / I've got a headache (естественнее, чем My head is hurting).",
@@ -7916,16 +7916,16 @@
  "f":[
   "talk / read / know / do something about · discuss something (без about)",
   "ask (somebody) for · ask somebody the way / the time (без for) · apply for · wait for · search (a place) for · leave (A) for (B)",
-  "take care of = заботиться · care for = ухаживать / (не) любить · care about = волноваться о, считать важным",
+  "take care of = заботиться · care for = ухаживать · not care for = не очень любить · care about = волноваться о, считать важным",
   "look for = искать · look after = присматривать, заботиться"
  ],
  "p":[
   {"h":"about и discuss","d":["talk about, know about, think about — «о чём». Но discuss — без предлога: discuss the case, а не discuss about. Существительное — с about: a discussion about the case."],"e":[["We **talked about** our plans for the summer.","Мы говорили о планах на лето."],["Do you **know** anything **about** this disease?","Ты что-нибудь знаешь об этой болезни?"],["We **discussed** the case. (not discussed about)","Мы обсудили этот случай."],["We had a long **discussion about** it.","У нас была долгая дискуссия об этом."],["The noise is terrible. We need to **do something about** it.","Шум ужасный. Надо что-то с этим делать."]],"x":[]},
-  {"h":"Глагол + for","d":["ask for — попросить что-то: ask for the bill. ask somebody the way / the time — без for: спросить о чём-то. apply for — подать заявку на."],"e":[["I **asked** the waiter **for** the bill.","Я попросил у официанта счёт."],["Excuse me, could I **ask** you **the way** to the metro? (без for)","Извините, можно спросить у вас дорогу к метро?"],["I've **applied for** a summer internship.","Я подал заявку на летнюю стажировку."],["Don't **wait for** me.","Не жди меня."],["I'm **waiting for** the rain **to** stop.","Я жду, когда кончится дождь."],["Police **searched** the building **for** the suspect.","Полиция обыскала здание в поисках подозреваемого."],["She **left** home **for** work at 7. (not left to work)","Она ушла из дома на работу в 7."]],"x":[]},
+  {"h":"Глагол + for","d":["ask for — попросить что-то: ask for the bill. ask somebody the way / the time — без for: спросить дорогу, время. apply for — подать заявку на."],"e":[["I **asked** the waiter **for** the bill.","Я попросил у официанта счёт."],["Excuse me, could I **ask** you **the way** to the metro? (без for)","Извините, можно спросить у вас дорогу к метро?"],["I've **applied for** a summer internship.","Я подал заявку на летнюю стажировку."],["Don't **wait for** me.","Не жди меня."],["I'm **waiting for** the rain **to** stop.","Я жду, когда кончится дождь."],["Police **searched** the building **for** the suspect.","Полиция обыскала здание в поисках подозреваемого."],["She **left** home **for** work at 7. (not left to work)","Она ушла из дома на работу в 7."]],"x":[]},
   {"h":"take care of / care for / care about","d":["take care of — заботиться о ком-то или взять задачу на себя. care for — ухаживать за больным, а not care for — не очень любить что-то. care about — считать важным, беспокоиться."],"e":[["**Take care of** yourself!","Береги себя!"],["Nurses **care for** patients day and night.","Медсёстры ухаживают за пациентами днём и ночью."],["He doesn't **care about** his health.","Его не волнует собственное здоровье."]],"x":[[["Выражение",""],["Значение",""]],[["**take care of**",""],["заботиться, взять на себя: I'll take care of the tickets.","Я позабочусь о билетах."]],[["**care for** somebody",""],["ухаживать: He cares for his sick father.","Он ухаживает за больным отцом."]],[["**not care for** something",""],["не очень любить: I don't care for spicy food.","Я не особо люблю острое."]],[["**care about**",""],["считать важным, волноваться: She really cares about her patients.","Она искренне переживает за своих пациентов."]],[["**care** what / where / how (без about)",""],["«мне всё равно»: I don't care what people think.","Мне всё равно, что думают люди."]]]},
   {"h":"look for vs look after","d":["look for — искать. look after — присматривать за кем-то / чем-то, заботиться о ком-то (о ребёнке, животном, вещах).","Предлог полностью меняет смысл глагола. Сравни три: look at (смотреть на), look for (искать), look after (присматривать)."],"e":[["I'm **looking for** a good dentist.","Я ищу хорошего стоматолога."],["Who will **look after** the patient tonight?","Кто будет присматривать за пациентом сегодня ночью?"],["**Look at** this X-ray.","Посмотри на этот рентгеновский снимок."]],"x":[[["look for — искать",""],["look after — присматривать",""]],[["I'm **looking for** my glasses.","Я ищу свои очки."],["Can you **look after** my cat while I'm away?","Присмотришь за моей кошкой, пока меня не будет?"]]]}
  ],
- "sw":["talk about","discuss (no prep)","ask for","apply for","wait for","leave for","take care of","care about","care for","look for","look after"],
+ "sw":["talk about","discuss (без предлога)","ask for","apply for","wait for","leave for","take care of","care about","care for","look for","look after"],
  "ru":[
   "«Обсудить что-то» = discuss something (без about!). «Попросить что-то» = ask for something. «Искать» = look for, «присматривать» = look after.",
   "«Уезжать в Астану» → leave for Astana (не leave to Astana).",
@@ -7964,7 +7964,7 @@
  "in":{"ru":"«Обсуждать проблему» — discuss the problem (без about!). Но talk about the problem. «Ждать автобус» — wait for the bus, «просить помощи» — ask for help.","en":"We **discussed** the plan. I'm **waiting for** the bus.","tr":"Мы обсудили план. Я жду автобус."},
  "cq":[
   {"q":"«Мы обсудили проблему.» Как сказать?","o":["We discussed about the problem.","We discussed the problem."],"k":1,"x":"discuss + сразу предмет, без about.","ow":["«обсудить» уже содержит «о»: about лишний.",""]},
-  {"q":"She's looking for her glasses. Очки у неё?","o":["да, она на них смотрит","нет, она их ищет"],"k":1,"x":"look for = искать, look at = смотреть, look after = заботиться.","ow":["Смотрит на = looking at.",""]}
+  {"q":"«Подожди меня у входа.» Как сказать?","o":["Wait me at the entrance.","Wait for me at the entrance."],"k":1,"x":"Ждать кого-то → wait for: wait for me.","ow":["ждать кого-то — wait for.",""]}
  ]
 },
 {
@@ -7974,13 +7974,13 @@
  "t":"Verb + preposition 3 about and of",
  "r":"Глагол + предлог (3): hear, think, dream, complain, remind",
  "lv":"B1",
- "k":"Один глагол — разные предлоги — разный смысл. hear about — узнать новость, hear of — знать, что такое существует, hear from — получить весточку от кого-то. think about — обдумывать, think of — придумать или иметь мнение. remind about — напомнить, чтобы не забыл; remind of — быть похожим, напоминать кого-то.",
+ "k":"Один глагол — разные предлоги — разный смысл. hear about — узнать новость, hear of — знать, что такое существует, hear from — получить весточку от кого-то. think about — обдумывать, think of — придумать или иметь мнение. remind about — напомнить, чтобы не забыл; remind of — напоминать (быть похожим, вызывать воспоминание).",
  "f":[
   "hear about = узнать о · hear of = слышать о (существовании) · hear from = получать вести от",
   "think about = обдумывать · think of = придумать / какое мнение (What do you think of…?)",
   "dream about (во сне) · dream of / about (мечтать) · wouldn't dream of (ни за что бы не)",
   "complain (to somebody) about = жаловаться на · complain of = жаловаться на боль / симптом",
-  "remind somebody about = напомнить о · remind somebody of = напоминать (быть похожим)"
+  "remind somebody about = напомнить о · remind somebody of = напоминать (быть похожим, вызывать воспоминание)"
  ],
  "p":[
   {"h":"hear about / of / from","d":["hear about — узнать о событии или новости: Did you hear about the fire?","hear of — знать, что кто-то или что-то вообще существует. Часто в отрицании: I've never heard of him.","hear from — получить весточку от человека: письмо, звонок, сообщение.","hear from часто стоит в Present perfect: I haven't heard from her for months."],"e":[["Did you **hear about** the accident on the highway?","Ты слышал об аварии на трассе?"],["\"Who's Arman Bek?\" — \"No idea. I've never **heard of** him.\"","«Кто такой Арман Бек?» — «Без понятия. Никогда о нём не слышал»."],["Have you **heard from** Dana lately?","Ты получал вести от Даны в последнее время?"],["I **heard about** your new job — congratulations!","Я слышал о твоей новой работе — поздравляю!"],["Have you **heard of** this app? It's really useful.","Ты слышал об этом приложении? Оно очень полезное."],["We still haven't **heard from** the clinic.","Из клиники нам до сих пор не ответили."]],"x":[]},
@@ -8026,7 +8026,7 @@
  ],
  "in":{"ru":"Предлог меняет смысл: hear about — узнать новость, hear of — знать о существовании, hear from — получить весточку. dream about (во сне) / dream of (мечтать).","en":"Have you **heard from** Dina? I've never **heard of** this band.","tr":"Есть новости от Дины? Я никогда не слышал об этой группе."},
  "cq":[
-  {"q":"I heard about the accident. I heard the accident. Кто был рядом?","o":["первый","второй"],"k":1,"x":"hear = слышать самому; hear about = узнать о чём-то.","ow":["heard about = узнал от кого-то.",""]},
+  {"q":"Aliya texted me yesterday. It was nice to hear ___ her.","o":["about","from"],"k":1,"x":"Весточка от человека → hear from.","ow":["весточка от человека — hear from.",""]},
   {"q":"What do you think of this song? Что хотят узнать?","o":["нравится ли она","о чём песня"],"k":0,"x":"What do you think of…? = твоё мнение.","ow":["","«О чём» было бы What is it about?"]}
  ]
 },
@@ -8041,7 +8041,7 @@
  "f":[
   "of: accuse / suspect somebody of, approve / disapprove of, die of / from, consist of",
   "for: pay for (но pay a bill / rent / tax), thank / forgive somebody for, apologise (to somebody) for, blame somebody for, be to blame for · blame something on somebody",
-  "from: suffer from, protect from",
+  "from: suffer from, protect from, prevent somebody from -ing",
   "on: depend / rely on, live on, congratulate / compliment somebody on"
  ],
  "p":[
@@ -8088,8 +8088,8 @@
  ],
  "in":{"ru":"Пары, которые надо помнить: accuse of, die of, consist of; pay for, thank for; suffer from; depend on, rely on.","en":"He **suffers from** allergies. It **depends on** the weather.","tr":"Он страдает аллергией. Это зависит от погоды."},
  "cq":[
-  {"q":"He died ___ a heart attack.","o":["of","by"],"k":0,"x":"die of + болезнь.","ow":["","Причина смерти — of или from: died of."]},
-  {"q":"It depends. Что он хочет сказать?","o":["ответ зависит от обстоятельств","точно да"],"k":0,"x":"depend (on) = зависеть (от).","ow":["","depend = зависеть: пока нет одного ответа."]}
+  {"q":"It all depends ___ you.","o":["from","on"],"k":1,"x":"Зависеть от → depend on.","ow":["«зависеть от» — depend on, не from.",""]},
+  {"q":"The course consists ___ ten modules.","o":["from","of"],"k":1,"x":"Состоять из → consist of.","ow":["«состоять из» — consist of.",""]}
  ]
 },
 {

@@ -27,14 +27,18 @@ def cq_audit():
         for i, c in enumerate(u['cq']):
             filled = norm(re.sub(r'[(（].*$|[А-Яа-яЁё].*$', '', c['q']).replace('___', c['o'][c['k']]))
             if filled and filled in seen and f"{u['id']}:{i}" not in REPEAT_OK: out.append(f"u-{u['id']} cq[{i}]: repeats a sentence of the lesson")
-        # 130–132: the answer of a question after the rule is not already written in it (#107)
-        if u['id'] in ('130', '131', '132'):
+        # 130–135: the answer of a question after the rule is not already written in it (#107, #117)
+        if u['id'] in ('130', '131', '132', '133', '134', '135'):
             for i, c in enumerate(u['cq']):
                 if '___' in c['q'] and re.search(r'\b' + re.escape(c['o'][c['k']]) + r'\b', c['q'].replace('___', ''), re.I):
                     out.append(f"u-{u['id']} cq[{i}]: the right answer is already in the question")
     # 132: prepositions are separate short chips, not one glued line (#107)
     sw132 = next(u['sw'] for u in json.load(open(os.path.join(ROOT, 'data', 'units.json'), encoding='utf-8')) if u['id'] == '132')
     if len(sw132) < 2 or any('·' in s or len(s) > 30 for s in sw132): out.append(f'u-132 sw: glued chips {sw132}')
+    # hint chips explain in Russian: no English glosses like «discuss (no prep)» or «have (action)» (#117)
+    for u in json.load(open(os.path.join(ROOT, 'data', 'units.json'), encoding='utf-8')):
+        for s in u['sw']:
+            if re.search(r'\(no [a-z]|\bprep\b|\((?:action|number|meaning)\)|\bpossession\b|\bappointments\b', s): out.append(f"u-{u['id']} sw: English gloss «{s}»")
     return out
 
 # questions that still repeat a sentence of their lesson: they wait for the next «Теория» round (#92). Don't add to this list.

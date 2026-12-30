@@ -4,8 +4,8 @@
 > talk / read / know / do something about · discuss something (about жоқ)
 = ask (somebody) for · ask somebody the way / the time (без for) · apply for · wait for · search (a place) for · leave (A) for (B)
 > ask (somebody) for · ask somebody the way / the time (for жоқ) · apply for · wait for · search (a place) for · leave (A) for (B)
-= take care of = заботиться · care for = ухаживать / (не) любить · care about = волноваться о, считать важным
-> take care of = қамын ойлау · care for = күтіп-бағу / (not) ұнату · care about = уайымдау, маңызды көру
+= take care of = заботиться · care for = ухаживать · not care for = не очень любить · care about = волноваться о, считать важным
+> take care of = қамын ойлау · care for = күтіп-бағу · not care for = онша ұнатпау · care about = уайымдау, маңызды көру
 = look for = искать · look after = присматривать, заботиться
 > look for = іздеу · look after = қарап тұру, бағу
 = about и discuss
@@ -24,7 +24,7 @@
 > Мына шу сұмдық. Бірдеңе істеу керек.
 = Глагол + for
 > Етістік + for
-= ask for — попросить что-то: ask for the bill. ask somebody the way / the time — без for: спросить о чём-то. apply for — подать заявку на.
+= ask for — попросить что-то: ask for the bill. ask somebody the way / the time — без for: спросить дорогу, время. apply for — подать заявку на.
 > ask for — бірдеңе беруін сұрау: ask for the bill. Жол не уақыт сұрасаң, for керек емес: ask somebody the way / the time. apply for — өтініш беру, құжат тапсыру.
 = Я попросил у официанта счёт.
 > Даяшыдан есепшот сұрадым.
@@ -232,13 +232,11 @@
 > discuss, сосын бірден не екені. about жоқ.
 = «обсудить» уже содержит «о»: about лишний.
 > «Мәселе туралы талқыладық» демейміз ғой. Мұнда да about артық.
-= She's looking for her glasses. Очки у неё?
-> She's looking for her glasses. Көзілдірігі қолында ма?
-= да, она на них смотрит
-> иә, соған қарап тұр
-= нет, она их ищет
-> жоқ, іздеп жүр
-= look for = искать, look at = смотреть, look after = заботиться.
-> look for = іздеу, look at = қарау, look after = бағып-қағу.
-= Смотрит на = looking at.
-> Қарап тұрса, looking at болар еді.
+= «Подожди меня у входа.» Как сказать?
+> «Мені кіреберісте күтіп тұр.» Қалай айтамыз?
+= Ждать кого-то → wait for: wait for me.
+> Біреуді күтсең → wait for: wait for me.
+= ждать кого-то — wait for.
+> «Мені күт» дегенде бізде ештеңе қосылмайды, ал ағылшында for керек: wait for me.
+= discuss (без предлога)
+> discuss (предлогсыз)

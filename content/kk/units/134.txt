@@ -1,4 +1,4 @@
-= Один глагол — разные предлоги — разный смысл. hear about — узнать новость, hear of — знать, что такое существует, hear from — получить весточку от кого-то. think about — обдумывать, think of — придумать или иметь мнение. remind about — напомнить, чтобы не забыл; remind of — быть похожим, напоминать кого-то.
+= Один глагол — разные предлоги — разный смысл. hear about — узнать новость, hear of — знать, что такое существует, hear from — получить весточку от кого-то. think about — обдумывать, think of — придумать или иметь мнение. remind about — напомнить, чтобы не забыл; remind of — напоминать (быть похожим, вызывать воспоминание).
 > Етістік бірдей, предлогы басқа, мағынасы да басқа. hear about — жаңалықты есту, hear of — ондай бар екенін білу, hear from — біреуден хабар алу. think about — ойлану, think of — ойлап табу не пікір айту. remind about — ұмытпасын деп есіне салу, remind of — біреуге ұқсау, бірдеңені еске түсіру.
 = hear about = узнать о · hear of = слышать о (существовании) · hear from = получать вести от
 > hear about = жаңалықты есту · hear of = бар екенін білу · hear from = біреуден хабар алу
@@ -8,8 +8,8 @@
 > dream about (түс көру) · dream of / about (армандау) · wouldn't dream of (өлсем де істемеймін)
 = complain (to somebody) about = жаловаться на · complain of = жаловаться на боль / симптом
 > complain (to somebody) about = бірдеңеге шағымдану · complain of = «анау-мынауым ауырады» деу
-= remind somebody about = напомнить о · remind somebody of = напоминать (быть похожим)
-> remind somebody about = есіне салу · remind somebody of = еске түсіру (ұқсау)
+= remind somebody about = напомнить о · remind somebody of = напоминать (быть похожим, вызывать воспоминание)
+> remind somebody about = есіне салу · remind somebody of = еске түсіру (ұқсау, бір нәрсені есіңе түсіру)
 = hear about — узнать о событии или новости: Did you hear about the fire?
 > hear about — не болғанын, жаңалықты есту: Did you hear about the fire?
 = hear of — знать, что кто-то или что-то вообще существует. Часто в отрицании: I've never heard of him.
@@ -232,16 +232,10 @@
 > Предлог ауысса, мағына ауысады: hear about — жаңалық есту, hear of — ондай барын білу, hear from — біреуден хабар алу. Ал «түсіме кірді» де, «армандаймын» да — dream: dream about (түс) / dream of (арман).
 = Есть новости от Дины? Я никогда не слышал об этой группе.
 > Динадан хабар бар ма? Бұл топ туралы ешқашан естімеппін.
-= I heard about the accident. I heard the accident. Кто был рядом?
-> I heard about the accident. I heard the accident. Қайсысы сол жерде болған?
-= первый
-> біріншісі
-= второй
-> екіншісі
-= hear = слышать самому; hear about = узнать о чём-то.
-> hear — өз құлағыңмен есту. hear about — біреуден естіп білу.
-= heard about = узнал от кого-то.
-> heard about — оған біреу айтып берген.
+= Весточка от человека → hear from.
+> Біреуден хабар алсаң → hear from.
+= весточка от человека — hear from.
+> Хабар Алияның өзінен келді → hear from. about — ол туралы басқадан естігенде.
 = What do you think of this song? Что хотят узнать?
 > What do you think of this song? Нені білгісі келеді?
 = нравится ли она
