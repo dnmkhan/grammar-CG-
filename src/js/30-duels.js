@@ -23,8 +23,17 @@ function duelMixHTML(uid){const ds=duelsOf(uid);if(!ds.length)return '';
 function duelItems(d,n=12){const own=shuffle(d.cards.map(c=>c.id));const us=d.units.map(id=>UB[id]).filter(Boolean);const more=quizItems(us,Math.max(0,n-own.length),false,true).filter(id=>!own.includes(id));return shuffle(own.concat(more)).slice(0,n);}
 function duelRec(id){return (P.m.du||{})[id]||null;}
 function duelStarted(d){return d.units.filter(id=>P.us[id]&&P.us[id].on).length;}
-function planDuel(){const t=today();if((P.m.duLast||0)>=t-1)return null;const c=DUELS.filter(d=>duelStarted(d)>=2).map(d=>({d,r:duelRec(d.id),e:duelErrs(d)})).filter(x=>!x.r||(x.r.d<t-6)||((x.r.l<80||x.e>=2)&&x.r.d<t-2));
-  c.sort((a,b)=>(b.e>=2?b.e:0)-(a.e>=2?a.e:0)||(a.r?a.r.l:-1)-(b.r?b.r.l:-1)||(a.r?a.r.d:0)-(b.r?b.r.d:0));return c[0]?c[0].d:null;}
+/* the pairs in the order they are worth training now: mistakes of the week (2+), then the weakest last result, then the oldest; a pair trained lately waits.
+   The plan (planDuel) and the panel on #compare use this one order. min = how many units of the pair must be started */
+function duelRank(min=2){const t=today();const c=DUELS.filter(d=>duelStarted(d)>=min).map(d=>({d,r:duelRec(d.id),e:duelErrs(d)})).filter(x=>!x.r||(x.r.d<t-6)||((x.r.l<80||x.e>=2)&&x.r.d<t-2));
+  return c.sort((a,b)=>(b.e>=2?b.e:0)-(a.e>=2?a.e:0)||(a.r?a.r.l:-1)-(b.r?b.r.l:-1)||(a.r?a.r.d:0)-(b.r?b.r.d:0));}
+function planDuel(){if((P.m.duLast||0)>=today()-1)return null;const c=duelRank();return c[0]?c[0].d:null;}
+/* why this pair: a reason from the data, never a generic phrase */
+function duelWhy(x){const t=today();
+  if(x.e>=2){const us=[...new Set((P.m.mx||[]).filter(m=>m&&m[1]>=t-7&&CARD[m[0]]&&x.d.units.includes(String(CARD[m[0]].u))).map(m=>String(CARD[m[0]].u)))];
+    const n=plural(x.e,'ошибка','ошибки','ошибок'),l=us.join(', ');return us.length>1?`${n} за неделю в юнитах ${l}`:`${n} за неделю в юните ${l}`;}
+  if(x.r)return x.r.l<80?`последний результат ${x.r.l}%`:`последний раз ${x.r.l}%, ${plural(t-x.r.d,'день','дня','дней')} назад`;
+  return duelStarted(x.d)>1?'темы начаты, пару ещё не пробовал':'тема начата, пару ещё не пробовал';}
 function duelDone(q,pct){if(!q.duel)return;if(q.duel==='tenses'){P.m.tnBest=Math.max(P.m.tnBest||0,pct);touchMeta();return;}
   P.m.duLast=today();const du=P.m.du||(P.m.du={});const r=du[q.duel]||{};r.b=Math.max(r.b||0,pct);r.l=pct;r.d=today();r.n=(r.n||0)+1;du[q.duel]=r;touchMeta();}
 function quizBack(app,label,back){app.innerHTML=`<div class="row" style="margin-bottom:10px"><button class="btn ghost" id="endQ">← ${esc(label)}</button></div><div id="quizBox"></div>`;$('#endQ').addEventListener('click',()=>{QZ=null;back();});renderQuiz($('#quizBox'));}
@@ -33,13 +42,12 @@ function vCompare(app){
   if(QZ&&QZ.duel&&QZ.duel!=='tenses'){const d=DUB[QZ.duel];quizBack(app,'К паре «'+(d?duelHeads(d).join(' · '):'')+'»',()=>vCompare(app));return;}
   if(BZ&&BZ.from==='duel'){renderBlitz($('#app'));return;}
   const d=VIEW.duel&&DUB[VIEW.duel];if(d)return duelPage(app,d);
-  const t=today();
   const list=DUELS.filter(x=>DF.lv==='all'||(DF.lv==='mine'?duelStarted(x)>0:x.lv===DF.lv));
-  const rec=DUELS.filter(x=>duelStarted(x)>0).map(x=>({x,r:duelRec(x.id)})).filter(o=>!o.r||o.r.l<80||o.r.d<t-13).sort((a,b)=>(a.r?a.r.l:-1)-(b.r?b.r.l:-1)).slice(0,3);
+  const top=duelRank()[0]||duelRank(1)[0];
   const chip=(v,l)=>`<button class="chip ${DF.lv===v?'on':''}" data-df="${v}">${l}</button>`;
   app.innerHTML=`<h1>Не путай!</h1>
-  <p class="muted" style="margin:0 0 14px">${DUELS.length} пар конструкций, которые русскоговорящие путают чаще всего. В каждой — короткое сравнение, ловушка и задания вперемешку. Тема задания скрыта до ответа: учишься не применять правило, а <b>выбирать</b> нужное.</p>
-  ${rec.length?`<div class="panel du-rec"><div class="kick">Рекомендуем сейчас</div><div class="du-rl">${rec.map(o=>`<a class="du-ri" href="#compare-${esc(o.x.id)}"><b>${esc(duelHeads(o.x).join(' · '))}</b><span class="small muted">${o.r?'последний результат '+o.r.l+'%':'ещё не пробовал — темы уже начаты'}</span></a>`).join('')}</div></div>`:''}
+  <p class="muted" style="margin:0 0 14px">Пары, которые легко спутать. Тема задания скрыта до ответа.</p>
+  ${top?`<div class="panel du-rec"><div><div class="kick">Сейчас важнее</div><div class="du-rh">${esc(duelHeads(top.d).join(' · '))}</div><div class="small muted">${esc(duelWhy(top))}</div></div><a class="btn pri" href="#compare-${esc(top.d.id)}">Разобрать пару</a></div>`:''}
   <div class="filters">${chip('all','Все')}${chip('A2','A2')}${chip('B1','B1')}${chip('mine','Мои темы')}</div>
   <div class="du-grid">${list.map(x=>{const r=duelRec(x.id);const st=duelStarted(x);return `<a class="du-card" href="#compare-${esc(x.id)}"><div class="du-vs">${duelHeads(x).map((h,i)=>`${i?'<i>vs</i>':''}<span class="du-p p${i}">${esc(h)}</span>`).join('')}</div><div class="du-q">${esc(x.q)}</div><div class="du-ft"><span class="tag ${esc(x.lv)}">${esc(x.lv)}</span><span class="small muted">Юниты ${x.units.join(', ')}</span>${r?`<span class="du-sc ${r.b>=90?'ok':r.b>=70?'mid':'bad'}">${r.b}%</span>`:st?'<span class="du-sc new">начато</span>':''}</div></a>`;}).join('')||'<p class="muted">В этом фильтре пока пусто — начни любой юнит.</p>'}</div>`;
   $$('[data-df]',app).forEach(b=>b.addEventListener('click',()=>{DF.lv=b.dataset.df;vCompare(app);}));

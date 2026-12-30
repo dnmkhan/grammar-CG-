@@ -35,7 +35,7 @@ async def main():
         await pg.screenshot(path=SH+'home.png',full_page=True)
         # duels list + page + quiz
         await pg.goto(B+'#compare'); await pg.wait_for_selector('.du-card')
-        print('duel cards:',len(await pg.query_selector_all('.du-card')),'rec:',len(await pg.query_selector_all('.du-ri')))
+        print('duel cards:',len(await pg.query_selector_all('.du-card')),'rec:',len(await pg.query_selector_all('.du-rec')))
         await pg.screenshot(path=SH+'compare.png',full_page=True)
         await pg.click('.du-card'); await pg.wait_for_selector('.du-cols')
         print('duel page:',(await pg.inner_text('.du-head h1')), 'cols',len(await pg.query_selector_all('.du-col')))

@@ -26,6 +26,24 @@ async def main():
         plan="JSON.parse(localStorage.getItem('egu5.progress.v1')).m.plan.steps.filter(s=>s.k==='duel').map(s=>s.id)[0]"
         for name,mx,want in (('no mistakes: the first pair in turn',[],A['id']),('mistakes in the units of another pair: that pair',[[c['id'],T-1] for c in cards],B['id']),('old mistakes do not count',[[c['id'],T-12] for c in cards],A['id'])):
             ctx,pg=await page(state(mx),'#home'); await pg.wait_for_selector('.plan-home'); await pg.wait_for_timeout(500); g=await pg.evaluate(plan); ok(name,g==want,[g,want]); await ctx.close()
+        # #compare (issue #103): one panel with the same pair as the plan, a reason from the data, one main button on the first screen
+        panel="(()=>{const p=document.querySelector('.du-rec'),a=p&&p.querySelector('a.btn.pri');return p?{h:a.getAttribute('href'),why:p.querySelector('.small').textContent,bottom:a.getBoundingClientRect().bottom,vh:innerHeight,pri:[...document.querySelectorAll('.btn.pri')].filter(e=>e.getClientRects().length).length}:null})()"
+        mx=[[c['id'],T-1] for c in cards]
+        for scheme in ('light','dark'):
+            ctx=await b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,color_scheme=scheme); await ctx.add_init_script("if(!localStorage.getItem('egu5.progress.v1'))localStorage.setItem('egu5.progress.v1',"+json.dumps(json.dumps(state(mx)))+")")
+            pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e))); await pg.goto(APP+'#home'); await pg.wait_for_selector('.plan-home'); await pg.wait_for_timeout(500)
+            g=await pg.evaluate(plan); await pg.goto(APP+'#compare'); await pg.wait_for_selector('.du-card'); r=await pg.evaluate(panel)
+            ok(f'{scheme}: the panel shows the pair of the plan',r and g==B['id'] and r['h']=='#compare-'+g,[g,r])
+            ok(f'{scheme}: the reason names the mistakes and the units',r and r['why'].startswith('3 ошибки за неделю') and all(u in r['why'] for u in {u for u in BU for c in U[u]['c'] if c in cards}),r and r['why'])
+            ok(f'{scheme}: one main button, seen without scrolling',r and r['pri']==1 and r['bottom']<r['vh'],r)
+            if scheme=='dark': await pg.screenshot(path=os.path.join(HERE,'shots','compare_rec_dark.png'))
+            await ctx.close()
+        # trained today: the plan waits, the panel still shows a pair from the same order (not the one just trained)
+        S=state(mx,{B['id']:{'d':T,'l':58,'b':58,'n':1}}); S['m']['duLast']=T
+        ctx,pg=await page(S,'#compare'); await pg.wait_for_selector('.du-card')
+        r=await pg.evaluate(panel); ok('after training the panel is not empty and shows another pair',r and r['h'] not in ('#compare-'+B['id'],None) and r['h'] in ['#compare-'+d['id'] for d in D],r); await ctx.close()
+        # nothing started: no panel
+        ctx,pg=await page({**state([]),'us':{},'ut':{}},'#compare'); await pg.wait_for_selector('.du-card'); ok('no started pairs: no panel',await pg.evaluate("!document.querySelector('.du-rec')")); await ctx.close()
         async def session(S):
             ctx,pg=await page(S,'#review'); await pg.click('#go'); done={}
             for k in range(60):
