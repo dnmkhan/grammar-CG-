@@ -102,10 +102,22 @@
 > Етістікті предлогымен бірге, бір сөз сияқты жатта: insist‑on, dream‑of, succeed‑in, apologise‑for.
 = Как сказать «Мне не хочется идти»?
 > «Барғым келмейді» деп қалай айтамыз?
-= Какие предлоги после: accuse, congratulate, prevent, thank?
-> accuse, congratulate, prevent, thank — осылардан кейін қандай предлог тұрады?
-= Как правильно извиниться перед кем-то за что-то?
-> Біреуден бірдеңе үшін кешірім сұрасаң, ағылшынша қалай айтасың?
+= Шум помешал мне сосредоточиться.
+> Шу маған зейін қоюға кедергі болды.
+= Помешать кому-то что-то сделать → prevent / stop sb **from** + -ing. Так же: accuse of, congratulate on, thank for.
+> Біреуге бірдеңе істетпей қойса → prevent / stop sb **from** + -ing. Осындайлар: accuse of, congratulate on, thank for.
+= После prevent не ставят to + глагол: prevent sb from + -ing.
+> prevent-тен кейін to + етістік айтпаймыз: prevent sb from + -ing.
+= После from глагол с -ing: from concentrating.
+> from-нан кейін етістікке -ing жалғанады: from concentrating.
+= Я извинился перед другом за свои слова.
+> Айтқан сөзім үшін досымнан кешірім сұрадым.
+= Извиниться перед кем-то → apologise **to** sb, за что → **for** sth.
+> Біреуден кешірім сұрау → apologise **to** sb, не үшін → **for** sth.
+= apologise не берёт человека напрямую: перед кем → to.
+> apologise-тан кейін адам бірден тұрмайды. Біз «досымнан» дейміз, ал ағылшынша to: apologise to my friend.
+= «Перед» здесь не before: извиняются to someone.
+> before мұнда келмейді: apologise to someone.
 = succeed in + -ing = суметь, добиться: succeeded in getting.
 > «Стипендия ала алды», қолынан келді → succeed in + -ing: succeeded in getting.
 = succeed не сочетается с to: succeeded in getting.

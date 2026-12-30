@@ -114,10 +114,12 @@
 > He works hard мен He hardly works дегеннің айырмасы не?
 = works hard — работает усердно. hardly works — почти не работает.
 > works hard — қатты еңбектенеді. hardly works — жұмыс істемейді дерлік.
-= Как правильно: well-known или good-known?
-> Қайсысы дұрыс: well-known ба, good-known ба?
-= well-known (с причастиями — well).
-> well-known (V3-тің алдында well тұрады).
+= Это хорошо известный факт.
+> Бұл — бәріне белгілі факт.
+= «Хорошо» перед причастием (known, paid, dressed) → **well**: well-known, well-paid.
+> 3-форманың алдында (known, paid, dressed) «жақсы» → **well**: well-known, well-paid.
+= good перед причастием не ставят: well-known.
+> 3-форманың алдына good қоймаймыз: well-known.
 = Что значит I hardly ever go out?
 > I hardly ever go out дегенің не?
 = Я почти никогда не выхожу (из дома).

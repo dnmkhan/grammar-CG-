@@ -106,10 +106,12 @@
 > Mount + аты → the керек емес.
 = Вода (кроме озёр) и пустыни — the; суша (страна, город, гора, остров) — без the; множественное и «союзы» — the.
 > Су (көлден басқасы) мен шөл — the. Құрлық (ел, қала, тау, арал) — the-сіз. Атауы бірнешеу болса немесе States, Union сияқты сөз тұрса — the.
-= Нужен ли the: Kazakhstan, Netherlands, United States, Caspian Sea, Lake Baikal?
-> Қайсысына the керек: Kazakhstan, Netherlands, United States, Caspian Sea, Lake Baikal?
-= Kazakhstan (нет), the Netherlands, the United States, the Caspian Sea, Lake Baikal (нет).
-> Kazakhstan (жоқ), the Netherlands, the United States, the Caspian Sea, Lake Baikal (жоқ).
+= Моя тётя живёт в Нидерландах.
+> Тәтем Нидерландыда тұрады.
+= Название во множественном числе или со States, Kingdom → с **the**: the Netherlands, the US. Просто страна — без the: Kazakhstan.
+> Аты бірнешеуді айтса (Netherlands) не ішінде States, Kingdom болса → **the** керек: the Netherlands, the US. Жай ел аты — the-сіз: Kazakhstan.
+= Netherlands — множественное число, поэтому the Netherlands.
+> Netherlands — бірнешеу, сондықтан the Netherlands.
 = Как сказать «на севере Казахстана» двумя способами?
 > «Қазақстанның солтүстігінде» дегенді екі түрлі қалай айтамыз?
 = Почему Mount Everest без the, а the Himalayas с the?

@@ -134,10 +134,12 @@
 > Уақыт айтқанда at, on, in қайсысы қашан керек?
 = at — точное время (at 5), on — дни и даты (on Monday, on 5 May), in — месяцы, годы, сезоны (in May, in 2025).
 > at — сағат нешеде (at 5), on — қай күні (on Monday, on 5 May), in — ай, жыл, мезгіл (in May, in 2025).
-= Нужен ли предлог перед next week, last year, every day?
-> next week, last year, every day алдына предлог керек пе?
-= Нет: next week, last year, every day.
-> Жоқ: next week, last year, every day.
+= В прошлом году я переехал в Алматы.
+> Былтыр Алматыға көшіп келдім.
+= Перед last, next, this, every предлог не ставят: last year, next week, every day.
+> last, next, this, every алдында предлог тұрмайды: last year, next week, every day.
+= Перед last year предлог не нужен.
+> last year алдында предлог керек емес.
 = Как сказать «через полчаса»?
 > «Жарты сағаттан кейін» дегенді қалай айтасың?
 = Конкретная дата (23 March) → on. in — для месяца без числа (in March).

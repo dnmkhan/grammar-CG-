@@ -94,10 +94,14 @@
 > just in case деген не?
 = На всякий случай.
 > «Керек болып қалар» деп, алдын ала.
-= Нужен ли will после in case?
-> in case-тен кейін will керек пе?
-= Нет: in case + Present simple (in case it rains).
-> Жоқ: in case + Present simple (in case it rains).
+= Возьми свитер на случай, если похолодает.
+> Күн суытып кетсе деп, свитер ала кет.
+= После in case — настоящее время, хотя речь о будущем: in case it **gets** cold.
+> in case-тен кейін — осы шақ, келер шақ туралы айтсаң да: in case it **gets** cold.
+= После in case will не ставят: in case it gets cold.
+> in case-тен кейін will айтпаймыз: in case it gets cold.
+= in case of + существительное (in case of fire). Перед целым предложением — просто in case.
+> in case of + зат (in case of fire). Тұтас сөйлемнің алдында — жай in case.
 = После in case о будущем — Present simple: in case the computer crashes (не will crash).
 > Компьютер қатып қалса деп, алдын ала сақтап отыр. in case-тен кейін Present simple: in case the computer crashes (will crash емес).
 = После in case will не ставят: crashes.

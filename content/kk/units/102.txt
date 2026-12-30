@@ -110,10 +110,14 @@
 > so қашан, such қашан?
 = so + прилагательное / наречие (so cold). such (a) + (прилагательное) + существительное (such a cold day).
 > so + қандай? / қалай? (so cold). such (a) + (қандай?) + зат (such a cold day).
-= Как правильно: such a nice weather или such nice weather?
-> Қайсысы дұрыс: such a nice weather ма, such nice weather ма?
-= such nice weather (weather — неисчисляемое).
-> such nice weather (weather саналмайды).
+= Здесь такой чистый воздух!
+> Мұнда ауа қандай таза!
+= air неисчисляемое → **such** + прилагательное без a: such clean air.
+> air саналмайды → **such** + «қандай?» сөзі, a-сыз: such clean air.
+= air не считают, поэтому без a: such clean air.
+> air-ді санамаймыз, сондықтан a жоқ: such clean air.
+= Перед прилагательным с существительным — such, не so.
+> «Қандай?» сөзінен кейін зат тұрса — such, so емес.
 = Как сказать «Я так устал, что уснул»?
 > «Шаршағаным сонша, ұйықтап кетіппін» дегенді қалай айтасың?
 = It was ___ a good concert! (такой)

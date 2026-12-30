@@ -84,10 +84,14 @@
 > although пен in spite of-тың артына не қоямыз?
 = although + предложение (подлежащее + глагол). in spite of / despite + существительное или -ing.
 > although + сөйлем (кім + етістік). in spite of / despite + сөз (the rain) немесе -ing.
-= Как правильно: despite или despite of?
-> Қайсысы дұрыс: despite пе, despite of пе?
-= despite (без of). in spite of — с of.
-> despite (of жоқ). Ал in spite of әрқашан of-пен.
+= Несмотря на плохую погоду, рейс не отменили.
+> Ауа райы нашар болғанына қарамастан, рейсті тоқтатқан жоқ.
+= despite — без of. С of только in spite of.
+> despite — of-сыз. of тек in spite of-та бар.
+= despite — без of. С of — in spite of.
+> despite — of-сыз. of-пен айтсаң — in spite of.
+= in spite без of не бывает: in spite of.
+> in spite of-сыз болмайды: in spite of.
 = Как использовать предложение после despite?
 > despite-тен кейін тұтас сөйлемді қалай айтуға болады?
 = despite the fact that + предложение.

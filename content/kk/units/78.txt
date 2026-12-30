@@ -100,18 +100,22 @@
 > -'s-пен бітеді → the керек емес.
 = Есть «of» в названии — почти всегда the. Имя / город + Airport, Station, University, Castle — обычно без the. Но отели, музеи и башни — с the: the Hilton, the Eiffel Tower.
 > Атауында of бар ма? Дерлік әрқашан the. Адам / қала аты + Airport, Station, University, Castle — көбіне the-сіз. Ал қонақүй, музей, мұнара — the-мен: the Hilton, the Eiffel Tower.
-= Как правильно: Almaty Airport или the Almaty Airport?
-> Қайсысы дұрыс: Almaty Airport па, the Almaty Airport па?
-= Almaty Airport (место + здание → без the).
-> Almaty Airport (жер аты + ғимарат → the керек емес).
+= Этот автобус идёт до аэропорта Астаны?
+> Бұл автобус Астана әуежайына бара ма?
+= Город + место (Airport, Station, University) → без the: Astana Airport.
+> Қала аты + орын (Airport, Station, University) → the жоқ: Astana Airport.
+= Город + Airport — без the: Astana Airport.
+> Қала аты + Airport — the-сіз: Astana Airport.
 = Разница: Cambridge University / the University of Cambridge?
 > Cambridge University мен the University of Cambridge дегеннің айырмасы не?
 = Оба верны: без of — без the, с of — с the.
 > Екеуі де дұрыс: of жоқ — the-сіз, of бар — the-мен.
-= Нужен ли the перед названиями газет и организаций?
-> Газет пен ұйымның алдына the керек пе?
-= Обычно да: the Times, the BBC, the WHO, the UN.
-> Көбіне керек: the Times, the BBC, the WHO, the UN.
+= Мой дядя работает в ООН.
+> Нағашы ағам БҰҰ-да жұмыс істейді.
+= Организации и газеты обычно с **the**: the UN, the WHO, the BBC, the Guardian.
+> Ұйым мен газеттің аты көбіне **the**-мен: the UN, the WHO, the BBC, the Guardian.
+= UN = the United Nations, поэтому the UN.
+> UN = the United Nations, сондықтан the UN.
 = Отели — с the: the Hilton (слово Hotel можно опустить).
 > Хилтон — қонақүй → the Hilton (Hotel сөзін айтпасаң да болады).
 = Названия отелей идут с the.
