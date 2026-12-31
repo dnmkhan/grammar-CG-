@@ -27,11 +27,26 @@ def cq_audit():
         for i, c in enumerate(u['cq']):
             filled = norm(re.sub(r'[(（].*$|[А-Яа-яЁё].*$', '', c['q']).replace('___', c['o'][c['k']]))
             if filled and filled in seen and f"{u['id']}:{i}" not in REPEAT_OK: out.append(f"u-{u['id']} cq[{i}]: repeats a sentence of the lesson")
-        # 130–135: the answer of a question after the rule is not already written in it (#107, #117)
-        if u['id'] in ('130', '131', '132', '133', '134', '135'):
+        # 130–135, 137–145: the answer of a question after the rule is not already written in it (#107, #117, #125)
+        if u['id'] in ('130', '131', '132', '133', '134', '135') or u['id'] in PHRASAL:
             for i, c in enumerate(u['cq']):
                 if '___' in c['q'] and re.search(r'\b' + re.escape(c['o'][c['k']]) + r'\b', c['q'].replace('___', ''), re.I):
                     out.append(f"u-{u['id']} cq[{i}]: the right answer is already in the question")
+        # 137–145 (phrasal verbs): one question asks the English form, the answer can't be seen without the English (#125)
+        if u['id'] in PHRASAL:
+            if not any(all(' ' in o and not re.search('[А-Яа-яЁё]', o) for o in c['o']) for c in u['cq']):
+                out.append(f"u-{u['id']} cq: no question asks to choose the English form")
+            seen_o = {norm(o) for c in u['cq'] for o in c['o'] if not re.search('[А-Яа-яЁё]', o)}
+            if seen_o & seen | seen_o & {norm(m[0]) for m in u.get('m', [])} | seen_o & {norm(m[1]) for m in u.get('m', [])}:
+                out.append(f"u-{u['id']} cq: an English option copies the lesson, a card or the mistakes box")
+            for i, c in enumerate(u['cq']):
+                ln = [len(o.strip()) for o in c['o']]
+                if any(o.strip().lower() in ('да', 'нет') for o in c['o']) and max(ln) > min(ln): out.append(f"u-{u['id']} cq[{i}]: a bare «да» / «нет» next to a longer option")
+                if min(ln) * 2 < max(ln): out.append(f"u-{u['id']} cq[{i}]: one option is twice as long as the other")
+                # the Russian question speaks about the same person as the English sentence: not «I gave up. Он…» (#87)
+                en = re.match(r"([A-Za-z]+)\b[^А-Яа-яЁё«]*[.!?]\s+([А-Яа-яЁё]+)", c['q'])
+                if en and en.group(2).lower() in RU_SUBJ and en.group(1).lower() in EN_SUBJ and EN_SUBJ[en.group(1).lower()] != en.group(2).lower():
+                    out.append(f"u-{u['id']} cq[{i}]: «{en.group(1)}» in English, «{en.group(2)}» in the question")
     # 132: prepositions are separate short chips, not one glued line (#107)
     sw132 = next(u['sw'] for u in json.load(open(os.path.join(ROOT, 'data', 'units.json'), encoding='utf-8')) if u['id'] == '132')
     if len(sw132) < 2 or any('·' in s or len(s) > 30 for s in sw132): out.append(f'u-132 sw: glued chips {sw132}')
@@ -40,6 +55,10 @@ def cq_audit():
         for s in u['sw']:
             if re.search(r'\(no [a-z]|\bprep\b|\((?:action|number|meaning)\)|\bpossession\b|\bappointments\b', s): out.append(f"u-{u['id']} sw: English gloss «{s}»")
     return out
+
+PHRASAL = {str(n) for n in range(137, 146)}
+EN_SUBJ = {'i': 'я', 'you': 'ты', 'he': 'он', 'she': 'она', 'we': 'мы', 'they': 'они'}
+RU_SUBJ = set(EN_SUBJ.values())
 
 # questions that still repeat a sentence of their lesson: they wait for the next «Теория» round (#92). Don't add to this list.
 REPEAT_OK = {'60:0', '89:1', '102:1', '115:1'}
