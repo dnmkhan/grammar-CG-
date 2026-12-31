@@ -119,6 +119,25 @@ SAY106_BAD += [f"#106 {i}: should be a translation card with a and w" for i, c i
 SAY106_BAD += [f"#106 {u['id']} {c['id']}: «{c['f']}» left" for u in _U for c in u['c']
                if c['y'] == 'q' and re.match('(Как правильно:|Как правильно извиниться|Нужен ли|Какие предлоги)', c['f'])]
 
+# issue #121: «Что значит give up / check out / put up with?» in the phrasal verbs (units 137–145) became the same kind of
+# translation card: one Russian phrase, the phrasal verb in the answer, the Russian calque (threw, finished, free the room) in `w`.
+# The phrase is new: not a translation of a lesson example and not the task of another card of its unit
+SAY121 = ['c07600f3', '3b9c1e61', '9552791b', 'e65496b9', '97ff6f7a', '215e8780', '2327ca5f', 'f3043dab', 'ce0fd436', '9ff1c62b',
+          '3fe0b093', '296ce922', '7bed659c', '927b1543']
+_U121 = {u['id']: u for u in _U if u['id'] in [str(n) for n in range(137, 146)]}
+_C121 = {c['id']: c for u in _U121.values() for c in u['c'] if c['id'] in SAY121}
+_RU = lambda s: re.sub(r'[^а-яё ]', '', s.lower()).strip()
+def _seen121(u, cid):
+    ex = [e[1] for p in u.get('p', []) for e in p.get('e', [])] + [cell[1] for p in u.get('p', []) for row in p.get('x', []) for cell in row]
+    return {_RU(t) for t in ex if t} | {_RU(c['f']) for c in u['c'] if c['id'] != cid}
+SAY106_BAD += [f'#121 {i}: missing' for i in SAY121 if i not in _C121]
+SAY106_BAD += [f"#121 {i}: should be a translation card with a and w" for i, c in _C121.items()
+               if c['y'] != 't' or not c.get('a') or not c.get('w') or 'b' in c or re.search('[A-Za-z]{3}', c['f'])]
+SAY106_BAD += [f"#121 u-{u['id']} {c['id']}: «{c['f']}» repeats a lesson example or another card" for u in _U121.values() for c in u['c']
+               if c['id'] in SAY121 and _RU(c['f']) in _seen121(u, c['id'])]
+SAY106_BAD += [f"#121 u-{u['id']} {c['id']}: «{c['f']}» left" for u in _U121.values() for c in u['c'] if c['y'] == 'q' and c['f'].startswith('Что знач')]
+_C106 = {**_C106, **_C121}
+
 # hint «(a / b / …)» joined in the given order = an answer → spoiler (all units, generated and medical cards too)
 SPOILERS = r"""(units)=>{const out=[];let n=0;
   const N=s=>String(s||'').toLowerCase().replace(/\*\*/g,'').replace(/[’]/g,"'").replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
@@ -218,7 +237,7 @@ async def main():
             for w in c['w']:
                 j = await pg.evaluate('([i,v])=>window.__eguJudge(i,v)', [cid, w[0]]); n106 += 1
                 if not j or j['ok']: errs.append(f'#106 {cid}: the trap «{w[0]}» is accepted')
-        print('#106 cards:', len(_C106), '| judged', n106, '| problems', len(SAY106_BAD))
+        print('#106 + #121 cards:', len(_C106), '| judged', n106, '| problems', len(SAY106_BAD))
         await b.close()
     print('errors', errs)
     sys.exit(1 if errs else 0)

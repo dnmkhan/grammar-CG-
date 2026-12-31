@@ -47,16 +47,16 @@ function vCompare(app){
   const chip=(v,l)=>`<button class="chip ${DF.lv===v?'on':''}" data-df="${v}">${l}</button>`;
   app.innerHTML=`<h1>Не путай!</h1>
   <p class="muted" style="margin:0 0 14px">Пары, которые легко спутать. Тема задания скрыта до ответа.</p>
-  ${top?`<div class="panel du-rec"><div><div class="kick">Сейчас важнее</div><div class="du-rh">${esc(duelHeads(top.d).join(' · '))}</div><div class="small muted">${esc(duelWhy(top))}</div></div><a class="btn pri" href="#compare-${esc(top.d.id)}">Разобрать пару</a></div>`:''}
+  ${top?`<div class="panel du-rec"><div><div class="kick">Сейчас важнее</div><div class="du-rh">${nbs(esc(duelHeads(top.d).join(' · ')))}</div><div class="small muted">${esc(duelWhy(top))}</div></div><a class="btn pri" href="#compare-${esc(top.d.id)}">Разобрать пару</a></div>`:''}
   <div class="filters">${chip('all','Все')}${chip('A2','A2')}${chip('B1','B1')}${chip('mine','Мои темы')}</div>
-  <div class="du-grid">${list.map(x=>{const r=duelRec(x.id);const st=duelStarted(x);return `<a class="du-card" href="#compare-${esc(x.id)}"><div class="du-vs">${duelHeads(x).map((h,i)=>`${i?'<i>vs</i>':''}<span class="du-p p${i}">${esc(h)}</span>`).join('')}</div><div class="du-q">${esc(x.q)}</div><div class="du-ft"><span class="tag ${esc(x.lv)}">${esc(x.lv)}</span><span class="small muted">Юниты ${x.units.join(', ')}</span>${r?`<span class="du-sc ${r.b>=90?'ok':r.b>=70?'mid':'bad'}">${r.b}%</span>`:st?'<span class="du-sc new">начато</span>':''}</div></a>`;}).join('')||'<p class="muted">В этом фильтре пока пусто — начни любой юнит.</p>'}</div>`;
+  <div class="du-grid">${list.map(x=>{const r=duelRec(x.id);const st=duelStarted(x);return `<a class="du-card" href="#compare-${esc(x.id)}"><div class="du-vs">${duelHeads(x).map((h,i)=>`${i?'<i>vs</i>':''}<span class="du-p p${i}">${nbs(esc(h))}</span>`).join('')}</div><div class="du-q">${esc(x.q)}</div><div class="du-ft"><span class="tag ${esc(x.lv)}">${esc(x.lv)}</span><span class="small muted">Юниты ${x.units.join(', ')}</span>${r?`<span class="du-sc ${r.b>=90?'ok':r.b>=70?'mid':'bad'}">${r.b}%</span>`:st?'<span class="du-sc new">начато</span>':''}</div></a>`;}).join('')||'<p class="muted">В этом фильтре пока пусто — начни любой юнит.</p>'}</div>`;
   $$('[data-df]',app).forEach(b=>b.addEventListener('click',()=>{DF.lv=b.dataset.df;vCompare(app);}));
 }
 function duelPage(app,d){
   const r=duelRec(d.id);const us=d.units.map(id=>UB[id]).filter(Boolean);
   const dg=DIAGS[d.diag]&&d.diag!=='aspects'?diagHTML(d.diag):'';
   app.innerHTML=`<div class="row" style="margin-bottom:10px"><a class="btn ghost" href="#compare">← Все пары</a></div>
-  <div class="du-head"><div class="kick">Не путай · ${esc(d.lv)}</div><h1>${duelHeads(d).map((h,i)=>`${i?'<i>vs</i> ':''}${esc(h)}`).join(' ')}</h1><p class="muted">${esc(d.q)}</p></div>
+  <div class="du-head"><div class="kick">Не путай · ${esc(d.lv)}</div><h1>${duelHeads(d).map((h,i)=>`${i?'<i>vs</i> ':''}${nbs(esc(h))}`).join(' ')}</h1><p class="muted">${esc(d.q)}</p></div>
   <div class="box du-trap"><b>Ловушка для русскоговорящих</b><div>${esc(d.trap)}</div></div>
   <div class="du-cols n${d.cols.length}">${d.cols.map((c,i)=>`<div class="du-col p${i}"><h3>${esc(c.h)}</h3><div class="du-f">${esc(c.f)}</div><ul>${c.p.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="du-ex">${exRow(c.e[0],c.e[1])}</div></div>`).join('')}</div>
   ${dg?`<div class="panel du-dg">${dg}</div>`:''}
