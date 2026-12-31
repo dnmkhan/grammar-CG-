@@ -60,18 +60,20 @@ async def main():
             t=await pg.inner_text('.fc'); ok(cid+': the sentence is shown once' if dup else cid+': other ways stay too',t.count(c['full'])==1 if dup else 'as if' in t,t)
             ok(cid+': four grades',await pg.locator('.rb').count()==4); await pg.screenshot(path=os.path.join(HERE,'shots',f'say_model_{cid}.png')); await ctx.close()
         # issue #106: the old «Нужен ли предлог после call, answer, ask, thank?» is now a phrase to say or type; the trap gets its own note
-        c=next(x for u in U for x in u['c'] if x['id']=='d8bae34d')
-        for theme in ('light','dark'):
+        # issue #121: «Что значит drop out of university?» is now «Мой брат бросил университет…»; the calque «threw» is wrong and explained
+        for tag,cid,hidden,note in (('106','d8bae34d','thank','без to'),('121','9552791b','drop','throw')):
+          c=next(x for u in U for x in u['c'] if x['id']==cid)
+          for theme in ('light','dark'):
             ctx=await b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,color_scheme=theme); await ctx.add_init_script(seed([c['id']]))
             pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e))); await pg.goto(APP+'#review'); await pg.click('#go'); await pg.wait_for_selector('#inp')
-            t=await pg.inner_text('.fc'); ok(f'#106 d8bae34d ({theme}): the task is the Russian phrase, no answer',c['f'] in t and 'thank' not in t.lower(),t)
-            await pg.screenshot(path=os.path.join(HERE,'shots',f'say106_front_{theme}.png'))
+            t=await pg.inner_text('.fc'); ok(f'#{tag} {cid} ({theme}): the task is the Russian phrase, no answer',c['f'] in t and hidden not in t.lower(),t)
+            await pg.screenshot(path=os.path.join(HERE,'shots',f'say{tag}_front_{theme}.png'))
             await pg.fill('#inp',c['w'][0][0]); await pg.click('#chk'); await pg.wait_for_timeout(150)
             for _ in range(2):
                 if await pg.query_selector('.fc.flipped'): break
                 if await pg.query_selector('#chk'): await pg.fill('#inp',c['w'][0][0]); await pg.click('#chk'); await pg.wait_for_timeout(150)
-            t=await pg.inner_text('.fc'); ok(f'#106 d8bae34d ({theme}): the trap is wrong and named',await pg.query_selector('.fc.flipped') is not None and 'без to' in t,t)
-            await pg.screenshot(path=os.path.join(HERE,'shots',f'say106_back_{theme}.png')); await ctx.close()
+            t=await pg.inner_text('.fc'); ok(f'#{tag} {cid} ({theme}): the trap is wrong and named',await pg.query_selector('.fc.flipped') is not None and note in t,t)
+            await pg.screenshot(path=os.path.join(HERE,'shots',f'say{tag}_back_{theme}.png')); await ctx.close()
         await b.close()
     print('errors',fails+errs); return fails+errs
 if __name__=='__main__': sys.exit(1 if asyncio.run(main()) else 0)
