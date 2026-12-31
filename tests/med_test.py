@@ -6,7 +6,9 @@ a remote doc on another device; they never appear in a unit's own lesson; every 
 Step 2 (issue #35): the scenario «Назначения и рекомендации» (med:rx:N, units 31–35) is listed, runs, saves and syncs the same way,
 and does not mark units 31–35 as started; mustn't / don't have to are never accepted for each other.
 Step 3 (issue #36): «Объясняем процедуру» (med:proc:N, passive of units 42–44 + one going to card of unit 20) runs and saves
-the same way; units 42–44 and 20 are not started and get no delayed mastery check; passive with the wrong form is rejected."""
+the same way; units 42–44 and 20 are not started and get no delayed mastery check; passive with the wrong form is rejected.
+Issue #123: the list is sorted like «Ситуации» (all units started → due → started → new → finished), the top scenario is .sit-now,
+fully visible at 390 px in light and dark, and says why it is first («темы уже начаты» / «к повторению N»)."""
 import os, sys, json
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
 sys.path.insert(0,HERE)
@@ -100,8 +102,10 @@ async def main():
         check('synced: unit doc u-8 holds med:anam:8 and :10','med:anam:8' in d8 and 'med:anam:10' in d8,list(d8))
         check('unit 11 not marked as started by the scenario',not (st['us'].get('11') or {}).get('on'),st['us'].get('11'))
         await pg.click('#sessBox a[href="#med"]'); await pg.wait_for_selector('a.med-li .med-pr')
-        pr=await pg.inner_text('a.med-li .med-pr'); check('list progress: 10 of 10, last result','10 из 10' in pr and '90%' in pr,pr)
-        await pg.click('a.med-li'); await pg.wait_for_selector('#mscGo')
+        pr=await pg.inner_text('a.med-li[href="#med/anam"] .med-pr'); check('list progress: 10 of 10, last result','10 из 10' in pr and '90%' in pr,pr)
+        hrefs=await pg.eval_on_selector_all('a.med-li','e=>e.map(x=>x.getAttribute("href"))')
+        check('a finished scenario moves down the list, the next one is on top',hrefs[0]=='#med/rx' and hrefs[-1]=='#med/anam',hrefs)
+        await pg.click('a.med-li[href="#med/anam"]'); await pg.wait_for_selector('#mscGo')
         pr=await pg.inner_text('.med-act'); check('scenario page: best result and «Ещё раз»','90%' in pr and 'Ещё раз' in pr,pr)
         # not mixed into a unit's own lesson
         await pg.goto(APP+'#u-11'); await pg.wait_for_selector('[data-t="cards"]')
@@ -127,7 +131,8 @@ async def main():
         check('synced: u-32 holds med:rx:1, u-35 holds med:rx:7','med:rx:1' in (docs.get('u-32') or {}).get('c',{}) and 'med:rx:7' in (docs.get('u-35') or {}).get('c',{}),list(docs))
         await pg.goto(APP+'#med'); await pg.wait_for_selector('a.med-li .med-pr')
         prs=await pg.eval_on_selector_all('a.med-li .med-pr','e=>e.map(x=>x.innerText)')
-        check('list progress for rx: 10 of 10, 100%',len(prs)==10 and '10 из 10' in prs[1] and '100%' in prs[1],prs)
+        pr=await pg.inner_text('a.med-li[href="#med/rx"] .med-pr')
+        check('list progress for rx: 10 of 10, 100%',len(prs)==10 and '10 из 10' in pr and '100%' in pr,pr)
         await pg.screenshot(path=HERE+'/shots/med_list2.png',full_page=True)
         # scenario 3 «Объясняем процедуру» (issue #36): passive, units 42–44 + 20 stay not started, no early mastery check
         await pg.goto(APP+'#med/proc'); await pg.wait_for_selector('#mscGo')
@@ -158,8 +163,46 @@ async def main():
         check('remote unit doc restores the med card state','med:anam:3' in st['c'],list(st['c']))
         pr=await pg.inner_text('.med-pr'); check('progress line after sync: 1 of 10','1 из 10' in pr,pr)
         await pg.screenshot(path=HERE+'/shots/med_dark.png',full_page=True)
-        await ctx.close(); await b.close()
+        await ctx.close()
+        # issue #123: the list is sorted like «Ситуации», the top scenario is highlighted and says why it is first
+        await order_checks(b,check,errs)
+        await b.close()
     print('errors:',errs)
     if errs: sys.exit(1)
+
+async def top(b,state,dark=False):
+    ctx=await b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,color_scheme='dark' if dark else 'light')
+    await ctx.route(lambda u:'fonts.g' in u, lambda r:r.abort())
+    await ctx.add_init_script("localStorage.setItem('egu5.progress.v1',"+json.dumps(json.dumps(state))+");")
+    pg=await ctx.new_page(); await pg.goto(APP+'#med'); await pg.wait_for_selector('a.med-li')
+    r=await pg.evaluate("""()=>{const L=[...document.querySelectorAll('a.med-li')],a=L[0],r=a.getBoundingClientRect();
+      return {hrefs:L.map(x=>x.getAttribute('href')),now:document.querySelectorAll('.sit-now').length,first:a.classList.contains('sit-now'),
+        why:a.querySelector('.med-pr .muted').innerText,seen:r.top>=0&&r.bottom<=innerHeight,bg:getComputedStyle(a).backgroundColor,fg:getComputedStyle(a.querySelector('b')).color}}""")
+    return ctx,pg,r
+
+async def order_checks(b,check,errs):
+    tc=await b.new_context(); t=await tc.new_page(); await t.goto(APP+'#med'); await t.wait_for_selector('a.med-li')
+    day=await t.evaluate('Math.floor(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())/864e5)'); await tc.close()
+    on={str(u):{'on':1} for u in (5,6,7,8,11,12,13)}
+    base=lambda: {'c':{},'ut':{},'us':dict(on),'vb':{},'vts':0,'m':{'newPerDay':15,'days':{},'ts':1}}
+    for dark in (False,True):
+        ctx,pg,r=await top(b,base(),dark)
+        check(f'units 5–13 started → «Сбор анамнеза» on top, highlighted, «темы уже начаты» (dark={dark})',r['hrefs'][0]=='#med/anam' and r['first'] and r['now']==1 and r['why']=='темы уже начаты',r)
+        check(f'top scenario fully visible at 390 px, light text on the dark plate (dark={dark})',r['seen'] and r['bg']!='rgba(0, 0, 0, 0)' and r['fg']=='rgb(255, 255, 255)',r)
+        await pg.screenshot(path=HERE+'/shots/med_top_%s.png'%('dark' if dark else 'light'))
+        await ctx.close()
+    # anam finished today, nothing due → it moves down, the started scenario rx (not ready) stays below the ready ones
+    s=base(); s['us'].update({'9':{'on':1},'10':{'on':1}})
+    s['c']={i:[day+5,5,2.5,1,0,day,5,5] for i in IDS}; s['m']['msc']={'anam':{'b':90,'l':90,'d':day,'n':1}}
+    ctx,pg,r=await top(b,s)
+    check('anam finished → the next ready scenario «Жалобы и симптомы» is on top',r['hrefs'][0]=='#med/sym' and r['hrefs'].index('#med/anam')<r['hrefs'].index('#med/rx') and r['why']=='темы уже начаты',r)
+    await ctx.close()
+    # one anam card due for review → anam comes back on top with the reason
+    s['c']['med:anam:4']=[day-1,3,2.5,1,1,day-4,3,6]
+    ctx,pg,r=await top(b,s)
+    check('a card due → anam on top with «к повторению 1»',r['hrefs'][0]=='#med/anam' and r['why']=='к повторению 1',r)
+    await pg.click('a.med-li.sit-now'); await pg.wait_for_selector('#mscGo')
+    check('the top scenario still opens its page with «Ещё раз»','Ещё раз' in await pg.inner_text('#mscGo'))
+    await ctx.close()
 
 asyncio.run(main())
