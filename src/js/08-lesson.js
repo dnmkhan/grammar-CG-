@@ -73,7 +73,7 @@ function tabTheory(u,tab){
   if(mode==='full')h+=_pre;
   if(mode==='full'&&I){h+=`<section class="ls-sec ls-hero" id="ls-sit"><div class="ls-k"><i>${num()}</i>Ситуация</div><p class="ls-story">${md(I.ru)}</p>
      <div class="ls-model"><div><div class="en">${md(I.en)}</div><div class="rt">${esc(I.tr)}</div></div>${spkBtn(I.en)}</div>
-     ${(u.cq||[]).length?`<div class="ls-ccq"><div class="ls-sub">Проверь, что понял смысл фразы</div>${u.cq.map((q,qi)=>`<div class="ccq" data-q="${qi}"><div class="ccq-q">${esc(q.q)}</div><div class="ccq-o">${q.o.map((o,oi)=>`<button class="chip" data-o="${oi}">${esc(o)}</button>`).join('')}</div><div class="ccq-f" hidden></div></div>`).join('')}</div>`:''}</section>`;}
+     ${(u.cq||[]).length?`<div class="ls-ccq"><div class="ls-sub">Проверь, что понял</div>${u.cq.map((q,qi)=>`<div class="ccq" data-q="${qi}"><div class="ccq-q">${esc(q.q)}</div><div class="ccq-o">${q.o.map((o,oi)=>`<button class="chip" data-o="${oi}">${esc(o)}</button>`).join('')}</div><div class="ccq-f" hidden></div></div>`).join('')}</div>`:''}</section>`;}
   h+=`<section class="ls-sec" id="ls-core"><div class="ls-k">${mode==='full'?`<i>${num()}</i>`:''}Суть</div><div class="key">${md(u.k)}</div>${dgCode?diagHTML(dgCode):''}</section>`;
   if(mode==='full'){
     if(u.f.length){const fxHtml=u.f.map(fmlChips).join('');
