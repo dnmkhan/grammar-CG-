@@ -80,10 +80,14 @@
 > Бұл екеуі бөлек: біреуі «үйреніп қалдым», екіншісі «бұрын істейтінмін».
 = О человеке: есть be или get перед used to → дальше -ing / существительное. Нет be / get → дальше начальная форма (раньше делал). О вещи is used to + V = «используется, чтобы»: This drug is used to treat asthma.
 > Адам туралы айтсаң, used to-ның алдына қара. be не get тұр ма? Онда -ing немесе зат есім. Жоқ па? Онда етістік сөздіктегідей («бұрын істейтін»). Ал зат туралы is used to + V десе, бұл «соған керек» деген сөз: This drug is used to treat asthma.
-= Разница: I'm used to living alone / I used to live alone?
-> I'm used to living alone мен I used to live alone дегеннің айырмасы не?
-= I'm used to living alone — привык жить один (это нормально для меня). I used to live alone — раньше жил один.
-> I'm used to living alone — «жалғыз тұруға үйреніп қалғанмын», маған қалыпты. I used to live alone — «бұрын жалғыз тұратынмын».
+= Я привык жить без родителей.
+> Ата-анасыз тұруға үйреніп қалдым.
+= Привык, для тебя это нормально → **I'm used to living**. Раньше жил, теперь нет → I used to live.
+> Үйреніп қалдың, саған қалыпты → **I'm used to living**. Бұрын солай тұрдың, қазір жоқ → I used to live.
+= I used to live — раньше жил, теперь нет. Привык → I'm used to living.
+> I used to live — бұрын тұратынмын, қазір жоқ. Үйреніп қалсаң → I'm used to living.
+= После be used to глагол с -ing: used to living.
+> be used to-дан кейін етістікке -ing жалғанады: used to living.
 = Чем be used to отличается от get used to?
 > be used to мен get used to-ның айырмасы не?
 = be used to — уже привык (состояние). get used to — привыкать (процесс).

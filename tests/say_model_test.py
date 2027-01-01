@@ -39,6 +39,9 @@ async def main():
     # issue #106: «A или B?», «Нужен ли…?», «Какие предлоги…?» became translation cards (checked by the judge in cards_audit_test)
     left=[c for u in U for c in u['c'] if c['y']=='q' and re.match('(Как правильно:|Как правильно извиниться|Нужен ли|Какие предлоги)',c['f'])]
     ok('#106: no «A or B? / is … needed? / which prepositions?» left',not left,[c['id'] for c in left])
+    # issue #110: «Разница: A / B?» in units 1–61 became translation cards (the judge checks them in cards_audit_test)
+    left=[c for u in U if u['id'].isdigit() and int(u['id'])<=61 for c in u['c'] if c['y']=='q' and re.match('(Разница|В чём разница|Чем отлича)',c['f'])]
+    ok('#110: no «what is the difference» left in units 1–61',not left,[c['id'] for c in left])
     errs=[]
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
@@ -61,7 +64,8 @@ async def main():
             ok(cid+': four grades',await pg.locator('.rb').count()==4); await pg.screenshot(path=os.path.join(HERE,'shots',f'say_model_{cid}.png')); await ctx.close()
         # issue #106: the old «Нужен ли предлог после call, answer, ask, thank?» is now a phrase to say or type; the trap gets its own note
         # issue #121: «Что значит drop out of university?» is now «Мой брат бросил университет…»; the calque «threw» is wrong and explained
-        for tag,cid,hidden,note in (('106','d8bae34d','thank','без to'),('121','9552791b','drop','throw')):
+        # issue #110: «Разница: She's gone to London / She's been to London?» is now «Мой брат два раза был в Лондоне»; gone to is wrong and explained
+        for tag,cid,hidden,note in (('106','d8bae34d','thank','без to'),('121','9552791b','drop','throw'),('110','2337f5c7','been','дважды')):
           c=next(x for u in U for x in u['c'] if x['id']==cid)
           for theme in ('light','dark'):
             ctx=await b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,color_scheme=theme); await ctx.add_init_script(seed([c['id']]))
