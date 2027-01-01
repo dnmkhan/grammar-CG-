@@ -101,12 +101,17 @@ function vHome(app){
 
 /* ---------- speaking: all ways to talk on one page ---------- */
 function vSpeakHub(app){const p=tkPend(),bd=BLK?blDue().length:0,bn=BLK?blFresh(blNewLeft()).length:0,sq=sitPick(),al=BLK?Object.keys(BLB).length:0,mine=BLK?Object.keys(BLB).filter(blMine).length:0;
-  app.innerHTML=`<h1>Говорить</h1><p class="lead">Сначала готовые фразы, потом короткая сцена, потом живой разговор. Так паузы уходят быстрее всего.</p><div class="sp-way">
-   ${[['#blocks','blocks','Блоки речи',`Фразы, которые выскакивают сами.${al?` Твоих уже ${mine} из ${al}.`:''}`,bd||bn?[bd?bd+' на повтор':'',bn?plural(bn,'новая','новые','новых'):''].filter(Boolean).join(', '):'на сегодня всё','5 мин'],
-     [sq?'#situation/'+sq.id:'#situation','situation','Ситуация дня',sq?esc(sq.t)+'. Четыре реплики, потом сравнишь с образцом.':'Откроется, когда начнёшь нужные темы.','','4 мин'],
-     ['#talk','talk','Разговор с Claude',p?'Поговорил? Вставь отчёт, ошибки станут карточками.':'Голосом, на твоей грамматике. Ошибки станут карточками.',p?'ждёт отчёт':'','5 мин']]
-    .map(([h,ic,t,x,n,m],i)=>`<a href="${h}" class="${(p?i===2:bd||bn?i===0:i===1)?'now':''}">${tl(ic)}<span class="sp-b"><b>${t}</b><span>${x}</span>${n?`<em>${n}</em>`:''}</span><span class="sp-m">${m}</span></a>`).join('')}</div>
-   <h2 class="t">Ещё практика</h2><div class="rws">${rowHTML('#med','med','Медицинский английский','Приём, анамнез, назначения')}${rowHTML('#audio','audio','Аудиоповторение','Слушай фразы из своих тем и повторяй в дороге')}${rowHTML('#hear','hear','Слышу сокращения','She’s ill или she’s been ill: is или has? Десять фраз, две минуты')}</div>`;}
+  const now=p?2:bd||bn||!sq?0:1; // the step that matters now: a report waits → talk; phrases to learn → blocks; else the scene. A closed scene is never the main step.
+  app.innerHTML=`<h1>Говорить</h1><p class="lead">Фразы → сцена → разговор</p><div class="sp-way">
+   ${[['#blocks','blocks','Блоки речи',`Фразы, которые выскакивают сами.${mine?` Твоих уже ${mine} из ${al}.`:''}`,bd||bn?[bd?bd+' на повтор':'',bn?plural(bn,'новая','новые','новых'):''].filter(Boolean).join(', '):'на сегодня всё','5 мин',bd||bn?'Начать · 5 мин':'Ещё раз'],
+     [sq?'#situation/'+sq.id:'#situation','situation','Ситуация дня',sq?esc(sq.t)+'. Четыре реплики, потом сравнишь с образцом.':'Откроется, когда начнёшь нужные темы.','','4 мин','Начать сцену'],
+     ['#talk','talk','Разговор с Claude',p?'Поговорил? Вставь отчёт, ошибки станут карточками.':'Голосом, на твоей грамматике. Ошибки станут карточками.',p?'ждёт отчёт':'','5 мин','Вставить отчёт']]
+    .map(([h,ic,t,x,n,m,g],i)=>{const b=`<span class="sp-b"><b>${t}</b><span>${x}</span>${n?`<em>${n}</em>`:''}</span>`;
+      return i!==now?`<a href="${h}">${tl(ic)}${b}<span class="sp-m">${m}</span></a>`
+       :`<div class="now mc">${tl(ic)}${b}${i?`<span class="sp-m">${m}</span><a class="btn pri big" href="${h}" data-primary>${g}</a>`:`<span class="sp-m"></span><button class="btn pri big" id="spGo" type="button" data-primary>${g}</button>`}</div>`;}).join('')}</div>
+   <h2 class="t">Ещё практика</h2><div class="rws">${rowHTML('#med','med','Медицинский английский','Приём, анамнез, назначения')}${rowHTML('#audio','audio','Аудиоповторение','Слушай фразы из своих тем и повторяй в дороге')}${rowHTML('#hear','hear','Слышу сокращения','She’s ill или she’s been ill: is или has? Десять фраз, две минуты')}</div>`;
+  // blocks: straight to the first phrase, like «Начать» on #blocks. The training starts after go(), which clears a running one.
+  const g=$('#spGo',app);if(g)g.addEventListener('click',()=>{if(BLK)window.addEventListener('hashchange',()=>{blStart();vBlocks($('#app'));},{once:true});location.hash='#blocks';});}
 
 /* ---------- when the cards come back: real dates of this session ---------- */
 function nextTimes(s){const t=today(),by={};for(const id of Object.keys(s.first)){const st=P.c[id];if(!st||isSusp(id))continue;const d=Math.max(1,st[0]-t);by[d]=(by[d]||0)+1;}
