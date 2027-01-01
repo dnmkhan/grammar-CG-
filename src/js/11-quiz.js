@@ -34,7 +34,7 @@ function renderQuiz(box){
   h+=frontHTML(c,{showUnit:!q.uid&&!q.diag&&!ans&&!q.blind,flipped:ans,res:q.cur});
   if(c.y==='c'){h+=optsHTML(c,q.order,ans?q.cur:null);if(!ans)h+=`<div class="act"><button class="lnk" id="qdk">Не знаю</button></div>`;}
   else if(c.y==='b'&&!ans){if(!q.bt||q.bt.id!==c.id)q.bt={id:c.id,pool:btShuffle(c.w.length),ans:[]};const B=q.bt;
-    h+=`<div class="bt-ans ${B.ans.length?'':'empty'}">${B.ans.length?B.ans.map((i,k)=>`<button class="tile" data-ba="${k}">${esc(c.w[i])}</button>`).join(''):'<span class="muted small">Нажимай на слова по порядку</span>'}${B.ans.length===c.w.length&&c.end?`<span class="bt-end">${esc(c.end)}</span>`:''}</div><div class="bt-pool">${B.pool.map(i=>B.ans.includes(i)?`<span class="tile ghost">${esc(c.w[i])}</span>`:`<button class="tile" data-bp="${i}">${esc(c.w[i])}</button>`).join('')}</div><div class="act"><button class="btn pri big" id="btChk" data-primary ${B.ans.length===c.w.length?'':'disabled'}>Проверить <kbd>Enter</kbd></button><button class="lnk" id="btClr">сбросить</button><button class="btn ghost" id="qskip">Не знаю</button></div>`;}
+    h+=`<div class="bt-ans ${B.ans.length?'':'empty'}">${B.ans.length?B.ans.map((i,k)=>`<button class="tile" data-ba="${k}">${esc(c.w[i])}</button>`).join(''):'<span class="muted small">Нажимай на слова по порядку</span>'}${B.ans.length===c.w.length&&c.end?`<span class="bt-end">${esc(c.end)}</span>`:''}</div><div class="bt-pool">${B.pool.map(i=>B.ans.includes(i)?`<span class="tile ghost">${esc(c.w[i])}</span>`:`<button class="tile" data-bp="${i}">${esc(c.w[i])}</button>`).join('')}</div><div class="act"><button class="btn pri big" id="btChk" data-primary ${B.ans.length===c.w.length?'':'disabled'}>Проверить <kbd>Enter</kbd></button>${B.ans.length?'<button class="lnk" id="btClr">сбросить</button>':''}<button class="btn ghost" id="qskip">Не знаю</button></div>`;}
   else if(!ans)h+=inputHTML(c,'qin')+`<div class="miclive"></div><div class="act"><button class="btn pri big" id="qchk" data-primary>Проверить <kbd>Enter</kbd></button>${D.api&&(isWrite(c)||gapSay(c))?`<button class="ico mic" id="qmic" aria-label="${gapSay(c)?'Сказать всё предложение вслух':'Сказать вслух'}">${IC.mic}</button>`:''}<button class="btn ghost" id="qskip">Не знаю</button></div>`;
   if(ans){const r=q.cur;const ai=q.ai;
     h+=backHTML(c,c.y==='c'?{ok:r.ok,pick:r.pick,given:r.given}:r,ai)+exHTML(q.ex)+(!(r.ok||r.ov)?leechHTML(c):'');
@@ -89,7 +89,7 @@ function quizDone(q,box){
   $$('[data-mix]',box).forEach(b=>b.addEventListener('click',()=>{const [l,ids]=contrastOf(q.uid)[+b.dataset.mix];QZ=contrastQuiz(l,ids);renderQuiz(box);window.scrollTo(0,0);}));
   const wc=$('#wrongCards',box);if(wc)wc.addEventListener('click',()=>{const t=today();const wid=[...new Set(wrong.map(x=>parentOf(x.cid)))];wid.forEach(id=>{const st=P.c[id];P.c[id]=!st?[t,0,250,0,0,t]:(st[0]<=t&&st[5]===t)?st:schedule(st,1);touchUnit(CARD[id].u);});toast('Ошибки добавлены в повторение');startReview('review',shuffle(wid));});
   const qa=$('#qAgain',box);if(qa)qa.addEventListener('click',()=>{if(q.uid){QZ=null;delete UNIT_QZ[q.uid];VIEW.tab='quiz';vUnit($('#app'));}else if(q.weak){QZ=null;vWeak($('#app'));}else if(q.duel){QZ=null;render();}else{QZ=null;vTest($('#app'));}window.scrollTo(0,0);});
-  if(q.plan){planDone(q.pi);const qa2=$('#qAgain',box);if(qa2)qa2.outerHTML=planNextBtn();bindPlanNext(box);}
+  if(q.plan){planDone(q.pi);const qa2=$('#qAgain',box);if(qa2)qa2.outerHTML=planNextBtn();bindPlanNext(box);sceneStep(box);}
   updateBadge();
 }
 

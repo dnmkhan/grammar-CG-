@@ -53,9 +53,9 @@ function inputHTML(c,id){
 function frontHTML(c,o){
   const u=UB[c.u],gf=o.flipped?gapFill(c,o.res):'';
   let h=`<div class="ty"><span>${typeLabel(c)}</span><span class="ty-r">${o.tag?`<span class="tg ${o.tagc||''}">${o.tag}</span>`:''}${o.showUnit&&u?`<a href="${unitHash(u)}">${esc(unitLabel(u))}</a>`:''}</span></div>`;
-  if(c.y==='b'){h+=`<div class="fr">${esc(c.ru)}</div>`;return h;}
-  if(c.y==='e')h+=`<div class="fr fr-e">${md(c.f)}</div>${o.flipped?'':'<div class="ehint">В предложении есть ошибка — исправь её прямо в поле.</div>'}`;
-  else h+=`<div class="fr ${/[А-Яа-яЁё]/.test(c.f)&&c.y==='t'?'fr-ru':''}">${gf?gf+spkBtn(fullOf(c)||plain(c.f).replace('___',ansOf(c))):md(c.f)}</div>`;
+  if(c.y==='b'){h+=`<div class="fr fr-ru">${esc(c.ru)}</div>`;return h;}
+  if(c.y==='e')h+=`<div class="fr">${o.flipped?mendE(c)+spkBtn(c.a[0]):md(c.f)}</div>`;
+  else h+=`<div class="fr ${!/[А-Яа-яЁё]/.test(c.f)?'':c.y==='t'||c.y==='b'?'fr-ru':c.y==='q'?'fr-rq':''}">${gf?gf+spkBtn(fullOf(c)||plain(c.f).replace('___',ansOf(c))):md(c.f)}</div>`;
   if(c.ru)h+=`<div class="ruh">${esc(c.ru)}</div>`;
   return h;
 }
@@ -86,13 +86,15 @@ function altPick(a0,rest,n){if(rest.length<=n)return rest;const W=s=>new Set(nor
   const out=[],seen=[W(a0)],L=rest.map(x=>[x,W(x)]);
   while(out.length<n){let best=null,bd=-1;for(const e of L){if(out.includes(e[0]))continue;const d=Math.min(...seen.map(s=>gap(s,e[1])));if(d>bd){bd=d;best=e;}}if(!best)break;out.push(best[0]);seen.push(best[1]);}
   return out;}
+/* «'ve lived» alone is not a word: it is shown with the word before the gap */
+const altText=(c,a)=>{const t=plain(a),m=/^['’]/.test(t)&&/([A-Za-z]+)\s*___/.exec(plain(c.f));return m?m[1]+t:t;};
 /* «Скажи по-английски» (q with full): b = «the sentence — the rule»; the sentence already stands below with its voice, so the answer line keeps the rule */
 function qRule(c){const b=c.b,i=b.indexOf(' — ');return c.full&&i>0&&normBase(plain(b.slice(0,i)))===normBase(plain(c.full))?b.slice(i+3):b;}
 function backHTML(c,r,ai){
   let h=verdictHTML(c,r)+whyHTML(c,r),alt='';
   if(r&&!r.ok&&!r.ov&&r.given&&c.y!=='c'&&!r.same&&String(r.given).trim())h+=diffFar(r.given,r.best)?`<div class="diff"><span class="muted small">Твой ответ:</span> <span class="d-own">${esc(r.given)}</span></div>`:`<div class="diff"><span class="muted small">Твой ответ → правильный:</span><br>${diffHTML(r.given,plain(r.best||''))}</div>`;
-  if(c.y==='q')h+=`<div class="ans">${md(qRule(c))}</div>`;
-  else if(c.y!=='c'&&c.y!=='b'){const [a0,...rest]=c.a;h+=`<div class="ans">${isEmptyAns(a0)?'— (ничего не нужно)':md(a0)}</div>`;if(rest.length){const L=altPick(a0,rest,isWrite(c)?2:3);alt=`<div class="alt">Также верно: ${L.map(x=>isEmptyAns(x)?'—':esc(plain(x))).join(' · ')}${rest.length>L.length?` и ещё ${plural(rest.length-L.length,'вариант','варианта','вариантов')}`:''}</div>`;}}
+  if(c.y==='q')alt=`<div class="ans ${/[Ѐ-ӿ]/.test(qRule(c))?'ans-r':''}">${md(qRule(c))}</div>`;
+  else if(c.y!=='c'&&c.y!=='b'){const a0=c.a[0],own=r&&(r.ok||r.ov)?normBase(plain(r.given||'')):'',rest=c.a.slice(1).filter(a=>isEmptyAns(a)||normBase(plain(a))!==own);h+=`<div class="ans">${isEmptyAns(a0)?'— (ничего не нужно)':md(a0)}</div>`;if(rest.length){const x=altPick(a0,rest,1)[0];alt=`<div class="alt">Также верно: ${isEmptyAns(x)?'—':`<span lang="en">${esc(altText(c,x))}</span>`}</div>`;}}
   const full=fullOf(c);
   if(full)h+=`<div class="full"><span>${md(full)}</span>${spkBtn(full)}</div>`;
   h+=alt+irrHTML(c,r);
@@ -153,7 +155,7 @@ const rtStrong=c=>{const st=P.c[c.id];return !!(st&&st[3]>=3&&st[6]>=10);};
 function sessCard(s,c){c=twinOf(s,c);if(!c||c.y!=='c'||!s||!s.first)return c;const rt=c.id in s.first?(s.first[c.id]?0:1):s.mode!=='unit'&&!(s.op&&s.op[c.id])&&rtStrong(c)?2:0;if(!rt)return c;const a=c.o[c.k];
   if((String(c.f).match(/___/g)||[]).length!==1||!a||isEmptyAns(a)||!/[A-Za-z]/.test(a)||/[\/…]|\.\.\./.test(a)||a.trim().split(/\s+/).length>3||c.o.some((o,i)=>i!==c.k&&o!=null&&check(String(o),[a],null,null).ok))return c;
   return Object.assign({},c,{y:'g',rt,a:[a],w:c.o.map((o,i)=>i!==c.k&&c.ow&&c.ow[i]?[o,c.ow[i]]:null).filter(Boolean)});}
-function maskAns(t,c){let s=String(t||'');for(const a of c.a||[]){const p=plain(a).trim();if(p.length<2||isEmptyAns(a))continue;s=s.replace(new RegExp('(^|[^A-Za-z\'’])'+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z])','gi'),'$1…');}return s;}
+function maskAns(t,c){let s=String(t||'');for(const a of c.a||[]){const p=plain(a).trim();if(p.length<2||isEmptyAns(a))continue;s=s.replace(new RegExp('(^|[^A-Za-z\'’])'+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z])','gi'),'$1…');}return s.replace(/…\.(?!\.)/g,'…');}
 function practiceOnly(c){const st=P.c[c.id];return !!(st&&st[0]>today());}
 function sessTag(s,c){if(c.id in s.first)return['ещё раз','again'];const st=P.c[c.id];if(!st)return['новая','new'];if(practiceOnly(c))return['тренировка','pr'];return c.tw?['новое предложение','rev']:['повторение','rev'];}
 /* a typo is most often a typo; another wording has to be compared first, so Enter there means «I was wrong» and not a free point */
@@ -177,13 +179,13 @@ function renderSession(box){
   if(s.orderFor!==c.id){s.order=c.y==='c'?shuffle(c.o.map((_,i)=>i)):[];s.orderFor=c.id;s.ai=null;s.ex=null;s.said=false;s.hint=null;s.t0=performance.now();s.lat=null;s.hid=document.hidden;}s.exFor=c.id;if(s.flipped&&s.lat==null&&s.t0)s.lat=performance.now()-s.t0;
   const [tag,tagc]=sessTag(s,c);
   const total=s.queue.length,pct=Math.round(s.pos/total*100);
-  let h=`<div class="sess"><div class="prog">${FXX}<span>${s.pos+1} / ${total}</span><div class="bar"><i class="m" style="width:${pct}%"></i></div>${s.undo&&!s.flipped?'<button class="lnk undo" id="sUndo" title="Отменить последний ответ (Z)" aria-label="Отменить последний ответ">↶<span class="u-t"> отменить</span></button>':''}${s.combo>=3?`<span class="combo">${s.combo} подряд</span>`:''}<span title="верно с первой попытки">${Object.values(s.first).filter(Boolean).length} ✓</span></div><div class="fc ${s.flipped?'flipped '+gapCls(c,s.res):''} ${s.shown!==s.pos+':'+c.id?'enter':''}">`;s.shown=s.pos+':'+c.id;
+  let h=`<div class="sess"><div class="prog">${FXX}<span>${s.pos+1} / ${total}</span><div class="bar"><i class="m" style="width:${pct}%"></i></div>${s.undo&&!s.flipped?'<button class="lnk undo" id="sUndo" title="Отменить последний ответ (Z)" aria-label="Отменить последний ответ">↶<span class="u-t"> отменить</span></button>':''}${s.combo>=3&&!(s.flipped&&s.res&&!s.res.ok&&!s.res.ov)?`<span class="combo">${s.combo} подряд</span>`:''}<span class="p-ok" title="верно с первой попытки">${Object.values(s.first).filter(Boolean).length} ✓</span></div><div class="fc ${s.flipped?'flipped '+gapCls(c,s.res):''} ${s.shown!==s.pos+':'+c.id?'enter':''}">`;s.shown=s.pos+':'+c.id;
   h+=frontHTML(c,{tag,tagc,showUnit:!s.flipped&&s.mode!=='unit'&&P.m.blind===false,flipped:s.flipped,res:s.res});
   if(!s.flipped){
     if(c.y==='c')h+=optsHTML(c,s.order,null)+`<div class="act"><button class="lnk" id="sdk">Не знаю</button></div>`;
     else if(c.y==='q')h+=`<div class="qhint">${c.full?'Скажи по-английски вслух, потом открой и сравни с образцом.':'Ответь в уме или вслух, потом открой ответ и честно оцени себя.'}</div><div class="act"><button class="btn pri big" id="flip" data-primary>Показать ответ <kbd>Пробел</kbd></button></div>`;
     else if(c.y==='b'){if(!s.bt||s.bt.k!==s.pos+':'+c.id)s.bt={k:s.pos+':'+c.id,pool:btShuffle(c.w.length),ans:[]};const B=s.bt;
-      h+=`<div class="bt-ans ${B.ans.length?'':'empty'}">${B.ans.length?B.ans.map((i,k)=>`<button class="tile" data-ba="${k}">${esc(c.w[i])}</button>`).join(''):'<span class="muted small">Нажимай на слова по порядку</span>'}${B.ans.length===c.w.length&&c.end?`<span class="bt-end">${esc(c.end)}</span>`:''}</div><div class="bt-pool">${B.pool.map(i=>B.ans.includes(i)?`<span class="tile ghost">${esc(c.w[i])}</span>`:`<button class="tile" data-bp="${i}">${esc(c.w[i])}</button>`).join('')}</div><div class="act"><button class="btn pri big" id="btChk" data-primary ${B.ans.length===c.w.length?'':'disabled'}>Проверить <kbd>Enter</kbd></button><button class="lnk" id="btClr">сбросить</button><button class="btn ghost" id="flip">Не знаю</button></div>`;}
+      h+=`<div class="bt-ans ${B.ans.length?'':'empty'}">${B.ans.length?B.ans.map((i,k)=>`<button class="tile" data-ba="${k}">${esc(c.w[i])}</button>`).join(''):'<span class="muted small">Нажимай на слова по порядку</span>'}${B.ans.length===c.w.length&&c.end?`<span class="bt-end">${esc(c.end)}</span>`:''}</div><div class="bt-pool">${B.pool.map(i=>B.ans.includes(i)?`<span class="tile ghost">${esc(c.w[i])}</span>`:`<button class="tile" data-bp="${i}">${esc(c.w[i])}</button>`).join('')}</div><div class="act"><button class="btn pri big" id="btChk" data-primary ${B.ans.length===c.w.length?'':'disabled'}>Проверить <kbd>Enter</kbd></button>${B.ans.length?'<button class="lnk" id="btClr">сбросить</button>':''}<button class="btn ghost" id="flip">Не знаю</button></div>`;}
     else h+=(s.hint?`<div class="whyw fixh" role="status"><b>Не совсем.</b> ${esc(s.hint.lab)}: ${md(s.hint.t)}<div class="small muted" style="margin-top:4px">Исправь свой ответ и нажми «Проверить» ещё раз.${(c.w||[]).some(w=>Array.isArray(w)&&variants(String(w[0])).includes(normBase(s.hint.v)))?'':'<button class="lnk" type="button" id="hOv">Мой ответ тоже верный</button>'}</div></div>`:'')+inputHTML(c,'inp')+(c.rt===2&&!s.hint?'<button class="lnk sh-opt" id="shOpt">Показать варианты</button>':'')+`<div class="miclive" id="mlive"></div><div class="act"><button class="btn pri big" id="chk" data-primary>Проверить <kbd>Enter</kbd></button>${D.api&&(isWrite(c)||gapSay(c))?`<button class="ico mic" id="mic" title="Сказать вслух" aria-label="${gapSay(c)?'Сказать всё предложение вслух':'Сказать вслух'}">${IC.mic}</button>`:''}<button class="btn ghost" id="flip">${s.hint?'Показать ответ':'Не знаю'}</button></div>`;
   }else{
     if(c.y==='c')h+=optsHTML(c,s.order,s.res);
@@ -253,7 +255,7 @@ function sessDone(s,box){
   const head=s.done?`<div class="acc ${acc>=90?'ok':acc>=70?'mid':'bad'}">${acc}%</div><p class="muted">С первой попытки верно: ${okN} из ${ids.length}${s.again?`<br>исправлено ошибок: ${wrong.length}`:''}</p>`:'<p class="muted">Карточек для этого режима нет.</p>';
   const list=wrong.length?`<div class="panel qlist" style="margin-top:16px;text-align:left"><h3 style="font-size:19px;margin:0 0 4px">Над чем поработать</h3><p class="small muted" style="margin:0 0 6px">Эти карточки вызвали ошибку. Они уже стоят в повторении на ближайшие дни.</p>${wrong.map(id=>{const c=twinOf(s,CARD[id]);return `<div class="qi"><div class="small muted">${esc(unitLabel(UB[c.u]))} · ${typeLabel(c)}</div><div>${md(c.f)}</div><div class="small"><b>Верно:</b> ${esc(ansOf(c))}</div>${c.x?`<div class="small muted">${md(c.x)}</div>`:''}</div>`;}).join('')}</div>`:'';
   sayRItems(s,wrong);const sr=sayRHTML(s);
-  const nt=s.done?nextTimes(s):'';if(s.mode==='plan'){planDone(s.pi);box.innerHTML=`<div class="sess"><div class="done panel ${s.done&&acc>=90?'cele':''}">${s.done&&acc>=90?celeHTML():''}<h2>Шаг выполнен</h2>${head}${u?msSessionNote(u):''}${nt}<div class="row" style="justify-content:center;margin-top:12px">${planNextBtn()}</div></div>${sr}${list}</div>`;bindPlanNext(box);bindSayR(box,s);updateBadge();return;}
+  const nt=s.done?nextTimes(s):'';if(s.mode==='plan'){planDone(s.pi);box.innerHTML=`<div class="sess"><div class="done panel ${s.done&&acc>=90?'cele':''}">${s.done&&acc>=90?celeHTML():''}<h2>Шаг выполнен</h2>${head}${u?msSessionNote(u):''}${nt}<div class="row" style="justify-content:center;margin-top:12px">${planNextBtn()}</div></div>${sr}${list}</div>`;bindPlanNext(box);bindSayR(box,s);sceneStep(box);updateBadge();return;}
   if(s.mode==='msc')medScDone(s,acc);
   const nextU=u&&U[u.i+1];
   box.innerHTML=`<div class="sess"><div class="done panel ${s.done&&acc>=90?'cele':''}">${s.done&&acc>=90?celeHTML():''}<h2>${s.done?(acc===100?'Без ошибок!':'Готово!'):'Здесь пока пусто'}</h2>${head}${u?msSessionNote(u):''}${nt}${u?'':duelAfterHTML(wrong.map(id=>CARD[id].u))}

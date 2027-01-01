@@ -58,6 +58,7 @@ content/kk/         Kazakh phrases, one pair = one Russian phrase (README.md ins
 static/             icons, favicon, service-worker template, _headers (site only)
 tools/build.py      builds dist/app and dist/site (stdlib only)
 tools/extra_parse.py  content/*.txt -> src/js/29-extra-data.js
+tools/dgk.py        how large the words of a timeline may be on a phone -> table DGK in 07-diagrams.js; run it after a diagram or its words change
 tools/audio/        audio pipeline (missing.py works anywhere; recording needs the Kokoro model)
 tests/              Playwright end-to-end tests; run_all.py runs them
 dist/               build output — never edit, never commit
@@ -92,7 +93,7 @@ dist/               build output — never edit, never commit
   `46-blocks` (`#blocks`: speech blocks, data in `content/blocks.txt`, parser `tools/blocks_parse.py`; state `P.m.bl`) ·
   `47-shell` (menu, home page, «Говорить», practice screen, the gap that fills itself) ·
   `48-steps` (lesson step by step, verdict sheet, map of 145 topics, «Покрути время») · `49-dict-online` (voice of the dictionary, translation of sentences) · `49-dict` (dictionary: hold any word,
-  the card, search page; words in `content/dict/`, format and licences in its README) · `50-typing` (Russian keyboard layout, irregular verb forms in the answer) · `51-hear` (`#hear`: what hides in 's / 'd / 'll by ear, data in `content/hear.txt`; state `P.m.hr`) · `99-boot`.
+  the card, search page; words in `content/dict/`, format and licences in its README) · `50-typing` (Russian keyboard layout, irregular verb forms in the answer) · `51-hear` (`#hear`: what hides in 's / 'd / 'll by ear, data in `content/hear.txt`; state `P.m.hr`) · `52-scene` (the window on the mountains: the sky by the clock and the season, the trail = the plan) · `99-boot`.
 - Global state you will meet: `P` (all progress), `U` (units array), `UB` (units by id), `CARD` (cards by id),
   `VIEW` (route), `SESS` (card session), `QZ` (quiz), `SH` (listening), `VT` (verbs drill), `BZ` (blitz),
   `GD` (glossary drill), `PLC` (plan runner), `SMP` (AI access).
@@ -116,9 +117,26 @@ dist/               build output — never edit, never commit
 - Mobile first: check at **390 px** width, then desktop (sidebar layout ≥1024 px). Light **and** dark theme
   (use the CSS variables from `00-tokens.css`, never hard-coded colours for text/backgrounds).
 - Touch targets ≥ 44 px on touch screens; everything usable by keyboard; `aria-label` on icon buttons.
-- Calm visual style: cobalt = action, highlighter yellow = the grammar itself, green and red = only the verdict; one strong
-  field a screen. English text is in Literata (`--fe`), Russian in Golos Text (`--fh`). Radii only `--r1 --r2 --r3`, no shadows.
-  Four places (`PLACES` in `47-shell.js`): a new page goes into one of them. While a card is on the screen (`body.focus`) only the task is shown. Don't add UI libraries or new web fonts (the two fonts are in `static/fonts`). A label never breaks inside a word or leaves its box: `tests/layout_test.py` measures it on 320–1280 px. No external scripts/CDNs.
+- The look is a system, its idea stands at the top of `00-tokens.css`: a quiet study room with a window on the mountains above Almaty.
+  Surfaces: warm paper (`--bg`) → white card (`--card`, shadow `--e1`) → field on a card (`--soft`). `--e2` only for what floats (the menu, the plan over
+  the window, sheets). Five corners: `--r0` tags, `--r1` chips and tiles, `--rb` buttons and answers, `--r2` cards, `--r3` the plan and sheets. Cobalt = action,
+  highlighter yellow = the grammar itself and «you are here», green and red = only the verdict. English text is in Literata (`--fe`), Russian in Golos Text (`--fh`).
+- **A kind of work has one hue and one icon everywhere** (plan, lists, page titles, quick jump): `KIND` and `tl()` in `47-shell.js`, `.k-*` in the tokens.
+  Learning cobalt, review teal, checks violet, speaking terracotta, listening magenta, weak spots amber, settings grey. A new page or step takes one of
+  these kinds; do not invent a colour. **A status of a topic has one colour everywhere** too: `mapCls()` → `m y l k n` (map, list, ring, chip).
+- The picture (`52-scene.js`) stands only where the learner chooses or rests: the home page and the end of a step. Never beside a lesson, a card or a
+  test: a picture next to what one learns makes it harder to remember. It is not decoration: the trail is the plan of the day. Guarded by `tests/scene_test.py`.
+- One main button (`.btn.pri`) a screen; inside a lesson only «Дальше» is filled. One of several = `.seg` (a track with a white thumb), several of many = `.chip`,
+  on / off = a `.tgl` row. The main card of a page = `.mc`, its button `.btn.pri.big` is as wide as the card on a phone.
+- Every trainer has the same frame: the cross `FXX`, a bar and a counter in `.prog`, the verdict in one sheet (`sheetWrap`). `focusExit()` lists the exits.
+- After the answer the largest text on the screen is the right English sentence: a gap fills itself (`gapFill`), «Найди ошибку» is mended in its place (`mendE`).
+- On / off outside the settings = `.chip.ck` (an outline, or a tint with a tick); a white field means only «one of several». Yellow also marks the grammar in
+  formulas; cobalt is only for what can be pressed. Every English string carries `lang="en"`, that gives it Literata.
+- Text from the data goes to the screen through `md()` or `nbs(esc())`: a line then never starts with «/» or «—», never ends with «в», «и», «не», and «V-ing»
+  stays whole. These are non-breaking spaces; `tests/common.py` turns them back into plain ones when a test reads the screen.
+- Four places (`PLACES` in `47-shell.js`): a new page goes into one of them. While a card is on the screen (`body.focus`) only the task is shown. Don't add
+  UI libraries or new web fonts (the two fonts are in `static/fonts`). A label never breaks inside a word or leaves its box: `tests/layout_test.py` measures
+  it on 320–1280 px. No external scripts/CDNs.
 - Don't add features that bypass learning (e.g. showing the answer before trying). Pedagogy: retrieval
   practice, spacing, interleaving, immediate specific feedback, production (typing/speaking) over recognition.
 

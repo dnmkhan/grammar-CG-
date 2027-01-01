@@ -62,9 +62,9 @@ function tabTheory(u,tab){
     if(pq){PQ[pi]=pq;pqFulls.add(normBase(pq.full));}return{p,ex,pq};});
   const chk=mode==='full'?lessonChecks(u,usedIds,chkReserve,pqFulls):[];
   const dgCode=diagOf(u);
-  let h=`<div class="lsn">
-   <div class="ls-bar"><div class="seg"><button class="chip ${mode==='full'?'on':''}" data-lm="full">Урок · ${readMin(u)} мин<span class="ls-read" id="lsRead" role="img" aria-label="прочитано" title="Прочитано" ${(P.us[u.id]||{}).th?'':'hidden'}>${IC.ok}</span></button><button class="chip ${mode==='sum'?'on':''}" data-lm="sum">Шпаргалка</button></div>
-   ${mode==='full'?`<button class="chip ${P.m.showRu?'':'on'}" id="ruT" aria-pressed="${!P.m.showRu}">Без перевода</button>`:''}</div>${(()=>{const sid=(P.m.lsPos||{})[u.id];const L=LSEC.find(([k])=>'ls-'+k===sid);return mode==='full'&&!(P.us[u.id]||{}).th&&L&&sid!=='ls-sit'&&sid!=='ls-sum'?`<button class="chip ls-resume" id="lsResume" data-go="${sid}">↓ Продолжить с раздела «${L[1]}»</button>`:'';})()}`;
+  let h=`<div class="lsn m-${mode}">
+   <div class="ls-bar"><div class="seg"><button class="chip ${mode==='full'?'on':''}" data-lm="full">Урок<span class="ls-mn">&nbsp;· ${readMin(u)} мин</span><span class="ls-read" id="lsRead" role="img" aria-label="прочитано" title="Прочитано" ${(P.us[u.id]||{}).th?'':'hidden'}>${IC.ok}</span></button><button class="chip ${mode==='sum'?'on':''}" data-lm="sum">Шпаргалка</button></div>
+   ${mode==='full'?`<button class="chip ck ${P.m.showRu?'':'on'}" id="ruT" aria-pressed="${!P.m.showRu}">Без перевода</button>`:''}</div>${(()=>{const sid=(P.m.lsPos||{})[u.id];const L=LSEC.find(([k])=>'ls-'+k===sid);return mode==='full'&&!(P.us[u.id]||{}).th&&L&&sid!=='ls-sit'&&sid!=='ls-sum'?`<button class="chip ls-resume" id="lsResume" data-go="${sid}">↓ Продолжить с раздела «${L[1]}»</button>`:'';})()}`;
   /* one main button, by what the topic needs now: a new topic → the lesson, a read one → cards, a consolidated one that is due → its check */
   {const m=masteryOf(u),read=(P.us[u.id]||{}).th,nxt=`<button class="btn pri big ls-go" id="lsNext" type="button" data-primary data-k="${m.ready?'check':'cards'}">${m.ready?'Проверить тему':'К карточкам'}</button>`;
     if(mode==='sum'){if(read)h+=nxt;}
@@ -94,7 +94,7 @@ function tabTheory(u,tab){
     h+=selfExHTML(u,num());
     h+=lessonRelHTML(u);
   }
-  h+=`<section class="ls-sec ls-sum" id="ls-sum"><div class="ls-k">${mode==='full'?`<i>${num()}</i>`:''}Шпаргалка</div><div class="sum-c"><div class="sum-h">${esc(unitLabel(u))} · ${slash(u.t)}</div>
+  h+=`<section class="ls-sec ls-sum" id="ls-sum"><div class="ls-k">${mode==='full'?`<i>${num()}</i>`:''}Шпаргалка</div><div class="sum-c">
      ${u.f.length?`<div class="sum-f fx-box fx-c">${u.f.map(fmlChips).join('')}</div>`:''}
      <ol class="sum-l">${u.p.map(p=>`<li><b>${md(p.h)}</b>${p.e[0]?`<div class="sum-e"><span>${md(p.e[0][0])}</span>${spkBtn(p.e[0][0])}</div>`:''}</li>`).join('')}</ol>
      ${u.sw.length?`<div class="sum-w"><span class="muted small">Подсказки:</span> ${u.sw.map(w=>`<span class="sw">${nbs(esc(w))}</span>`).join(' ')}</div>`:''}
@@ -112,7 +112,7 @@ function tabTheory(u,tab){
   $$('.ls-toc a',root).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const el=document.getElementById(a.dataset.go);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}));
   // concept checks
   $$('.ccq',root).forEach(box=>{const q=u.cq[+box.dataset.q];$$('button',box).forEach(b=>b.addEventListener('click',()=>{const ok=+b.dataset.o===q.k;const f=$('.ccq-f',box);
-    $$('button',box).forEach(x=>x.classList.remove('ok','bad'));b.classList.add(ok?'ok':'bad');f.hidden=false;srAt(f);f.className='ccq-f '+(ok?'ok-t':'bad-t');f.textContent=(ok?'✓ Верно. ':'✗ Не совсем. ')+(ok?q.x:((q.ow&&q.ow[+b.dataset.o])||'Подумай ещё — перечитай фразу выше.'));if(ok)$$('button',box).forEach(x=>x.disabled=true);}));});
+    $$('button',box).forEach(x=>x.classList.remove('ok','bad'));b.classList.add(ok?'ok':'bad');f.hidden=false;srAt(f);f.className='ccq-f '+(ok?'ok-t':'bad-t');f.innerHTML=nbs(esc((ok?'✓ Верно. ':'✗ Не совсем. ')+(ok?q.x:((q.ow&&q.ow[+b.dataset.o])||'Подумай ещё — перечитай фразу выше.'))));if(ok)$$('button',box).forEach(x=>x.disabled=true);}));});
   pretestBind(u,root);meaningBind(u,root);workedBind(u,root);selfExBind(u,root);
   // embedded per-point checks
   $$('.ls-q',root).forEach(box=>{const q=PQ[+box.dataset.pq];const inp=$('.ls-q-in',box),bt=$('.ls-q-ok',box),fb=$('.ls-q-fb',box);

@@ -136,17 +136,18 @@ function vTalk(app){
    <h2 class="tk-q" id="tkQ1">О чём поговорим?</h2>
    <div class="chips tk-tp" role="group" aria-labelledby="tkQ1">${TK_TOPICS.map(t=>`<button class="chip ${TK.tp===t[0]?'on':''}" data-tkt="${t[0]}" aria-pressed="${TK.tp===t[0]}">${esc(t[1])}</button>`).join('')}</div>
    ${ms?`<div class="tk-med"><span class="small muted">Сценарий из «Медицинского английского»</span><b>${esc(ms.t)}</b><span class="small sit-u">${unitsShort(ms.units)}</span></div>`:''}
-   ${cand.length?`<h2 class="tk-q" id="tkQ2">Что потренируем?</h2><div class="tk-un" role="group" aria-labelledby="tkQ2">${cand.map(id=>`<button class="tk-u ${TK.un.includes(id)?'on':''}" data-tku="${esc(id)}" aria-pressed="${TK.un.includes(id)}"><i aria-hidden="true">${TK.un.includes(id)?IC.ok:''}</i><span><b>${esc(unitLabel(UB[id]))}</b> ${esc(tkShort(UB[id]))}</span></button>`).join('')}</div>`:''}
+   ${cand.length?`<details class="tk-d" ${TK.dop?'open':''}><summary><span id="tkQ2">Что потренируем</span><b id="tkUn">${unitsShort(TK.un)}</b></summary><div class="tk-un" role="group" aria-labelledby="tkQ2">${cand.map(id=>`<button class="tk-u ${TK.un.includes(id)?'on':''}" data-tku="${esc(id)}" aria-pressed="${TK.un.includes(id)}"><i aria-hidden="true">${TK.un.includes(id)?IC.ok:''}</i><span><b>${esc(unitLabel(UB[id]))}</b> ${esc(tkShort(UB[id]))}</span></button>`).join('')}</div></details>`:''}
    ${mi.length?`<div class="tk-mi"><span class="small muted">Claude незаметно вернёт тебя к прошлым ошибкам:</span>${mi.map(j=>`<div class="diff small">${j.w?`<del>${esc(j.w)}</del> → `:''}<ins>${esc(j.r)}</ins></div>`).join('')}</div>`:''}
    <div class="tk-len"><span>Сколько</span><div class="seg">${[5,10].map(k=>`<button class="chip ${TK.len===k?'on':''}" data-tkl="${k}" aria-pressed="${TK.len===k}">${k} минут</button>`).join('')}</div></div>
-   <a class="btn pri tk-main" id="tkGo" href="https://claude.ai/new" target="_blank" rel="noopener" data-primary>Скопировать и открыть Claude</a>
+   <div class="tk-go"><a class="btn pri big tk-main" id="tkGo" href="https://claude.ai/new" target="_blank" rel="noopener" data-primary>Скопировать и открыть Claude</a></div>
    <p class="small muted tk-note">Задание для Claude уже собрано под тебя, останется вставить его в чат. Нужен аккаунт Claude, разговор идёт в счёт его обычного лимита.</p>
   </div>
   <div class="row tk-foot"><button class="lnk" id="tkHave">У меня уже есть отчёт</button>${n?`<span class="small muted">Разговоров: ${n}</span>`:''}</div>`;
   $$('[data-tkt]',app).forEach(b=>b.addEventListener('click',()=>{TK.tp=b.dataset.tkt;if(TK.med&&TK.tp!=='pat'){TK.med=null;TK.un=null;vTalk(app);return;}tkSet(app,'[data-tkt]',x=>x.dataset.tkt===TK.tp);}));
   $$('[data-tkl]',app).forEach(b=>b.addEventListener('click',()=>{TK.len=+b.dataset.tkl;tkSet(app,'[data-tkl]',x=>+x.dataset.tkl===TK.len);}));
   $$('[data-tku]',app).forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.tku;if(TK.un.includes(id))TK.un=TK.un.filter(x=>x!==id);else TK.un=[...TK.un,id].slice(-2);
-    tkSet(app,'[data-tku]',x=>TK.un.includes(x.dataset.tku));$$('[data-tku] i',app).forEach(i=>{i.innerHTML=TK.un.includes(i.parentNode.dataset.tku)?IC.ok:'';});}));
+    tkSet(app,'[data-tku]',x=>TK.un.includes(x.dataset.tku));$$('[data-tku] i',app).forEach(i=>{i.innerHTML=TK.un.includes(i.parentNode.dataset.tku)?IC.ok:'';});$('#tkUn',app).innerHTML=unitsShort(TK.un)||'—';}));
+  {const d=$('.tk-d',app);if(d)d.addEventListener('toggle',()=>{TK.dop=d.open;});}
   $('#tkGo',app).addEventListener('click',e=>tkOpen(e,{ts:Date.now(),tp:TK.tp,un:TK.un.slice(),len:TK.len,med:ms?ms.id:null}));
   $('#tkHave',app).addEventListener('click',()=>{TK.paste=true;vTalk(app);window.scrollTo(0,0);});
 }

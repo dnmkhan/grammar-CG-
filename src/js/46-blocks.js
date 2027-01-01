@@ -51,7 +51,7 @@ function vBlocks(app){
   const due=blDue().length,nw=blFresh(blNewLeft()).length,all=Object.keys(BLB).length,mine=Object.keys(BLB).filter(blMine).length;
   const min=Math.max(2,Math.round(Math.min(10,due)*0.35+nw*1.2+1.5));
   app.innerHTML=`<div class="kick">Говорение</div><h1>Блоки речи</h1><p class="muted tk-lead">Готовые фразы, которые выскакивают сами, пока ты думаешь о смысле. Меньше пауз, живее речь.</p>
-   <div class="panel bl-go"><div><b>${due||nw?'Тренировка на сегодня':'На сегодня всё готово'}</b><span class="small muted">${due||nw?`${[nw?plural(nw,'новая','новые','новых'):'',due?Math.min(10,due)+' на повтор':'','минута речи'].filter(Boolean).join(', ')}, около ${min} мин`:'Закрепи: ещё раз быстро и минута речи'}</span></div><button class="btn pri" id="blGo" data-primary>${due||nw?'Начать':'Ещё раз'}</button></div>
+   <div class="panel bl-go mc"><div><b>${due||nw?'Тренировка на сегодня':'На сегодня всё готово'}</b><span class="small muted">${due||nw?`${[nw?plural(nw,'новая','новые','новых'):'',due?Math.min(10,due)+' на повтор':'','минута речи'].filter(Boolean).join(', ')}, около ${min} мин`:'Закрепи: ещё раз быстро и минута речи'}</span></div><button class="btn pri big" id="blGo" data-primary>${due||nw?'Начать':'Ещё раз'}</button></div>
    <h2 class="tk-q">Что ты хочешь сделать в разговоре?</h2>
    <div class="bl-map">${BLK.jobs.map(g=>{const n=g.b.length,a=g.b.filter(b=>blLevel(b.id)>=2).length,s=g.b.filter(b=>blLevel(b.id)===1).length;
      return `<button class="bl-j j-${g.id}" data-blj="${g.id}">${blIcon(g.id)}<b>${esc(g.t)}</b><span class="small muted" lang="en">${esc(g.b[0].t)}</span><span class="bar" aria-hidden="true"><i class="m" style="width:${a/n*100}%"></i><i class="l" style="width:${s/n*100}%"></i></span><span class="xs muted">${a+s?`${a+s} из ${n}`:n+' фраз'}</span></button>`;}).join('')}</div>
@@ -82,7 +82,7 @@ function blStop(){const x=BLX;if(!x)return;clearInterval(x.iv);x.iv=0;try{D.on&&
 function blNext(box){blStop();stopSpeech();const x=BLX;x.i++;x.st='';x.txt='';if(x.i>=x.q.length){x.fin=true;P.m.bld=today();if(x.plan)planDone(x.plan.pi);touchMeta();}blRender(box);window.scrollTo({top:0});}
 function blRender(box){const x=BLX;if(!x||!box)return;if(x.fin)return blEnd(box);
   const s=x.q[x.i],b=BLB[s.id];
-  box.innerHTML=`<div class="bl-top">${x.plan?'':'<button class="btn ghost" id="blX" aria-label="Закончить тренировку">✕</button>'}<div class="bar"><i class="m" style="width:${x.i/x.q.length*100}%"></i></div><button class="chip ${blQuiet()?'on':''}" id="blQ" aria-pressed="${blQuiet()}">Тихо</button></div><div class="panel bl-c ${b?'j-'+b.j:''}" id="blC"></div>`;
+  box.innerHTML=`<div class="bl-top">${x.plan?'':`<button class="fx-x" type="button" id="blX" aria-label="Закончить тренировку" title="Закончить">${icn('x')}</button>`}<div class="bar"><i class="m" style="width:${x.i/x.q.length*100}%"></i></div><button class="chip ck ${blQuiet()?'on':''}" id="blQ" aria-pressed="${blQuiet()}">Тихо</button></div><div class="panel bl-c ${b?'j-'+b.j:''}" id="blC"></div>`;
   const X=$('#blX',box);if(X)X.addEventListener('click',()=>{blStop();stopSpeech();BLX=null;vBlocks($('#app'));window.scrollTo(0,0);});
   $('#blQ',box).addEventListener('click',()=>{{const q=!blQuiet();P.m.blq=q;if(!q)quietSet(false);}touchMeta();blStop();stopSpeech();if(x.st==='say')x.st='';blRender(box);toast(blQuiet()?'Тихий режим: отвечай про себя, без микрофона и звука':'Звук и микрофон включены');});
   ({hear:blHear,own:blOwn,fast:blFast,min:blMin}[s.k])($('#blC',box),s,b,box);}
@@ -127,7 +127,7 @@ function blFast(c,s,b,box){const x=BLX;
     blMicBind(c,[b],true);$('#blN',c).addEventListener('click',fin);return;}
   const read=Math.min(5000,700+b.s[i][0].length*45);s.t0=Date.now()+read;
   c.innerHTML=`${blTag(b)}<div class="bl-sit big"><p>${esc(b.s[i][0])}</p></div><div class="bl-tm" aria-hidden="true"><i style="animation-delay:${read}ms"></i></div><p class="small muted bl-hint">Прочитай. Когда полоска побежит, у тебя 3 секунды, чтобы начать ответ.</p>
-   <div class="act bl-act"><button class="btn pri" id="blS" data-primary>${blQuiet()?'Вспомнил':blMic()?IC.mic+'Говорю':'Говорю'}</button><button class="btn ghost" id="blF">Не помню</button></div>`;
+   <div class="act bl-act"><button class="btn pri" id="blS" data-primary>${blQuiet()?'Вспомнил':blMic()?IC.mic+'Говорю':'Говорю'}</button><button class="btn ghost" id="blF">Не знаю</button></div>`;
   $('#blS',c).addEventListener('click',()=>{s.ms=Math.max(0,Date.now()-s.t0);if(blQuiet()){s.r={ms:s.ms,txt:'',g:null};x.st='res';}else{x.txt='';x.st='say';}blRender(box);});
   $('#blF',c).addEventListener('click',()=>{s.r={ms:null,txt:'',g:0};x.st='res';blDoneFast(s,b,s.r);blRender(box);if(!blQuiet()&&sayAns())say(b.s[i][1]);});}
 function blDoneFast(s,b,r){const x=BLX;blGrade(b.id,r.g,r.ms);blSave(b.id,{s:s.si});x.log.push({id:b.id,g:r.g,ms:r.ms});

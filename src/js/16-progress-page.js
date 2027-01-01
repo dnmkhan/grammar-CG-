@@ -1,8 +1,8 @@
 /* ================= progress page ================= */
 /* a new learner sees what this page will show, not a wall of zeros */
-function statsEmptyHTML(){const it=[[icn('weak'),'Сила памяти','какая доля карточек вспомнится прямо сейчас'],[icn('check'),'Точность','сколько ответов верно с первой попытки'],[icn('flame'),'Серия дней','сколько дней подряд ты занимаешься'],[icn('units'),'Маршрут A2 → B2','какие темы освоены, начаты и впереди']];
+function statsEmptyHTML(){const it=[[tl('weak'),'Сила памяти','какая доля карточек вспомнится прямо сейчас'],[tl('check'),'Точность','сколько ответов верно с первой попытки'],[tl('stats'),'Серия дней','сколько дней подряд ты занимаешься'],[tl('units'),'Маршрут A2 → B2','какие темы освоены, начаты и впереди']];
   return `<h1>Прогресс</h1><section class="panel empty-st"><h2>Здесь появится твой прогресс</h2><p class="muted">Пройди первые карточки — и страница оживёт. Вот что ты будешь видеть:</p>
-   <div class="es-grid">${it.map(([i,h,d])=>`<div class="es-i"><span aria-hidden="true">${i}</span><div><b>${h}</b><div class="small muted">${d}</div></div></div>`).join('')}</div>
+   <div class="es-grid">${it.map(([i,h,d])=>`<div class="es-i">${i}<div><b>${h}</b><div class="small muted">${d}</div></div></div>`).join('')}</div>
    <div class="row" style="justify-content:center;margin-top:14px"><a class="btn pri" href="#plan">Начать план на сегодня</a><a class="btn ghost" href="#diag">Определить уровень</a></div></section>`;}
 function vStats(app){
   if(!Object.keys(P.c).some(id=>CARD[id])&&!P.m.diag){app.innerHTML=statsEmptyHTML();return;}
@@ -27,7 +27,7 @@ function vStats(app){
    <div class="panel"><h3 class="st-h">Карточки</h3><div class="st-bar"><i class="m" style="flex:${nM}"></i><i class="y" style="flex:${nY}"></i><i class="l" style="flex:${nL}"></i><i class="n" style="flex:${newC}"></i></div>
     <div class="st-leg"><span><i class="m"></i>выучено ${nM}</span><span><i class="y"></i>закрепляются ${nY}</span><span><i class="l"></i>в изучении ${nL}</span><span><i class="n"></i>впереди ${newC}</span></div></div>
    <div class="panel"><h3 class="st-h">Повторения на 7 дней</h3><div class="st-fc">${fc.map((n,i)=>`<div><span class="v">${n}</span><i style="height:${Math.max(3,n/fmx*100)}%"></i><span class="d ${i?'':'t'}">${['вс','пн','вт','ср','чт','пт','сб'][new Date((t+i)*864e5).getUTCDay()]}</span></div>`).join('')}</div></div></div>
-  <div class="panel" style="margin-top:14px"><h3 class="st-h">Маршрут по уровням</h3>${lv.map(x=>`<div class="st-lv"><b>${x.l}</b><div class="st-bar sm"><i class="m" style="flex:${x.ms}"></i><i class="y" style="flex:${x.co}"></i><i class="l" style="flex:${x.st-x.ms-x.co}"></i><i class="k" style="flex:${x.kn}"></i><i class="n" style="flex:${Math.max(0,x.n-x.st-x.kn)}"></i></div><span class="small muted">освоено ${x.ms} · закреплено ${x.co} · начато ${x.st} · знакомо ${x.kn} из ${x.n}</span></div>`).join('')}
+  <div class="panel" style="margin-top:14px"><h3 class="st-h">Маршрут по уровням</h3>${lv.map(x=>`<div class="st-lv"><b>${x.l}</b><div class="st-bar sm"><i class="m" style="flex:${x.ms}"></i><i class="y" style="flex:${x.co}"></i><i class="l" style="flex:${x.st-x.ms-x.co}"></i><i class="k" style="flex:${x.kn}"></i><i class="n" style="flex:${Math.max(0,x.n-x.st-x.kn)}"></i></div><span class="small muted">${[[x.ms,'освоено'],[x.co,'закреплено'],[x.st-x.ms-x.co,'учу'],[x.kn,'знакомо'],[x.n-x.st-x.kn,'впереди']].filter(v=>v[0]>0).map(([n,l])=>l+' '+n).join(' · ')}</span></div>`).join('')}
    <div class="st-leg"><span><i class="m"></i>освоено</span><span><i class="y"></i>закреплено</span><span><i class="l"></i>учу</span><span><i class="k"></i>знакомо по диагностике</span><span><i class="n"></i>впереди</span></div></div>
   ${msNextHTML()}
   <div class="grid2" style="margin-top:14px">

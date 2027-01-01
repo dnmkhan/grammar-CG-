@@ -70,7 +70,7 @@ async def main():
         await pg.click('[data-lm="oral"]'); await pg.wait_for_selector('#oShow'); await pg.click('#oShow'); await pg.wait_for_selector('#oYes'); await pg.screenshot(path=HERE+'/shots/aud/n_oral.png')
         # verbs
         await pg.goto(B+'#verbs'); await pg.wait_for_selector('#vtGo'); await pg.click('#vtGo'); await pg.wait_for_selector('#v2')
-        await pg.fill('#v2','went'); await pg.fill('#v3','goed'); await pg.keyboard.press('Enter'); await pg.wait_for_selector('#vnext')
+        await pg.fill('#v2','went'); await pg.fill('#v3','goed'); await pg.press('#v3','Enter'); await pg.wait_for_selector('#vnext')
         await pg.screenshot(path=HERE+'/shots/aud/n_verb.png')
         n=await pg.evaluate("VT?VT.list.length:'?'") if False else None
         # keyboard on desktop

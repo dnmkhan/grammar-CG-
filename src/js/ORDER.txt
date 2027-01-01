@@ -52,4 +52,5 @@
 49-dict.js
 50-typing.js
 51-hear.js
+52-scene.js
 99-boot.js

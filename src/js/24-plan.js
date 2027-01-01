@@ -48,7 +48,7 @@ function curPlan(){const p=P.m.plan;if(!p||p.day!==today()||!Array.isArray(p.ste
 function stepTitle(s){const u=s.uid&&UB[s.uid];
   if(s.k==='blk')return['Блоки речи','Быстрый повтор, новые фразы и минута речи'];
   if(s.k==='sit'){const q=SITB[s.id];return['Ситуация дня',`${q?q.t:''} — 4 реплики: отвечай голосом или текстом, потом сравни с образцом`];}
-  return s.k==='duel'?['Не путай!',`${DUB[s.id]?duelHeads(DUB[s.id]).join(' · '):''} — 12 заданий вперемешку, тема скрыта`]:s.k==='rev'?['Повторение',`${plural(s.n,'карточка','карточки','карточек')} из разных юнитов — интервальное повторение`]
+  return s.k==='duel'?['Не путай!',`${DUB[s.id]?duelHeads(DUB[s.id]).join(' · '):''} — 12 заданий вперемешку, тема скрыта`]:s.k==='rev'?['Повторение',`${plural(s.n,'карточка','карточки','карточек')} из разных юнитов`]
    :s.k==='weak'?['Слабые места',`Карточки по темам с ошибками: ${s.units.map(id=>UB[id]?unitLabel(UB[id]):id).join(', ')}`]
    :s.k==='theory'?['Новая тема',`${unitLabel(u)} · ${u.t}`]
    :s.k==='cards'?['Карточки новой темы',`${unitLabel(u)} — отработай правило на карточках`]
@@ -81,16 +81,16 @@ function vPlan(app){
   }
   const nx=p.steps.findIndex(s=>!s.done);
   app.innerHTML=`${head}
-   ${g.d===g.n?`<div class="panel pl-fin"><h3>Отличная работа!</h3><p>Серия выполненных планов: <b>${plural(planStreak(),'день','дня','дней')}</b>. Завтра план соберётся заново.</p><div class="row"><a class="btn pri" href="#talk">Поговорить с Claude вслух</a><a class="btn" href="#blocks">Блоки речи</a><a class="btn" href="#audio">Аудиоповторение</a><a class="btn" href="#weak">Слабые места</a><a class="btn" href="#units">Юниты</a><button class="btn ghost" id="plMore">Ещё один план</button></div></div>`:''}
-   <div class="pl-list">${p.steps.map((s,i)=>{const [t,d]=stepTitle(s);return `<div class="pl-s ${s.done?'d':i===nx?'c':''}"><span class="pl-i">${s.done?icn('check'):STEP_IC[s.k]}</span><div class="pl-b"><b>${esc(t)}</b><div class="small muted">${esc(d)}</div></div><span class="small muted pl-m">${s.done?'готово':'≈ '+stepMin(s)+' мин'}</span>${!s.done?`<button class="btn ${i===nx?'pri':'ghost'}" data-run="${i}">${i===nx?'Начать':'Открыть'}</button>`:''}</div>`;}).join('')}</div>
+   ${g.d===g.n?`<div class="panel pl-fin"><h3>Отличная работа!</h3><p>Планов подряд: <b>${planStreak()}</b>. Завтра соберётся новый.</p><a class="btn pri big" href="#talk">Поговорить с Claude вслух</a><div class="chips"><a class="chip" href="#blocks">Блоки речи</a><a class="chip" href="#audio">Аудиоповторение</a><a class="chip" href="#weak">Слабые места</a><a class="chip" href="#units">Темы</a></div><button class="btn ghost" id="plMore">Ещё один план</button></div>`:''}
+   <div class="pl-list">${p.steps.map((s,i)=>{const [t,d]=stepTitle(s);return `<div class="pl-s ${s.done?'d':i===nx?'c':''}"><span class="pl-i">${s.done?tl('check','k-ok'):STEP_IC[s.k]}</span><div class="pl-b"><b>${esc(t)}</b><div class="small muted">${esc(d)}</div></div><span class="small muted pl-m">${s.done?'готово':'≈ '+stepMin(s)+' мин'}</span>${!s.done?`<button class="btn ${i===nx?'pri':'ghost'}" data-run="${i}">${i===nx?g.d?'Продолжить':'Начать':'Открыть'}</button>`:''}</div>`;}).join('')}</div>
    <div class="row" style="margin-top:14px"><button class="btn ghost small" id="plRebuild">Пересобрать план</button></div>`;
   $$('[data-run]',app).forEach(b=>b.addEventListener('click',()=>{PLC={i:+b.dataset.run};SESS=null;QZ=null;vPlan(app);window.scrollTo(0,0);}));
   $$('[data-len]',app).forEach(b=>b.addEventListener('click',()=>{planSetLen(+b.dataset.len);vPlan(app);}));
-  $('#plRebuild').addEventListener('click',()=>{buildPlan();vPlan(app);});
+  $('#plRebuild').addEventListener('click',()=>{buildPlan();vPlan(app);});if(g.d===g.n)sceneStep(app);
   const mo=$('#plMore');if(mo)mo.addEventListener('click',()=>{buildPlan();vPlan(app);});
 }
 function planNext(app){app=app||$('#app');const p=curPlan();const nx=p.steps.findIndex(s=>!s.done);PLC=nx>=0?{i:nx}:null;SESS=null;QZ=null;SITX=null;BLX=null;vPlan(app);window.scrollTo(0,0);}
-function planNextBtn(){return '<button class="btn pri" id="plNext">Следующий шаг →</button>';}
+function planNextBtn(){const p=P.m.plan,all=p&&Array.isArray(p.steps)&&p.steps.every(s=>s.done);return `<button class="btn pri big" id="plNext">${all?'Итог дня':'Следующий шаг →'}</button>`;}
 function bindPlanNext(box){const b=$('#plNext',box||document);if(b)b.addEventListener('click',()=>planNext());}
 function runStep(s,i,box){
   const u=s.uid&&UB[s.uid];
@@ -118,5 +118,5 @@ function runStep(s,i,box){
   if(s.k==='sit'){if(!SITB[s.id]){planDone(i);planNext();return;}if(!SITX||!SITX.plan||SITX.plan.pi!==i||SITX.id!==s.id)sitStart(s.id,{pi:i});sitRender(box);return;}
 }
 
-function applyTheme(){const t=P.m.theme;if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;themeBtn();}
+function applyTheme(){const t=P.m.theme;if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;themeBtn();skySync();}
 

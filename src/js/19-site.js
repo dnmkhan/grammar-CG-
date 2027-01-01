@@ -51,13 +51,12 @@ async function gistPush(){const g=gistCfg();
 async function gistPull(){const g=gistCfg();if(!g.id)throw new Error('Сначала отправь прогресс с основного устройства или впиши ID gist');const j=await gistReq('/gists/'+encodeURIComponent(g.id));const f=j.files&&j.files[GIST_FILE];if(!f)throw new Error('В gist нет файла прогресса');
   let txt=f.content;if(f.truncated&&f.raw_url){const r=await fetch(f.raw_url);txt=await r.text();}return JSON.parse(txt);}
 function progApply(o){const now=Date.now();const d=DEF();P=Object.assign(d,{c:o.c||{},us:o.us||{},vb:o.vb||{},m:Object.assign(d.m,o.m||{})});P.ut={};const hasC=new Set(Object.keys(P.c).map(id=>CARD[id]&&CARD[id].u).filter(Boolean));U.forEach(u=>{if(hasC.has(u.id)||P.us[u.id]){P.ut[u.id]=now;queueW('u-'+u.id);}});P.vts=now;P.m.ts=now;queueW('verbs');queueW('meta');regAllMy();persist();} // keeps the epoch of the Gist copy: a new one would make the other device's later work look outdated
-function gistHTML(){const g=gistCfg();return `<h2 class="t">Синхронизация между устройствами</h2><div class="panel">
-  <p style="margin-top:0">Прогресс можно хранить в твоём приватном GitHub Gist: на Mac нажми «Отправить», на телефоне — «Загрузить». Токен хранится только в этом браузере.</p>
+function gistHTML(sec){const g=gistCfg();return sec('sync','Синхронизация',`<p style="margin-top:0">Прогресс можно хранить в твоём приватном GitHub Gist: на Mac нажми «Отправить», на телефоне — «Загрузить». Токен хранится только в этом браузере.</p>
   ${g.t?`<p class="small"><b>Подключено.</b> ${g.id?'Gist: '+esc(g.id.slice(0,8))+'…':'Gist создастся при первой отправке.'}${g.last?' Последняя отправка: '+new Date(g.last).toLocaleString('ru-RU'):''}</p>
    <div class="row" style="flex-wrap:wrap"><button class="btn pri" id="gsPush">Отправить прогресс</button><button class="btn" id="gsPull">Загрузить с GitHub</button><button class="btn ghost" id="gsOff" style="color:var(--bad)">Отключить</button></div>`
   :`<div class="row" style="flex-wrap:wrap;gap:8px"><input class="inp" id="gsTok" type="password" placeholder="GitHub token (только право gist)" autocomplete="off" style="flex:1 1 220px;min-width:0"><input class="inp" id="gsId" placeholder="ID gist — если уже есть" autocomplete="off" style="flex:1 1 160px;min-width:0"><button class="btn pri" id="gsOn">Подключить</button></div>
    <details class="small" style="margin-top:8px"><summary><b>Как получить токен</b></summary><ol style="padding-left:20px;line-height:1.6;margin:8px 0 0"><li>github.com → Settings → Developer settings → Personal access tokens → Tokens (classic).</li><li>Generate new token, отметь только <b>gist</b>, срок — например, 1 год.</li><li>Скопируй токен сюда. На втором устройстве впиши тот же токен и ID gist (он появится здесь после первой отправки).</li></ol></details>`}
-  <div class="small muted" id="gsSt" style="margin-top:8px"></div></div>`;}
+  <div class="small muted" id="gsSt" style="margin-top:8px"></div>`);}
 function gistBind(app){const st=$('#gsSt',app);const busy=async(f,ok)=>{st.textContent='Связываюсь с GitHub…';try{await f();st.innerHTML='<span style="color:var(--ok)">'+ok+'</span>';return true;}catch(e){st.innerHTML='<span class="bad-t">'+esc(e.message||'Ошибка сети')+'</span>';return false;}};
   const on=$('#gsOn',app);if(on)on.addEventListener('click',()=>{const t=$('#gsTok',app).value.trim();if(!t){toast('Вставь токен');return;}gistSet({t,id:$('#gsId',app).value.trim()});vPrefs(app);});
   const off=$('#gsOff',app);if(off)off.addEventListener('click',()=>{gistSet(null);vPrefs(app);});
@@ -103,11 +102,10 @@ async function siteOffline(onP,only){
   })();
   try{return await SITE_DL;}finally{SITE_DL=null;}
 }
-function sitePrefsHTML(){const k=siteKey();
+function sitePrefsHTML(sec){const k=siteKey();
   const pv=siteProv(),A=AIP[pv];
-  return `<h2 class="t">ИИ-помощник — проверка ответов</h2><div class="panel">
-   <p style="margin-top:0">«Скажи своё», «Почему?», «Объясни своими словами» и перевод слов в словаре работают через твой личный ключ ИИ. Без ключа всё остальное работает полностью. Ключ хранится только в этом браузере, отправляется напрямую выбранному сервису и не попадает в экспорт прогресса.</p>
-   <div class="field" style="margin-top:0"><label>Сервис</label><div class="seg">${Object.entries(AIP).map(([id,x])=>`<button class="chip ${pv===id?'on':''}" data-aip="${id}">${x.n}${x.free?' · есть бесплатно':''}</button>`).join('')}</div></div>
+  return `${sec('ai','ИИ-помощник',`<p style="margin-top:0">«Скажи своё», «Почему?», «Объясни своими словами» и перевод слов в словаре работают через твой личный ключ ИИ. Без ключа всё остальное работает полностью. Ключ хранится только в этом браузере, отправляется напрямую выбранному сервису и не попадает в экспорт прогресса.</p>
+   <div class="field" style="margin-top:0"><label>Сервис</label><div class="seg v">${Object.entries(AIP).map(([id,x])=>`<button class="chip ${pv===id?'on':''}" data-aip="${id}"><b>${x.n}</b>${x.free?'<small>есть бесплатно</small>':''}</button>`).join('')}</div></div>
    <div class="row" style="flex-wrap:wrap;gap:8px"><input class="inp" id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="${k?'Ключ сохранён · •••• '+esc(k.slice(-4)):A.ph}" style="flex:1 1 240px;min-width:0">
     <button class="btn pri" id="apiSave">Сохранить</button>${k?'<button class="btn" id="apiTest">Проверить</button><button class="btn ghost" id="apiDel" style="color:var(--bad)">Удалить</button>':''}</div>
    <div class="small muted" id="apiSt" style="margin-top:8px">${k?'Ключ для «'+A.n+'» сохранён.':'Ключ для «'+A.n+'» не задан. Получить: '+A.url}</div>
@@ -115,10 +113,9 @@ function sitePrefsHTML(){const k=siteKey();
     <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><input class="inp" id="apiModel" placeholder="${esc(A.d)}" value="${esc(ls('egu5.aimodel.'+pv))}" style="flex:1 1 220px;min-width:0"><button class="btn" id="apiModelSave">Сохранить модель</button></div>
     <p class="muted">Оставь поле пустым — будет модель по умолчанию (${esc(A.d)}). Если сервис ответит, что модели нет, впиши актуальное название из его документации.</p>
     <ol style="margin:8px 0 0;padding-left:20px;line-height:1.6"><li><b>Gemini</b> — aistudio.google.com/apikey: ключ бесплатный, с дневным лимитом.</li><li><b>Claude</b> — console.anthropic.com → Billing → API Keys (оплата по факту, отдельно от подписки).</li><li><b>OpenAI</b> — platform.openai.com/api-keys.</li><li><b>OpenRouter</b> — openrouter.ai/keys: один ключ ко многим моделям, есть бесплатные.</li></ol>
-    <p class="muted">Совет: поставь в консоли сервиса месячный лимит расходов.</p></details></div>
-  ${gistHTML()}
-  <h2 class="t">Офлайн и установка</h2><div class="panel">
-   <p style="margin-top:0" id="offSt">Проверяю, что уже сохранено…</p>
+    <p class="muted">Совет: поставь в консоли сервиса месячный лимит расходов.</p></details>`)}
+  ${gistHTML(sec)}
+  ${sec('offline','Офлайн и установка',`<p style="margin-top:0" id="offSt">Проверяю, что уже сохранено…</p>
    <div class="row"><button class="btn pri" id="offMy">Скачать мои темы</button><button class="btn ghost" id="offDl">Скачать всю книгу</button></div>
    <div class="bar" id="offBar" style="margin-top:10px" hidden><i style="display:block;height:100%;width:0;background:var(--blue2);transition:width .2s"></i></div>
    <p class="small muted" style="margin-bottom:0">«Мои темы» — начатые и пять следующих, плюс диалоги, медицина и глаголы. Озвучка открытых уроков сохраняется и сама.</p>
@@ -127,7 +124,9 @@ function sitePrefsHTML(){const k=siteKey();
     <li><b>iPhone / iPad:</b> Safari → кнопка «Поделиться» → «На экран „Домой“». Откроется без адресной строки, как обычное приложение.</li>
     <li><b>Mac:</b> Safari → меню «Файл» → «Добавить в Dock». В Chrome — значок установки справа в адресной строке.</li>
     <li><b>Android:</b> Chrome → ⋮ → «Установить приложение».</li></ul>
-   <p class="small muted" style="margin-bottom:0">Прогресс хранится в браузере каждого устройства отдельно. Чтобы перенести его, используй «Скопировать / Вставить прогресс» ниже.</p></div>`;}
+   <p class="small muted" style="margin-bottom:0">Прогресс хранится в браузере каждого устройства отдельно. Чтобы перенести его, используй «Скопировать / Вставить прогресс» ниже.</p>`)}`;}
+/* «Добавить ключ ИИ» leads to the field itself, not to the top of a long page */
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-key]'))setTimeout(()=>{const k=$('#apiKey');if(k){k.scrollIntoView({block:'center'});k.focus({preventScroll:true});}},150);});
 function siteICS(hm){const [h,m]=hm.split(':').map(Number);const d=new Date();const p=n=>String(n).padStart(2,'0');
   const st=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(h)}${p(m)}00`;const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
   const url=location.href.split('#')[0]+'#plan';
