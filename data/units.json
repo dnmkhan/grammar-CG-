@@ -8191,7 +8191,7 @@
  "c":[
   {"y":"q","f":"Что такое фразовый глагол?","b":"Глагол + частица (on, off, up, out…), часто с новым значением: give up = бросить, find out = узнать.","id":"488f7b01"},
   {"y":"q","f":"Где ставится местоимение-объект во фразовом глаголе?","b":"Между глаголом и частицей: turn it off, pick them up (не turn off it).","id":"bd07604b"},
-  {"y":"q","f":"Что значат break down, take off (о самолёте), give up?","b":"сломаться; взлететь; бросить / сдаться.","id":"c07600f3"},
+  {"y":"t","f":"Мы взлетели в два часа ночи.","a":["We took off at two in the morning.","We took off at 2 a.m.","We took off at two a.m.","We took off at 2 in the morning.","Our plane took off at two in the morning.","Our plane took off at 2 a.m.","The plane took off at two in the morning.","The plane took off at 2 a.m.","Our flight took off at two in the morning.","Our flight took off at 2 a.m."],"x":"Взлететь (о самолёте и о тех, кто в нём летит) → take off; прошлое — took off.","id":"c07600f3","w":[["We flew up at two in the morning.","fly up — «полететь вверх» (о птице, о мяче), о самолёте так не говорят."],["We took up at two in the morning.","take up — начать заниматься чем-то или занять место; о самолёте не подходит."]]},
   {"y":"g","f":"These shoes are too tight. I'm going to take ___ ___.","a":["them off"],"x":"take off — снять (одежду, обувь). Местоимение them — между глаголом и частицей: take them off.","full":"These shoes are too tight. I'm going to take them off.","id":"524a64d0","w":[["off them","Местоимение не ставят после частицы: take them off."],["them out","take out — вынуть; обувь снимают → take off."]]},
   {"y":"g","f":"I tried to fix it myself, but in the end I gave ___.","a":["up"],"x":"give up без объекта — сдаться, бросить попытки. Частица up полностью меняет смысл give.","full":"I tried to fix it myself, but in the end I gave up.","id":"d152a13e","w":[["down","give down не существует; сдаться → give up."],["off","give off — выделять (запах, тепло), а не «сдаться»."]]},
   {"y":"g","f":"We were late because our car broke ___.","a":["down"],"x":"break down — сломаться (о машине, технике). О поломке машины обычно говорят broke down, а не просто broke.","full":"We were late because our car broke down.","id":"5133c4ba","w":[["up","break up — расстаться или развалиться на куски; поломка → break down."],["out","break out — вспыхнуть (о пожаре, войне); сломаться → break down."]]},
@@ -8210,8 +8210,8 @@
  ],
  "in":{"ru":"Фразовый глагол — это глагол + частица. Иногда смысл понятен (go out — выйти), иногда — совсем новый (give up — бросить).","en":"I **gave up** smoking last year. Please **sit down**.","tr":"Я бросил курить в прошлом году. Садитесь, пожалуйста."},
  "cq":[
-  {"q":"I gave up. Он продолжает пытаться?","o":["да","нет, сдался"],"k":1,"x":"give up = перестать пытаться.","ow":["give up = сдаться, бросить.",""]},
-  {"q":"Можно ли сказать give it up и give up it?","o":["только give it up","оба"],"k":0,"x":"Местоимение — между глаголом и частицей.","ow":["","give up it — ошибка: местоимение после частицы ставить нельзя."]}
+  {"q":"He gave up. Он ещё пытается?","o":["да, пытается","нет, сдался"],"k":1,"x":"give up = перестать пытаться.","ow":["give up = сдаться, бросить.",""]},
+  {"q":"«Включи его» (о ноутбуке). Как сказать?","o":["Switch it on.","Switch on it."],"k":0,"x":"it — между глаголом и частицей: switch it on.","ow":["","it не ставят после частицы: switch it on."]}
  ]
 },
 {
@@ -8247,8 +8247,8 @@
   "Для путешествий: check in (зарегистрироваться), check out (выписаться) — пригодится в любом аэропорту и отеле."
  ],
  "c":[
-  {"y":"q","f":"Что значат check in и check out?","b":"check in — зарегистрироваться (в отеле, аэропорту). check out — выписаться, освободить номер.","id":"3b9c1e61"},
-  {"y":"q","f":"Что значит drop out of university?","b":"Бросить университет, не закончив.","id":"9552791b"},
+  {"y":"t","f":"Нам нужно освободить номер до одиннадцати.","a":["We need to check out by eleven.","We have to check out by eleven.","We need to check out before eleven.","We have to check out before eleven.","We've got to check out by eleven.","We must check out by eleven.","We need to check out by eleven o'clock.","We have to check out by eleven o'clock.","We need to check out by 11 a.m.","We have to check out by 11 a.m.","We need to check out of the hotel by eleven.","We have to check out of the hotel by eleven.","We need to check out of the room by eleven.","We need to leave the room by eleven.","We have to leave the room by eleven.","We need to vacate the room by eleven.","We have to vacate the room by eleven."],"x":"Освободить номер, выехать из отеля → check out (of the hotel). Заселиться — наоборот, check in.","id":"3b9c1e61","w":[["We need to free the room by eleven.","free the room — дословная калька, так не говорят. Из отеля выезжают → check out."],["We need to check in by eleven.","check in — заселиться. А ты, наоборот, уезжаешь."]]},
+  {"y":"t","f":"Мой брат бросил университет на втором курсе.","a":["My brother dropped out of university in his second year.","My brother dropped out of uni in his second year.","My brother dropped out of college in his second year.","My brother dropped out of the university in his second year.","My brother dropped out of university during his second year.","My brother dropped out of university in the second year.","My brother dropped out in his second year of university.","My brother dropped out in his second year.","My brother quit university in his second year.","My brother left university in his second year."],"x":"Бросить учёбу, не доучившись → drop out of + university / college / school.","id":"9552791b","w":[["My brother threw university in his second year.","throw — бросить предмет. Бросить учёбу → drop out of."],["My brother dropped out from university in his second year.","После drop out — of, не from."]]},
   {"y":"q","f":"Как сказать «заполнить анкету»?","b":"fill in / fill out a form.","id":"185ff3d1","full":"Please fill in this form."},
   {"y":"g","f":"Please fill ___ the application form.","a":["in","out"],"x":"Заполнить форму → fill in (BrE) или fill out (AmE). Без частицы fill = «наполнить».","full":"Please fill in the application form.","id":"8a94bbe5","w":[["-","fill the form — «наполнить»; заполнить анкету → fill in / out."],["up","fill up — наполнить доверху (бак), не анкету."]]},
   {"y":"g","f":"I don't feel like cooking. Let's eat ___.","a":["out"],"x":"Поесть вне дома, в кафе → eat out. Подсказка: «не хочется готовить».","full":"I don't feel like cooking. Let's eat out.","id":"c74cb1c3","w":[["away","eat away — разъедать; поесть в кафе → eat out."],["off","eat off — есть с (тарелки); в кафе → eat out."]]},
@@ -8268,7 +8268,7 @@
  ],
  "in":{"ru":"in — внутрь (get in, move in, check in), out — наружу (get out, move out, check out).","en":"We **checked in** at the hotel. My neighbours **moved out** last week.","tr":"Мы заселились в отель. Мои соседи съехали на прошлой неделе."},
  "cq":[
-  {"q":"Fill in this form. Что делать с бланком?","o":["выбросить","заполнить"],"k":1,"x":"fill in = заполнить.","ow":["Выбросить = throw away.",""]},
+  {"q":"«Выйди из такси здесь.» Как сказать?","o":["Get out the taxi here.","Get out of the taxi here."],"k":1,"x":"Выйти из чего-то → get out of.","ow":["Есть место, откуда выходишь: нужен of.",""]},
   {"q":"She let me in. Где я теперь?","o":["внутри","снаружи"],"k":0,"x":"let in = впустить.","ow":["","in = внутрь. Наружу — let me out."]}
  ]
 },
@@ -8306,7 +8306,7 @@
  ],
  "c":[
   {"y":"q","f":"Назови 4 значения work out.","b":"1) тренироваться; 2) сложиться (хорошо / плохо); 3) вычислить; 4) понять, разобраться.","id":"aa025ed4"},
-  {"y":"q","f":"Что значит run out of?","b":"Израсходовать до конца: We ran out of petrol.","id":"e65496b9"},
+  {"y":"t","f":"У нас закончились перчатки в процедурной.","a":["We've run out of gloves in the treatment room.","We ran out of gloves in the treatment room.","We've run out of gloves in the procedure room.","We ran out of gloves in the procedure room.","The treatment room has run out of gloves.","The treatment room is out of gloves.","We're out of gloves in the treatment room.","There are no gloves left in the treatment room.","There are no more gloves in the treatment room.","We've got no gloves left in the treatment room.","We have no gloves left in the treatment room."],"x":"Запас закончился → run out of + что именно; говорят от себя: We've run out of…","id":"e65496b9","w":[["Our gloves have finished in the treatment room.","finish — закончить дело. Запас «закончился» → run out of."],["We've run out gloves in the treatment room.","Перед тем, что закончилось, нужен of."]]},
   {"y":"q","f":"Как сказать «Оказалось, что он врач»?","b":"It turned out that he was a doctor. / He turned out to be a doctor.","id":"2706ca96","full":"It turned out that he was a doctor."},
   {"y":"g","f":"We've run ___ of coffee. Can you buy some?","a":["out"],"x":"Закончиться (о запасах) → run out of + то, что кончилось.","full":"We've run out of coffee. Can you buy some?","id":"2896ce7d","w":[["off","run off — убежать; закончиться → run out of."],["away","run away — сбежать, а не «закончиться»."]]},
   {"y":"g","f":"Scientists carried ___ a new study.","a":["out"],"x":"Провести исследование, эксперимент → carry out.","full":"Scientists carried out a new study.","id":"c7669d6a","w":[["-","carried a new study — «несли»; провести → carried out."],["up","carry up — отнести наверх; провести → carry out."]]},
@@ -8326,8 +8326,8 @@
  ],
  "in":{"ru":"out может значить «погаснуть» (go out, put out), «закончиться» (run out), «разобраться» (work out), «узнать» (find out).","en":"We**'ve run out** of milk. Can you **find out** when the shop closes?","tr":"У нас закончилось молоко. Можешь узнать, когда закрывается магазин?"},
  "cq":[
-  {"q":"We're running out of time. Времени много?","o":["да","нет, заканчивается"],"k":1,"x":"run out of = запас подходит к концу.","ow":["run out of = заканчиваться.",""]},
-  {"q":"It turned out that he was right. Все знали об этом заранее?","o":["да","нет, это выяснилось позже"],"k":1,"x":"turn out = оказаться.","ow":["turn out = оказаться, выясниться потом.",""]}
+  {"q":"«У нас закончились бинты.» Как сказать?","o":["We've run out of bandages.","We've run out bandages."],"k":0,"x":"run out of + то, что закончилось.","ow":["","Перед тем, что закончилось, нужен of."]},
+  {"q":"It turned out that he was right. Все знали об этом заранее?","o":["да, знали с самого начала","нет, выяснилось потом"],"k":1,"x":"turn out = оказаться.","ow":["turn out = оказаться, выясниться потом.",""]}
  ]
 },
 {
@@ -8368,7 +8368,7 @@
  "c":[
   {"y":"q","f":"Как сказать «включить / выключить свет»?","b":"turn on / off the light (или switch on / off).","id":"0b0ca16a","full":"Could you turn off the light, please?"},
   {"y":"q","f":"Разница call off / put off?","b":"call off — отменить совсем. put off — отложить на потом.","id":"14f1b179"},
-  {"y":"q","f":"Что значит see somebody off?","b":"Проводить (в аэропорт, на вокзал).","id":"97ff6f7a"},
+  {"y":"t","f":"Завтра мы все придём тебя проводить.","a":["We'll all come to see you off tomorrow.","Tomorrow we'll all come to see you off.","We'll all come and see you off tomorrow.","Tomorrow we'll all come and see you off.","We're all coming to see you off tomorrow.","Tomorrow we're all coming to see you off.","We're all going to see you off tomorrow.","We'll all see you off tomorrow.","All of us will come to see you off tomorrow."],"x":"Проводить того, кто уезжает (на вокзал, в аэропорт) → see sb off; местоимение — в середине.","id":"97ff6f7a","w":[["We'll all come to see you tomorrow.","Без off — просто «увидеться, навестить». Проводить в дорогу → see sb off."],["We'll all come to see off you tomorrow.","Местоимение не ставят после частицы: see you off."]]},
   {"y":"g","f":"It's cold. Put ___ your hat.","a":["on"],"x":"Надеть (действие) → put on. wear — носить, быть одетым.","full":"It's cold. Put on your hat.","id":"157165df","w":[["off","put off — отложить; надеть → put on."],["in","put in — вставить; надеть шапку → put on."]]},
   {"y":"g","f":"The concert was called ___ because the singer was ill.","a":["off"],"x":"Отменить событие → call off (= cancel).","full":"The concert was called off because the singer was ill.","id":"cc689373","w":[["out","call out — выкрикнуть; отменить → call off."],["down","call down не значит «отменить»; правильно call off."]]},
   {"y":"g","f":"We need to set ___ early tomorrow.","a":["off","out"],"x":"Отправиться в путь → set off (или set out).","full":"We need to set off early tomorrow.","id":"ba013cc5","w":[["on","set on — напасть; отправиться → set off."],["up","set up — основать, настроить; отправиться → set off."]]},
@@ -8388,7 +8388,7 @@
  "in":{"ru":"on / off для техники: turn on / off. Для событий: call off — отменить, put off — отложить. Для одежды: put on — надеть, take off — снять.","en":"Can you **turn off** the light? The match was **called off**.","tr":"Выключишь свет? Матч отменили."},
  "cq":[
   {"q":"They put off the exam until May. Экзамен отменили?","o":["да, насовсем","нет, перенесли"],"k":1,"x":"put off = отложить, call off = отменить.","ow":["Отменить = call off.",""]},
-  {"q":"Put on your coat, it's cold. Что сделать с пальто?","o":["снять","надеть"],"k":1,"x":"put on = надеть, take off = снять.","ow":["Снять = take off.",""]}
+  {"q":"«Включи свет в коридоре.» Как сказать?","o":["Open the light in the corridor.","Turn on the light in the corridor."],"k":1,"x":"Включить → turn on / switch on.","ow":["open = открыть: так говорят о двери, не о свете.",""]}
  ]
 },
 {
@@ -8425,8 +8425,8 @@
  ],
  "c":[
   {"y":"q","f":"Три значения get on?","b":"1) как дела / прогресс (How are you getting on?); 2) ладить (get on with sb); 3) продолжить дело (get on with sth).","id":"adb9fcd1"},
-  {"y":"q","f":"Что значит I was ripped off?","b":"Меня обманули (переплатил).","id":"215e8780"},
-  {"y":"q","f":"Что значит My alarm went off?","b":"Мой будильник зазвонил / сработал.","id":"2327ca5f"},
+  {"y":"t","f":"Таксист содрал с меня лишнее.","a":["The taxi driver ripped me off.","I got ripped off by the taxi driver.","I was ripped off by the taxi driver.","The cab driver ripped me off.","The taxi driver overcharged me.","The cab driver overcharged me.","I was overcharged by the taxi driver.","I got overcharged by the taxi driver.","The taxi driver charged me too much."],"x":"Взять слишком много денег, обмануть с ценой → rip sb off (разг.); в пассиве — I was / got ripped off.","id":"215e8780","w":[["The taxi driver ripped off me.","Местоимение не ставят после частицы: ripped me off."],["The taxi driver ripped me.","Без off rip значит «порвать». Обмануть с ценой → rip sb off."]]},
+  {"y":"t","f":"У соседа сработала сигнализация на машине.","a":["My neighbour's car alarm went off.","Our neighbour's car alarm went off.","The neighbour's car alarm went off.","A neighbour's car alarm went off.","My neighbour's car alarm was going off."],"x":"Сработать (о сигнализации, будильнике) → go off; прошлое — went off.","id":"2327ca5f","w":[["My neighbour's car alarm worked.","work — «работать, действовать». Вдруг завыла → go off."],["My neighbour's car alarm went on.","go on — продолжаться. Сработать → go off."]]},
   {"y":"g","f":"I don't get ___ very well with my boss.","a":["on","along"],"x":"Ладить с кем-то → get on (well) with sb (AmE также get along with).","full":"I don't get on very well with my boss.","id":"f68fa0e2","w":[["up","get up — вставать; ладить → get on with."],["-","Без частицы get = «получать»; ладить → get on with."]]},
   {"y":"g","f":"The lecture was so boring that I dozed ___.","a":["off"],"x":"Задремать → doze off (также nod off, drop off).","full":"The lecture was so boring that I dozed off.","id":"af1bd1fb","w":[["down","doze down не говорят; задремать → doze off."],["out","doze out не существует; правильно doze off."]]},
   {"y":"g","f":"Sorry to interrupt. Please carry ___.","a":["on"],"x":"Продолжайте (то, что делали) → carry on. on = продолжение.","full":"Sorry to interrupt. Please carry on.","id":"494d27ff","w":[["out","carry out — выполнять (план, опыт); продолжать → carry on."],["over","carry over — перенести на потом; продолжайте → carry on."]]},
@@ -8445,7 +8445,7 @@
  ],
  "in":{"ru":"on = продолжать: go on, carry on, keep on. get on — ладить, продвигаться. Набор off-глаголов: go off — сработать (о будильнике), show off — хвастаться.","en":"**Carry on** — you're doing well! I **get on** well with my roommate.","tr":"Продолжай — у тебя хорошо получается! Я хорошо лажу с соседом по комнате."},
  "cq":[
-  {"q":"The rain went on all night. Дождь прекратился вечером?","o":["да","нет, шёл всю ночь"],"k":1,"x":"go on / carry on = продолжать(ся).","ow":["go on = продолжаться.",""]},
+  {"q":"«Мой будильник сработал в семь.» Как сказать?","o":["My alarm went off at seven.","My alarm went on at seven."],"k":0,"x":"Будильник, сигнализация сработали → go off.","ow":["","Сработать → go off; go on = продолжаться."]},
   {"q":"They don't get on. Какие у них отношения?","o":["плохие: они не ладят","хорошие: они друзья"],"k":0,"x":"get on (with) = быть в хороших отношениях; don't get on = не ладят.","ow":["","get on = ладить, а здесь don't: они не ладят."]}
  ]
 },
@@ -8485,8 +8485,8 @@
  ],
  "c":[
   {"y":"q","f":"Два значения turn down?","b":"1) убавить (звук, температуру); 2) отказаться / отклонить (предложение, кандидата).","id":"6424c731"},
-  {"y":"q","f":"Что значит let somebody down?","b":"Подвести кого-то.","id":"f3043dab"},
-  {"y":"q","f":"Что значит cut down on sugar?","b":"Есть меньше сахара, сократить.","id":"ce0fd436"},
+  {"y":"t","f":"Прости, что я тебя подвёл.","a":["Sorry I let you down.","I'm sorry I let you down.","Sorry I've let you down.","I'm sorry I've let you down.","Sorry that I let you down.","I'm sorry that I let you down.","Sorry for letting you down.","I'm sorry for letting you down.","Forgive me for letting you down."],"x":"Подвести кого-то → let sb down; let — let — let, местоимение в середине.","id":"f3043dab","w":[["Sorry I led you down.","lead down — «отвести вниз», по частям «под-вести» не переводят. Подвести → let sb down."],["Sorry I let down you.","Местоимение не ставят после частицы: let you down."]]},
+  {"y":"t","f":"Тебе надо меньше сидеть в соцсетях.","a":["You need to cut down on social media.","You should cut down on social media.","You have to cut down on social media.","You ought to cut down on social media.","You need to cut back on social media.","You should cut back on social media.","You need to spend less time on social media.","You should spend less time on social media.","You have to spend less time on social media.","You need to use social media less.","You should use social media less."],"x":"Меньше чего-то (еды, кофе, соцсетей) → cut down on + что именно.","id":"ce0fd436","w":[["You need to sit less in social media.","«Сидеть в соцсетях» по-английски не sit. Меньше чего-то → cut down on."],["You need to cut down social media.","Перед тем, что сокращаешь, нужен on."]]},
   {"y":"g","f":"Please sit ___ and wait for the doctor.","a":["down"],"x":"Сесть → sit down (down = вниз).","full":"Please sit down and wait for the doctor.","id":"ad5b57b8","w":[["on","sit on — сидеть на чём-то; присядьте → sit down."],["in","sit in — присутствовать (на занятии); присесть → sit down."]],"md":1},
   {"y":"g","f":"I applied for the scholarship, but I was turned ___.","a":["down"],"x":"Отказать кандидату, отклонить → turn down; в пассиве: I was turned down.","full":"I applied for the scholarship, but I was turned down.","id":"64ebc5e2","w":[["off","turn off — выключить; отказать → turn down."],["back","turn back — повернуть назад; отказать → turn down."]]},
   {"y":"g","f":"The old hospital was knocked ___ last year.","a":["down"],"x":"Снести здание → knock down (down = разрушить).","full":"The old hospital was knocked down last year.","id":"aad78bdd","w":[["off","knock off — сбить с чего-то / закончить работу; снести → knock down."],["out","knock out — нокаутировать; снести здание → knock down."]]},
@@ -8506,7 +8506,7 @@
  "in":{"ru":"up — вверх или больше (stand up, turn up), down — вниз или меньше (sit down, turn down, slow down).","en":"Please **turn** the music **down**. The doctor told me to **slow down**.","tr":"Сделай музыку потише. Врач сказал мне сбавить темп."},
  "cq":[
   {"q":"Can you turn it up? I can't hear. Что сделать?","o":["сделать тише","сделать громче"],"k":1,"x":"up = больше, down = меньше.","ow":["Тише = turn down.",""]},
-  {"q":"She let me down. Что случилось?","o":["опустила меня на пол","она меня подвела"],"k":1,"x":"let someone down = подвести, разочаровать.","ow":["Здесь не буквально: let down = подвести.",""]}
+  {"q":"«Запиши их» (о симптомах). Как сказать?","o":["Write down them.","Write them down."],"k":1,"x":"them — между глаголом и частицей: write them down.","ow":["them не ставят после частицы: write them down.",""]}
  ]
 },
 {
@@ -8547,8 +8547,8 @@
  ],
  "c":[
   {"y":"q","f":"Разница grow up / bring up?","b":"grow up — вырасти (самому). bring up — воспитать (ребёнка): I was brought up by my aunt.","id":"3cfb054a"},
-  {"y":"q","f":"Что значит end up?","b":"В итоге оказаться / сделать что-то (часто неожиданно): We ended up staying at home.","id":"9ff1c62b"},
-  {"y":"q","f":"Что значит take up?","b":"1) начать заниматься (хобби, спортом); 2) занимать (время, место).","id":"3fe0b093"},
+  {"y":"t","f":"В итоге мы проболтали до утра.","a":["We ended up talking until morning.","We ended up talking till morning.","We ended up talking until the morning.","We ended up talking till the morning.","We ended up talking until the next morning.","We ended up chatting until morning.","We ended up chatting till morning.","We ended up chatting until the morning.","We ended up chatting till the morning.","We ended up talking all night.","We ended up chatting all night.","In the end we talked until morning.","In the end we talked till morning.","In the end we talked all night."],"x":"«В итоге» (хотя не собирались) → end up + -ing.","id":"9ff1c62b","w":[["We ended talking until morning.","Без up ended значит «закончили». «В итоге» → ended up + -ing."],["We ended up to talk until morning.","После end up глагол с -ing, не to."]]},
+  {"y":"t","f":"Прошлой зимой моя сестра начала заниматься боксом.","a":["My sister took up boxing last winter.","Last winter my sister took up boxing.","My sister started boxing last winter.","Last winter my sister started boxing.","My sister began boxing last winter.","Last winter my sister began boxing.","My sister started doing boxing last winter.","Last winter my sister started doing boxing."],"x":"Начать заниматься (спортом, хобби) → take up + занятие: took up boxing.","id":"3fe0b093","w":[["My sister started to engage in boxing last winter.","engage in — книжное «участвовать», о хобби так не говорят. Новое занятие → take up."],["My sister took on boxing last winter.","take on — взять на себя (работу, ответственность). Новое хобби → take up."]]},
   {"y":"g","f":"I want to take ___ yoga.","a":["up"],"x":"Начать заниматься (хобби, спортом) → take up.","full":"I want to take up yoga.","id":"a12c3663","w":[["on","take on — взять на себя (работу); начать хобби → take up."],["off","take off — снять, взлететь; начать хобби → take up."]]},
   {"y":"g","f":"We waited for an hour, but Ali didn't turn ___.","a":["up"],"x":"Появиться, прийти → turn up (= show up).","full":"We waited for an hour, but Ali didn't turn up.","id":"65cbdefd","w":[["on","turn on — включить; прийти → turn up."],["out","turn out — оказаться; прийти → turn up."]]},
   {"y":"g","f":"You go ahead, I'll catch ___ with you later.","a":["up"],"x":"Догнать кого-то → catch up with sb.","full":"You go ahead, I'll catch up with you later.","id":"378349de","w":[["on","catch on — понять или стать модным; догнать → catch up."],["-","catch with — ошибка; догнать → catch up with."]]},
@@ -8567,8 +8567,8 @@
  ],
  "in":{"ru":"up часто значит «до конца» (eat up, use up), «появиться» (turn up, show up) или «начать» (take up — начать заниматься).","en":"I've **taken up** yoga. He didn't **turn up** to the meeting.","tr":"Я начал заниматься йогой. Он не пришёл на встречу."},
  "cq":[
-  {"q":"He turned up two hours late. Он пришёл?","o":["да, но поздно","нет"],"k":0,"x":"turn up = прийти, появиться.","ow":["","turn up = появиться."]},
-  {"q":"I want to take up swimming. Он уже плавает регулярно?","o":["да","нет, хочет начать"],"k":1,"x":"take up = начать заниматься чем-то.","ow":["take up = начать новое занятие.",""]}
+  {"q":"He turned up two hours late. Он пришёл?","o":["да, но поздно","нет, не пришёл"],"k":0,"x":"turn up = прийти, появиться.","ow":["","turn up = появиться."]},
+  {"q":"«Мой папа вырос в Таразе.» Как сказать?","o":["My dad was grown up in Taraz.","My dad grew up in Taraz."],"k":1,"x":"grow up = вырасти (сам), без was.","ow":["grow up — не пассив: was не нужен.",""]}
  ]
 },
 {
@@ -8608,8 +8608,8 @@
  ],
  "c":[
   {"y":"q","f":"Разница come up with / make up?","b":"come up with — придумать (идею, решение). make up — выдумать (неправду, историю).","id":"72550fee"},
-  {"y":"q","f":"Что значит put up with?","b":"Терпеть, мириться с чем-то неприятным.","id":"296ce922"},
-  {"y":"q","f":"Что значит I was held up?","b":"Меня задержали / я задержался (в пробке, из-за чего-то).","id":"7bed659c"},
+  {"y":"t","f":"Всю поездку мне пришлось терпеть его храп.","a":["I had to put up with his snoring the whole trip.","I had to put up with his snoring for the whole trip.","I had to put up with his snoring during the whole trip.","I had to put up with his snoring the entire trip.","I had to put up with his snoring throughout the trip.","I had to put up with his snoring all through the trip.","I had to put up with his snoring the whole way.","I had to put up with his snoring the whole journey.","I had to put up with his snoring for the whole journey.","For the whole trip I had to put up with his snoring.","The whole trip I had to put up with his snoring.","Throughout the trip I had to put up with his snoring.","I had to endure his snoring the whole trip.","I had to endure his snoring for the whole trip.","I had to tolerate his snoring the whole trip.","I had to tolerate his snoring for the whole trip."],"x":"Терпеть что-то неприятное → put up with: три слова, вместе.","id":"296ce922","w":[["I had to put up his snoring the whole trip.","Пропущен with: без него put up — «повесить, приютить»."],["I had to put his snoring up with the whole trip.","Три слова не разделяют: то, что терпишь, стоит после with."]]},
+  {"y":"t","f":"Извини, меня задержали на работе.","a":["Sorry, I was held up at work.","Sorry, I got held up at work.","I'm sorry, I was held up at work.","I'm sorry, I got held up at work.","Sorry, I was delayed at work.","Sorry, I got delayed at work.","I'm sorry, I was delayed at work.","Sorry, I was kept at work.","Sorry, I was kept late at work."],"x":"Задержать, не дать прийти вовремя → hold up; меня задержали → I was / got held up.","id":"7bed659c","w":[["Sorry, I was held at work.","Без up held — «держали» (как пленника). Задержали → held up."],["Sorry, I was holded up at work.","hold — неправильный глагол: held, а не holded."]]},
   {"y":"g","f":"If you don't know a word, look it ___.","a":["up"],"x":"look up — найти слово в словаре или интернете. Местоимение it ставим между look и up: look it up.","full":"If you don't know a word, look it up.","id":"9305a85c","w":[["at","look at it — просто посмотреть на слово; найти его значение — look it up."],["for","look for — искать что-то потерянное; искать слово в словаре — look up."]]},
   {"y":"g","f":"We need to come ___ ___ a new plan.","a":["up with"],"x":"Придумать (план, идею, решение) — come up with: нужны все три слова.","full":"We need to come up with a new plan.","id":"d6ab4dea","w":[["up","Без with: come up значит «возникнуть»; придумать что-то — come up with."],["out with","come out with — «выпалить, заявить»; придумать — come up with."]]},
   {"y":"g","f":"I'm saving ___ for a trip to Japan.","a":["up","-"],"x":"Копить на что-то — save up for. Без up (I'm saving for…) тоже верно, но up подчёркивает накопление.","full":"I'm saving up for a trip to Japan.","id":"9cf32afa","w":[["on","save on — экономить на чём-то (save on food); копить на поездку — save up for."],["off","save off не существует; копить на что-то — save up for."]]},
@@ -8628,7 +8628,7 @@
  ],
  "in":{"ru":"Полезные up-глаголы: come up with — придумать, make up — выдумать, cheer up — подбодрить, bring up — поднять тему или воспитать.","en":"She **came up with** a great idea. Don't **make up** excuses!","tr":"Она придумала отличную идею. Не выдумывай оправдания!"},
  "cq":[
-  {"q":"He made up the whole story. История правдивая?","o":["да","нет, выдуманная"],"k":1,"x":"make up = придумать, сочинить.","ow":["make up = выдумать.",""]},
+  {"q":"«Она придумала план.» Как сказать?","o":["She came up with a plan.","She came up a plan."],"k":0,"x":"Придумать что-то → come up with.","ow":["","Перед тем, что придумали, нужен with."]},
   {"q":"Eat up! Что просят сделать?","o":["доесть всё","встать из-за стола"],"k":0,"x":"up часто значит «полностью»: eat up = доесть.","ow":["","up здесь не «вверх», а «до конца»: eat up, use up."]}
  ]
 },
@@ -8667,7 +8667,7 @@
   "return = come back / go back — не говори return back (масло масляное)."
  ],
  "c":[
-  {"y":"q","f":"Что значит get away with something?","b":"Сделать что-то плохое и остаться безнаказанным.","id":"927b1543"},
+  {"y":"t","f":"Не думай, что тебе это сойдёт с рук.","a":["Don't think you'll get away with it.","Don't think you'll get away with this.","Don't think you'll get away with that.","Don't think you can get away with it.","Don't think you can get away with this.","Don't think you can get away with that.","Don't think you're going to get away with it.","Don't think you're going to get away with this."],"x":"Сделать плохое и остаться безнаказанным → get away with + it / that.","id":"927b1543","w":[["Don't think it will go off your hands.","go off your hands — дословная калька, так не говорят. Остаться безнаказанным → get away with."],["Don't think you'll get away it.","Перед тем, что сошло с рук, нужен with."]]},
   {"y":"q","f":"Разница give away / give back?","b":"give away — отдать насовсем (бесплатно). give back — вернуть (владельцу).","id":"3a2c5b5f"},
   {"y":"q","f":"Как сказать «Я тебе перезвоню»?","b":"I'll call / phone you back.","id":"0ce5ce29","full":"I'll call you back."},
   {"y":"g","f":"I'm busy now. Can I call you ___ later?","a":["back"],"x":"Перезвонить — call (sb) back: Can I call you back later? back = «в ответ, обратно».","full":"I'm busy now. Can I call you back later?","id":"367f8ad2","w":[["away","call away — отозвать, вызвать куда-то; перезвонить — call back."]]},
@@ -8688,7 +8688,7 @@
  ],
  "in":{"ru":"away — прочь (go away, throw away, give away). back — обратно, в ответ (come back, call back, pay back).","en":"**Throw away** that old phone. I'll **call** you **back**.","tr":"Выброси этот старый телефон. Я тебе перезвоню."},
  "cq":[
-  {"q":"Don't throw the receipt away. Чек ещё нужен?","o":["да","нет"],"k":0,"x":"throw away = выбросить. Здесь просят сохранить.","ow":["","Don't throw away = не выбрасывай."]},
+  {"q":"«Верну её тебе завтра» (о зарядке). Как сказать?","o":["I'll give back it to you tomorrow.","I'll give it back to you tomorrow."],"k":1,"x":"it — между глаголом и частицей: give it back.","ow":["it не ставят после частицы: give it back.",""]},
   {"q":"I'll pay you back on Friday. Кто кому должен?","o":["говорящий должен слушателю","слушатель должен говорящему"],"k":0,"x":"back = обратно: call back, pay back, give back.","ow":["","pay back = вернуть долг: вернёт говорящий."]}
  ]
 },

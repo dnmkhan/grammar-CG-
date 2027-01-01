@@ -37,7 +37,7 @@ function lessonRelHTML(u){
   const ds=typeof duelsOf==='function'?duelsOf(u.id):[];
   const hasTense=typeof TENSES!=='undefined'&&TENSES.some(t=>t.units&&t.units.includes(String(u.id)));
   if(!ds.length&&!hasTense)return '';
-  return `<div class="box ls-rel"><div class="ls-rel-h"><b>Сравни с похожими темами</b><span class="small muted">Чтобы не путать формы в реальной речи</span></div><div class="chips" style="margin-top:8px">${ds.map(d=>`<a class="chip" href="#compare-${esc(d.id)}">⇄ ${esc(duelHeads(d).join(' vs '))}</a>`).join('')}${hasTense?'<a class="chip" href="#tenses">Карта 12 времён</a>':''}</div></div>`;
+  return `<div class="box ls-rel"><div class="ls-rel-h"><b>Сравни с похожими темами</b><span class="small muted">Чтобы не путать формы в реальной речи</span></div><div class="chips" style="margin-top:8px">${ds.map(d=>`<a class="chip" href="#compare-${esc(d.id)}">⇄ ${nbs(esc(duelHeads(d).join(' vs ')))}</a>`).join('')}${hasTense?'<a class="chip" href="#tenses">Карта 12 времён</a>':''}</div></div>`;
 }
 const LSEC=[['sit','Ситуация'],['core','Суть'],['form','Форма'],['use','Употребление'],['mean','Смысл'],['work','Разбор'],['check','Проверь себя'],['mist','Ошибки'],['self','Объясни'],['sum','Шпаргалка']];
 /* «Урок» or «Шпаргалка» of the open topic: kept in memory until another topic or page opens (render() resets it; P.m.lmode is no longer read).
@@ -73,7 +73,7 @@ function tabTheory(u,tab){
   if(mode==='full')h+=_pre;
   if(mode==='full'&&I){h+=`<section class="ls-sec ls-hero" id="ls-sit"><div class="ls-k"><i>${num()}</i>Ситуация</div><p class="ls-story">${md(I.ru)}</p>
      <div class="ls-model"><div><div class="en">${md(I.en)}</div><div class="rt">${esc(I.tr)}</div></div>${spkBtn(I.en)}</div>
-     ${(u.cq||[]).length?`<div class="ls-ccq"><div class="ls-sub">Проверь, что понял смысл фразы</div>${u.cq.map((q,qi)=>`<div class="ccq" data-q="${qi}"><div class="ccq-q">${esc(q.q)}</div><div class="ccq-o">${q.o.map((o,oi)=>`<button class="chip" data-o="${oi}">${esc(o)}</button>`).join('')}</div><div class="ccq-f" hidden></div></div>`).join('')}</div>`:''}</section>`;}
+     ${(u.cq||[]).length?`<div class="ls-ccq"><div class="ls-sub">Проверь, что понял</div>${u.cq.map((q,qi)=>`<div class="ccq" data-q="${qi}"><div class="ccq-q">${esc(q.q)}</div><div class="ccq-o">${q.o.map((o,oi)=>`<button class="chip" data-o="${oi}">${esc(o)}</button>`).join('')}</div><div class="ccq-f" hidden></div></div>`).join('')}</div>`:''}</section>`;}
   h+=`<section class="ls-sec" id="ls-core"><div class="ls-k">${mode==='full'?`<i>${num()}</i>`:''}Суть</div><div class="key">${md(u.k)}</div>${dgCode?diagHTML(dgCode):''}</section>`;
   if(mode==='full'){
     if(u.f.length){const fxHtml=u.f.map(fmlChips).join('');
