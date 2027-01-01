@@ -14,9 +14,6 @@
   .uh .kick{font-size:13px;margin-bottom:3px;letter-spacing:.02em}
   .uh h1{font-size:25px;line-height:1.15;margin-bottom:3px}
   .uh .ru{font-size:15px;margin-bottom:8px}
-  .uh .row{gap:8px}
-  .uh .row>.small.muted{display:none}
-  .uh #addRev{padding:6px 12px;min-height:44px;font-size:13.5px;white-space:nowrap}
   .tabs{margin:2px 0 12px}
   .ls-bar{margin-bottom:8px}
 }
@@ -87,8 +84,8 @@
 .my-b.on{color:var(--ok);border-color:var(--ok)}.my-b svg{width:16px;height:16px;vertical-align:-3px;margin-right:5px}
 .tk-errs,.tk-words{margin-top:14px}.tk-w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.tk-w:first-of-type{border-top:0}.tk-w>span{display:flex;flex-direction:column}.tk-w .btn{flex:none}
 .tk-end{margin-top:18px}
-/* «Блоки речи»: each job of a talk has its colour (--j) */
-.j-time{--j:196,120,10}.j-opin{--j:52,104,214}.j-clar{--j:12,140,126}.j-story{--j:126,84,206}.j-resp{--j:206,84,52}.j-pat{--j:46,138,66}
+/* «Блоки речи»: speaking has one colour (--j, the same as --ts-speak); the jobs of a talk differ by their icon and name */
+.j-time,.j-opin,.j-clar,.j-story,.j-resp,.j-pat{--j:217,98,42}
 .bl-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:var(--r1);background:rgb(var(--j));color:#fff}
 .bl-go{display:flex;align-items:center;justify-content:space-between;gap:14px;border-color:var(--blue2)}.bl-go>div{display:flex;flex-direction:column;gap:2px}.bl-go b{font-size:17.5px}.bl-go .btn{flex:none}
 .bl-map{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:760px){.bl-map{grid-template-columns:repeat(3,1fr)}}

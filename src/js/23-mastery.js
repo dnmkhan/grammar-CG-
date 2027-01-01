@@ -85,8 +85,9 @@ const MSTAT=[{c:'ms0',w:'Учу'},{c:'ms1',w:'Закреплено'},{c:'ms2',w:
 const msDue=m=>m.level&&m.ready?' · <span class="ms-due">пора проверить</span>':'';
 function msChip(m,lc){const s=MSTAT[m.level];return `<span class="ms ${s.c}">${lc?s.w.toLowerCase():s.w}${msDue(m)}</span>`;}
 function msLabel(u,m){m=m||masteryOf(u);const S=MSTAT[m.level];
-  if(m.level===2)return{c:S.c,s:m.ready?S.w+msDue(m):'✓ '+S.w,l:'Освоено: правило держится спустя время'};
-  if(m.level===1)return{c:S.c,s:m.ready?S.w+msDue(m):S.w+', проверка '+msDate(m.due),l:'Закреплено. Останется доказать, что правило помнится спустя время'};
+  const w='<span class="ms-w">'+S.w+(m.ready?'':', ')+'</span>'; // on a phone the head of a topic shows only what is next, the colour says the status
+  if(m.level===2)return{c:S.c,s:m.ready?w+msDue(m):'✓ '+S.w,l:'Освоено: правило держится спустя время'};
+  if(m.level===1)return{c:S.c,s:m.ready?w+msDue(m):w+'проверка '+msDate(m.due),l:'Закреплено. Останется доказать, что правило помнится спустя время'};
   if(m.started)return{c:S.c,s:m.ev.w>=3?`${S.w}, ${Math.floor(m.ev.acc*100)}%`:S.w,l:'До «закреплено»: '+(msMissing(m).join(', ')||'ещё немного')};
   return{c:'msn',s:'Не начат',l:'Начни с теории и карточек'};
 }

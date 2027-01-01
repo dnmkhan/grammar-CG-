@@ -34,9 +34,9 @@ function vMed(app){
 function medScPage(app,s){const st=medScStat(s),r=medScRec(s.id),ids=medScIds(s);
   app.innerHTML=`<div class="row" style="margin-bottom:10px"><a class="btn ghost" href="#med">← Все сценарии</a></div>
   <div class="kick">Медицинский маршрут</div><h1>${esc(s.t)}</h1>
-  <p style="margin:8px 0 12px">${esc(s.in)}</p>
-  <div class="panel med-act mc"><div><b>${st.seen?'Пройти ещё раз':'Начать сценарий'}</b><div class="small muted">${plural(ids.length,'задание','задания','заданий')}: вставь форму, выбери вариант, переведи, найди ошибку. Ошибся — задание вернётся через пару карточек.${r?` Лучший результат: <b>${r.b}%</b>.`:''}</div>${medProgHTML(s)}</div>
-   <button class="btn pri big" id="mscGo" data-primary ${ids.length?'':'disabled'}>${st.seen?'Ещё раз':'Начать'}, ${plural(ids.length,'задание','задания','заданий')}</button></div>
+  <div class="panel med-act mc"><div><b>${plural(ids.length,'задание','задания','заданий')}</b><div class="small muted">Вставь форму, выбери вариант, переведи, найди ошибку.${r?` Лучший результат: <b>${r.b}%</b>.`:''}</div>${st.seen?medProgHTML(s):''}</div>
+   <button class="btn pri big" id="mscGo" data-primary ${ids.length?'':'disabled'}>${st.seen?'Ещё раз':'Начать'}</button></div>
+  <div class="panel med-in"><b>Что здесь тренируем</b><p>${esc(s.in)}</p></div>
   ${st.seen?`<div class="panel med-act med-talk"><div><b>Приём вслух</b><div class="small muted">Ты врач, Claude голосом играет того, с кем ты говоришь в этой сцене. Ошибки из разговора вернутся карточками.</div></div><button class="btn" id="mscTalk">Разыграть вслух</button></div>`:''}
   <div class="med-units"><div class="small muted">Правила — в юнитах:</div>${s.units.map(id=>UB[id]).filter(Boolean).map(u=>`<a href="${unitHash(u)}"><b>${esc(unitLabel(u))}</b> ${esc(u.t)}</a>`).join('')}</div>`;
   $('#mscGo',app).addEventListener('click',()=>{SESS=newSess('msc',medScIds(s),{msc:s.id});vMed(app);window.scrollTo(0,0);});

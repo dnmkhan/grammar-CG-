@@ -129,6 +129,11 @@ dist/               build output — never edit, never commit
 - One main button (`.btn.pri`) a screen; inside a lesson only «Дальше» is filled. One of several = `.seg` (a track with a white thumb), several of many = `.chip`,
   on / off = a `.tgl` row. The main card of a page = `.mc`, its button `.btn.pri.big` is as wide as the card on a phone.
 - Every trainer has the same frame: the cross `FXX`, a bar and a counter in `.prog`, the verdict in one sheet (`sheetWrap`). `focusExit()` lists the exits.
+- After the answer the largest text on the screen is the right English sentence: a gap fills itself (`gapFill`), «Найди ошибку» is mended in its place (`mendE`).
+- On / off outside the settings = `.chip.ck` (an outline, or a tint with a tick); a white field means only «one of several». Yellow also marks the grammar in
+  formulas; cobalt is only for what can be pressed. Every English string carries `lang="en"`, that gives it Literata.
+- Text from the data goes to the screen through `md()` or `nbs(esc())`: a line then never starts with «/» or «—», never ends with «в», «и», «не», and «V-ing»
+  stays whole. These are non-breaking spaces; `tests/common.py` turns them back into plain ones when a test reads the screen.
 - Four places (`PLACES` in `47-shell.js`): a new page goes into one of them. While a card is on the screen (`body.focus`) only the task is shown. Don't add
   UI libraries or new web fonts (the two fonts are in `static/fonts`). A label never breaks inside a word or leaves its box: `tests/layout_test.py` measures
   it on 320–1280 px. No external scripts/CDNs.

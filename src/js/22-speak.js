@@ -20,11 +20,12 @@ function unitIndexList(){return U.map(u=>u.id+' — '+plain(u.t)).join('\n');}
 function prState(u){if(!PR||PR.uid!==u.id){const us=P.us[u.id]||{};PR={uid:u.id,task:us.pt||null,text:prDraft(u.id),res:null,phase:'idle',err:'',lvl:PR&&PR.lvl||'normal',status:''};}return PR;}
 function tabSpeak(u,tab){
   const s=prState(u);const us=P.us[u.id]||{};const hist=(Array.isArray(us.sp)?us.sp:[]).slice(0,5);
-  const can=!!SMP.api&&!SMP.denied;
+  const can=!!SMP.api&&!SMP.denied,nokey=SMP.ready&&!can&&!SMP.denied&&!!SMP.site;
   let h=`<div class="panel pr"><div class="pr-h"><h3>Скажи своё</h3><span class="tag ${esc(u.lv)}">${esc(u.lv)}</span></div>
-   <p class="muted small" style="margin:4px 0 12px">Claude даёт задание по теме юнита, ты отвечаешь 3–5 своими предложениями (можно голосом), а Claude проверяет: исправляет ошибки, объясняет их по-русски и показывает, как сказал бы носитель. Ошибки попадают в «Слабые места» и возвращаются карточками.</p>`;
+   <p class="muted" style="margin:4px 0 14px">Claude даст задание по теме, ты ответишь 3–5 своими предложениями, голосом или текстом. Он исправит ошибки и объяснит их, а они вернутся карточками.</p>`;
   if(!SMP.ready)h+=`<div class="box small muted">Подключаю Claude…</div>`;
-  else if(!can)h+=`<div class="box">${SMP.denied?'Доступ к Claude для тренажёра не разрешён. Обнови страницу и нажми «Разрешить», когда Claude спросит.':(SMP.site?'Чтобы Claude давал задания и проверял ответы, добавь свой ключ ИИ (Gemini — бесплатно, Claude, OpenAI или OpenRouter) в <a href="#prefs">Настройках</a>. Без ключа можно писать ответы как тренировку, но без проверки.':'Проверка работает, когда тренажёр открыт в Claude — на сайте claude.ai или в приложении.')}</div>`;
+  else if(!can)h+=`<div class="box">${SMP.denied?'Доступ к Claude для тренажёра не разрешён. Обнови страницу и нажми «Разрешить», когда Claude спросит.':(SMP.site?'<p>Для этого нужен ключ ИИ. У Gemini он бесплатный, получить его можно за две минуты.</p><a class="btn pri big" href="#prefs" data-key>Добавить ключ ИИ</a>':'Проверка работает, когда тренажёр открыт в Claude — на сайте claude.ai или в приложении.')}</div>`;
+  if(nokey)h+='<details class="pr-nk"><summary>Написать ответ без проверки</summary>';
   if(s.task){const T=s.task;
     h+=`<div class="pr-task"><div class="small muted">Задание${T.free?'':' · '+esc(T.goal||'')}</div><p class="pr-q">${esc(T.task)}</p>
       ${(T.starters||[]).length?`<div class="chips pr-st">${T.starters.map((x,i)=>`<button class="chip" data-st="${i}" title="Вставить в ответ">${esc(x)}</button>`).join('')}</div>`:''}
@@ -36,7 +37,7 @@ function tabSpeak(u,tab){
    <div class="miclive" id="mlive"></div>
    <div class="row" style="margin-top:8px"><button class="btn pri" id="prChk" ${can&&s.phase!=='busy'?'':'disabled'}>Проверить</button>${D.api?`<button class="ico mic" id="prMic" title="Сказать вслух" aria-label="Сказать вслух">${IC.mic}</button>`:''}<span class="small muted" id="prCnt"></span></div>
    <div id="prSt" class="pr-st2" ${s.phase==='busy'||s.err?'':'hidden'}>${s.phase==='busy'?`<span class="spin"></span><span id="prStT">${esc(s.status||'Claude думает…')}</span><button class="btn ghost" id="prStop">Стоп</button>`:`<span class="bad-t">${esc(s.err)}</span>`}</div>
-   <div id="prRes">${s.res?prResultHTML(s,u):''}</div></div>`;
+   <div id="prRes">${s.res?prResultHTML(s,u):''}</div>${nokey?'</details>':''}</div>`;
   if(hist.length)h+=`<div class="panel" style="margin-top:14px"><h4 style="margin:0 0 8px">Твои попытки по этому юниту</h4>${hist.map(x=>`<div class="pr-hi"><b class="${x.score>=85?'ok-t':x.score>=60?'warn-t':'bad-t'}">${x.score}</b><span class="small">${esc(x.t||'Свободная тема')}</span><span class="small muted">${new Date(x.ts).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}</span></div>`).join('')}</div>`;
   tab.innerHTML=h;
   const inp=$('#prIn',tab);const cnt=$('#prCnt',tab);

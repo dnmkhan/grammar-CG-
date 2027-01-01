@@ -14,9 +14,9 @@ function tabListen(u,tab){
   if(s.mode==='dict')return dictRender(u,body);
   if(s.mode==='oral')return oralRender(u,body);
   body.innerHTML=`<div class="shbar"><button class="ico on" id="shPlay" aria-label="${s.playing?'Пауза':'Играть'}">${s.playing?IC.pause:IC.play}</button><button class="ico" id="shPrev" aria-label="Назад">${IC.prev}</button><button class="ico" id="shNext" aria-label="Вперёд">${IC.next}</button>
-   <button class="chip ${(P.m.rate||1)<=0.8?'on':''}" id="shSlow" aria-pressed="${(P.m.rate||1)<=0.8}">медленно</button><button class="ico" id="shCfg" type="button" aria-label="Настройки" title="Настройки" aria-expanded="${!!s.cfg}">${icn('prefs')}</button></div>
-   <div class="shcfg" ${s.cfg?'':'hidden'}><span class="small muted">Повтор:</span>${[1,2].map(n=>`<button class="chip ${s.rep===n?'on':''}" data-rep="${n}">${n}×</button>`).join('')}
-   <span class="small muted">Пауза:</span>${[[0.7,'короткая'],[1,'обычная'],[1.6,'длинная']].map(([v,l])=>`<button class="chip ${s.pause===v?'on':''}" data-pz="${v}">${l}</button>`).join('')}
+   <button class="chip ck ${(P.m.rate||1)<=0.8?'on':''}" id="shSlow" aria-pressed="${(P.m.rate||1)<=0.8}">медленно</button><button class="ico" id="shCfg" type="button" aria-label="Настройки" title="Настройки" aria-expanded="${!!s.cfg}">${icn('prefs')}</button></div>
+   <div class="shcfg" ${s.cfg?'':'hidden'}><span class="small muted">Повтор:</span><div class="seg">${[1,2].map(n=>`<button class="chip ${s.rep===n?'on':''}" data-rep="${n}">${n}×</button>`).join('')}</div>
+   <span class="small muted">Пауза:</span><div class="seg">${[[0.7,'короткая'],[1,'обычная'],[1.6,'длинная']].map(([v,l])=>`<button class="chip ${s.pause===v?'on':''}" data-pz="${v}">${l}</button>`).join('')}</div>
    <label class="small shru"><input type="checkbox" id="shEn" ${P.m.shHideEn?'':'checked'}> текст</label><label class="small shru" style="margin-left:8px"><input type="checkbox" id="shRu" ${P.m.shHideRu?'':'checked'}> перевод</label></div>
   ${shRecHTML(s)}
   <div class="sh ${P.m.shHideRu?'noru':''} ${P.m.shHideEn?'noen':''}">${s.list.map((it,i)=>`<div class="shi ${i===s.i?'cur':''}" data-i="${i}"><span class="n">${i+1}</span><span><div class="she">${md(it.en)}</div><div class="rt small">${esc(it.ru)}</div></span>${spkBtn(it.en)}</div>`).join('')}</div>`;

@@ -54,7 +54,7 @@ function frontHTML(c,o){
   const u=UB[c.u],gf=o.flipped?gapFill(c,o.res):'';
   let h=`<div class="ty"><span>${typeLabel(c)}</span><span class="ty-r">${o.tag?`<span class="tg ${o.tagc||''}">${o.tag}</span>`:''}${o.showUnit&&u?`<a href="${unitHash(u)}">${esc(unitLabel(u))}</a>`:''}</span></div>`;
   if(c.y==='b'){h+=`<div class="fr fr-ru">${esc(c.ru)}</div>`;return h;}
-  if(c.y==='e')h+=`<div class="fr fr-e">${md(c.f)}</div>${o.flipped?'':'<div class="ehint">В предложении есть ошибка — исправь её прямо в поле.</div>'}`;
+  if(c.y==='e')h+=`<div class="fr">${o.flipped?mendE(c)+spkBtn(c.a[0]):md(c.f)}</div>`;
   else h+=`<div class="fr ${!/[А-Яа-яЁё]/.test(c.f)?'':c.y==='t'||c.y==='b'?'fr-ru':c.y==='q'?'fr-rq':''}">${gf?gf+spkBtn(fullOf(c)||plain(c.f).replace('___',ansOf(c))):md(c.f)}</div>`;
   if(c.ru)h+=`<div class="ruh">${esc(c.ru)}</div>`;
   return h;
@@ -94,7 +94,7 @@ function backHTML(c,r,ai){
   let h=verdictHTML(c,r)+whyHTML(c,r),alt='';
   if(r&&!r.ok&&!r.ov&&r.given&&c.y!=='c'&&!r.same&&String(r.given).trim())h+=diffFar(r.given,r.best)?`<div class="diff"><span class="muted small">Твой ответ:</span> <span class="d-own">${esc(r.given)}</span></div>`:`<div class="diff"><span class="muted small">Твой ответ → правильный:</span><br>${diffHTML(r.given,plain(r.best||''))}</div>`;
   if(c.y==='q')alt=`<div class="ans ${/[Ѐ-ӿ]/.test(qRule(c))?'ans-r':''}">${md(qRule(c))}</div>`;
-  else if(c.y!=='c'&&c.y!=='b'){const [a0,...rest]=c.a;h+=`<div class="ans">${isEmptyAns(a0)?'— (ничего не нужно)':md(a0)}</div>`;if(rest.length){const x=altPick(a0,rest,1)[0];alt=`<div class="alt">Также верно: ${isEmptyAns(x)?'—':`<span lang="en">${esc(altText(c,x))}</span>`}</div>`;}}
+  else if(c.y!=='c'&&c.y!=='b'){const a0=c.a[0],own=r&&(r.ok||r.ov)?normBase(plain(r.given||'')):'',rest=c.a.slice(1).filter(a=>isEmptyAns(a)||normBase(plain(a))!==own);h+=`<div class="ans">${isEmptyAns(a0)?'— (ничего не нужно)':md(a0)}</div>`;if(rest.length){const x=altPick(a0,rest,1)[0];alt=`<div class="alt">Также верно: ${isEmptyAns(x)?'—':`<span lang="en">${esc(altText(c,x))}</span>`}</div>`;}}
   const full=fullOf(c);
   if(full)h+=`<div class="full"><span>${md(full)}</span>${spkBtn(full)}</div>`;
   h+=alt+irrHTML(c,r);

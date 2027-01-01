@@ -25,9 +25,9 @@ function vAudio(app){
   if(AP&&AP.list.length){return apRender(app);}
   const units=apUnits(src);
   app.innerHTML=`<h1>Аудиоповторение</h1><p class="muted" style="margin:0 0 16px">Занятие без рук: тренажёр читает фразы из твоих тем, а ты повторяешь вслух в паузах. Удобно в дороге или на прогулке — держи экран включённым.</p>
-   <div class="panel"><div class="ap-f"><div class="small muted">Что делать</div><div class="seg">${[['rep','Слушай и повторяй'],['tr','Переведи вслух']].map(([k,l])=>`<button class="chip ${mode===k?'on':''}" data-apm="${k}">${l}</button>`).join('')}</div>
+   <div class="panel ap-p"><div class="ap-f"><div class="small muted">Что делать</div><div class="seg">${[['rep','Слушай и повторяй'],['tr','Переведи вслух']].map(([k,l])=>`<button class="chip ${mode===k?'on':''}" data-apm="${k}">${l}</button>`).join('')}</div>
     <p class="small muted" style="margin:6px 0 0">${mode==='tr'?'Видишь фразу по-русски, в паузе говоришь её по-английски, потом слышишь правильный вариант и повторяешь за диктором.':'Слышишь фразу, в паузе повторяешь её вслух с той же интонацией (шэдоуинг), потом фраза звучит ещё раз.'}</p></div>
-    <div class="ap-f"><div class="small muted">Откуда фразы</div><div class="seg">${[['mine','Мои юниты'],['weak','Слабые места']].map(([k,l])=>`<button class="chip ${src===k?'on':''}" data-aps="${k}">${l}</button>`).join('')}</div>
+    <div class="ap-f"><div class="small muted">Откуда фразы</div><div class="seg">${[['mine','Мои темы'],['weak','Слабые места']].map(([k,l])=>`<button class="chip ${src===k?'on':''}" data-aps="${k}">${l}</button>`).join('')}</div>
     <p class="small muted" style="margin:6px 0 0">${units.slice(0,6).map(u=>esc(unitLabel(u))).join(' · ')}${units.length>6?` и ещё ${units.length-6}`:''}</p></div>
     <div class="ap-f"><div class="small muted">Сколько фраз</div><div class="seg">${[10,20,40].map(k=>`<button class="chip ${n===k?'on':''}" data-apn="${k}">${k} · ≈${Math.max(1,Math.round(k*(mode==='tr'?0.5:0.35)))} мин</button>`).join('')}</div></div>
     <button class="btn pri big" id="apGo" style="width:100%;margin-top:6px">Начать</button></div>`;

@@ -40,12 +40,17 @@ let sameHash='';window.addEventListener('hashchange',()=>{fxAt=false;});
 function headSync(){const h=$('#app>h1');if(!h||h.classList.contains('hh'))return;const k=VIEW.r==='plan'||VIEW.r==='home'?'':VIEW.r;if(!ICP[k])return;h.classList.add('hh');h.insertAdjacentHTML('afterbegin',tl(k));}
 new MutationObserver(()=>{focusSync();headSync();}).observe($('#app'),{childList:true,subtree:true});
 /* with the keyboard open the buttons stand right under the field. They go back with a delay: a tap on the button takes the focus away first, and a button that jumps at once would miss that tap */
-const isPin=e=>!!(e&&e.classList&&e.classList.contains('pin'));
+const isPin=e=>!!(e&&e.matches&&e.matches('.pin,.vin input'));
 document.addEventListener('focusin',e=>{if(isPin(e.target)){clearTimeout(isPin.t);document.body.classList.add('kb');}});
 document.addEventListener('focusout',e=>{if(isPin(e.target)){clearTimeout(isPin.t);isPin.t=setTimeout(()=>{if(!isPin(document.activeElement))document.body.classList.remove('kb');},350);}});
 function focusExit(){const b=['plBack','endS','endQ','vtEnd','gdB','apEnd','bzStop'].map(k=>$('#'+k)).find(Boolean);if(b){b.click();return;}
   stopAll();const unit=VIEW.r==='unit';SESS=null;QZ=null;if(unit)VIEW.tab='theory';render();window.scrollTo(0,0);}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-fxx]'))focusExit();});
+/* a double tap on «Дальше» must not press «Не знаю», which comes up in the same place on the next card */
+let tapT=false,tapN=0;
+document.addEventListener('pointerdown',e=>{tapT=e.pointerType==='touch';},true);
+document.addEventListener('click',e=>{const b=tapT&&e.target.closest&&e.target.closest('button');if(!b)return;const t=performance.now();
+  if(t-tapN<400&&/^(sdk|qdk|flip|qskip|vskip|gdS)$/.test(b.id)){e.preventDefault();e.stopImmediatePropagation();return;}tapN=b.closest('.flipped')?t:0;},true);
 /* the gap of the sentence shows what is typed; after the check the sentence completes itself */
 document.addEventListener('input',e=>{const t=e.target;if(!t||!t.classList||!t.classList.contains('pin')||t.tagName!=='INPUT')return;const g=$$('.fr .gap',t.closest('.fc')||document);if(g.length!==1)return;g[0].textContent=t.value.trim()||'___';g[0].classList.toggle('tp',!!t.value.trim());});
 function gapFill(c,r){const n=(String(c.f).match(/___/g)||[]).length;if(!'gc'.includes(c.y)||!n)return'';
@@ -54,11 +59,13 @@ function gapFill(c,r){const n=(String(c.f).match(/___/g)||[]).length;if(!'gc'.in
   const gv=r&&!ok&&n===1?String(r.given||'').trim():'';let i=0;
   const f=c.y==='g'&&c.full&&!c.full.includes('(')?String(c.f).replace(/\s*\([A-Za-z][^()]*\)/g,''):c.f; // the hint «(wait)» has done its work
   return md(f).replace(/<span class="gap">___<\/span>/g,()=>`<span class="gap fl ${ok?'ok':'no'}">${gv&&gv.length<32?`<del>${esc(gv)}</del> `:''}<b${pt[i].length<=18?' class="nb"':''}>${esc(pt[i++])}</b></span>`);}
+/* «Найди ошибку»: after the answer the sentence is mended in its place. The wrong words are struck out, the right ones are green: the largest text on the screen is the right one */
+const mendE=c=>{const f=eText(c),a=plain(c.a[0]);return diffFar(f,a)?md(c.a[0]):`<span class="mend">${diffHTML(f,a)}</span>`;};
 /* the sentence already says it all: the separate answer and comparison are not needed */
-const gapCls=(c,r)=>gapFill(c,r)?(r&&!(r.ok||r.ov)&&String(r.given||'').trim()&&(String(c.f).match(/___/g).length>1||String(r.given).trim().length>=32)?'filled long':'filled'):'';
+const gapCls=(c,r)=>c.y==='e'?(r&&!(r.ok||r.ov)&&String(r.given||'').trim()?'filled long':'filled'):gapFill(c,r)?(r&&!(r.ok||r.ov)&&String(r.given||'').trim()&&(String(c.f).match(/___/g).length>1||String(r.given).trim().length>=32)?'filled long':'filled'):'';
 
-/* a short bracket stays in one line: «can (ability)», «used to (do)» */
-const nbr=h=>h.replace(/\([^()<>]{1,16}\)/g,m=>m.replace(/ /g,'\u00a0'));
+/* a bracket is never torn: a short one «(I am doing)» has no breaks, a longer one starts on the next line */
+const nbr=h=>h.replace(/\([^()<>]{1,40}\)/g,m=>m.length<19?m.replace(/ /g,'\u00a0'):`<span class="bk">${m}</span>`);
 /* ---------- home: the plan is the screen ---------- */
 const rowHTML=(h,ic,t,d,cls='')=>`<a class="rw ${cls}" href="${h}">${tl(ic)}<span class="rw-b"><b>${t}</b><span>${d}</span></span><span class="rw-g">${icn('go')}</span></a>`;
 const lenHTML=p=>`<div class="pl-len"><div class="seg" role="group" aria-label="Сколько времени есть">${[10,15,25].map(n=>`<button class="chip ${(p.len||15)===n?'on':''}" data-len="${n}" aria-pressed="${(p.len||15)===n}">${n} мин</button>`).join('')}</div><button class="chip qt ${isQuiet()?'on':''}" data-quiet aria-pressed="${isQuiet()}" aria-label="Без звука до конца дня" title="Без звука до конца дня">${icn(isQuiet()?'mute':'sound')}</button></div>`;
@@ -67,9 +74,9 @@ function planHomeHTML(){const p=curPlan(),g=planProgress(p),done=g.d===g.n,nx=p.
   const min=done?0:Math.max(1,g.min),d=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
   return `<div class="sc-w">${sceneHTML(p.steps.map(x=>!!x.done))}</div>
    <header class="ph-a"><div class="ph-d">${d[0].toUpperCase()+d.slice(1)}</div><h1>${done?'План выполнен':`<b>${plural(min,'минута','минуты','минут')}</b> ${!g.d?'на сегодня':min%10===1&&min%100!==11?'осталась':'осталось'}`}</h1></header>
-   <section class="ph-c" aria-label="План на сегодня">${done?`<p class="ph-ok">Планов подряд: ${planStreak()}. Завтра соберётся новый.</p>`:planSay(p)}
-   <div class="ph-go">${done?'<a class="btn pri big" href="#speak">Поговорить по-английски</a>':`<button class="btn pri big" data-prun="${nx}" data-primary>${g.d?'Продолжить':'Начать'}</button>${lenHTML(p)}`}</div>
-   <div class="ph-st">${p.steps.map((x,i)=>{if(x.done)return'';const [t,e]=stepTitle(x);return `<button type="button" class="${i===nx?'c':''}" data-prun="${i}">${STEP_IC[x.k]}<span class="ph-t"><b>${esc(t)}</b><span>${nbr(esc(e.split('. ')[0]))}</span></span><span class="ph-m">${stepMin(x)} мин</span></button>`;}).join('')}${g.d?`<div class="d">${tl('check','k-ok')}<span class="ph-t"><b>Сделано ${g.d} из ${g.n}</b><span>${p.steps.filter(x=>x.done).map(x=>esc(stepTitle(x)[0])).join(', ')}</span></span></div>`:''}</div></section>`;}
+   <section class="ph-c" aria-label="План на сегодня">${done?`<p class="ph-ok">Планов подряд: <b>${planStreak()}</b>. Завтра соберётся новый.</p>`:planSay(p)}
+   <div class="ph-go">${done?'<a class="btn pri big" href="#talk">Поговорить с Claude вслух</a>':`<button class="btn pri big" data-prun="${nx}" data-primary>${g.d?'Продолжить':'Начать'}</button>${lenHTML(p)}`}</div>
+   <div class="ph-st">${p.steps.map((x,i)=>{if(x.done)return'';const [t,e]=stepTitle(x);return `<button type="button" class="${i===nx?'c':''}" data-prun="${i}">${STEP_IC[x.k]}<span class="ph-t"><b>${esc(t)}</b><span>${x.k==='theory'&&UB[x.uid]?`${esc(unitLabel(UB[x.uid]))} · <span lang="en">${nbr(esc(UB[x.uid].t))}</span>`:nbr(esc(e.split('. ')[0]))}</span></span><span class="ph-m">${stepMin(x)} мин</span></button>`;}).join('')}${g.d?`<div class="d">${tl('check','k-ok')}<span class="ph-t"><b>Сделано ${g.d} из ${g.n}</b><span>${p.steps.filter(x=>x.done).map(x=>esc(stepTitle(x)[0])).join(', ')}</span></span></div>`:''}</div></section>`;}
 function weekHTML(){const si=streakInfo(),g=P.m.goal==null?40:P.m.goal,a=goalToday(),t=today(),W=['вс','пн','вт','ср','чт','пт','сб'];
   const v=[];for(let i=6;i>=0;i--){const x=P.m.days[dayKey(t-i)]||{};v.push([x.a||(x.n||0)+(x.q||0),W[new Date((t-i)*DAY).getUTCDay()]]);}const q=n=>g?Math.min(1,n/g):n?1:0;
   return `<section class="v6-goal"><div class="wk-r"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43"/>${a?`<circle class="f ${q(a)>=1?'ok':''}" cx="50" cy="50" r="43" pathLength="1" style="stroke-dasharray:${q(a).toFixed(3)} 2"/>`:''}</svg><b>${a}</b></div>
@@ -78,7 +85,7 @@ function weekHTML(){const si=streakInfo(),g=P.m.goal==null?40:P.m.goal,a=goalTod
 function vHome(app){
   planBlocks();
   const due=dueCount(),nw=newIds(newLeft()).length,started=U.some(u=>P.us[u.id]&&P.us[u.id].on),first=!started&&!P.m.diag;
-  let last=P.m.lastUnit&&UB[P.m.lastUnit];if(last&&unitStats(last).seen>=unitStats(last).total)last=U.find(u=>P.us[u.id]&&P.us[u.id].on&&unitStats(u).seen<unitStats(u).total)||last;const next=nextNewUnit(),cu=last||next,st=cu&&unitStats(cu),d=DUELS[today()%DUELS.length],bd=BLK?blDue().length:0,bn=BLK?blFresh(blNewLeft()).length:0;
+  let last=P.m.lastUnit&&UB[P.m.lastUnit];if(last&&unitStats(last).seen>=unitStats(last).total)last=U.find(u=>P.us[u.id]&&P.us[u.id].on&&unitStats(u).seen<unitStats(u).total)||last;const next=nextNewUnit(),cu=last||next,st=cu&&unitStats(cu),d=(duelRank()[0]||duelRank(1)[0]||{d:DUELS[0]}).d,bd=BLK?blDue().length:0,bn=BLK?blFresh(blNewLeft()).length:0;
   app.innerHTML=`<div class="hm plan-home">${planHomeHTML()}
    ${first?`<section class="panel dg-cta"><div><h2>Уже знаешь часть тем?</h2><p>Диагностика на 10–12 минут отметит знакомые темы, и план не будет тратить на них время.</p><div class="row"><a class="btn pri" href="#diag">Определить уровень</a><a class="btn ghost" href="${unitHash(U[0])}">Начать с Unit 1</a></div></div></section>`:''}
    <section class="hm-l"><h2>Отдельно от плана</h2><div class="rws">
@@ -86,7 +93,7 @@ function vHome(app){
     ${next&&last&&next!==last?rowHTML(unitHash(next),'units',`Следующая тема: ${esc(unitLabel(next))}`,`<span lang="en" class="en">${esc(next.t)}</span>`):''}
     ${due+nw?rowHTML('#review','review',plural(due+nw,'карточка','карточки','карточек'),`${due} на повтор${nw?`, ${plural(nw,'новая','новые','новых')}`:''}`):''}
     ${rowHTML('#speak','speak','Поговорить по-английски',tkPend()?'Вставь отчёт о разговоре, ошибки станут карточками':bd||bn?`Разговор с Claude и блоки речи: ${[bd?bd+' на повтор':'',bn?plural(bn,'новая','новые','новых'):''].filter(Boolean).join(', ')}`:'Разговор с Claude, ситуации, медицина')}</div></section>
-   <div class="hm-r">${first?'':weekHTML()}<section class="v6-tiles" aria-label="Быстрая тренировка"><button class="v6-t" id="v6Bz" type="button">${tl('blitz')}<b>Блиц 60 секунд</b></button><a class="v6-t" href="#compare-${esc(d.id)}">${tl('compare')}<b><small>Не путай!</small><span${/[Ѐ-ӿ]/.test(duelHeads(d).join(''))?'':' lang="en"'}>${esc(duelHeads(d).join('\u00a0/ '))}</span></b></a><a class="v6-t" href="#tenses">${tl('tenses')}<b>Карта времён</b></a><a class="v6-t" href="#glossary">${tl('glossary')}<b>Словарь</b></a></section></div>
+   <div class="hm-r">${first?'':weekHTML()}<section class="v6-tiles" aria-label="Быстрая тренировка"><button class="v6-t" id="v6Bz" type="button">${tl('blitz')}<b>Блиц 60 секунд</b></button><a class="v6-t" href="#compare-${esc(d.id)}">${tl('compare')}<b><small>Не путай!</small>${duelT(d,'\u00a0/ ')}</b></a><a class="v6-t" href="#weak">${tl('weak')}<b>Слабые места</b></a><a class="v6-t" href="#test">${tl('test')}<b>Тест</b></a><a class="v6-t" href="#tenses">${tl('tenses')}<b>Карта времён</b></a><a class="v6-t" href="#glossary">${tl('glossary')}<b>Словарь</b></a></section></div>
    ${first?`<details class="panel hw"><summary>Как заниматься</summary><ol class="how"><li><span>Каждый день открывай план. Он сам собирает повторение, новую тему и проверки.</span></li><li><span>Не угадывай, жми «Не знаю». Карточка сама вернётся.</span></li><li><span>Отвечай вслух, когда можно.</span></li></ol></details>`:''}</div>`;
   $$('[data-prun]',app).forEach(b=>b.addEventListener('click',()=>planRun(+b.dataset.prun)));
   $$('[data-len]',app).forEach(b=>b.addEventListener('click',()=>{planSetLen(+b.dataset.len);vHome(app);}));
@@ -103,5 +110,5 @@ function vSpeakHub(app){const p=tkPend(),bd=BLK?blDue().length:0,bn=BLK?blFresh(
 
 /* ---------- when the cards come back: real dates of this session ---------- */
 function nextTimes(s){const t=today(),by={};for(const id of Object.keys(s.first)){const st=P.c[id];if(!st||isSusp(id))continue;const d=Math.max(1,st[0]-t);by[d]=(by[d]||0)+1;}
-  const ds=Object.keys(by).map(Number).sort((a,b)=>a-b);if(!ds.length)return'';const bk=[[1,1,'завтра'],[2,4,'2–4 дня'],[5,10,'неделя'],[11,30,'месяц'],[31,9999,'позже']].map(([a,b,l])=>[l,ds.filter(d=>d>=a&&d<=b).reduce((x,d)=>x+by[d],0)]).filter(x=>x[1]),mx=Math.max(...bk.map(x=>x[1]));
-  return `<div class="nt"><h3>Когда карточки вернутся</h3><div class="nt-l">${bk.map(([l,n])=>`<span><i style="--k:${(0.45+0.55*Math.sqrt(n/mx)).toFixed(2)}">${n}</i><small>${l}</small></span>`).join('')}</div><p class="small muted">Чем увереннее ответ, тем дальше карточка. Ошибки вернутся первыми.</p></div>`;}
+  const ds=Object.keys(by).map(Number).sort((a,b)=>a-b);if(!ds.length)return'';const bk=[[1,1,'завтра'],[2,4,'через 2–4 дня'],[5,10,'через 5–10 дней'],[11,30,'через 11–30 дней'],[31,9999,'позже']].map(([a,b,l])=>[l,ds.filter(d=>d>=a&&d<=b).reduce((x,d)=>x+by[d],0)]).filter(x=>x[1]),mx=Math.max(...bk.map(x=>x[1]));
+  return `<div class="nt"><h3>Когда карточки вернутся</h3><div class="nt-l">${bk.map(([l,n])=>`<span><i style="--k:${(0.45+0.55*Math.sqrt(n/mx)).toFixed(2)}">${n}</i><small>${l}</small></span>`).join('')}</div><p class="small muted">В круге — сколько карточек. Чем увереннее ответ, тем позже карточка придёт, ошибки вернутся первыми.</p></div>`;}

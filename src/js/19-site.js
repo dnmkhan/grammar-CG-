@@ -125,6 +125,8 @@ function sitePrefsHTML(sec){const k=siteKey();
     <li><b>Mac:</b> Safari → меню «Файл» → «Добавить в Dock». В Chrome — значок установки справа в адресной строке.</li>
     <li><b>Android:</b> Chrome → ⋮ → «Установить приложение».</li></ul>
    <p class="small muted" style="margin-bottom:0">Прогресс хранится в браузере каждого устройства отдельно. Чтобы перенести его, используй «Скопировать / Вставить прогресс» ниже.</p>`)}`;}
+/* «Добавить ключ ИИ» leads to the field itself, not to the top of a long page */
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-key]'))setTimeout(()=>{const k=$('#apiKey');if(k){k.scrollIntoView({block:'center'});k.focus({preventScroll:true});}},150);});
 function siteICS(hm){const [h,m]=hm.split(':').map(Number);const d=new Date();const p=n=>String(n).padStart(2,'0');
   const st=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(h)}${p(m)}00`;const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
   const url=location.href.split('#')[0]+'#plan';

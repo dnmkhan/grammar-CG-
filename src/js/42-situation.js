@@ -62,8 +62,7 @@ function sitTurnHTML(s,x,i,cur){const tr=s.turns[i],a=x.ans[i];
   h+=`<div class="sit-task"><div class="small muted">Твоя реплика · ${esc(tr.gr)}</div><p>${esc(tr.g)}</p>${!a.st&&x.bl.some(id=>!x.used.includes(id))?`<div class="sit-bl small"><span class="muted">Подойдёт? Вставь:</span> ${x.bl.filter(id=>!x.used.includes(id)).map(id=>`<b lang="en">${esc(BLB[id].t)}</b>`).join(' <span class="muted">или</span> ')}</div>`:''}</div>`;
   if(!a.st){
     h+=`<textarea class="pin sit-in" id="sitIn" rows="2" placeholder="${D.api?'Нажми на микрофон и скажи по-английски (или напиши)…':'Напиши ответ по-английски…'}" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" aria-label="Твой ответ">${esc(a.given)}</textarea>
-     <div class="act sit-act">${D.api?`<button class="ico mic" id="sitMic" title="Сказать вслух" aria-label="Сказать вслух">${IC.mic}</button>`:''}<button class="btn pri" id="sitChk" data-primary>Проверить</button><button class="btn ghost" id="sitSelf">Ответил мысленно</button></div>
-     <div class="small muted">Говорить сейчас неудобно? Ответь мысленно и нажми «Ответил мысленно» — откроется образец.</div>`;
+     <div class="act sit-act">${D.api?`<button class="ico mic" id="sitMic" title="Сказать вслух" aria-label="Сказать вслух">${IC.mic}</button>`:''}<button class="btn pri" id="sitChk" data-primary>Проверить</button><button class="btn ghost" id="sitSelf">Показать образец</button></div>`;
   }else if(a.ai&&a.ai.busy){
     h+=`<div class="small muted">Ты сказал: <span lang="en">${esc(a.given)}</span></div><div class="ai-box sit-wait" role="status"><b>${esc(aiName())} разбирает твой ответ…</b><div class="small muted">Обычно несколько секунд.</div></div>
      <div class="act sit-act"><button class="btn ghost" id="sitNoWait">Не ждать — показать образец</button></div>`;

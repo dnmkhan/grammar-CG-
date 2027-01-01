@@ -8,8 +8,8 @@ and does not mark units 31–35 as started; mustn't / don't have to are never ac
 Step 3 (issue #36): «Объясняем процедуру» (med:proc:N, passive of units 42–44 + one going to card of unit 20) runs and saves
 the same way; units 42–44 and 20 are not started and get no delayed mastery check; passive with the wrong form is rejected.
 Issue #123: the list is sorted like «Ситуации» (all units started → due → started → new → finished), the top scenario is .sit-now,
-fully visible at 390 px in light and dark, and says why it is first («темы уже начаты» / «к повторению N»)."""
-import os, sys, json
+fully visible and readable at 390 px in light and dark, and says why it is first («темы уже начаты» / «к повторению N»)."""
+import os, sys, json, re
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
 sys.path.insert(0,HERE)
 from common import CHROME, APP
@@ -116,7 +116,7 @@ async def main():
         await pg.goto(APP+'#med/rx'); await pg.wait_for_selector('#mscGo')
         chips=await pg.eval_on_selector_all('.med-units a[href^="#u-"]','e=>e.map(x=>x.getAttribute("href"))')
         check('rx page links units 31, 32, 33, 35',set(chips)=={'#u-31','#u-32','#u-33','#u-35'},chips)
-        intro=await pg.inner_text('h1 + p'); check("rx intro explains mustn't vs don't have to","mustn't" in intro and "don't have to" in intro,intro)
+        intro=await pg.inner_text('.med-in'); check("rx intro explains mustn't vs don't have to","mustn't" in intro and "don't have to" in intro,intro)
         await pg.click('#mscGo'); await pg.wait_for_selector('#sessBox .fc'); i=0
         while i<15 and not await pg.query_selector('#sessBox .done'):
             cur,ok=await answer(pg); i+=1
@@ -138,7 +138,7 @@ async def main():
         await pg.goto(APP+'#med/proc'); await pg.wait_for_selector('#mscGo')
         chips=await pg.eval_on_selector_all('.med-units a[href^="#u-"]','e=>e.map(x=>x.getAttribute("href"))')
         check('proc page links units 42, 43, 44, 20',set(chips)=={'#u-42','#u-43','#u-44','#u-20'},chips)
-        intro=await pg.inner_text('h1 + p'); check('proc intro explains the passive','пассив' in intro and 'be + третья форма' in intro,intro)
+        intro=await pg.inner_text('.med-in'); check('proc intro explains the passive','пассив' in intro and 'be + третья форма' in intro,intro)
         await pg.click('#mscGo'); await pg.wait_for_selector('#sessBox .fc'); i=0
         while i<15 and not await pg.query_selector('#sessBox .done'):
             cur,ok=await answer(pg); i+=1
@@ -177,8 +177,14 @@ async def top(b,state,dark=False):
     pg=await ctx.new_page(); await pg.goto(APP+'#med'); await pg.wait_for_selector('a.med-li')
     r=await pg.evaluate("""()=>{const L=[...document.querySelectorAll('a.med-li')],a=L[0],r=a.getBoundingClientRect();
       return {hrefs:L.map(x=>x.getAttribute('href')),now:document.querySelectorAll('.sit-now').length,first:a.classList.contains('sit-now'),
-        why:a.querySelector('.med-pr .muted').innerText,seen:r.top>=0&&r.bottom<=innerHeight,bg:getComputedStyle(a).backgroundColor,fg:getComputedStyle(a.querySelector('b')).color}}""")
+        why:a.querySelector('.med-pr .muted').innerText,seen:r.top>=0&&r.bottom<=innerHeight,bg:getComputedStyle(a).backgroundColor,fg:getComputedStyle(a.querySelector('b')).color,sub:getComputedStyle(a.querySelector('.med-pr .muted')).color,
+        big:parseFloat(getComputedStyle(a.querySelector('b')).fontSize)-parseFloat(getComputedStyle(L[1].querySelector('b')).fontSize)}}""")
     return ctx,pg,r
+
+def ratio(a,b):
+    def lum(c):
+        v=[int(x)/255 for x in re.findall(r'\d+',c)[:3]]; v=[x/12.92 if x<=.03928 else ((x+.055)/1.055)**2.4 for x in v]; return .2126*v[0]+.7152*v[1]+.0722*v[2]
+    x,y=sorted((lum(a),lum(b)),reverse=True); return (x+.05)/(y+.05)
 
 async def order_checks(b,check,errs):
     tc=await b.new_context(); t=await tc.new_page(); await t.goto(APP+'#med'); await t.wait_for_selector('a.med-li')
@@ -188,7 +194,7 @@ async def order_checks(b,check,errs):
     for dark in (False,True):
         ctx,pg,r=await top(b,base(),dark)
         check(f'units 5–13 started → «Сбор анамнеза» on top, highlighted, «темы уже начаты» (dark={dark})',r['hrefs'][0]=='#med/anam' and r['first'] and r['now']==1 and r['why']=='темы уже начаты',r)
-        check(f'top scenario fully visible at 390 px, light text on the dark plate (dark={dark})',r['seen'] and r['bg']!='rgba(0, 0, 0, 0)' and r['fg']=='rgb(255, 255, 255)',r)
+        check(f'top scenario fully visible at 390 px, larger than the others, its text is readable (dark={dark})',r['seen'] and r['bg']!='rgba(0, 0, 0, 0)' and r['big']>=2 and ratio(r['fg'],r['bg'])>=7 and ratio(r['sub'],r['bg'])>=4.5,r)
         await pg.screenshot(path=HERE+'/shots/med_top_%s.png'%('dark' if dark else 'light'))
         await ctx.close()
     # anam finished today, nothing due → it moves down, the started scenario rx (not ready) stays below the ready ones

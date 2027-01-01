@@ -82,7 +82,7 @@ function blStop(){const x=BLX;if(!x)return;clearInterval(x.iv);x.iv=0;try{D.on&&
 function blNext(box){blStop();stopSpeech();const x=BLX;x.i++;x.st='';x.txt='';if(x.i>=x.q.length){x.fin=true;P.m.bld=today();if(x.plan)planDone(x.plan.pi);touchMeta();}blRender(box);window.scrollTo({top:0});}
 function blRender(box){const x=BLX;if(!x||!box)return;if(x.fin)return blEnd(box);
   const s=x.q[x.i],b=BLB[s.id];
-  box.innerHTML=`<div class="bl-top">${x.plan?'':`<button class="fx-x" type="button" id="blX" aria-label="Закончить тренировку" title="Закончить">${icn('x')}</button>`}<div class="bar"><i class="m" style="width:${x.i/x.q.length*100}%"></i></div><button class="chip ${blQuiet()?'on':''}" id="blQ" aria-pressed="${blQuiet()}">Тихо</button></div><div class="panel bl-c ${b?'j-'+b.j:''}" id="blC"></div>`;
+  box.innerHTML=`<div class="bl-top">${x.plan?'':`<button class="fx-x" type="button" id="blX" aria-label="Закончить тренировку" title="Закончить">${icn('x')}</button>`}<div class="bar"><i class="m" style="width:${x.i/x.q.length*100}%"></i></div><button class="chip ck ${blQuiet()?'on':''}" id="blQ" aria-pressed="${blQuiet()}">Тихо</button></div><div class="panel bl-c ${b?'j-'+b.j:''}" id="blC"></div>`;
   const X=$('#blX',box);if(X)X.addEventListener('click',()=>{blStop();stopSpeech();BLX=null;vBlocks($('#app'));window.scrollTo(0,0);});
   $('#blQ',box).addEventListener('click',()=>{{const q=!blQuiet();P.m.blq=q;if(!q)quietSet(false);}touchMeta();blStop();stopSpeech();if(x.st==='say')x.st='';blRender(box);toast(blQuiet()?'Тихий режим: отвечай про себя, без микрофона и звука':'Звук и микрофон включены');});
   ({hear:blHear,own:blOwn,fast:blFast,min:blMin}[s.k])($('#blC',box),s,b,box);}

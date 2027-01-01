@@ -26,7 +26,7 @@ function renderBlitz(app){
   const left=bzLeft();
   app.innerHTML=`<div class="sess" data-pr="z"><div class="prog bz-top"><button class="fx-x" type="button" id="bzStop" aria-label="Остановить" title="Остановить">${icn('x')}</button><span class="bz-t ${left<=10?'low':''}" id="bzT">${left}</span><div class="bar"><i class="m" id="bzBar" style="width:${left/b.dur*100}%"></i></div><span class="bz-s"><b>${b.score}</b> очков${b.combo>=2?` · <span class="bz-c">×${b.combo}</span>`:''}</span></div>
    <div class="fc bz-f"><div class="ty"><span>${esc(c.lbl||'Выбери быстро')}</span></div><div class="fr">${md(c.f)}</div>${optsHTML(c,b.order,null)}
-   <div class="bz-last ${b.last?b.last.ok?'ok-t':'bad-t':''}">${b.last?(b.last.ok?'✓ ':'✗ Верно: ')+esc(b.last.a):'&nbsp;'}</div><div class="kbd">Цифры 1–4 — мгновенный ответ</div></div></div>`;
+   <div class="bz-last ${b.last?b.last.ok?'ok-t':'bad-t':''}">${b.last?(b.last.ok?'✓ ':'✗ Верно: ')+esc(b.last.a):'&nbsp;'}</div><div class="kbd">Цифры 1–${c.o.length} — мгновенный ответ</div></div></div>`;
   $('#bzStop').addEventListener('click',()=>{b.run=false;clearInterval(b.tm);renderBlitz(app);});
   $$('.opt',app).forEach(o=>o.addEventListener('click',()=>{if(!b.run)return;const i=+o.dataset.o;const ok=i===c.k;
     if(ok){b.ok++;b.combo++;b.max=Math.max(b.max,b.combo);b.score+=10+Math.min(10,(b.combo-1)*2);}else{b.bad++;b.combo=0;b.wrong.push({cid:c.id,given:c.o[i]});mxAdd(c.id);}

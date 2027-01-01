@@ -30,6 +30,7 @@ async def main():
         P=L.learner(0); P['m']['plan']={'day':L.T,'len':15,'hold':0,'nonew':0,'steps':[dict(s) for s in STEPS]}
         ctx,pg=await page(b,P,errs); s=await pg.evaluate(SC)
         ok('a stop for every step, one of them is «you are here»',s['stops']==4 and s['done']==1 and s['cur']==1,s); ok('the yellow line stops on the way',0<s['line']<1,s)
+        r=await pg.evaluate("[document.querySelectorAll('.ph-st button').length,document.querySelector('.ph-st').lastElementChild.className,document.querySelector('.ph-st .d').textContent]"); ok('what is left stands first, what is done is one line',r[0]==3 and r[1]=='d' and '1 из 4' in r[2],r)
         # the picture never stands beside a task
         seen=[]
         for r,js in (('units',''),('u-1',''),('u-1',"document.querySelector('.tabs button[data-t=cards]').click()"),('u-1',"document.querySelector('.tabs button[data-t=quiz]').click()"),('u-1',"document.querySelector('[data-lm=full]').click();document.querySelector('#lsGo').click()"),('review',''),('speak',''),('prefs','')):

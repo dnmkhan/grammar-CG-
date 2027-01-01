@@ -64,7 +64,7 @@ function tabTheory(u,tab){
   const dgCode=diagOf(u);
   let h=`<div class="lsn m-${mode}">
    <div class="ls-bar"><div class="seg"><button class="chip ${mode==='full'?'on':''}" data-lm="full">Урок<span class="ls-mn">&nbsp;· ${readMin(u)} мин</span><span class="ls-read" id="lsRead" role="img" aria-label="прочитано" title="Прочитано" ${(P.us[u.id]||{}).th?'':'hidden'}>${IC.ok}</span></button><button class="chip ${mode==='sum'?'on':''}" data-lm="sum">Шпаргалка</button></div>
-   ${mode==='full'?`<button class="chip ${P.m.showRu?'':'on'}" id="ruT" aria-pressed="${!P.m.showRu}">Без перевода</button>`:''}</div>${(()=>{const sid=(P.m.lsPos||{})[u.id];const L=LSEC.find(([k])=>'ls-'+k===sid);return mode==='full'&&!(P.us[u.id]||{}).th&&L&&sid!=='ls-sit'&&sid!=='ls-sum'?`<button class="chip ls-resume" id="lsResume" data-go="${sid}">↓ Продолжить с раздела «${L[1]}»</button>`:'';})()}`;
+   ${mode==='full'?`<button class="chip ck ${P.m.showRu?'':'on'}" id="ruT" aria-pressed="${!P.m.showRu}">Без перевода</button>`:''}</div>${(()=>{const sid=(P.m.lsPos||{})[u.id];const L=LSEC.find(([k])=>'ls-'+k===sid);return mode==='full'&&!(P.us[u.id]||{}).th&&L&&sid!=='ls-sit'&&sid!=='ls-sum'?`<button class="chip ls-resume" id="lsResume" data-go="${sid}">↓ Продолжить с раздела «${L[1]}»</button>`:'';})()}`;
   /* one main button, by what the topic needs now: a new topic → the lesson, a read one → cards, a consolidated one that is due → its check */
   {const m=masteryOf(u),read=(P.us[u.id]||{}).th,nxt=`<button class="btn pri big ls-go" id="lsNext" type="button" data-primary data-k="${m.ready?'check':'cards'}">${m.ready?'Проверить тему':'К карточкам'}</button>`;
     if(mode==='sum'){if(read)h+=nxt;}
