@@ -6,7 +6,7 @@ function tabListen(u,tab){
   if(!SH||SH.uid!==u.id)SH={uid:u.id,list:listenItems(u),i:0,playing:false,rep:P.m.shRep||1,pause:P.m.shPause||1,mode:P.m.lsMode||'shadow',dl:null,di:0,dok:0,dn:0,dres:null,oi:0,ook:0,on:0,oshow:false};
   const s=SH;
   if(!speechOK()){tab.innerHTML='<div class="box">В этом браузере недоступна озвучка. Попробуй открыть страницу в Chrome или Safari.</div>';return;}
-  const modes=[['shadow','Повторяй за диктором'],['dict','Диктант'],['oral','Скажи по-английски']];
+  const modes=[['shadow','Повторяй'],['dict','Диктант'],['oral','Переводи вслух']];
   const intro={shadow:'Слушай фразу и повторяй вслух в паузе. Когда станет легко, убери текст в настройках и повторяй только на слух.',dict:'Слушай фразу и записывай её. Так тренируется восприятие на слух и правописание — особенно мелких слов, которые легко не услышать (have, been, the, to).',oral:'Видишь фразу по-русски — скажи её вслух по-английски, потом сверься с диктором. Самый близкий к живой речи режим.'}[s.mode];
   tab.innerHTML=`<div class="seg lmode" role="group" aria-label="Режим">${modes.map(([k,l])=>`<button class="chip ${s.mode===k?'on':''}" data-lm="${k}">${l}</button>`).join('')}</div><p class="muted small" style="margin:10px 0 12px">${intro}</p><div id="lsBody"></div>`;
   $$('[data-lm]',tab).forEach(b=>b.addEventListener('click',()=>{stopAll();s.playing=false;s.mode=b.dataset.lm;P.m.lsMode=s.mode;touchMeta();tabListen(u,tab);}));

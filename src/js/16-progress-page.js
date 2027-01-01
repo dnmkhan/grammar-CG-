@@ -1,8 +1,8 @@
 /* ================= progress page ================= */
 /* a new learner sees what this page will show, not a wall of zeros */
-function statsEmptyHTML(){const it=[[icn('weak'),'Сила памяти','какая доля карточек вспомнится прямо сейчас'],[icn('check'),'Точность','сколько ответов верно с первой попытки'],[icn('flame'),'Серия дней','сколько дней подряд ты занимаешься'],[icn('units'),'Маршрут A2 → B2','какие темы освоены, начаты и впереди']];
+function statsEmptyHTML(){const it=[[tl('weak'),'Сила памяти','какая доля карточек вспомнится прямо сейчас'],[tl('check'),'Точность','сколько ответов верно с первой попытки'],[tl('stats'),'Серия дней','сколько дней подряд ты занимаешься'],[tl('units'),'Маршрут A2 → B2','какие темы освоены, начаты и впереди']];
   return `<h1>Прогресс</h1><section class="panel empty-st"><h2>Здесь появится твой прогресс</h2><p class="muted">Пройди первые карточки — и страница оживёт. Вот что ты будешь видеть:</p>
-   <div class="es-grid">${it.map(([i,h,d])=>`<div class="es-i"><span aria-hidden="true">${i}</span><div><b>${h}</b><div class="small muted">${d}</div></div></div>`).join('')}</div>
+   <div class="es-grid">${it.map(([i,h,d])=>`<div class="es-i">${i}<div><b>${h}</b><div class="small muted">${d}</div></div></div>`).join('')}</div>
    <div class="row" style="justify-content:center;margin-top:14px"><a class="btn pri" href="#plan">Начать план на сегодня</a><a class="btn ghost" href="#diag">Определить уровень</a></div></section>`;}
 function vStats(app){
   if(!Object.keys(P.c).some(id=>CARD[id])&&!P.m.diag){app.innerHTML=statsEmptyHTML();return;}

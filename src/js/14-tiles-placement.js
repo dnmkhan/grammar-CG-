@@ -52,8 +52,8 @@ function vDiag(app){
   app.innerHTML=`<h1>С чего начать?</h1>
    <p class="muted" style="margin:0 0 14px">Короткая диагностика по всей книге: ${G.length*2} вопросов, около 10–12 минут. Тренажёр отметит темы, которые ты уже знаешь, и план на день не будет тратить на них время. Их всегда можно открыть вручную.</p>
    ${last}
-   <div class="panel"><ol class="how"><li><span>Вопросы идут от простых тем к сложным.</span></li><li><span><b>Не угадывай.</b> Если не знаешь — жми «Не знаю». Так результат будет точным.</span></li><li><span>В конце увидишь свой уровень, карту тем и юнит, с которого стоит начать.</span></li></ol>
-   <div class="row" style="margin-top:12px"><button class="btn pri" id="dgGo">${last?'Пройти заново':'Начать диагностику'}</button>${last?'<a class="btn" href="#plan">К плану на сегодня</a>':''}</div></div>`;
+   <div class="panel mc"><ol class="how"><li><span>Вопросы идут от простых тем к сложным.</span></li><li><span><b>Не угадывай.</b> Если не знаешь — жми «Не знаю». Так результат будет точным.</span></li><li><span>В конце увидишь свой уровень, карту тем и юнит, с которого стоит начать.</span></li></ol>
+   <div class="row" style="margin-top:12px"><button class="btn pri big" id="dgGo">${last?'Пройти заново':'Начать диагностику'}</button>${last?'<a class="btn" href="#plan">К плану на сегодня</a>':''}</div></div>`;
   $('#dgGo').addEventListener('click',()=>{const {items,gmap}=diagItems();QZ={items,i:0,phase:'q',log:[],diag:1,gmap,title:'Диагностика'};vDiag(app);window.scrollTo(0,0);});
 }
 function dayLabel(d){const t=today();return d===t?'сегодня':d===t-1?'вчера':plural(t-d,'день','дня','дней')+' назад';}

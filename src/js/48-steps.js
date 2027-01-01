@@ -17,7 +17,7 @@ function lsStart(u,root,end){lsStop();stopAll();const S=lsSlides(root);if(S.leng
 function lsTo(i){const x=LSX;if(!x||i<0)return;stopAll();x.i=i;const n=x.S.length,cur=x.S[i];
   $$('.lsm-c').forEach(e=>e.classList.remove('lsm-c'));cur.c.forEach(e=>e.classList.add('lsm-c'));
   const p=P.m.lsPos||(P.m.lsPos={});p[x.u.id+':s']=i<n-1?i:0;persist();
-  $('.lsb-p').innerHTML=x.S.map((_,k)=>`<i class="${k<i?'d':k===i?'c':''}"></i>`).join('');$('.lsb-p').setAttribute('aria-label',`Шаг ${i+1} из ${n}`);$('#lsN').textContent=`${i+1} / ${n}`;
+  $('#lsb .lsb-p').innerHTML=x.S.map((_,k)=>`<i class="${k<i?'d':k===i?'c':''}"></i>`).join('');$('#lsb .lsb-p').setAttribute('aria-label',`Шаг ${i+1} из ${n}`);$('#lsN').textContent=`${i+1} / ${n}`;
   $('#lsPv').hidden=!i;$('#lsNx').textContent=i<n-1?'Дальше':x.end?'К карточкам':'Готово';window.scrollTo(0,0);
   const h=$('.ls-k,h3,.ls-q-h',cur.c[cur.c.length>1?1:0]);if(h){h.tabIndex=-1;h.focus({preventScroll:true});}
   const a=$('.ls-model .spk,.ls-ex .spk',cur.c[cur.c.length>1?1:0]);if(i===n-1){const us=P.us[x.u.id]||(P.us[x.u.id]={});us.th=today();touchUnit(x.u.id);}return a;}

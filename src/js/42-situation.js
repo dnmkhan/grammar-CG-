@@ -50,7 +50,7 @@ function vSituation(app){
   const id=VIEW.sit;
   if(!id||!SITB[id]){const done=P.m.sit||{};
     app.innerHTML=`<div class="kick">Говорение</div><h1>Ситуация дня</h1><p class="muted" style="margin:8px 0 14px">Четыре реплики: ответь вслух или текстом, потом сравни с образцом.</p>
-     <div class="sit-list">${SITS.map((s,i)=>[(sitReady(s)?0:2)+(done[s.id]?1:0),i,s]).sort((a,b)=>a[0]-b[0]||(done[a[2].id]||0)-(done[b[2].id]||0)||a[1]-b[1]).map(x=>x[2]).map((s,i)=>`<a class="panel sit-li ${i?'':'sit-now'}" href="#situation/${esc(s.id)}"><b>${esc(s.t)}</b><span class="small muted">${esc(s.sc)}</span><span class="small sit-u">${unitsShort(s.units)}${sitReady(s)?'':' · темы ещё впереди'}${done[s.id]?' · ✓ пройдено':''}</span></a>`).join('')}</div>`;
+     <div class="sit-list">${SITS.map((s,i)=>[(sitReady(s)?0:2)+(done[s.id]?1:0),i,s]).sort((a,b)=>a[0]-b[0]||(done[a[2].id]||0)-(done[b[2].id]||0)||a[1]-b[1]).map(x=>x[2]).map((s,i)=>`<a class="panel sit-li ${i?'':'sit-now mc'}" href="#situation/${esc(s.id)}"><b>${esc(s.t)}</b><span class="small muted">${esc(s.sc)}</span><span class="small sit-u">${unitsShort(s.units)}${sitReady(s)?'':' · темы ещё впереди'}${done[s.id]?' · ✓ пройдено':''}</span></a>`).join('')}</div>`;
     return;}
   if(!SITX||SITX.id!==id||SITX.plan)sitStart(id);
   app.innerHTML='<div id="sitBox"></div>';sitRender($('#sitBox',app));
@@ -62,8 +62,8 @@ function sitTurnHTML(s,x,i,cur){const tr=s.turns[i],a=x.ans[i];
   h+=`<div class="sit-task"><div class="small muted">Твоя реплика · ${esc(tr.gr)}</div><p>${esc(tr.g)}</p>${!a.st&&x.bl.some(id=>!x.used.includes(id))?`<div class="sit-bl small"><span class="muted">Подойдёт? Вставь:</span> ${x.bl.filter(id=>!x.used.includes(id)).map(id=>`<b lang="en">${esc(BLB[id].t)}</b>`).join(' <span class="muted">или</span> ')}</div>`:''}</div>`;
   if(!a.st){
     h+=`<textarea class="pin sit-in" id="sitIn" rows="2" placeholder="${D.api?'Нажми на микрофон и скажи по-английски (или напиши)…':'Напиши ответ по-английски…'}" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" aria-label="Твой ответ">${esc(a.given)}</textarea>
-     <div class="act sit-act">${D.api?`<button class="ico mic" id="sitMic" title="Сказать вслух" aria-label="Сказать вслух">${IC.mic}</button>`:''}<button class="btn pri" id="sitChk" data-primary>Проверить</button><button class="btn ghost" id="sitSelf">Сказал про себя</button></div>
-     <div class="small muted">Говорить сейчас неудобно? Ответь про себя и нажми «Сказал про себя» — откроется образец.</div>`;
+     <div class="act sit-act">${D.api?`<button class="ico mic" id="sitMic" title="Сказать вслух" aria-label="Сказать вслух">${IC.mic}</button>`:''}<button class="btn pri" id="sitChk" data-primary>Проверить</button><button class="btn ghost" id="sitSelf">Ответил мысленно</button></div>
+     <div class="small muted">Говорить сейчас неудобно? Ответь мысленно и нажми «Ответил мысленно» — откроется образец.</div>`;
   }else if(a.ai&&a.ai.busy){
     h+=`<div class="small muted">Ты сказал: <span lang="en">${esc(a.given)}</span></div><div class="ai-box sit-wait" role="status"><b>${esc(aiName())} разбирает твой ответ…</b><div class="small muted">Обычно несколько секунд.</div></div>
      <div class="act sit-act"><button class="btn ghost" id="sitNoWait">Не ждать — показать образец</button></div>`;
@@ -82,11 +82,12 @@ function sitTurnHTML(s,x,i,cur){const tr=s.turns[i],a=x.ans[i];
   return h+'</div>';}
 function sitRender(box){const x=SITX,s=x&&SITB[x.id];if(!s||!box)return;
   const n=s.turns.length;
-  let h=`<div class="panel sit" id="sit"><div class="sit-h"><div class="kick">Ситуация дня · ${unitsShort(s.units)}</div><h1 class="sit-h1">${esc(s.t)}</h1><p class="small muted" style="margin:4px 0 0">${esc(s.sc)}</p></div>`;
+  const bar=x.fin?'':`<div class="bar"><i class="m" style="width:${x.i/n*100}%"></i></div>`;
+  let h=`${x.plan?'':`<div class="prog"><button class="fx-x" type="button" id="sitX" aria-label="Закончить" title="Закончить">${icn('x')}</button>${bar}${x.fin?'':`<span class="sit-n">${x.i+1} / ${n}</span>`}</div>`}<div class="panel sit" id="sit"><div class="sit-h"><div class="kick">Ситуация дня · ${unitsShort(s.units)}</div><h1 class="sit-h1">${esc(s.t)}</h1><p class="small muted" style="margin:4px 0 0">${esc(s.sc)}</p></div>`;
   if(x.fin){const ok=x.ans.filter(a=>a.st==='ok'||(a.ai&&a.ai.ok===true)).length,sr=sitSayR(x);
     h+=`${s.turns.map((_,i)=>sitTurnHTML(s,x,i,false)).join('')}<div class="sit-fin" role="status"><h3>Диалог пройден</h3><p class="muted">${ok===n?`Все ${n} ответа верны — отлично! Завтра попробуй сказать то же быстрее, не глядя в подсказку.`:`${ok?`Верно с первого раза: ${ok} из ${n}. `:''}${sr.length?'Скажи вслух исправленные фразы ниже':'Повтори вслух образцы, которые получились не сразу'} — так конструкция быстрее станет твоей.`}</p>${sayRHTML(x)}${sitMineHTML(x)}
       <div class="row">${x.plan?planNextBtn():''}<button class="btn${x.plan?' ghost':' pri'}" id="sitAgain">Пройти ещё раз</button>${x.plan?'':'<a class="btn ghost" href="#situation">Другие ситуации</a>'}</div></div>`;}
-  else{h+=`<div class="small muted sit-n">Реплика ${x.i+1} из ${n}</div><div class="bar"><i class="m" style="width:${x.i/n*100}%"></i></div>`;
+  else{if(x.plan)h+=`<div class="small muted sit-n">Реплика ${x.i+1} из ${n}</div>${bar}`;
     for(let i=0;i<=x.i;i++)h+=sitTurnHTML(s,x,i,i===x.i);}
   box.innerHTML=h+'</div>';sitBind(box);}
 function sitBind(box){const x=SITX,s=SITB[x.id];const a=x.ans[x.i],tr=s.turns[x.i];
@@ -113,6 +114,7 @@ function sitBind(box){const x=SITX,s=SITB[x.id];const a=x.ans[x.i],tr=s.turns[x.
   const nx=$('#sitNext',box);if(nx)nx.addEventListener('click',()=>{stopSpeech();
     if(x.i<s.turns.length-1){x.i++;rer('.sit-t.cur');if(sayAns())say(s.turns[x.i].l);}
     else{x.fin=true;const sm=P.m.sit||(P.m.sit={});sm[x.id]=today();if(x.plan)planDone(x.plan.pi);else touchMeta();rer('.sit-fin');}});
+  const X=$('#sitX',box);if(X)X.addEventListener('click',()=>{location.hash='#situation';});
   const ag=$('#sitAgain',box);if(ag)ag.addEventListener('click',()=>{sitStart(x.id,x.plan);rer('#sit');});
   if(x.fin){bindSayR(box,x);myRowsBind(box,sitMine(x));}
   bindPlanNext(box);

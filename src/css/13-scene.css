@@ -1,0 +1,17 @@
+/* ===== the window on the mountains (52-scene.js) =====
+   The sky: s1 top, s2 middle, s3 horizon. Mountains: m0 rock, m1 rock in the shade, m2 snow, m3 snow in the shade. h1 h2 the far hill, f1 f2 the meadow, t1 t2 spruces far and near.
+   --hi / --hm: the text that stands on the sky (checked: 4.5:1 and more). */
+[data-sky=dawn]{--s1:#b9cdf3;--s2:#f3dbe0;--s3:#fde9d2;--sun:#ffe08a;--a:#c9c4e6;--m0:#b7b4e0;--m1:#8e92c9;--m2:#fff4ec;--m3:#c8cdef;--h1:#8fb0a8;--h2:#74a08f;--f1:#6d9f86;--f2:#5a8f76;--t1:#54877a;--t2:#36685c;--y1:#fdf8ee;--y2:#ffffff;--y4:#b4543a;--hi:#1b2236;--hm:#3f4862}
+[data-sky=day]{--s1:#9fcdf6;--s2:#cfe7fb;--s3:#eef6fb;--sun:#ffe27a;--a:#bcd3f0;--m0:#a6bfe6;--m1:#7f9dd0;--m2:#ffffff;--m3:#cfdef5;--h1:#86bb98;--h2:#68a582;--f1:#6db27f;--f2:#549a6a;--t1:#4a8a6a;--t2:#2f6b50;--y1:#fdf8ee;--y2:#ffffff;--y4:#b4543a;--hi:#14203c;--hm:#2f3f63}
+[data-sky=dusk]{--s1:#3d478f;--s2:#a4679f;--s3:#fbb98c;--sun:#ffd08a;--a:#a877a8;--m0:#e8958f;--m1:#7b5f9e;--m2:#ffd9c2;--m3:#b996c4;--h1:#5a5c92;--h2:#454a7d;--f1:#3b4377;--f2:#2d3565;--t1:#3a4075;--t2:#212a55;--y1:#d9b9c9;--y2:#ffe3d3;--y4:#ffd17a;--hi:#ffffff;--hm:#ece6ff}
+[data-sky=night]{--s1:#0f1737;--s2:#1f2d63;--s3:#40549a;--sun:#f6e7b4;--a:#34467f;--m0:#5c70b4;--m1:#36488a;--m2:#d5def9;--m3:#7f92cf;--h1:#24376b;--h2:#1b2b58;--f1:#1a2c55;--f2:#142247;--t1:#17264f;--t2:#0e1a3a;--y1:#aab4dc;--y2:#c9d1f0;--y4:#ffd17a;--hi:#ffffff;--hm:#c9d2f5}
+[data-snow][data-sky=dawn]{--h1:#cfcce6;--h2:#bcb9da;--f1:#f3e9ef;--f2:#d8d2e6;--t1:#6d7fa6;--t2:#465c86}
+[data-snow][data-sky=day]{--h1:#cfe0f3;--h2:#b7cfea;--f1:#f3f8fd;--f2:#d3e3f4;--t1:#5e8c95;--t2:#2f6a6c}
+[data-snow][data-sky=dusk]{--h1:#8d7fb6;--h2:#6d649f;--f1:#a493c2;--f2:#7168a3;--t1:#5b558f;--t2:#2c3163}
+[data-snow][data-sky=night]{--h1:#3b4f8b;--h2:#2a3a6f;--f1:#4c61a0;--f2:#2f4079;--t1:#22356a;--t2:#142250}
+.sc{display:block;width:100%;height:100%}.sc-a{fill:var(--a);opacity:.75}.sc-m0{fill:var(--m0)}.sc-m1{fill:var(--m1)}.sc-m2{fill:var(--m2)}.sc-m3{fill:var(--m3)}.sc-t1{fill:var(--t1)}.sc-t2{fill:var(--t2)}
+.sc-sun{fill:var(--sun)}.sc-mn{fill:var(--sun)}.sc-st path{stroke:#fff;stroke-linecap:round;fill:none;stroke-width:2;opacity:.45}.sc-st path+path{stroke-width:2.800;opacity:.7}.sc-st path+path+path{stroke-width:3.400;opacity:1}
+.sc-cl{fill:#fff;opacity:.6}@media(max-width:759px){.sc-cl{display:none}}[data-sky=dusk] .sc-cl{opacity:.28}[data-sky=night] .sc-cl{opacity:.07}.sc-mn,.sc-st,[data-sky=night] .sc-sun{display:none}[data-sky=night] .sc-mn,[data-sky=night] .sc-st{display:inline}
+.sc-y1{fill:var(--y1)}.sc-y2{fill:var(--y2)}.sc-y3{fill:#c9643f}.sc-y4{fill:var(--y4)}.sc-sm{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:.5}.sc-f1{stroke:#fff;stroke-width:3;stroke-linecap:round}.sc-f2{fill:var(--hl)}
+.sc-r0,.sc-r1,.sc-r2{fill:none;stroke-linecap:round;stroke-linejoin:round}.sc-r0{stroke:#22366e;stroke-opacity:.2;stroke-width:8.500}.sc-r1{stroke:#fff;stroke-width:4.500;stroke-dasharray:.1 11;opacity:.9}.sc-r2{stroke:#ffd84a;stroke-width:5.500}
+.sc-p circle{fill:#fff;stroke:#22366e;stroke-opacity:.25;stroke-width:2}.sc-p.d circle{stroke:none}.sc-p path{fill:none;stroke:#15734f;stroke-width:2.800;stroke-linecap:round;stroke-linejoin:round}.sc-p.c circle{fill:#ffd84a;stroke:#fff;stroke-opacity:1;stroke-width:4.500}.sc-p.c .sc-i{fill:#1b2236;stroke:none}

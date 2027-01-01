@@ -14,12 +14,13 @@ function cmdItems(q){q=q.trim().toLowerCase();const out=[];
     if(!/^\d+$/.test(q))out.push({t:`Перевести «${q}»`,s:'словарь',h:'!dict'});
     out.push({t:`Искать «${q}» во всех примерах`,s:'полнотекстовый поиск',h:'!search'});}
   return out;}
-function cmdOpen(){let o=$('#cmdk');if(!o){o=document.createElement('div');o.id='cmdk';o.className='cmdk';o.innerHTML=`<div class="cmdk-in" role="dialog" aria-label="Быстрый переход"><input class="inp" id="cmdQ" placeholder="Юнит, тема или раздел… (например, 12 или used to)" autocomplete="off" spellcheck="false"><div class="cmdk-l" id="cmdL"></div><div class="cmdk-f small muted">↑↓ — выбрать · Enter — открыть · Esc — закрыть</div></div>`;document.body.appendChild(o);
-  o.addEventListener('click',e=>{if(e.target===o)cmdClose();});const q=$('#cmdQ',o);q.addEventListener('input',()=>{CMD.i=0;cmdRender();});
+function cmdOpen(){let o=$('#cmdk');if(!o){o=document.createElement('div');o.id='cmdk';o.className='cmdk';o.innerHTML=`<div class="cmdk-in" role="dialog" aria-label="Быстрый переход"><div class="cmdk-h"><input class="inp" id="cmdQ" placeholder="Номер, тема или раздел" aria-label="Номер, тема или раздел" autocomplete="off" spellcheck="false"><button class="fx-x" type="button" id="cmdX" aria-label="Закрыть">${icn('x')}</button></div><div class="cmdk-l" id="cmdL"></div><div class="cmdk-f small muted">↑↓ — выбрать · Enter — открыть · Esc — закрыть</div></div>`;document.body.appendChild(o);
+  o.addEventListener('click',e=>{if(e.target===o)cmdClose();});$('#cmdX',o).addEventListener('click',cmdClose);const q=$('#cmdQ',o);q.addEventListener('input',()=>{CMD.i=0;cmdRender();});
   q.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();CMD.i=Math.min(CMD.list.length-1,CMD.i+1);cmdRender();}else if(e.key==='ArrowUp'){e.preventDefault();CMD.i=Math.max(0,CMD.i-1);cmdRender();}else if(e.key==='Enter'){e.preventDefault();cmdRun(CMD.i);}else if(e.key==='Escape'){cmdClose();}});}
   o.hidden=false;const q=$('#cmdQ',o);q.value='';CMD.i=0;cmdRender();setTimeout(()=>q.focus(),10);}
+const cmdIc=h=>{const k=h.slice(1).split('-')[0];return h[0]==='!'?{blitz:'blitz',theme:'view',search:'search',dict:'glossary'}[h.slice(1)]||'tenses':k==='plan'?'home':k==='u'?'units':ICP[k]?k:'go';};
 function cmdClose(){const o=$('#cmdk');if(o)o.hidden=true;}
-function cmdRender(){const q=$('#cmdQ').value;CMD.list=cmdItems(q);$('#cmdL').innerHTML=CMD.list.map((x,i)=>`<button class="cmdk-i ${i===CMD.i?'on':''}" data-ci="${i}"><span>${esc(x.t)}</span>${x.s?`<small>${esc(x.s)}</small>`:''}</button>`).join('')||'<div class="muted small" style="padding:10px">Ничего не нашлось</div>';
+function cmdRender(){const q=$('#cmdQ').value;CMD.list=cmdItems(q);$('#cmdL').innerHTML=CMD.list.map((x,i)=>`<button class="cmdk-i ${i===CMD.i?'on':''}" data-ci="${i}">${tl(cmdIc(x.h))}<span>${esc(x.t)}</span>${x.s?`<small>${esc(x.s)}</small>`:''}</button>`).join('')||'<div class="muted small" style="padding:10px">Ничего не нашлось</div>';
   $$('[data-ci]',$('#cmdL')).forEach(b=>b.addEventListener('click',()=>cmdRun(+b.dataset.ci)));const on=$('.cmdk-i.on');if(on)on.scrollIntoView({block:'nearest'});}
 function cmdRun(i){const x=CMD.list[i];if(!x)return;const q=$('#cmdQ').value.trim();cmdClose();
   if(x.h==='!theme'){themeCycle();return;}

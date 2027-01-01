@@ -9,7 +9,7 @@
 .dx-in{background:var(--card);width:100%;max-width:560px;max-height:min(82dvh,720px);border-radius:var(--r3) var(--r3) 0 0;display:flex;flex-direction:column;overflow:hidden;animation:sheet .22s cubic-bezier(.2,.8,.2,1);touch-action:pan-y}
 .dx-in:focus{outline:none}
 .dx-bar{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 0;flex:none;min-height:50px;position:relative}
-.dx-bar i{position:absolute;left:50%;top:8px;width:40px;height:5px;margin-left:-20px;border-radius:9px;background:var(--line)}
+.dx-bar i{position:absolute;left:50%;top:8px;width:40px;height:5px;margin-left:-20px;border-radius:var(--r0);background:var(--line)}
 .dx-x{appearance:none;border:0;background:none;color:var(--mute);width:44px;height:44px;display:grid;place-items:center;border-radius:50%;cursor:pointer;flex:none}
 .dx-x[hidden]{display:none}.dx-x svg{width:22px;height:22px}.dx-x .ni{width:24px;height:24px}.dx-bar [data-dxx]{margin-left:auto}
 .dx-x:hover{background:var(--soft);color:var(--ink)}

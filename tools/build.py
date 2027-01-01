@@ -115,13 +115,13 @@ def build_site(html, html_kk):
     json.dump({"name": "Grammar in Use · тренажёр", "short_name": "Grammar",
                "description": "Тренажёр английской грамматики: уроки, карточки, тесты, озвучка и интервальное повторение.",
                "lang": "ru", "dir": "ltr", "start_url": "./#home", "scope": "./", "id": "./", "display": "standalone", "orientation": "any",
-               "background_color": "#ffffff", "theme_color": "#1d3d91", "categories": ["education"],
+               "background_color": "#f7f5f0", "theme_color": "#f7f5f0", "categories": ["education"],
                "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
                          {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
                          {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]},
               open(os.path.join(dst, 'manifest.webmanifest'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     head = """<meta name="description" content="Тренажёр английской грамматики: уроки, карточки, тесты, озвучка и интервальное повторение.">
-<meta name="theme-color" content="#1d3d91">
+<meta name="theme-color" content="#f7f5f0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Grammar">
