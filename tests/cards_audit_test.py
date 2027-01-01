@@ -138,6 +138,22 @@ SAY106_BAD += [f"#121 u-{u['id']} {c['id']}: «{c['f']}» repeats a lesson examp
 SAY106_BAD += [f"#121 u-{u['id']} {c['id']}: «{c['f']}» left" for u in _U121.values() for c in u['c'] if c['y'] == 'q' and c['f'].startswith('Что знач')]
 _C106 = {**_C106, **_C121}
 
+# issue #110: «Разница: A / B?» in units 1–61 (both forms printed in the task, the learner retold the rule in Russian and graded himself)
+# became translation cards with the same id: one phrase on the side a Russian speaker gets wrong, the other form of the pair in `w`
+SAY110 = ['ea7add9c', '7a429640', '2337f5c7', 'd945ba67', '32d1eeab', '51762e38', 'fdc75814', '1301b43e', '56d7d5b4', 'db4e9fdc',
+          'dd628501', '0adc1551', '273cbc56', '26fab5ef', '58fce3c6', '681b20df', '062d2bd9', '5a891ce4', '75f9190c', 'a3aaa982',
+          'b1a7d0ab', '988c4dac', '1033ec75', '3599833f', 'a183c7b1', 'ddcedd40']
+_U110 = {u['id']: u for u in _U if u['id'] in [str(n) for n in range(1, 62)]}
+_C110 = {c['id']: c for u in _U110.values() for c in u['c'] if c['id'] in SAY110}
+SAY106_BAD += [f'#110 {i}: missing' for i in SAY110 if i not in _C110]
+SAY106_BAD += [f"#110 {i}: should be a translation card with a and w" for i, c in _C110.items()
+               if c['y'] != 't' or not c.get('a') or not c.get('w') or 'b' in c or re.search('[A-Za-z]{3}', c['f']) or '**' not in c['x']]
+SAY106_BAD += [f"#110 u-{u['id']} {c['id']}: «{c['f']}» repeats a lesson example or another card" for u in _U110.values() for c in u['c']
+               if c['id'] in SAY110 and _RU(c['f']) in _seen121(u, c['id'])]
+SAY106_BAD += [f"#110 u-{u['id']} {c['id']}: «{c['f']}» left" for u in _U110.values() for c in u['c']
+               if c['y'] == 'q' and re.match('(Разница|В чём разница|Чем отлича)', c['f'])]
+_C106 = {**_C106, **_C110}
+
 # hint «(a / b / …)» joined in the given order = an answer → spoiler (all units, generated and medical cards too)
 SPOILERS = r"""(units)=>{const out=[];let n=0;
   const N=s=>String(s||'').toLowerCase().replace(/\*\*/g,'').replace(/[’]/g,"'").replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
@@ -237,7 +253,7 @@ async def main():
             for w in c['w']:
                 j = await pg.evaluate('([i,v])=>window.__eguJudge(i,v)', [cid, w[0]]); n106 += 1
                 if not j or j['ok']: errs.append(f'#106 {cid}: the trap «{w[0]}» is accepted')
-        print('#106 + #121 cards:', len(_C106), '| judged', n106, '| problems', len(SAY106_BAD))
+        print('#106 + #121 + #110 cards:', len(_C106), '| judged', n106, '| problems', len(SAY106_BAD))
         await b.close()
     print('errors', errs)
     sys.exit(1 if errs else 0)

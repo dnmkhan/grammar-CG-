@@ -94,10 +94,14 @@
 > used to-мен қалай сұраймыз?
 = Did + подлежащее + use to + глагол: Did you use to play chess?
 > Did + кім + use to + етістік: Did you use to play chess?
-= Разница: I used to work at night / I'm used to working at night?
-> I used to work at night пен I'm used to working at night дегеннің айырмасы не?
-= used to work — раньше работал ночью (теперь нет). I'm used to working — я привык работать ночью.
-> used to work — «бұрын түнде жұмыс істейтінмін», қазір жоқ. I'm used to working — «түнде жұмыс істеп үйреніп қалғанмын».
+= Раньше я работал по ночам в аптеке.
+> Бұрын дәріханада түнде жұмыс істейтінмін.
+= Раньше было, теперь нет → **I used to work**. Привык → I'm used to working.
+> Бұрын солай еді, қазір жоқ → **I used to work**. Үйреніп қалсаң → I'm used to working.
+= I'm used to working — привык работать. Раньше работал, теперь нет → I used to work.
+> I'm used to working — істеуге үйреніп қалғанмын. Бұрын істейтінмін, қазір жоқ → I used to work.
+= Раньше было → used to без was: I used to work.
+> «Бұрын істейтінмін» → used to, was-сыз: I used to work.
 = Состояние в прошлом, которого сейчас нет → used to be.
 > Бала кезінде қорқатын, қазір қорықпайды → used to be.
 = В утверждении пишется used to (с d).
