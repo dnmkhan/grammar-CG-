@@ -7,13 +7,13 @@ function vReview(app){
   <section class="rv mc"><div><span><b>${due.length}</b>на повтор</span><span><b>${nw.length}</b>новых</span></div><button class="btn pri" id="go" ${due.length+nw.length?'':'disabled'}>${due.length+nw.length?`Начать, ${Math.max(1,Math.round(due.length*0.32+nw.length*0.4))} мин`:'На сегодня всё'}</button></section>
   <div class="rws" style="margin-bottom:18px">${[['hard','weak',`Трудные карточки: ${hard.length}`,'Чаще других вызывают ошибку',!hard.length],mxIds().length?['mist','x',`Мои ошибки: ${mxIds().length}`,'За последние 2 недели']:0,medOn()?['','med','Медицинский английский','12 карточек: больница, приём, учёба']:0,['more','plus','10 новых сверх лимита',`Обычно в день ${P.m.newPerDay}`,!started]].filter(Boolean).map(([id,ic,t,d,off])=>`<button class="rw" type="button" ${id?`id="${id}"`:'data-med="1"'} ${off?'disabled':''}>${tl(ic)}<span class="rw-b"><b>${t}</b><span>${d}</span></span><span class="rw-g">${icn('go')}</span></button>`).join('')}</div>
   ${sp.length?`<details class="panel" id="spBox" style="margin:0 0 16px"><summary><b>Отложенные карточки: ${sp.length}</b></summary><p class="small muted" style="margin:6px 0">Они не приходят в повторение и тесты. Перечитай правило и верни карточку, когда будешь готов.</p>${sp.map(id=>{const c=CARD[id];return `<div class="qi"><div class="small muted">${esc(unitLabel(UB[c.u]))} · ${typeLabel(c)}</div><div>${md(c.f||c.ru||'')}</div><button class="btn ghost" data-rs="${esc(id)}">Вернуть</button></div>`;}).join('')}${sp.length>1?`<div class="row" style="margin-top:8px"><button class="btn" data-rs="*">Вернуть все</button></div>`:''}</details>`:''}
-  ${started?(due.length+nw.length?'':`<div class="box"><h4>На сегодня всё ✓</h4><p style="margin:4px 0">Остальные карточки вернутся в свой срок. Хочешь ещё — возьми 10 новых или пройди <a href="#test">тест</a>.</p></div>`):`<div class="box"><h4>Пока нечего повторять</h4><p style="margin:4px 0">Открой любой юнит и пройди его карточки (или нажми «Добавить в повторение») — тогда здесь появятся карточки.</p><a class="btn pri" href="#units" style="margin-top:8px">К темам</a></div>`}
+  ${started?(due.length+nw.length?'':`<div class="box"><h4>На сегодня всё ✓</h4><p style="margin:4px 0">Остальные карточки вернутся в свой срок. Хочешь ещё — возьми 10 новых или пройди <a href="#test">тест</a>.</p></div>`):`<div class="box"><h4>Пока нечего повторять</h4><p style="margin:4px 0">Открой любую тему и пройди её карточки, тогда они появятся здесь.</p><a class="btn pri" href="#units" style="margin-top:8px">К темам</a></div>`}
   <p class="muted small">Первыми идут карточки, которые вот-вот забудутся. Ответил верно, но с трудом? Нажми «было трудно», карточка вернётся раньше.</p>`;
   $$('[data-rs]',app).forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.rs;(id==='*'?suspIds():[id]).forEach(x=>setSusp(x,false));vReview(app);updateBadge();const bx=$('#spBox',app);if(bx)bx.open=true;toast(id==='*'?'Карточки вернулись в повторение':'Карточка вернулась в повторение');}));
   $('#go').addEventListener('click',()=>{const d=shuffle(due.slice(0,120));const q=[];const step=nw.length?Math.max(1,Math.floor(d.length/(nw.length+1))):0;let k=0;for(let i=0;i<d.length;i++){q.push(d[i]);if(step&&(i+1)%step===0&&k<nw.length)q.push(nw[k++]);}while(k<nw.length)q.push(nw[k++]);startReview('review',q);});
   $('#hard').addEventListener('click',()=>startReview('hard',shuffle(hard).slice(0,40)));
   const mxb=$('#mist');if(mxb)mxb.addEventListener('click',()=>startReview('mist',shuffle(mxIds()).slice(0,30)));
-  $('#more').addEventListener('click',()=>{const extra=newIds(newLeft()+10).slice(nw.length);if(!extra.length){toast('Новых карточек в выбранных юнитах больше нет — добавь ещё юнит.');return;}startReview('review',extra);});
+  $('#more').addEventListener('click',()=>{const extra=newIds(newLeft()+10).slice(nw.length);if(!extra.length){toast('Новых карточек в выбранных темах больше нет, начни ещё одну тему.');return;}startReview('review',extra);});
 }
 /* «Медицинский английский»: a short session of cards marked "md":1 in units.json (see review/out_u_data.py).
    Cards come from started/known units; if they hold fewer than n unseen/due ones, it tops up from the next units on the route (A2 first),
@@ -39,7 +39,7 @@ function vTest(app){
   if(QZ&&!QZ.uid){app.innerHTML='<div class="row" style="margin-bottom:10px"><button class="btn ghost" id="endQ">← Выйти из теста</button></div><div id="quizBox"></div>';$('#endQ').addEventListener('click',()=>{QZ=null;vTest(app);});renderQuiz($('#quizBox'));return;}
   const myU=u=>!!(P.us[u.id]&&(P.us[u.id].on||P.us[u.id].kn)),mine=()=>TS.mine!=null?TS.mine:U.some(myU);
   if(!TS.secs.size){const st=SECS.filter(s=>s.units.some(myU));(st.length?st:SECS).forEach(s=>TS.secs.add(s.en));}
-  app.innerHTML=`<h1>Смешанный тест</h1><p class="lead">Задания из выбранных разделов вперемешку. В конце — разбор ошибок и список юнитов, которые стоит повторить.</p>
+  app.innerHTML=`<h1>Смешанный тест</h1><p class="lead">Задания из выбранных разделов вперемешку. В конце — разбор ошибок и список тем, которые стоит повторить.</p>
   <section class="panel mc ts-go"><div class="field"><label>Сколько вопросов</label><div class="seg">${[10,20,30,50].map(n=>`<button class="chip ${TS.n===n?'on':''}" data-n="${n}">${n}</button>`).join('')}</div></div>
   <button class="btn pri big" id="startT">Начать тест</button><p class="small muted" id="tinfo"></p></section>
   <h2 class="t">Что войдёт в тест</h2><section class="panel">
@@ -56,7 +56,7 @@ function vTest(app){
   $$('[data-n]',app).forEach(b=>b.addEventListener('click',()=>{TS.n=+b.dataset.n;vTest(app);}));
   $('#all').addEventListener('click',()=>{TS.mine=false;SECS.forEach(s=>TS.secs.add(s.en));vTest(app);});
   $('#none').addEventListener('click',()=>{TS.secs.clear();TS.secs.add('__none__');vTest(app);});
-  $('#mine').addEventListener('click',()=>{TS.mine=U.some(myU);TS.secs.clear();SECS.filter(s=>s.units.some(myU)).forEach(s=>TS.secs.add(s.en));if(TS.secs.size<1){toast('Пока нет начатых юнитов');SECS.forEach(s=>TS.secs.add(s.en));}vTest(app);});
+  $('#mine').addEventListener('click',()=>{TS.mine=U.some(myU);TS.secs.clear();SECS.filter(s=>s.units.some(myU)).forEach(s=>TS.secs.add(s.en));if(TS.secs.size<1){toast('Пока нет начатых тем');SECS.forEach(s=>TS.secs.add(s.en));}vTest(app);});
   $('#self').addEventListener('change',e=>{TS.self=e.target.checked;});$('#gen').addEventListener('change',e=>{TS.gen=e.target.checked;});
   $('#startT').addEventListener('click',()=>{const us=units();if(!us.length){toast('Выбери хотя бы один раздел и уровень');return;}
     QZ={items:quizItems(us,TS.n,TS.self,TS.gen),i:0,phase:'q',log:[],title:'Смешанный тест'};vTest(app);window.scrollTo(0,0);});
@@ -70,7 +70,7 @@ function verbForms(s){return s.split(/\s*\/\s*/).flatMap(x=>{const m=x.match(/^(
 let SQ='';
 function vSearch(app){
   app.innerHTML=`<h1>Поиск по грамматике</h1><input class="inp" id="sq" placeholder="Например: since, пассив, used to, 12" value="${esc(SQ)}" autocomplete="off"><div class="sres" id="sres" style="margin-top:10px"></div>`;
-  const inp=$('#sq');const run=()=>{if(!inp.isConnected)return;SQ=inp.value;const q=SQ.trim().toLowerCase();const out=$('#sres');if(q.length<2&&!/^\d+$/.test(q)){out.innerHTML='<p class="muted">Введи слово, конструкцию или номер юнита.</p>';return;}
+  const inp=$('#sq');const run=()=>{if(!inp.isConnected)return;SQ=inp.value;const q=SQ.trim().toLowerCase();const out=$('#sres');if(q.length<2&&!/^\d+$/.test(q)){out.innerHTML='<p class="muted">Введи слово, конструкцию или номер темы.</p>';return;}
     const hits=[];for(const u of U){let score=0,snip='';if(u.id.toLowerCase()===q)score+=100;const hay=[[u.t,30],[u.r,25],[u.k,8]];for(const [t,w] of hay)if(plain(t).toLowerCase().includes(q)){score+=w;snip=snip||plain(t);}
       for(const p of u.p){if(plain(p.h).toLowerCase().includes(q)){score+=6;snip=snip||plain(p.h);}for(const [en,ru] of p.e)if((plain(en)+' '+ru).toLowerCase().includes(q)){score+=2;if(!snip)snip=plain(en)+' — '+ru;}}
       if(u.sw.some(w=>w.toLowerCase().includes(q)))score+=5;if(score)hits.push({u,score,snip});}
@@ -87,7 +87,7 @@ function vPrefs(app){
   /* groups by what the learner wants to change; on a computer they stand in two columns */
   const sec=(ic,t,h)=>`<section class="pf"><h2 class="t">${tl(ic)}${t}</h2><div class="panel">${h}</div></section>`;
   app.innerHTML=`<h1>Настройки</h1><div class="pfs">
-  ${sec('review','Занятия',`<div class="field"><label>Новых карточек в день</label><div class="seg">${[5,10,15,20,30,50].map(n=>`<button class="chip ${P.m.newPerDay===n?'on':''}" data-np="${n}">${n}</button>`).join('')}</div><span class="small muted">Новые берутся из юнитов, которые ты начал или добавил в повторение.</span></div>
+  ${sec('review','Занятия',`<div class="field"><label>Новых карточек в день</label><div class="seg">${[5,10,15,20,30,50].map(n=>`<button class="chip ${P.m.newPerDay===n?'on':''}" data-np="${n}">${n}</button>`).join('')}</div><span class="small muted">Новые берутся из тем, которые ты начал или добавил в повторение.</span></div>
   ${prefsGoalHTML()}
   <div class="field"><label>Насколько надёжно помнить</label><div class="seg two">${[[0.85,'85%','меньше повторов'],[0.9,'90%','баланс'],[0.95,'95%','максимум']].map(([v,l,x])=>`<button class="chip ${retention()===v?'on':''}" data-rt="${v}"><b>${l}</b><small>${x}</small></button>`).join('')}</div><span class="small muted">90% — лучший баланс: на 95% повторений станет почти вдвое больше.</span></div>
   ${prefsV6HTML()}`)}
@@ -105,7 +105,7 @@ function vPrefs(app){
   ${sec('stats','Прогресс',`<p style="margin-top:0"><b>Где хранится:</b> ${syncTxt}</p>
    <div class="row"><button class="btn" id="exp">Скопировать прогресс</button><button class="btn" id="imp">Вставить прогресс</button>${window.EGU_SITE?'<button class="btn" id="bkSave">Сохранить в файл</button>':''}<label class="btn" style="cursor:pointer">Загрузить из файла<input type="file" id="bkLoad" accept=".json,application/json" hidden></label><button class="btn" id="reset" style="color:var(--bad)">Сбросить всё</button></div>
    <textarea class="inp" id="io" style="margin-top:12px" placeholder="Здесь появится код прогресса для копирования — или вставь сюда код с другого устройства и нажми «Вставить прогресс»."></textarea>`)}
-  ${sec('units','О тренажёре',`<div class="small"><p style="margin-top:0">Структура юнитов повторяет учебник <i>English Grammar in Use</i> (5-е изд., Р. Мёрфи), но все объяснения на русском, примеры, карточки и тесты написаны заново специально для этого тренажёра — это не копия книги. Полные упражнения и ключи ищи в самом учебнике.</p>
+  ${sec('units','О тренажёре',`<div class="small"><p style="margin-top:0">Порядок тем повторяет учебник <i>English Grammar in Use</i> (5-е изд., Р. Мёрфи), но все объяснения на русском, примеры, карточки и тесты написаны заново специально для этого тренажёра — это не копия книги. Полные упражнения и ключи ищи в самом учебнике.</p>
    <p>Карточки: ${Object.keys(CARD).filter(k=>!k.startsWith('w:')).length}. Примеров с озвучкой: ${U.reduce((a,u)=>a+u.p.reduce((b,p)=>b+p.e.length,0),0)}. Фраз в записи: ${AUD.idx?Object.keys(AUD.idx).length:'загружаются…'}. Неправильных глаголов: ${VERBS.length}.</p><p class="muted" style="margin-bottom:0">Горячие клавиши в карточках: Enter — проверить, 1–4 — оценка.</p></div>`)}</div>`;
   {const rtB=$$('[data-rt]',app),retSeg=rtB.length?rtB[0].closest('.seg'):null;/* 1st group of data-rt chips = retention, 2nd = speech rate */
   rtB.forEach(b=>b.addEventListener('click',()=>{const v=+b.dataset.rt;if(b.closest('.seg')===retSeg)P.m.retention=v;else P.m.rate=v;touchMeta();vPrefs(app);}));}

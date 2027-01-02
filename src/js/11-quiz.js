@@ -12,13 +12,20 @@ function quizItems(units,n,self=true,gen=true){
   let gi=Math.max(0,ng);while(out.length<n&&gi<gpool.length)out.push(gpool[gi++]);
   return shuffle(out);
 }
+/* the test of a topic asks about the rule, not about sentences that have just been seen: it takes the second sentences of the cards (content/twins*.txt) and two phrases
+   to put together from words. What is missing is filled from the cards and examples themselves */
+function unitQuiz(u,n=12){const by={g:[],c:[],e:[],t:[]};
+  shuffle(u.c.filter(c=>c.y!=='q'&&!isSusp(c.id))).forEach(c=>{const L=TWN&&TWN[c.id]||[],i=Math.floor(Math.random()*L.length),x=CARD['w:'+c.id+':'+i];if(x&&by[x.y])by[x.y].push(x.id);});
+  const out=shuffle((u.xb||[]).map(c=>c.id)).slice(0,2),T=Object.keys(by);for(let k=0;out.length<n&&T.some(t=>by[t].length);k++){const t=T[k%4];if(by[t].length)out.push(by[t].pop());}
+  if(out.length<n){const have=new Set(out.map(parentOf));out.push(...quizItems([u],n*2).filter(id=>!have.has(id)).slice(0,n-out.length));}
+  return shuffle(out);}
 function startQuiz(box,items,meta){QZ=Object.assign({items,i:0,phase:'q',log:[]},meta);if(meta&&meta.uid)UNIT_QZ[meta.uid]=QZ;renderQuiz(box);}
 function quizCommit(q,c){
   const r=q.cur;if(!r||r.logged)return;r.logged=1;const ok=!!(r.ok||r.ov);
   if(q.diag){q.log.push({cid:c.id,ok,given:r.given});return;}
   if(!ok){mxAdd(c.id);irrMiss(c,r);dkAdd(c,r);}
   qlog(q,{cid:c.id,ok,given:r.given});
-  const pid=parentOf(c.id);if(pid!==c.id){const us=P.us[c.u]||(P.us[c.u]={});(us.tw||(us.tw={}))[pid]=+c.id.split(':')[2]+1;}
+  const pid=parentOf(c.id);if(pid!==c.id&&!q.uid){const us=P.us[c.u]||(P.us[c.u]={});(us.tw||(us.tw={}))[pid]=+c.id.split(':')[2]+1;}
   if(!ok&&!c.gen){const st=P.c[pid];if(st){P.c[pid]=schedule(st,1);}}
 }
 function renderQuiz(box){
@@ -74,22 +81,26 @@ function quizDone(q,box){
   let kcNote='';
   if(q.mc){if(!q.mcN)q.mcN=msCheckDone(q);kcNote=q.mcN;}
   if(q.kc&&q.units&&!q.kcDone){q.kcDone=1;for(const id of q.units){const lg=q.log.filter(x=>CARD[x.cid]&&CARD[x.cid].u===id);const ok=lg.filter(x=>x.ok).length;const s2=P.us[id]||(P.us[id]={});
-    if(lg.length&&ok>=lg.length-1){s2.kn=2;s2.kd=today();kcNote+=`<p class="ok-t"><b>✓ ${esc(unitLabel(UB[id]))} — юнит подтверждён как знакомый.</b></p>`;}else{s2.kn=0;kcNote+=`<p class="bad-t"><b>${esc(unitLabel(UB[id]))} вернулся в план</b> — есть ошибки, юнит стоит пройти.</p>`;}touchUnit(id);}}
+    if(lg.length&&ok>=lg.length-1){s2.kn=2;s2.kd=today();kcNote+=`<p class="ok-t"><b>✓ ${esc(unitLabel(UB[id]))} — тема подтверждена как знакомая.</b></p>`;}else{s2.kn=0;kcNote+=`<p class="bad-t"><b>${esc(unitLabel(UB[id]))} снова в плане</b>: есть ошибки, тему стоит пройти.</p>`;}touchUnit(id);}}
   const ok=q.log.filter(x=>x.ok).length,pct=Math.round(ok/q.items.length*100);
   if(!q.dsv){q.dsv=1;duelDone(q,pct);}
   if(q.uid){const us=P.us[q.uid]||{};us.q=Math.max(us.q||0,pct);P.us[q.uid]=us;touchUnit(q.uid);}
   const wrong=q.log.filter(x=>!x.ok);
+  if(q.plan)planDone(q.pi); // before the button: «Итог дня» or «Следующий шаг»
   const byU={};wrong.forEach(x=>{const u=CARD[x.cid].u;byU[u]=(byU[u]||0)+1;});
   const recs=Object.entries(byU).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([uid,n])=>`<a class="chip" href="${unitHash(UB[uid])}">${esc(unitLabel(UB[uid]))} · ${n}</a>`).join(' ');
-  box.innerHTML=`<div class="sess"><div class="done panel"><div class="acc ${pct>=90?'ok':pct>=70?'mid':'bad'}">${pct}%</div>${kcNote}<p class="muted">${ok} из ${q.items.length} верно${pct>=90?' — отлично!':pct>=70?' — хороший результат.':' — стоит повторить теорию и карточки.'}</p>${q.uid?msSessionNote(UB[q.uid]):''}${q.ms&&q.units?q.units.map(id=>UB[id]?msSessionNote(UB[id]):'').join(''):''}
-    ${recs&&!q.uid?`<p style="margin-top:14px"><b>Повторить:</b></p><div class="chips" style="justify-content:center">${recs}</div>`:''}
-    <div class="row" style="justify-content:center;margin-top:16px">${wrong.length?`<button class="btn pri" id="wrongCards">Отработать ошибки · ${wrong.length}</button>`:''}<button class="btn" id="qAgain">Новый тест</button></div>${q.uid?duelMixHTML(q.uid):''}</div>
-    ${wrong.length?`<div class="panel qlist" style="margin-top:16px"><h3 style="font-size:19px;margin:0 0 4px">Разбор ошибок</h3>${wrong.map(x=>{const c=CARD[x.cid];return `<div class="qi"><div class="small muted">${esc(unitLabel(UB[c.u]))} · ${typeLabel(c)}</div><div>${md(c.f)}</div>${c.ru?`<div class="small muted">${esc(c.ru)}</div>`:''}<div class="small"><span class="muted">Твой ответ:</span> ${x.given?`<del class="dl">${esc(x.given)}</del>`:'—'}</div><div class="small"><b>Верно:</b> ${esc(ansOf(c))}</div>${c.x?`<div class="small muted">${md(c.x)}</div>`:''}</div>`;}).join('')}</div>`:''}</div>`;
+  const u=q.uid&&UB[q.uid],w=wrong.length,pass=pct>=70,k=u?!pass&&!(P.us[u.id]||{}).th?'theory':stgAfter(u,'quiz'):'';
+  const fix=c=>w?`<button class="btn ${c}" id="wrongCards">Отработать ошибки · ${w}</button>`:'',next=c=>`<button class="btn ${c}" id="qNextSt">${stgLabel(u,k)}</button>`,again=c=>`<button class="${c}" id="qAgain">Новый тест</button>`;
+  const act=q.plan?planNextBtn()+fix(''):u?(pass||!w?next('pri big')+fix(''):fix('pri big')+next(''))+again('lnk'):w?fix('pri big')+again('btn'):again('btn pri big');
+  const note=`${kcNote}${u?msSessionNote(u):''}${q.ms&&q.units?q.units.map(id=>UB[id]?msSessionNote(UB[id]):'').join(''):''}`;
+  const fold=more('Мои ошибки',w,wrong.map(x=>errHTML(CARD[x.cid],x.given,!u)).join(''),true)+(recs&&!u?more('Какие темы повторить','',`<div class="chips">${recs}</div>`):'')+(u?duelMixHTML(u.id):'');
+  box.innerHTML=`<div class="sess">${finHTML({p:q.plan?null:pct,t:q.plan?'Шаг выполнен':finT(pct),l:`Верно ${ok} из ${q.items.length}.`,n:note,a:act,m:fold})}</div>`;stgSync(u);
   if(!q.dayLogged){q.dayLogged=1;logDay('q');}
   $$('[data-mix]',box).forEach(b=>b.addEventListener('click',()=>{const [l,ids]=contrastOf(q.uid)[+b.dataset.mix];QZ=contrastQuiz(l,ids);renderQuiz(box);window.scrollTo(0,0);}));
+  {const nx=$('#qNextSt',box);if(nx)nx.addEventListener('click',()=>stgGo(u,k));}
   const wc=$('#wrongCards',box);if(wc)wc.addEventListener('click',()=>{const t=today();const wid=[...new Set(wrong.map(x=>parentOf(x.cid)))];wid.forEach(id=>{const st=P.c[id];P.c[id]=!st?[t,0,250,0,0,t]:(st[0]<=t&&st[5]===t)?st:schedule(st,1);touchUnit(CARD[id].u);});toast('Ошибки добавлены в повторение');startReview('review',shuffle(wid));});
-  const qa=$('#qAgain',box);if(qa)qa.addEventListener('click',()=>{if(q.uid){QZ=null;delete UNIT_QZ[q.uid];VIEW.tab='quiz';vUnit($('#app'));}else if(q.weak){QZ=null;vWeak($('#app'));}else if(q.duel){QZ=null;render();}else{QZ=null;vTest($('#app'));}window.scrollTo(0,0);});
-  if(q.plan){planDone(q.pi);const qa2=$('#qAgain',box);if(qa2)qa2.outerHTML=planNextBtn();bindPlanNext(box);sceneStep(box);}
+  const qa=$('#qAgain',box);if(qa)qa.addEventListener('click',()=>{if(q.uid){delete UNIT_QZ[q.uid];stgGo(UB[q.uid],'quiz');return;}else if(q.weak){QZ=null;vWeak($('#app'));}else if(q.duel){QZ=null;render();}else{QZ=null;vTest($('#app'));}window.scrollTo(0,0);});
+  if(q.plan){bindPlanNext(box);sceneStep(box);}
   updateBadge();
 }
 

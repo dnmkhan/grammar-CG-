@@ -18,6 +18,7 @@ if os.path.exists(_HEAR):
     EXTRA['hear'] = json.loads(open(_HEAR, encoding='utf-8').read().split('EXTRA.hear=', 1)[1].rstrip().rstrip(';').replace('<\\/', '</'))
 PREFS_SAMPLE = "Hello! I've been learning English grammar for three weeks, and it's getting easier."
 
+NOTE = re.compile(r'\s*\((?:[^()]*[А-Яа-яЁё][^()]*|not\b[^()]*|=[^()]*|AmE[^()]*|BrE[^()]*)\)\s*$')   # = mkCloze() in src/js/10-generated-items.js
 RX_PAREN = re.compile(r'\s*\((?:not|BrE|AmE)[^)]*\)\s*')
 def plain(s): return str(s or '').replace('**', '')
 def say_text(s): return RX_PAREN.sub(' ', plain(s)).strip()          # = say() transform
@@ -47,6 +48,12 @@ for u in units:
                     add(en, pk, 'cell')
     for w, r, why in u['m']:
         add(r, pk, 'mist')
+    # what the steps of the lesson say (src/js/08b-lesson-steps.js): an example without its note, the sentence of a check, the right sentence of a slip
+    L = [NOTE.sub('', e[0]) for p in u['p'] for e in p['e']] + [p['q']['s'][0] for p in u['p'] if 's' in p.get('q', {})]
+    L += [re.sub(r'\s*\([^()]*[\u0400-\u04FF][^()]*\)', '', plain(r).split(' / ')[0]) for w, r, why in u['m']]
+    for t in L:
+        if re.search(r'[a-z]', t, re.I) and not re.search(r'[\u0400-\u04FF/→…\[\]=]|\.\.\.|___', t):
+            add(t, pk, 'step')
     for c in u['c']:
         full = c.get('full') or (c['a'][0] if c['y'] in ('t', 'e') else None)
         if full:

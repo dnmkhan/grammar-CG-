@@ -476,18 +476,18 @@ a35bd80a | Arman catched a bad cold last winter. | Arman caught a bad cold last 
 
 ## A2
 f594269e | Be quiet! The baby ___ (sleep). | is sleeping | Be quiet! — ребёнок спит прямо сейчас → is sleeping.
-bac8da11 | My aunt ___ (work) at this school since 2010. | has worked // has been working | since 2010 — период до сейчас → has worked или has been working.
+bac8da11 | My aunt ___ (work) at this school since 2010. | has worked // has been working | since 2010 — период до этой минуты → has worked или has been working.
 0806d3dd | By the time the ambulance came, the pain ___ (already / stop). | had already stopped // had stopped already | Боль прошла раньше приезда скорой → Past perfect: had already stopped.
 e067a0b0 | I ___ my leg, so I can't play football this month. | have broken // had broken // was breaking | Результат сейчас (играть не могу) → Present perfect: have broken.
 7dfd9530 | I ___ down the stairs when I slipped and fell. | was running // ran // have run | Бег был в процессе, когда поскользнулся → was running.
 5c1f3fba | Моя сестра преподаёт химию в школе. | My sister teaches chemistry {at|in} {a |}school. // My sister teaches chemistry {at|in} {a|the} school. | Постоянная работа → Present simple, he / she + -s: teaches.
 e5f2d806 | Он работал в банке пять лет, а потом ушёл. | He worked {in|at|for} a bank for five years {and then|then|but then} {|he }{left|quit}. | Период закончился (потом ушёл) → Past simple: worked for five years.
 342dd9ba | У неё красные глаза, потому что она плакала. | {Her eyes are red|She has red eyes|She's got red eyes|She has got red eyes} because {she's been|she has been|she was} crying. | Следы недавнего процесса видны сейчас → has been crying.
-7873cd30 | We are waiting for the doctor since nine o'clock. | {We've|We have} been waiting for the doctor since nine o'clock. // {We've|We have} waited for the doctor since nine o'clock. | since nine — период до сейчас → have been waiting.
+7873cd30 | We are waiting for the doctor since nine o'clock. | {We've|We have} been waiting for the doctor since nine o'clock. // {We've|We have} waited for the doctor since nine o'clock. | since nine — период до этой минуты → have been waiting.
 f0d8f8fd | Aidar has moved to a new flat last month. | Aidar moved to a new flat last month. // Last month Aidar moved to a new flat. | last month — законченное время → Past simple: moved.
-86412bab | It ___ since early morning, and the streets are flooded. | has been raining // is raining // rained | since early morning — дождь начался утром и тянется до сейчас → has been raining.
+86412bab | It ___ since early morning, and the streets are flooded. | has been raining // is raining // rained | since early morning — дождь начался утром и тянется до сих пор → has been raining.
 7002a27a | I ___ (drive) when you texted me, so I didn't reply. | was driving | Был за рулём в момент сообщения, процесс → was driving.
-697d6464 | Мы никогда не ели суши. | {We've|We have} never {eaten|had|tried|tasted} sushi{| before}. | Опыт за всю жизнь до сейчас → Present perfect: have never eaten.
+697d6464 | Мы никогда не ели суши. | {We've|We have} never {eaten|had|tried|tasted} sushi{| before}. | Опыт за всю жизнь до этой минуты → Present perfect: have never eaten.
 
 ## A3
 0a18e0c1 | The last bus to the airport ___ (leave) at 11:40 tonight. | leaves // will leave // is leaving | Автобус идёт по расписанию → Present simple: leaves.

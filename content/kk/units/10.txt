@@ -1,10 +1,8 @@
-= Continuous — важен сам процесс (как долго, чем занимался), закончен он или нет. Simple — важен результат: что сделано, сколько, сколько раз.
-> «Не істеп жүрдің, қанша уақыт?» десе — Continuous. «Не бітті, қаншасы дайын, неше рет?» десе — Simple.
 = Процесс / как долго → have been + V-ing
 > Не істеп жүрсің, қанша уақыттан бері → have been + V-ing
 = Результат / сколько / сколько раз → have + V3
 > Не бітті, қаншасы, неше рет → have + V3
-= Процесс vs результат
+= Процесс или результат
 > «Істеп жүрмін» бе, «істеп қойдым» ба
 = Continuous (have been doing) говорит о самой деятельности: чем ты занимался, сколько времени, какие следы остались (устал, руки грязные). Simple (have done) говорит о результате: что готово, сколько сделано.
 > I've been cleaning десең, немен айналысқаныңды айтасың: шаршадың, қолың кір, бітті ме, жоқ па — бәрібір. I've cleaned десең, «жинап қойдым» дейсің: үй тап-таза, дайын.
@@ -30,7 +28,7 @@
 > Who**'s eaten** all my biscuits? (түгі қалмаған)
 = Кто съел всё моё печенье?
 > Печеньемнің бәрін кім жеп қойды?
-= Как долго vs сколько / сколько раз
+= Как долго или сколько (раз)
 > «Қанша уақыт?» па, «неше рет?» пе
 = How long → continuous. How much / how many / how many times → simple (законченные порции результата).
 > How long → көбіне -ing. How much / how many / how many times → simple, өйткені дайынын санап тұрсың.
@@ -84,7 +82,7 @@
 > want пен mean: I've been wanting / I've been meaning to tell you.
 = all morning — важна длительность и само занятие → have been writing.
 > Таң бойы немен айналысқанын айтып тұр → have been writing.
-= all morning до сейчас → Present perfect continuous, а не Present continuous.
+= all morning до этой минуты → Present perfect continuous, а не Present continuous.
 > am writing — тек «қазір жазып отырмын». Ал «таң бойы» болса → have been writing.
 = После been нужна форма с -ing: writing.
 > been тұр ғой, -ing қос: writing.
@@ -98,7 +96,7 @@
 > Қашаннан бері таниды, соны сұрап тұр. know-ға -ing қоспаймыз → have you known.
 = know не ставится в continuous.
 > know-ға -ing қоспаймыз: have you known.
-= How long до сейчас → Present perfect, а не Present simple.
+= How long до сих пор → Present perfect, а не Present simple.
 > «Қашаннан бері?» деп сұрап тұр, do жетпейді → have you known.
 = Бутылка пуста, молока не осталось — важен результат → has drunk.
 > Бөтелке бос, сүт қалмаған. Біреу ішіп қойған → has drunk.
@@ -116,7 +114,7 @@
 > Күні бойы үй жинап жүрмін, бірақ әлі бітірген жоқпын.
 = «Весь день» — процесс (have been cleaning); результата ещё нет → haven't finished yet.
 > «Күні бойы жинап жүрмін» → have been cleaning. «Әлі бітірген жоқпын» → haven't finished yet.
-= all day до сейчас → Present perfect continuous: I've been cleaning.
+= all day до этой минуты → Present perfect continuous: I've been cleaning.
 > I'm cleaning — тек дәл қазір. «Күні бойы» болса: I've been cleaning.
 = После been нужна форма с -ing: cleaning.
 > been тұр ғой, -ing қос: cleaning.
@@ -130,11 +128,11 @@
 > Сұрағанда have алға шығады: have you read.
 = have (= иметь, владеть) — глагол состояния, только simple: I've had.
 > «Менде бар» деген have-ке -ing қоспаймыз: I've had.
-= for + до сейчас → Present perfect: I've had.
+= for + до сих пор → Present perfect: I've had.
 > I have — «қазір бар». «Екі жылдан бері» болса: I've had.
 = five times — сколько раз → Present perfect simple: She's visited.
 > Бес рет барыпты, санап тұр → She's visited.
-= this year до сейчас + количество раз → Present perfect: has visited.
+= this year до этой минуты + количество раз → Present perfect: has visited.
 > She visits — «барып тұрады». Ал мұнда биыл бес рет барып үлгерген → has visited.
 = three … so far — количество, результат → Present perfect simple: have taken.
 > Үшеуін толтырып қойған, санап тұр → have taken.
@@ -146,7 +144,7 @@
 > Бірінші курстан бері бар. «Менде бар» деген have-ке -ing қоспаймыз → have had.
 = have в значении «иметь» не ставят в continuous.
 > «Менде бар» десең, having болмайды: have had.
-= since + до сейчас → Present perfect: have had.
+= since + до сих пор → Present perfect: have had.
 > I have — «қазір бар». «Бірінші курстан бері» болса → have had.
 = four episodes — количество, результат → Present perfect simple: we've watched.
 > Төрт серия көріп тастапты, санап тұр → we've watched.
@@ -158,7 +156,7 @@
 > Түстен бері оқып отыр, керегін әлі таппаған → have been reading.
 = have read — о результате («прочитал»), а работа не закончена → have been reading.
 > have read — «оқып шықтым», бітті. Ал ол әлі іздеп отыр → have been reading.
-= Present continuous не выражает «весь день до сейчас» → have been reading.
+= Present continuous не выражает «весь день до этой минуты» → have been reading.
 > am reading — тек дәл қазір. «Түстен бері» болса → have been reading.
 = Сколько уже сделано (three, so far) — важен результат → Present perfect simple: I've written.
 > Осы аптада үшеуін жазып қойған, санап тұр → I've written.
@@ -190,5 +188,13 @@
 > Күні бойы жазумен болған → have been + -ing.
 = Результат выразили бы simple с количеством; all day — длительность.
 > Дайынын айтса, I've written three chapters дер еді. Ал all day — «күні бойы».
-= Continuous: how long, for, since, all day · Simple: how much, how many, how many times, already, so far, (число)
-> Continuous: how long, for, since, all day · Simple: how much, how many, how many times, already, so far, (сан)
+= Смотри! Я покрасил дверь. Теперь она зелёная.
+> Қарашы! Есікті бояп қойдым. Енді жасыл.
+= Дверь уже зелёная, важен результат: have painted. have been painting — о самом процессе.
+> Есік жасыл болып тұр, нәтижесі маңызды: have painted. have been painting — қалай өткені туралы.
+= four times — считаем, сколько раз: have played. Для счёта -ing не берём.
+> four times — неше рет екенін санап тұрмыз: have played. Санағанда -ing алмаймыз.
+= know не ставят с -ing. since school — до сих пор, поэтому have known.
+> know-ға -ing қосылмайды. since school — әлі күнге дейін, сондықтан have known.
+= Continuous — про сам процесс: что делали и как долго. Simple — про результат: что готово, сколько, сколько раз.
+> «Не істеп жүрдің, қанша уақыт?» десе — Continuous. «Не бітті, қаншасы дайын, неше рет?» десе — Simple.

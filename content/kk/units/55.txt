@@ -54,8 +54,8 @@
 > Бізді бір сағат күттірді.
 = Мне не разрешали гулять допоздна.
 > Маған түнге дейін қыдыруға рұқсат бермейтін.
-= «Я хочу, чтобы ты пришёл» → I want you to come (НЕ I want that you come). «Заставил меня ждать» → made me wait (без to).
-> «Келгеніңді қалаймын» → I want you to come (I want that you come ЕМЕС). «Күттірді» → made me wait (to жоқ). Біздегі «-тыр, -дір» ағылшында жеке сөз — make.
+= «Я хочу, чтобы ты пришёл» → I want you to come (не I want that you come). «Заставил меня ждать» → made me wait (без to).
+> «Келгеніңді қалаймын» → I want you to come (I want that you come емес). «Күттірді» → made me wait (to жоқ). Біздегі «-тыр, -дір» ағылшында жеке сөз — make.
 = «Мама попросила, чтобы я позвонил» → Mum asked me to call (не asked me that I call).
 > «Анам звондашы деді» → Mum asked me to call (asked me that I call емес).
 = «Он не дал мне закончить» → He didn't let me finish (не didn't give me to finish).
@@ -184,8 +184,6 @@
 > makes me тұр ғой, -ing керек емес: feel.
 = make + кто-то без предлога: makes me feel.
 > me-нің алдында to керек емес: makes me feel.
-= «Я хочу, чтобы ты помог» — по-русски через «чтобы», а в английском проще: want + кто-то + to: I want you to help. Исключения — make и let без to.
-> «Көмектескеніңді қалаймын» дейміз, «-ің» жалғауы кім екенін айтып тұр. Ағылшында оны жеке сөзбен қоясың: want + кім + to: I want you to help. Тек make пен let-ке to керек емес.
 = Я хочу, чтобы ты мне помог. Родители разрешают мне гулять допоздна.
 > Маған көмектескеніңді қалаймын. Ата-анам түнге дейін қыдыруыма рұқсат береді.
 = My mum wants me to be a doctor. Кто хочет?
@@ -208,3 +206,11 @@
 > make someone do = біреуге істету.
 = make someone do = заставить.
 > make someone do = «істетті», өздері сұраған жоқ.
+= allow + кто-то + to + глагол: allow students to use phones. Так же advise, remind, warn, persuade, tell.
+> allow + кім + to + етістік: allow students to use phones. advise, remind, warn, persuade, tell де солай.
+= want + кого + to + глагол. Слово that здесь не ставят.
+> want + кімнің + to + етістік. Мұнда that қоймайды.
+= После let глагол без to и без -ing: let me go.
+> let-тен кейін to да, -ing де жоқ: let me go.
+= В одиночку не справиться, и ты просишь друга: «Хочу, чтобы ты помог». По-русски нужно «чтобы», а в английском его нет: сразу называешь человека, потом to help.
+> Жалғыз өзің үлгермейсің, досыңа: «Көмектескеніңді қалаймын», — дейсің. Ағылшынша бұл оңай: алдымен кім екенін айтасың, сосын to help.

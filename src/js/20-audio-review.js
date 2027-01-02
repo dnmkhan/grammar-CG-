@@ -34,7 +34,7 @@ function vAudio(app){
   $$('[data-apm]',app).forEach(b=>b.addEventListener('click',()=>{m.apMode=b.dataset.apm;touchMeta();vAudio(app);}));
   $$('[data-aps]',app).forEach(b=>b.addEventListener('click',()=>{m.apSrc=b.dataset.aps;touchMeta();vAudio(app);}));
   $$('[data-apn]',app).forEach(b=>b.addEventListener('click',()=>{m.apN=+b.dataset.apn;touchMeta();vAudio(app);}));
-  $('#apGo',app).addEventListener('click',()=>{const list=apItems(units,mode,n);if(!list.length){toast('Пока нет подходящих фраз — начни любой юнит');return;}
+  $('#apGo',app).addEventListener('click',()=>{const list=apItems(units,mode,n);if(!list.length){toast('Пока нет подходящих фраз — начни любую тему');return;}
     AP={list,i:0,mode,playing:false,phase:'',done:0};apRender(app);apRun(app);});
 }
 function apRender(app){

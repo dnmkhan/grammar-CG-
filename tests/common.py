@@ -15,3 +15,21 @@ def _plain_spaces(cls, name):
     setattr(cls, name, f)
 for _c in (Page, Locator, ElementHandle):
     for _n in ('inner_text', 'text_content'): _plain_spaces(_c, _n)
+
+async def step(pg, t, start=True):
+    """A step of an open topic («Урок», «Карточки», «Тест», «Аудио», «Речь»): its place in the line of five, then the button of its start card."""
+    await pg.wait_for_selector('.stp'); await pg.click(f'.stp button[data-t="{t}"]')
+    if start: await pg.click('#stGo')
+
+async def ls_answer(pg, right=True):
+    """Answers the task of the lesson that is on the screen: by the options, by the words or by typing."""
+    c = (await pg.evaluate('window.__eguLs()'))['c']
+    if c.get('gt'):
+        ws, used = c['a'][0].replace('*', '').split(), []
+        if not right: ws = ws[:-1] + [next((w for w in c['gt'] if w not in ws), ws[0])] if len(c['gt']) > len(ws) else ws[::-1]
+        for w in ws:
+            i = next(i for i, x in enumerate(c['gt']) if x == w and i not in used); used.append(i); await pg.click(f'[data-gt="{i}"]')
+        await pg.click('#lqChk')
+    elif c['y'] == 'c': await pg.click(f'.opt[data-o="{c["k"] if right else (c["k"] + 1) % len(c["o"])}"]')
+    else: await pg.fill('#lqIn', c['a'][0].replace('*', '') if right else 'wrong'); await pg.click('#lqChk')
+    await pg.wait_for_selector('.fc.flipped')

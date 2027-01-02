@@ -1,13 +1,13 @@
 import os, sys
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
 sys.path.insert(0,HERE)
-from common import CHROME
+from common import CHROME, step
 import asyncio, json
 from playwright.async_api import async_playwright
 B='http://127.0.0.1:8766/index.html'
-async def tab(pg,sel):
-    if await pg.query_selector('body.focus'): await pg.click('[data-fxx]')   # the practice screen hides the tabs: leave it first
-    await pg.click(sel)
+async def tab(pg,t,start=True):
+    if await pg.query_selector('body.focus'): await pg.click('[data-fxx]')   # the practice screen hides the line of steps: leave it first
+    await step(pg,t,start)
 async def main():
     errs=[]
     async with async_playwright() as p:
@@ -16,7 +16,7 @@ async def main():
         await ctx.route(lambda u:'fonts.g' in u, lambda r:r.abort())
         pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
         pg.on('console',lambda m:m.type=='error' and 'favicon' not in m.text and errs.append('console: '+m.text))
-        await pg.goto(B+'#u-12'); await pg.wait_for_selector('.tabs'); await tab(pg,'.tabs button[data-t="cards"]'); await pg.wait_for_selector('.fc')
+        await pg.goto(B+'#u-12'); await tab(pg,'cards'); await pg.wait_for_selector('.fc')
         seq=[]
         for i in range(40):
             if not await pg.query_selector('.fc'): break
@@ -45,7 +45,7 @@ async def main():
         st=await pg.evaluate("()=>{const p=JSON.parse(localStorage.getItem('egu5.progress.v1'));const e=p.us['12'].e;return {e,r:p.us['12'].r,sd:p.us['12'].sd}}")
         print('stats',st)
         # quiz with generated items
-        await tab(pg,'.tabs button[data-t="quiz"]'); await pg.wait_for_selector('.fc')
+        await tab(pg,'quiz'); await pg.wait_for_selector('.fc')
         types=[]
         for i in range(12):
             types.append((await pg.text_content('.fc .ty span')).strip())
@@ -63,11 +63,11 @@ async def main():
         print('quiz types',types)
         await pg.screenshot(path=HERE+'/shots/aud/n_qdone.png',full_page=True)
         # listen modes
-        await tab(pg,'.tabs button[data-t="listen"]'); await pg.wait_for_selector('.lmode')
-        await pg.click('[data-lm="dict"]'); await pg.wait_for_selector('#dIn')
+        await tab(pg,'listen',False); await pg.wait_for_selector('.lmode')
+        await pg.click('[data-lm="dict"]'); await pg.click('#stGo'); await pg.wait_for_selector('#dIn')
         await pg.fill('#dIn','I have been working here for six month'); await pg.keyboard.press('Enter'); await pg.wait_for_selector('#dNext')
         await pg.screenshot(path=HERE+'/shots/aud/n_dict.png')
-        await pg.click('[data-lm="oral"]'); await pg.wait_for_selector('#oShow'); await pg.click('#oShow'); await pg.wait_for_selector('#oYes'); await pg.screenshot(path=HERE+'/shots/aud/n_oral.png')
+        await pg.click('[data-fxx]'); await pg.click('[data-lm="oral"]'); await pg.click('#stGo'); await pg.wait_for_selector('#oShow'); await pg.click('#oShow'); await pg.wait_for_selector('#oYes'); await pg.screenshot(path=HERE+'/shots/aud/n_oral.png')
         # verbs
         await pg.goto(B+'#verbs'); await pg.wait_for_selector('#vtGo'); await pg.click('#vtGo'); await pg.wait_for_selector('#v2')
         await pg.fill('#v2','went'); await pg.fill('#v3','goed'); await pg.press('#v3','Enter'); await pg.wait_for_selector('#vnext')
@@ -76,7 +76,7 @@ async def main():
         # keyboard on desktop
         d=await b.new_page(viewport={'width':1280,'height':860}); d.on('pageerror',lambda e:errs.append(str(e)))
         await d.route(lambda u:'fonts.g' in u, lambda r:r.abort())
-        await d.goto(B+'#u-30'); await d.wait_for_selector('.tabs'); await d.click('.tabs button[data-t="cards"]'); await d.wait_for_selector('.fc')
+        await d.goto(B+'#u-30'); await step(d,'cards'); await d.wait_for_selector('.fc')
         kinfo=[]
         for i in range(6):
             if await d.query_selector('.opt:not([disabled])'): await d.keyboard.press('2')

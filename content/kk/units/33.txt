@@ -60,8 +60,6 @@
 > should тұрса, to керек емес.
 = О прошлом → should have + V3.
 > Болып кеткенді айтсаң → should have + V3.
-= ought — с to.
-> ought болса, to қалмасын.
 = should have done — главная фраза для сожалений: I should have studied harder.
 > «Әттең!» дегің келсе, should have done есіңде болсын: I should have studied harder — «көбірек оқуым керек еді».
 = Чем should отличается от must?
@@ -182,8 +180,6 @@
 > Дәл солай: should — жай ғана ақыл.
 = Нет: should — мягкий совет, а не приказ.
 > Жоқ: should ешкімді қыспайды, жұмсақ қана ақыл айтады.
-= Он много занимался? («I should have studied more»)
-> Ол көп оқыған ба? («I should have studied more»)
 = да
 > иә
 = нет
@@ -192,3 +188,15 @@
 > should have done — «істеуім керек еді», бірақ істемеген.
 = Нет: should have studied = «надо было, но я не занимался».
 > Жоқ: should have studied — «оқуым керек еді», ал ол оқымаған.
+= Отрицание — shouldn't, без don't. Дальше глагол без to: You shouldn't drink…
+> «Жоқ» десең — shouldn't, don't керек емес. Одан кейін to да жоқ: You shouldn't drink…
+= По логике должна сдать: should + глагол без to. must — слишком уверенно.
+> Ойлап қарасаң, тапсыруы керек: should, to жоқ. must десең, тым сеніп айтқандай.
+= Тебя там не было, а зря: should have + come.
+> Келмедің, өкінішті: should have + come.
+= Надо было выйти раньше: ought to have + left. to и have терять нельзя.
+> Ертерек шығуымыз керек еді: ought to have + left. to да, have те керек.
+= «I should have studied more». Занятий хватило?
+> Ол көп оқыған ба? («I should have studied more»)
+= ought всегда с to: ought to see.
+> ought болса, to қалмасын.

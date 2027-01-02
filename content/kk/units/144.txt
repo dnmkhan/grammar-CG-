@@ -1,5 +1,3 @@
-= Ещё полезные up-глаголы: bring up (поднять тему), come up with (придумать), make up (выдумать), cheer up, save up, clear up, blow up, tear up, break up / split up, do up, look up, put up with, hold up, mix up.
-> up-пен тағы біраз керек етістік: bring up (әңгіме қозғау), come up with (ойлап табу), make up (ойдан шығару), cheer up, save up, clear up, blow up, tear up, break up / split up, do up, look up, put up with, hold up, mix up.
 = bring up (тему) · come up (о теме) · come up with (идею) · make up (выдумать)
 > bring up (әңгіме қозғау) · come up (әңгіме өзі шықса) · come up with (идея табу) · make up (ойдан шығару)
 = cheer (somebody) up · save up (for) · clear up (о погоде)
@@ -220,8 +218,6 @@
 > up түсіп қалды: put up with.
 = нужно with: put up with.
 > for емес, with керек: put up with.
-= Полезные up-глаголы: come up with — придумать, make up — выдумать, cheer up — подбодрить, bring up — поднять тему или воспитать.
-> up-пен керек етістіктер: come up with — ойлап табу, make up — ойдан шығару, cheer up — көңіл көтеру, bring up — әңгіме қозғау не бала өсіру.
 = Она придумала отличную идею. Не выдумывай оправдания!
 > Ол керемет идея ойлап тапты. Сылтау ойлап шығарма!
 = «Она придумала план.» Как сказать?
@@ -240,3 +236,19 @@
 > up көбіне «түгел» дегенді қосады: eat up = түгел жеп қою.
 = up здесь не «вверх», а «до конца»: eat up, use up.
 > up мұнда «жоғары» емес, «түгел»: eat up, use up.
+= look up — найти информацию в словаре или интернете. look after — присматривать, Look out! — «Осторожно!»
+> look up — сөздіктен не интернеттен іздеп табу. look after — қарап тұру, бағу. Look out! — «Абайла!»
+= «Возник вопрос» — came up.
+> «Сұрақ туындап қалды» — came up.
+= «Не грусти» — Cheer up.
+> «Көңіліңді көтер» — Cheer up.
+= «Разорвать на куски» — tear up. tear off — «оторвать».
+> «Жыртып-жыртып тастау» — tear up. tear off — «жұлып алу».
+= Подруга придумала отличный план. А брат придумал отговорку, чтобы не помогать. По-русски глагол один, в английском два: come up with — про идеи, make up — про выдумки.
+> Құрбың керемет жоспар ойлап тапты. Ал інің көмектеспеу үшін сылтау ойлап тапты. Қазақша бір сөз, ағылшынша екеу: come up with — ой туралы, make up — ойдан шығарғаны туралы.
+= Ещё глаголы с up: come up with — придумать, make up — выдумать, cheer up — не грустить, save up — накопить, put up with — терпеть.
+> up-пен тағы: come up with — ойлап табу, make up — ойдан шығару, cheer up — көңілді көтеру, save up — ақша жинау, put up with — шыдау.
+= «Придумать» — come up with, все три слова.
+> «Ойлап табу» — come up with, үш сөзі де керек.
+= «Расстаться с» — break up with.
+> «Кіммен ажырасу» — break up with.

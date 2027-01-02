@@ -31,10 +31,10 @@ df58cd43 | When ___ your driving test? | did you pass // have you passed // you 
 9aad2b22 | My parents have met in 1998. | My parents met in 1998. | in 1998 — законченное время → met.
 c258fde4 | Did you ever see snow? (вопрос о жизненном опыте) | Have you ever seen snow? | ever в вопросе об опыте за всю жизнь → Have you ever seen.
 21287096 | She ___ me an email this morning at seven. | sent // has sent // sends | at seven — точный момент, который уже прошёл → sent.
-0790e98b | We ___ (have) four lectures so far this week. | have had // 've had | so far this week — период до сейчас → have had.
+0790e98b | We ___ (have) four lectures so far this week. | have had // 've had | so far this week — период до этой минуты → have had.
 b613895e | I've lost my phone last night. | I lost my phone last night. | last night — законченное время → lost.
 7c0ce774 | Dr Kim has started this job three years ago. | Dr Kim started this job three years ago. | ago — законченное время → started.
-724df18f | So far this year I ___ only one cold. | have had // was having // am having | so far this year — до сейчас → have had.
+724df18f | So far this year I ___ only one cold. | have had // was having // am having | so far this year — до сих пор → have had.
 
 ## 15
 47f8dac2 | When I called her, she ___ (already / leave) the office. | had already left // 'd already left // had left already | Ушла раньше, чем я позвонил → had already left.

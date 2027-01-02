@@ -1,5 +1,3 @@
-= up — вверх или больше (pick up, stand up, turn up). down — вниз, меньше или разрушить (put down, sit down, turn down, slow down, knock down). Отдельно запомни: break down (сломаться), let somebody down (подвести), turn down (отказать), write down (записать).
-> up — жоғары не көбірек (pick up, stand up, turn up). down — төмен, азырақ не құлату (put down, sit down, turn down, slow down, knock down). Мыналарды бөлек жаттап ал: break down (бұзылып қалу), let somebody down (жерге қарату), turn down (бас тарту), write down (жазып алу).
 = knock / blow / cut / burn down — разрушить, снести
 > knock / blow / cut / burn down — құлату, жермен-жексен қылу
 = down = меньше: slow down, calm down, cut down (on)
@@ -212,8 +210,6 @@
 > calm up демейміз, тек calm down.
 = cut down = сократить (cut down on salt); успокоиться → calm down.
 > cut down — азайту (cut down on salt). Тынышталу → calm down.
-= up — вверх или больше (stand up, turn up), down — вниз или меньше (sit down, turn down, slow down).
-> up — жоғары не көбірек (stand up, turn up), down — төмен не азырақ (sit down, turn down, slow down).
 = Сделай музыку потише. Врач сказал мне сбавить темп.
 > Музыканың дыбысын басшы. Дәрігер маған баяула деді.
 = Can you turn it up? I can't hear. Что сделать?
@@ -230,3 +226,17 @@
 > them етістік пен down-ның ортасына кіреді: write them down.
 = them не ставят после частицы: write them down.
 > them соңында тұрмайды, ортаға кіреді: write them down.
+= «Поднять с пола» — pick up.
+> «Еденнен көтеріп алу» — pick up.
+= «Снести здание» — knock down. knock out — «вырубить».
+> «Ғимаратты бұзып тастау» — knock down. knock out — «есінен тандыру».
+= «Сбавь скорость» — Slow down.
+> «Ақырында, жылдамдықты азайт» — Slow down.
+= Машина сломалась — broke down. break up — «расстаться».
+> Көлік бұзылып қалды — broke down. break up — «ажырасып кету».
+= Голова болит, и ты просишь сделать музыку тише. Врач тоже советует сбавить темп. up — больше и выше, down — меньше и спокойнее: это видно почти в каждом глаголе.
+> Басың ауырып тұр, музыканы ақырындатшы деп сұрадың. Дәрігер де баяула деп жатыр. up — көбірек, жоғарырақ, down — азырақ, тынышырақ: бұл әр етістіктен дерлік көрініп тұрады.
+= up — вверх и больше: pick up, turn up. down — вниз и меньше: sit down, turn down, slow down. Отдельно: break down — сломаться, let somebody down — подвести.
+> up — жоғары, көбірек: pick up, turn up. down — төмен, азырақ: sit down, turn down, slow down. Бөлек жатта: break down — бұзылу, let somebody down — жерге қарату.
+= «Отказаться» — turn down или refuse, но не вместе.
+> «Бас тарту» — turn down не refuse, бірге айтылмайды.

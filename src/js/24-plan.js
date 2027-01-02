@@ -5,7 +5,7 @@ function nextNewUnit(){
   if(last){const st=unitStats(last);if(st.seen>0&&st.seen<st.total)return last;}
   return pathOrder().find(u=>!(P.us[u.id]&&(P.us[u.id].on||P.us[u.id].kn))&&unitStats(u).seen===0)||pathOrder().find(u=>!(P.us[u.id]&&P.us[u.id].on)&&unitStats(u).seen===0)||null;
 }
-function stepMin(s){return s.k==='duel'?5:s.k==='rev'?Math.max(1,Math.round(s.n*0.32)):s.k==='weak'?3:s.k==='theory'?5:s.k==='cards'?Math.max(2,Math.round(UB[s.uid].c.length*0.3)):s.k==='check'?Math.max(2,Math.round((s.n||8)*0.4)):s.k==='speak'||s.k==='sit'?4:s.k==='blk'?5:s.k==='listen'?Math.max(1,Math.round(s.n*0.25)):2;}
+function stepMin(s){return s.k==='duel'?5:s.k==='rev'?Math.max(1,Math.round(s.n*0.32)):s.k==='weak'?3:s.k==='theory'?6:s.k==='cards'?Math.max(2,Math.round(UB[s.uid].c.length*0.3)):s.k==='check'?Math.max(2,Math.round((s.n||8)*0.4)):s.k==='speak'||s.k==='sit'?4:s.k==='blk'?5:s.k==='listen'?Math.max(1,Math.round(s.n*0.25)):2;}
 function buildPlan(){
   const t=today(),len=P.m.planLen||15;const due=dueIds();
   const steps=[];
@@ -48,11 +48,11 @@ function curPlan(){const p=P.m.plan;if(!p||p.day!==today()||!Array.isArray(p.ste
 function stepTitle(s){const u=s.uid&&UB[s.uid];
   if(s.k==='blk')return['Блоки речи','Быстрый повтор, новые фразы и минута речи'];
   if(s.k==='sit'){const q=SITB[s.id];return['Ситуация дня',`${q?q.t:''} — 4 реплики: отвечай голосом или текстом, потом сравни с образцом`];}
-  return s.k==='duel'?['Не путай!',`${DUB[s.id]?duelHeads(DUB[s.id]).join(' · '):''} — 12 заданий вперемешку, тема скрыта`]:s.k==='rev'?['Повторение',`${plural(s.n,'карточка','карточки','карточек')} из разных юнитов`]
+  return s.k==='duel'?['Не путай!',`${DUB[s.id]?duelHeads(DUB[s.id]).join(' · '):''} — 12 заданий вперемешку, тема скрыта`]:s.k==='rev'?['Повторение',`${plural(s.n,'карточка','карточки','карточек')} из разных тем`]
    :s.k==='weak'?['Слабые места',`Карточки по темам с ошибками: ${s.units.map(id=>UB[id]?unitLabel(UB[id]):id).join(', ')}`]
    :s.k==='theory'?['Новая тема',`${unitLabel(u)} · ${u.t}`]
    :s.k==='cards'?['Карточки новой темы',`${unitLabel(u)} — отработай правило на карточках`]
-   :s.k==='listen'?['Повторяй за диктором',`${unitLabel(u)} — послушай ${plural(s.n,'фразу','фразы','фраз')} и повтори вслух`]:s.k==='check'?(s.mc?['Проверка через время',`${s.n} заданий${s.units.every(id=>msNew(UB[id]))?' на других предложениях':' вперемешку'}, тема скрыта. Проверим, что правило помнится спустя недели`]:s.kc?(s.units.length>1?['Проверка знакомых тем',`${s.units.map(id=>unitLabel(UB[id])).join(' и ')} — ${s.kc===2?'подтверждены давно, проверим, не забылись ли':'диагностика сочла их знакомыми'}. ${s.n} вопросов: подтверди или верни темы в план`]:['Проверка знакомой темы',`${unitLabel(UB[s.units[0]])} — ${s.kc===2?'подтверждена давно, проверим, не забылась ли':'диагностика сочла её знакомой'}. 6 вопросов: подтверди или верни тему в план`]):s.ms?['До «закреплено» чуть-чуть',`${s.units.map(id=>unitLabel(UB[id])).join(' и ')} — короткая практика в другой день`]:['Смешанное закрепление',`${s.n} вопросов вперемешку из недавних юнитов`])
+   :s.k==='listen'?['Повторяй за диктором',`${unitLabel(u)} — послушай ${plural(s.n,'фразу','фразы','фраз')} и повтори вслух`]:s.k==='check'?(s.mc?['Проверка через время',`${s.n} заданий${s.units.every(id=>msNew(UB[id]))?' на других предложениях':' вперемешку'}, тема скрыта. Проверим, что правило помнится спустя недели`]:s.kc?(s.units.length>1?['Проверка знакомых тем',`${s.units.map(id=>unitLabel(UB[id])).join(' и ')} — ${s.kc===2?'подтверждены давно, проверим, не забылись ли':'диагностика сочла их знакомыми'}. ${s.n} вопросов: подтверди или верни темы в план`]:['Проверка знакомой темы',`${unitLabel(UB[s.units[0]])} — ${s.kc===2?'подтверждена давно, проверим, не забылась ли':'диагностика сочла её знакомой'}. 6 вопросов: подтверди или верни тему в план`]):s.ms?['До «закреплено» чуть-чуть',`${s.units.map(id=>unitLabel(UB[id])).join(' и ')} — короткая практика в другой день`]:['Смешанное закрепление',`${s.n} вопросов вперемешку из недавних тем`])
    :['Скажи своё',`Своими словами по теме ${unitLabel(u)}`];}
 const STEP_IC={duel:'⇄',rev:'↻',weak:'◎',theory:'📖',cards:'▤',check:'✓',speak:'💬',listen:'🎧',sit:'🗣',blk:'🧱'};
 function planProgress(p){const n=p.steps.length,d=p.steps.filter(s=>s.done).length;return{n,d,min:p.steps.filter(s=>!s.done).reduce((a,s)=>a+stepMin(s),0),all:p.steps.reduce((a,s)=>a+stepMin(s),0)};}
@@ -101,9 +101,7 @@ function runStep(s,i,box){
     if(!ids.length){box.innerHTML=`<div class="panel done"><h2>Здесь уже всё сделано</h2><p class="muted">Карточек для этого шага сейчас нет.</p><div class="row" style="justify-content:center">${planNextBtn()}</div></div>`;planDone(i);bindPlanNext(box);return;}
     if(!SESS||SESS.mode!=='plan'||SESS.pi!==i)SESS=newSess('plan',s.k==='cards'?tierOrder(ids):ids,{pi:i,uid:s.k==='cards'?u.id:null});
     renderSession(box);return;}
-  if(s.k==='theory'){tabTheory(u,box);box.insertAdjacentHTML('afterbegin',`<div class="pl-th"><div class="kick">${esc(unitLabel(u))} · ${esc(u.sr)}</div><h2>${esc(u.t)}</h2><div class="muted">${esc(u.r)}</div></div>`);
-    box.insertAdjacentHTML('beforeend',`<div class="box pr-cta"><div><b>Прочитал и послушал примеры?</b><div class="small muted">Дальше — карточки этой темы.</div></div><button class="btn pri" id="plTh">Готово, дальше →</button></div>`);
-    const nx=()=>{planDone(i);planNext();};$('#plTh',box).addEventListener('click',nx);lsStart(u,box,nx);return;}
+  if(s.k==='theory'){lsStart(u,box,()=>{planDone(i);planNext();});return;}
   if(s.k==='duel'){const d=DUB[s.id];if(!d){planDone(i);planNext();return;}
     if(!QZ||!QZ.plan||QZ.pi!==i)startQuiz(box,duelItems(d),{plan:1,pi:i,duel:d.id,blind:1,title:'Не путай: '+duelHeads(d).join(' · ')});else renderQuiz(box);return;}
   if(s.k==='check'){
@@ -111,8 +109,8 @@ function runStep(s,i,box){
       if(s.mc){const q=msCheckQuiz(s.units);startQuiz(box,q.items,Object.assign({plan:1,pi:i},q.meta));return;}
       if(s.ms||s.kc)items=shuffle(units.flatMap(x=>quizItems([x],s.kc?6:5)));else items=quizItems(units,s.n);
       startQuiz(box,items,{plan:1,pi:i,ms:s.ms,kc:s.kc,units:s.units,title:stepTitle(s)[0]});}else renderQuiz(box);return;}
-  if(s.k==='listen'){box.innerHTML=`<div class="pl-th"><div class="kick">${esc(unitLabel(u))}</div><h2>${esc(u.t)}</h2></div><div id="plLsBox"></div><div class="box pr-cta"><div><b>Послушал и повторил вслух?</b><div class="small muted">Хватит ${plural(s.n,'фразы','фраз','фраз')} — весь список проходить не нужно.</div></div><button class="btn pri" id="plLsOk">Готово, дальше →</button></div>`;
-    tabListen(u,$('#plLsBox',box));$('#plLsOk',box).addEventListener('click',()=>{stopAll();planDone(i);planNext();});return;}
+  if(s.k==='listen'){box.innerHTML=`<div class="pl-th"><div class="kick">${esc(unitLabel(u))}</div><h2 lang="en">${nbr(esc(u.t))}</h2></div><div id="plLsBox"></div>`;
+    tabListen(u,$('#plLsBox',box),()=>{stopAll();planDone(i);planNext();});return;}
   if(s.k==='speak'){PLC.uid=u.id;tabSpeak(u,box);return;}
   if(s.k==='blk'){if(!BLK){planDone(i,1);planNext();return;}if(!BLX||!BLX.plan||BLX.plan.pi!==i)blStart({plan:{pi:i}});blRender(box);return;}
   if(s.k==='sit'){if(!SITB[s.id]){planDone(i);planNext();return;}if(!SITX||!SITX.plan||SITX.plan.pi!==i||SITX.id!==s.id)sitStart(s.id,{pi:i});sitRender(box);return;}

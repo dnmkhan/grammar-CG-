@@ -1,5 +1,3 @@
-= so + прилагательное / наречие (so cold, so quickly). such + (a) + (прилагательное) + существительное (such a cold day, such nice people).
-> so + қандай? / қалай? (so cold, so quickly). such + (a) + (қандай?) + зат (such a cold day, such nice people).
 = such a / an + (adj) + сущ. ед. ч.: such a good film · such + (adj) + сущ. мн. ч. / неисчисл.: such nice weather
 > such a / an + (қандай?) + бір зат: such a good film · such + (қандай?) + бірнешеу не саналмайтын: such nice weather
 = so … (that) / such … (that) — так …, что
@@ -100,8 +98,6 @@
 > Артында зат тұр → such a.
 = Только прилагательное → so.
 > Зат жоқ, тек «қандай?» → so.
-= such a, не a such.
-> a such емес, such a.
 = weather — неисчисл., без a.
 > weather саналмайды, a керек емес.
 = Есть существительное после прилагательного → such. Нет → so.
@@ -208,8 +204,6 @@
 > operation-ды айтсаң — such a + қандай? + зат. Айтпасаң — so + қандай?
 = so перед существительным нельзя → such a difficult operation.
 > operation-ның алдына so қоймайды → such a difficult operation.
-= «Так холодно!» — so cold (so + прилагательное). «Такой холодный день!» — such a cold day (such + существительное).
-> «Күн сондай суық!» — so cold (зат жоқ). «Сондай суық күн!» — such a cold day (артында day тұр).
 = Сегодня так холодно. Такой холодный день.
 > Бүгін сондай суық. Сондай суық күн.
 = Есть существительное (exam) → such a.
@@ -226,3 +220,19 @@
 > so + қандай? + that = «…ғаны сонша, …».
 = Причина названа: so tired.
 > Себебін өзі айтып тұр: so tired.
+= «Так много» + существительное — so many (мн. ч.) или so much (неисчисл.): so many patients, so much work. Не such many.
+> «Сондай көп» десең: санауға болса — so many, болмаса — so much: so many patients, so much work. such many деген жоқ.
+= Дальше a + прилагательное + существительное — нужен such: such a hot day. Без существительного — so: It was so hot (that)…
+> Артында a + «қандай?» + зат тұрса — such: such a hot day. Зат болмаса — so: It was so hot (that)…
+= no such + существительное, без a = «такого … нет»: There's no such word. so прямо перед существительным не ставят.
+> no such + сөз — «ондай … жоқ», a керек емес: There's no such word. so-ны заттың дәл алдына қоймайсың.
+= so или such
+> so мен such
+= long без существительного — so long. Со словом time было бы such a long time.
+> long жалғыз тұр — so long. time болса, such a long time болар еді.
+= Ты выходишь из дома и сразу обратно: «Так холодно! Такой холодный день!» По-русски «так» и «такой», в английском so и such. Выбор зависит от того, есть ли дальше слово day.
+> Үйден шыға сала қайта кірдің: «Қандай суық! Қандай суық күн!» Қазақша екеуі де «қандай», ал ағылшынша so мен such. Артында day деген сөз тұрса — such.
+= so — перед словом «какой» или «как»: so cold. such — если дальше есть вещь или человек: such a cold day.
+> so + қандай? / қалай? (so cold, so quickly). such + (a) + (қандай?) + зат (such a cold day, such nice people).
+= Сначала such, потом a: such a good time.
+> a such емес, such a.

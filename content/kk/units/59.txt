@@ -176,12 +176,8 @@
 > prefer-ден кейін than емес, to (немесе rather than) тұрады.
 = Смешение схем: prefer taking … to having или prefer to take … rather than have.
 > Екі үлгі араласып кетті. Біреуін таңда: prefer taking … to having немесе prefer to take … rather than have.
-= «Я предпочитаю чай кофе» — I prefer tea to coffee. «Я бы лучше остался дома» — I'd rather stay at home (после would rather — глагол без to!).
-> «Кофеден гөрі шайды жақсы көремін» — I prefer tea to coffee. «Одан да үйде қалар едім» — I'd rather stay at home (would rather болса, to жоқ!).
 = Я предпочитаю чай кофе. Я бы лучше остался дома сегодня.
 > Кофеден гөрі шайды жақсы көремін. Бүгін одан да үйде қалар едім.
-= I'd rather walk. Он хочет поехать на такси?
-> I'd rather walk. Ол таксимен барғысы келе ме?
 = да
 > иә
 = нет, лучше пешком
@@ -200,3 +196,21 @@
 > prefer A to B: көбірек ұнайтыны — A.
 = На первом месте то, что нравится больше: prefer cats to dogs.
 > Көбірек ұнайтыны бірінші тұрады: prefer cats to dogs.
+= После would prefer может стоять существительное: Would you prefer tea? После would rather нужен глагол: Would you rather have tea?
+> would prefer-ден кейін зат тұра алады: Would you prefer tea? would rather-ге етістік керек: Would you rather have tea?
+= prefer + to + глагол: prefers to work.
+> prefer + to + етістік: prefers to work.
+= После would rather глагол без to. to нужен после would prefer.
+> would rather-ден кейін to жоқ. to would prefer-ге керек.
+= Хочу, чтобы это сделал другой: I'd rather he came. I'd better — «мне лучше (сделать)».
+> Басқа біреу істесе деймін: I'd rather he came. I'd better — «маған …ген дұрыс».
+= В кафе ты всегда берёшь чай, а не кофе. А вечером друзья зовут гулять, но на улице дождь: лучше остаться дома. Для «предпочитаю» и «лучше бы» в английском есть две фразы.
+> Кафеде әрқашан кофе емес, шай аласың. Ал кешке достарың серуенге шақырып жатыр, бірақ далада жаңбыр: үйде қалғың келеді. Мұндай таңдау үшін ағылшынша екі тіркес бар.
+= I'd rather walk. Говорящий хочет на такси?
+> I'd rather walk. Ол таксимен барғысы келе ме?
+= С prefer ставят to, а не than.
+> prefer than-мен емес, to-мен жүреді.
+= Хочу, чтобы это сделал другой: I'd rather you + Past simple.
+> Мұны басқа біреу істесе деймін: I'd rather you + Past simple.
+= После would rather глагол без to, отрицание — просто not.
+> would rather-ден кейін to жоқ, «жоқ» десең — жай not.

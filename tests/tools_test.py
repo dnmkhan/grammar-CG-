@@ -1,6 +1,6 @@
 import os, sys, json, datetime, asyncio
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE); sys.path.insert(0,HERE)
-from common import CHROME, APP, SITE
+from common import CHROME, APP, SITE, step
 from playwright.async_api import async_playwright
 t=(datetime.date.today()-datetime.date(1970,1,1)).days
 U=json.load(open(os.path.join(ROOT,'data','units.json'),encoding='utf-8'))
@@ -19,16 +19,16 @@ async def main():
         if c['y']=='c': await pg.click(f'#sessBox .opt[data-o="{c["k"]}"]')
         elif c['y']=='q': await pg.click('#flip')
         else: await pg.click('#flip')
-        await pg.wait_for_selector('.rl-b'); await pg.click('.rl-b'); await pg.wait_for_selector('#rdrawer:not([hidden]) .rd-p li')
-        print('drawer:',await pg.inner_text('#rdrawer h3'),'| points',len(await pg.query_selector_all('#rdrawer .rd-p li')))
+        await pg.wait_for_selector('.rl-b'); await pg.click('.rl-b'); await pg.wait_for_selector('#rdrawer:not([hidden]) .ac')
+        print('drawer:',await pg.inner_text('#rdrawer h2'),'| cases',len(await pg.query_selector_all('#rdrawer .ac')))
         await pg.screenshot(path=HERE+'/shots/drawer.png')
         await pg.keyboard.press('Escape'); print('drawer closed:',await pg.evaluate("document.getElementById('rdrawer').hidden"))
         print('session intact:',await pg.query_selector('#sessBox .fc') is not None)
         # record yourself (site, fake microphone)
-        await pg.goto(SITE+'#u-1'); await pg.wait_for_selector('.tabs'); await pg.click('.tabs button[data-t="listen"]')
+        await pg.goto(SITE+'#u-1'); await step(pg,'listen')
         await pg.wait_for_selector('#recGo'); await pg.click('#recGo'); await pg.wait_for_timeout(1500)
-        print('recording state:',await pg.inner_text('#recGo')); await pg.click('#recGo'); await pg.wait_for_selector('#recCmp:not([disabled])',timeout=5000)
-        print('compare enabled:',await pg.inner_text('#recSt'))
+        print('recording state:',await pg.inner_text('#recGo')); await pg.click('#recGo'); await pg.wait_for_selector('#recCmp',timeout=5000)
+        print('compare enabled:',await pg.inner_text('#recBar'))
         await pg.click('#recMe'); await pg.wait_for_timeout(800); print('after play:',await pg.inner_text('#recSt'))
         await pg.screenshot(path=HERE+'/shots/recbar.png')
         # backup to file and back

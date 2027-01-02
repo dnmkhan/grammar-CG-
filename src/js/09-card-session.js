@@ -4,7 +4,7 @@ const sayAns=()=>P.m.sayAns!==false&&!isQuiet();
 const fullOf=c=>c.full||(c.y==='t'||c.y==='e'?c.a[0]:null);
 const ansOf=c=>c.y==='b'?c.full:c.y==='c'?c.o[c.k]:c.y==='q'?plain(c.b):(isEmptyAns(c.a[0])?'— (ничего не нужно)':plain(c.a[0]));
 const isWrite=c=>c.y==='t'||c.y==='e';
-function typeLabel(c){return c.lbl?c.lbl:c.rt===2?'Ты это помнишь: впиши ответ сам':c.rt?'Теперь без вариантов — впиши ответ сам':c.y==='b'?'Собери фразу по-английски':c.gen?'Вставь пропуск · пример из урока':c.my?(c.y==='t'?'Моя фраза — скажи по-английски':'Моя ошибка — исправь'):TYPE[c.y];}
+function typeLabel(c){return c.lbl?c.lbl:c.rt===2?'Ты это помнишь: впиши ответ':c.rt?'Теперь без вариантов: впиши ответ':c.y==='b'?'Собери фразу по-английски':c.gen?'Заполни пропуск · пример из урока':c.my?(c.y==='t'?'Моя фраза — скажи по-английски':'Моя ошибка — исправь'):TYPE[c.y];}
 function gapWords(c){if(c.y!=='g')return 0;const a=c.a.find(x=>!isEmptyAns(x));return a?plain(a).trim().split(/\s+/).filter(w=>w&&!/^(\.\.\.|…|\/)$/.test(w)).length:0;}
 function chLev(a,b){if(Math.abs(a.length-b.length)>3)return 9;return lev(a.split(''),b.split(''));}
 /* Is a one-letter difference a wrong FORM and not a typo? rise / rises, begin / began, a / an, in / on, a lost article.
@@ -55,13 +55,13 @@ function frontHTML(c,o){
   let h=`<div class="ty"><span>${typeLabel(c)}</span><span class="ty-r">${o.tag?`<span class="tg ${o.tagc||''}">${o.tag}</span>`:''}${o.showUnit&&u?`<a href="${unitHash(u)}">${esc(unitLabel(u))}</a>`:''}</span></div>`;
   if(c.y==='b'){h+=`<div class="fr fr-ru">${esc(c.ru)}</div>`;return h;}
   if(c.y==='e')h+=`<div class="fr">${o.flipped?mendE(c)+spkBtn(c.a[0]):md(c.f)}</div>`;
-  else h+=`<div class="fr ${!/[А-Яа-яЁё]/.test(c.f)?'':c.y==='t'||c.y==='b'?'fr-ru':c.y==='q'?'fr-rq':''}">${gf?gf+spkBtn(fullOf(c)||plain(c.f).replace('___',ansOf(c))):md(c.f)}</div>`;
+  else h+=`<div class="fr ${!/[А-Яа-яЁё]/.test(c.f)?'':c.y==='t'||c.y==='b'?'fr-ru':c.y==='q'?'fr-rq':''}">${gf?gf+spkBtn(fullOf(c)||plain(c.f).replace('___',ansOf(c))):c.y==='q'?mix(c.f,1):md(c.f)}</div>`;
   if(c.ru)h+=`<div class="ruh">${esc(c.ru)}</div>`;
   return h;
 }
 function optsHTML(c,order,res){
   return `<div class="opts">${order.map((i,n)=>{let cls='';if(res){if(i===c.k)cls='ok';else if(res.pick===i)cls='bad';}
-    return `<button class="opt ${cls}" data-o="${i}" ${res?'disabled':''}><kbd>${n+1}</kbd><span>${esc(c.o[i])}</span>${res&&i===c.k?`<i class="om" role="img" aria-label="правильный ответ">${IC.ok}</i>`:res&&res.pick===i?`<i class="om" role="img" aria-label="твой ответ">${IC.x}</i>`:''}</button>`;}).join('')}</div>`;
+    return `<button class="opt ${cls}" data-o="${i}" ${res?'disabled':''}><kbd>${n+1}</kbd><span${/[\u0400-\u04FF]/.test(c.o[i])?' class="r"':''}>${/[\u0400-\u04FF]/.test(c.o[i])?enRuns(c.o[i]):esc(c.o[i])}</span>${res&&i===c.k?`<i class="om" role="img" aria-label="правильный ответ">${IC.ok}</i>`:res&&res.pick===i?`<i class="om" role="img" aria-label="твой ответ">${IC.x}</i>`:''}</button>`;}).join('')}</div>`;
 }
 function verdictHTML(c,r){
   if(c.y==='q')return '';
@@ -80,12 +80,14 @@ function whyWrong(c,r){
   for(const [wa,why] of c.w){const vs=variants(wa);if(vs.includes(ng))return{lab:'Типичная ошибка',t:why};const d=chLev(ng,normBase(wa));const L=Math.max(ng.length,4);if(d<bd&&d<=Math.max(1,Math.floor(L/14))){bd=d;best=why;}}
   return best?{lab:'Типичная ошибка',t:best}:dg;
 }
-function whyHTML(c,r){const w=whyWrong(c,r);return w?`<div class="whyw"><b>${esc(w.lab)}:</b> ${md(w.t)}</div>`:'';}
+function whyHTML(c,r){const w=whyWrong(c,r);return w?`<div class="whyw"><b>${mix(w.lab,1)}:</b> ${mix(w.t)}</div>`:'';}
 /* a sentence may have 30 accepted variants: show the ones that really say it in another way, not «the bus» / «a bus» */
 function altPick(a0,rest,n){if(rest.length<=n)return rest;const W=s=>new Set(normBase(plain(s)).split(' ')),gap=(a,b)=>{let k=0;for(const w of a)if(!b.has(w))k++;for(const w of b)if(!a.has(w))k++;return k;};
   const out=[],seen=[W(a0)],L=rest.map(x=>[x,W(x)]);
   while(out.length<n){let best=null,bd=-1;for(const e of L){if(out.includes(e[0]))continue;const d=Math.min(...seen.map(s=>gap(s,e[1])));if(d>bd){bd=d;best=e;}}if(!best)break;out.push(best[0]);seen.push(best[1]);}
   return out;}
+/* a task made from an example of the lesson has no reason of its own: it takes the one of its part */
+function whyOf(c){if(c.x||!c.gen)return c.x||'';const m=/^[xb](.+)\.(\d+)\.(\d+)$/.exec(c.id||''),p=m&&UB[m[1]]&&UB[m[1]].p[+m[2]];return p?p.q&&p.q.e===+m[3]&&p.q.x||(p.d.length?lsWhy(p.d[0]):''):'';}
 /* «'ve lived» alone is not a word: it is shown with the word before the gap */
 const altText=(c,a)=>{const t=plain(a),m=/^['’]/.test(t)&&/([A-Za-z]+)\s*___/.exec(plain(c.f));return m?m[1]+t:t;};
 /* «Скажи по-английски» (q with full): b = «the sentence — the rule»; the sentence already stands below with its voice, so the answer line keeps the rule */
@@ -93,14 +95,14 @@ function qRule(c){const b=c.b,i=b.indexOf(' — ');return c.full&&i>0&&normBase(
 function backHTML(c,r,ai){
   let h=verdictHTML(c,r)+whyHTML(c,r),alt='';
   if(r&&!r.ok&&!r.ov&&r.given&&c.y!=='c'&&!r.same&&String(r.given).trim())h+=diffFar(r.given,r.best)?`<div class="diff"><span class="muted small">Твой ответ:</span> <span class="d-own">${esc(r.given)}</span></div>`:`<div class="diff"><span class="muted small">Твой ответ → правильный:</span><br>${diffHTML(r.given,plain(r.best||''))}</div>`;
-  if(c.y==='q')alt=`<div class="ans ${/[Ѐ-ӿ]/.test(qRule(c))?'ans-r':''}">${md(qRule(c))}</div>`;
+  if(c.y==='q')alt=`<div class="ans ${/[Ѐ-ӿ]/.test(qRule(c))?'ans-r':''}">${mix(qRule(c))}</div>`;
   else if(c.y!=='c'&&c.y!=='b'){const a0=c.a[0],own=r&&(r.ok||r.ov)?normBase(plain(r.given||'')):'',rest=c.a.slice(1).filter(a=>isEmptyAns(a)||normBase(plain(a))!==own);h+=`<div class="ans">${isEmptyAns(a0)?'— (ничего не нужно)':md(a0)}</div>`;if(rest.length){const x=altPick(a0,rest,1)[0];alt=`<div class="alt">Также верно: ${isEmptyAns(x)?'—':`<span lang="en">${esc(altText(c,x))}</span>`}</div>`;}}
   const full=fullOf(c);
   if(full)h+=`<div class="full"><span>${md(full)}</span>${spkBtn(full)}</div>`;
   h+=alt+irrHTML(c,r);
-  if(c.x)h+=`<div class="xpl">${md(c.x)}</div>`;
+  const wy=whyOf(c);if(wy)h+=`<div class="xpl">${mix(wy)}</div>`;
   if(ai)h+=aiHTML(ai);
-  h+=ruleBtnHTML(c);
+  if(!r||!(r.ok||r.ov)||r.fix)h+=ruleBtnHTML(c);
   return h;
 }
 function aiHTML(ai){
@@ -157,12 +159,13 @@ function sessCard(s,c){c=twinOf(s,c);if(!c||c.y!=='c'||!s||!s.first)return c;con
   return Object.assign({},c,{y:'g',rt,a:[a],w:c.o.map((o,i)=>i!==c.k&&c.ow&&c.ow[i]?[o,c.ow[i]]:null).filter(Boolean)});}
 function maskAns(t,c){let s=String(t||'');for(const a of c.a||[]){const p=plain(a).trim();if(p.length<2||isEmptyAns(a))continue;s=s.replace(new RegExp('(^|[^A-Za-z\'’])'+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z])','gi'),'$1…');}return s.replace(/…\.(?!\.)/g,'…');}
 function practiceOnly(c){const st=P.c[c.id];return !!(st&&st[0]>today());}
-function sessTag(s,c){if(c.id in s.first)return['ещё раз','again'];const st=P.c[c.id];if(!st)return['новая','new'];if(practiceOnly(c))return['тренировка','pr'];return c.tw?['новое предложение','rev']:['повторение','rev'];}
+function sessTag(s,c){if(c.id in s.first)return['ещё раз','again'];const st=P.c[c.id];if(!st)return s.mode==='unit'?['','']:['новая','new']; // in a topic every card is new the first time: the mark would say nothing
+  if(practiceOnly(c))return['тренировка','pr'];return c.tw?['новое предложение','rev']:['повторение','rev'];}
 /* a typo is most often a typo; another wording has to be compared first, so Enter there means «I was wrong» and not a free point */
 const midBtns=(r,yes,no)=>r.typo?`<button class="btn pri" ${yes} data-primary>Да, засчитать</button><button class="btn" ${no}>Нет, ошибся</button>`:`<button class="btn pri" ${no} data-primary>Нет, ошибся</button><button class="btn" ${yes}>Да, тоже верно</button>`;
 function actHTML(c,s){
   const st=P.c[c.id],po=practiceOnly(c);const iv=g=>po&&g>1?'без изменений':g===1?'в этом занятии':fmtIvl(schedule(st,g)[1]);
-  if(c.y==='q'&&!s.res)return `<div class="rate3">${[[1,'Не вспомнил'],[2,'С трудом'],[3,'Вспомнил'],[4,'Легко']].map(([g,l])=>`<button class="rb r${g} ${g===3?'pri':''}" data-g="${g}" ${g===3?'data-primary':''}><b>${l}</b><small>${iv(g)}</small></button>`).join('')}</div><div class="kbd">Клавиши 1–4 · Enter — «Вспомнил»</div>`;
+  if(c.y==='q'&&!s.res)return `<div class="rate3">${[[1,'Не помню'],[2,'С трудом'],[3,'Помню'],[4,'Легко']].map(([g,l])=>`<button class="rb r${g} ${g===3?'pri':''}" data-g="${g}" ${g===3?'data-primary':''}><b>${l}</b><small>${iv(g)}</small></button>`).join('')}</div><div class="kbd">Клавиши 1–4 · Enter — «Помню»</div>`;
   const r=s.res;const ai=s.ai;const aib=aiCan(c,r)&&!ai?`<button class="btn ghost" id="aiChk">Спросить Claude</button>`:exCan(c)&&!s.ex&&!ai?`<button class="btn ghost" id="exBtn">Почему?</button>`:'';
   if(r&&r.mid&&!r.ov&&!(ai&&!ai.busy&&!ai.err))return `<div class="ask"><div class="ask-q">${r.typo?'Это просто опечатка, а грамматика верная?':'Сравни: твой вариант тоже правильный?'}</div><div class="act">${midBtns(r,'data-ov="1"','data-g="1"')}${aib}</div></div>`;
   if(r&&r.fix&&(r.ok||r.ov))return `<div class="act"><button class="btn pri big" data-g="1" data-primary>Дальше <kbd>Enter</kbd></button>${aib}</div><div class="nx small muted">Исправил сам — так правило запоминается лучше. Карточка вернётся через пару карточек, чтобы закрепить.</div>`;
@@ -178,15 +181,15 @@ function renderSession(box){
   audPrefetchCard(c);audPrefetchCard(sessCard(s,CARD[s.queue[s.pos+1]]));
   if(s.orderFor!==c.id){s.order=c.y==='c'?shuffle(c.o.map((_,i)=>i)):[];s.orderFor=c.id;s.ai=null;s.ex=null;s.said=false;s.hint=null;s.t0=performance.now();s.lat=null;s.hid=document.hidden;}s.exFor=c.id;if(s.flipped&&s.lat==null&&s.t0)s.lat=performance.now()-s.t0;
   const [tag,tagc]=sessTag(s,c);
-  const total=s.queue.length,pct=Math.round(s.pos/total*100);
-  let h=`<div class="sess"><div class="prog">${FXX}<span>${s.pos+1} / ${total}</span><div class="bar"><i class="m" style="width:${pct}%"></i></div>${s.undo&&!s.flipped?'<button class="lnk undo" id="sUndo" title="Отменить последний ответ (Z)" aria-label="Отменить последний ответ">↶<span class="u-t"> отменить</span></button>':''}${s.combo>=3&&!(s.flipped&&s.res&&!s.res.ok&&!s.res.ov)?`<span class="combo">${s.combo} подряд</span>`:''}<span class="p-ok" title="верно с первой попытки">${Object.values(s.first).filter(Boolean).length} ✓</span></div><div class="fc ${s.flipped?'flipped '+gapCls(c,s.res):''} ${s.shown!==s.pos+':'+c.id?'enter':''}">`;s.shown=s.pos+':'+c.id;
+  const left=new Set(s.queue.slice(s.pos)).size,total=Math.max(s.n0||0,left),pct=Math.round((total-left)/total*100); // a card that returns is not one more card: it is not done yet
+  let h=`<div class="sess"><div class="prog">${FXX}<span>${total-left+1} / ${total}</span><div class="bar"><i class="m" style="width:${pct}%"></i></div>${s.undo&&!s.flipped?'<button class="lnk undo" id="sUndo" title="Отменить последний ответ (Z)" aria-label="Отменить последний ответ">↶<span class="u-t"> отменить</span></button>':''}${s.combo>=3&&!(s.flipped&&s.res&&!s.res.ok&&!s.res.ov)?`<span class="combo">${s.combo} подряд</span>`:''}<span class="p-ok" title="верно с первой попытки">${Object.values(s.first).filter(Boolean).length} ✓</span></div><div class="fc ${s.flipped?'flipped '+gapCls(c,s.res):''} ${s.shown!==s.pos+':'+c.id?'enter':''}">`;s.shown=s.pos+':'+c.id;
   h+=frontHTML(c,{tag,tagc,showUnit:!s.flipped&&s.mode!=='unit'&&P.m.blind===false,flipped:s.flipped,res:s.res});
   if(!s.flipped){
     if(c.y==='c')h+=optsHTML(c,s.order,null)+`<div class="act"><button class="lnk" id="sdk">Не знаю</button></div>`;
     else if(c.y==='q')h+=`<div class="qhint">${c.full?'Скажи по-английски вслух, потом открой и сравни с образцом.':'Ответь в уме или вслух, потом открой ответ и честно оцени себя.'}</div><div class="act"><button class="btn pri big" id="flip" data-primary>Показать ответ <kbd>Пробел</kbd></button></div>`;
     else if(c.y==='b'){if(!s.bt||s.bt.k!==s.pos+':'+c.id)s.bt={k:s.pos+':'+c.id,pool:btShuffle(c.w.length),ans:[]};const B=s.bt;
       h+=`<div class="bt-ans ${B.ans.length?'':'empty'}">${B.ans.length?B.ans.map((i,k)=>`<button class="tile" data-ba="${k}">${esc(c.w[i])}</button>`).join(''):'<span class="muted small">Нажимай на слова по порядку</span>'}${B.ans.length===c.w.length&&c.end?`<span class="bt-end">${esc(c.end)}</span>`:''}</div><div class="bt-pool">${B.pool.map(i=>B.ans.includes(i)?`<span class="tile ghost">${esc(c.w[i])}</span>`:`<button class="tile" data-bp="${i}">${esc(c.w[i])}</button>`).join('')}</div><div class="act"><button class="btn pri big" id="btChk" data-primary ${B.ans.length===c.w.length?'':'disabled'}>Проверить <kbd>Enter</kbd></button>${B.ans.length?'<button class="lnk" id="btClr">сбросить</button>':''}<button class="btn ghost" id="flip">Не знаю</button></div>`;}
-    else h+=(s.hint?`<div class="whyw fixh" role="status"><b>Не совсем.</b> ${esc(s.hint.lab)}: ${md(s.hint.t)}<div class="small muted" style="margin-top:4px">Исправь свой ответ и нажми «Проверить» ещё раз.${(c.w||[]).some(w=>Array.isArray(w)&&variants(String(w[0])).includes(normBase(s.hint.v)))?'':'<button class="lnk" type="button" id="hOv">Мой ответ тоже верный</button>'}</div></div>`:'')+inputHTML(c,'inp')+(c.rt===2&&!s.hint?'<button class="lnk sh-opt" id="shOpt">Показать варианты</button>':'')+`<div class="miclive" id="mlive"></div><div class="act"><button class="btn pri big" id="chk" data-primary>Проверить <kbd>Enter</kbd></button>${D.api&&(isWrite(c)||gapSay(c))?`<button class="ico mic" id="mic" title="Сказать вслух" aria-label="${gapSay(c)?'Сказать всё предложение вслух':'Сказать вслух'}">${IC.mic}</button>`:''}<button class="btn ghost" id="flip">${s.hint?'Показать ответ':'Не знаю'}</button></div>`;
+    else h+=(s.hint?`<div class="whyw fixh" role="status"><b>Не совсем.</b> ${esc(s.hint.lab)}: ${mix(s.hint.t)}<div class="small muted" style="margin-top:4px">Исправь свой ответ и нажми «Проверить» ещё раз.${(c.w||[]).some(w=>Array.isArray(w)&&variants(String(w[0])).includes(normBase(s.hint.v)))?'':'<button class="lnk" type="button" id="hOv">Мой ответ тоже верный</button>'}</div></div>`:'')+inputHTML(c,'inp')+(c.rt===2&&!s.hint?'<button class="lnk sh-opt" id="shOpt">Показать варианты</button>':'')+`<div class="miclive" id="mlive"></div><div class="act"><button class="btn pri big" id="chk" data-primary>Проверить <kbd>Enter</kbd></button>${D.api&&(isWrite(c)||gapSay(c))?`<button class="ico mic" id="mic" title="Сказать вслух" aria-label="${gapSay(c)?'Сказать всё предложение вслух':'Сказать вслух'}">${IC.mic}</button>`:''}<button class="btn ghost" id="flip">${s.hint?'Показать ответ':'Не знаю'}</button></div>`;
   }else{
     if(c.y==='c')h+=optsHTML(c,s.order,s.res);
     h+=backHTML(c,s.res,s.ai)+exHTML(s.ex)+(s.res&&!(s.res.ok||s.res.ov)||!s.res&&c.y!=='q'?leechHTML(c,s):'')+actHTML(c,s);
@@ -252,16 +255,16 @@ function sessDone(s,box){
   const u=s.uid&&UB[s.uid];
   const ids=Object.keys(s.first),okN=ids.filter(id=>s.first[id]).length,acc=ids.length?Math.round(okN/ids.length*100):0;
   const wrong=ids.filter(id=>!s.first[id]&&CARD[id]&&!isSusp(id));
-  const head=s.done?`<div class="acc ${acc>=90?'ok':acc>=70?'mid':'bad'}">${acc}%</div><p class="muted">С первой попытки верно: ${okN} из ${ids.length}${s.again?`<br>исправлено ошибок: ${wrong.length}`:''}</p>`:'<p class="muted">Карточек для этого режима нет.</p>';
-  const list=wrong.length?`<div class="panel qlist" style="margin-top:16px;text-align:left"><h3 style="font-size:19px;margin:0 0 4px">Над чем поработать</h3><p class="small muted" style="margin:0 0 6px">Эти карточки вызвали ошибку. Они уже стоят в повторении на ближайшие дни.</p>${wrong.map(id=>{const c=twinOf(s,CARD[id]);return `<div class="qi"><div class="small muted">${esc(unitLabel(UB[c.u]))} · ${typeLabel(c)}</div><div>${md(c.f)}</div><div class="small"><b>Верно:</b> ${esc(ansOf(c))}</div>${c.x?`<div class="small muted">${md(c.x)}</div>`:''}</div>`;}).join('')}</div>`:'';
-  sayRItems(s,wrong);const sr=sayRHTML(s);
-  const nt=s.done?nextTimes(s):'';if(s.mode==='plan'){planDone(s.pi);box.innerHTML=`<div class="sess"><div class="done panel ${s.done&&acc>=90?'cele':''}">${s.done&&acc>=90?celeHTML():''}<h2>Шаг выполнен</h2>${head}${u?msSessionNote(u):''}${nt}<div class="row" style="justify-content:center;margin-top:12px">${planNextBtn()}</div></div>${sr}${list}</div>`;bindPlanNext(box);bindSayR(box,s);sceneStep(box);updateBadge();return;}
+  const n=ids.length,w=wrong.length,say=s.done?`С первой попытки верно ${okN} из ${n}.${w?' Ошибки скоро вернутся в повторении.':''}`:'Карточек для этого режима нет.';
+  sayRItems(s,wrong);const fold=more('Мои ошибки',w,wrong.map(id=>errHTML(twinOf(s,CARD[id]),s.wg&&s.wg[id],!u)).join(''))+sayRHTML(s,1)+(s.done?more('Когда карточки вернутся','',nextTimes(s)):'');
+  if(s.mode==='plan'){planDone(s.pi);box.innerHTML=`<div class="sess">${finHTML({p:null,t:'Шаг выполнен',l:say,n:u?msSessionNote(u):'',a:planNextBtn(),m:fold})}</div>`;bindPlanNext(box);bindSayR(box,s);sceneStep(box);updateBadge();return;}
   if(s.mode==='msc')medScDone(s,acc);
-  const nextU=u&&U[u.i+1];
-  box.innerHTML=`<div class="sess"><div class="done panel ${s.done&&acc>=90?'cele':''}">${s.done&&acc>=90?celeHTML():''}<h2>${s.done?(acc===100?'Без ошибок!':'Готово!'):'Здесь пока пусто'}</h2>${head}${u?msSessionNote(u):''}${nt}${u?'':duelAfterHTML(wrong.map(id=>CARD[id].u))}
-    <div class="row" style="justify-content:center;margin-top:12px">${u?`<button class="btn pri" id="toQuiz">Тест по юниту</button>${wrong.length?`<button class="btn" id="againW">Ещё раз ошибки · ${wrong.length}</button>`:''}<button class="btn ghost" id="again">Ещё раз все</button>`:s.mode==='weak'?`${wrong.length?`<button class="btn" id="againW">Ещё раз ошибки · ${wrong.length}</button>`:''}<a class="btn pri" href="#weak">К слабым местам</a>`:`${wrong.length?`<button class="btn" id="againW">Ещё раз ошибки · ${wrong.length}</button>`:''}${s.mode==='mist'&&mxIds().length?`<button class="btn" id="mistMore">Ещё ошибки · ${mxIds().length}</button>`:''}${s.mode==='med'?'<button class="btn" data-med="1">Ещё 12 медицинских карточек</button>':''}${s.mode==='msc'?'<a class="btn pri" href="#med">Все сценарии</a>':'<a class="btn pri" href="#home">На главную</a>'}`}</div>
-    ${u&&nextU&&acc>=80?`<p class="small" style="margin-top:12px">Тема держится — можно идти дальше: <a href="${unitHash(nextU)}">${esc(unitLabel(nextU))} · ${esc(nextU.t)}</a></p>`:''}</div>${sr}${list}</div>`;bindSayR(box,s);
-  const tq=$('#toQuiz',box);if(tq)tq.addEventListener('click',()=>{VIEW.tab='quiz';QZ=null;delete UNIT_QZ[u.id];vUnit($('#app'));window.scrollTo(0,0);});
+  const k=u?stgAfter(u,'cards'):'',againW=w?`<button class="btn" id="againW">Ошибки ещё раз · ${w}</button>`:'';
+  const act=u?`<button class="btn pri big" id="toQuiz" data-primary>${stgLabel(u,k)}</button>${againW}<button class="lnk" id="again">Ещё раз все карточки</button>`
+    :s.mode==='weak'?`<a class="btn pri big" href="#weak">К слабым местам</a>${againW}`
+    :`${s.mode==='msc'?'<a class="btn pri big" href="#med">Все сценарии</a>':'<a class="btn pri big" href="#home">На главную</a>'}${againW}${s.mode==='mist'&&mxIds().length?`<button class="btn" id="mistMore">Ещё ошибки · ${mxIds().length}</button>`:''}${s.mode==='med'?'<button class="btn" data-med="1">Ещё 12 медицинских карточек</button>':''}`;
+  box.innerHTML=`<div class="sess">${finHTML({p:s.done?acc:null,t:!s.done?'Здесь пока пусто':u?acc===100?'Без ошибок!':'Карточки пройдены':finT(acc),l:say,n:u?msSessionNote(u):duelAfterHTML(wrong.map(id=>CARD[id].u)),a:act,m:fold})}</div>`;bindSayR(box,s);stgSync(u);
+  const tq=$('#toQuiz',box);if(tq)tq.addEventListener('click',()=>{delete UNIT_QZ[u.id];stgGo(u,k);});
   const ag=$('#again',box);if(ag)ag.addEventListener('click',()=>{SESS=UNIT_SESS[u.id]=newSess('unit',unitQueue(u),{uid:u.id});renderSession(box);});
   const mm=$('#mistMore',box);if(mm)mm.addEventListener('click',()=>{SESS=newSess('mist',shuffle(mxIds()).slice(0,30));renderSession(box);});
   const aw=$('#againW',box);if(aw)aw.addEventListener('click',()=>{SESS=newSess(s.mode,shuffle(wrong),{uid:s.uid});if(u)UNIT_SESS[u.id]=SESS;renderSession(box);});

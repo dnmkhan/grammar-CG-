@@ -1,5 +1,3 @@
-= whose — «чей, у которого»: the man whose car was stolen. whom — «которого, которому», только о людях и в формальной речи. where — «где»: the city where I was born. После the day можно that (или ничего), после the reason — why.
-> whose — «кімнің»: the man whose car was stolen — «көлігі ұрланған кісі». whom — сол who, бірақ «кімді, кімге» дегенде, ресми тілде. where — жерге: the city where I was born. the day болса — that не ештеңе, the reason болса — why.
 = whose + существительное: a girl whose father is a surgeon
 > whose + кімнің несі: a girl whose father is a surgeon
 = whom (формально) = who как дополнение · предлог + whom: with whom, to whom
@@ -190,8 +188,6 @@
 > who's = who is. Ал мұнда «кімнің» → whose.
 = which — для предметов и не значит «чей».
 > which — затқа, «кімнің» дегенді айтпайды.
-= whose — чей: «девушка, чей брат врач». where — где: «город, где я родился». whom — официальное «которого / кому».
-> whose — «кімнің»: «ағасы дәрігер қыз». where — жерге: «мен туған қала». whom — ресми «кімді, кімге».
 = Я знаю девушку, брат которой — хирург. Это город, где я родился.
 > Ағасы хирург қызды танимын. Бұл — мен туған қала.
 = a man whose car was stolen. Что украли?
@@ -210,3 +206,17 @@
 > Үй — жер, сол жерде тұрасың → where.
 = Нужно «в котором»: where или which … in.
 > Жалаң which аздық етеді: where не which … in.
+= «Чьи родители» — whose. who's = who is.
+> «Ата-анасы жоқ бала»: кімдікі — whose. who's = who is.
+= Её уважают все: whom (строго) или who. which — о вещах.
+> Оны бәрі сыйлайды: whom (ресми) не who. which — зат туралы.
+= «Больница, где» — where. С which нужно in: in which I was born.
+> «Мен туған аурухана» — where. which болса, in керек: in which I was born.
+= После the day можно ничего не ставить (или that). where — только о месте.
+> the day-ден кейін ештеңе қоймауға болады (не that). where — тек орын туралы.
+= Вы с другом листаете фото: «У этой девушки брат — хирург. А в этом городе я родился». Слова who и that здесь не подходят: нужны «чей» и «где».
+> Досыңмен сурет қарап отырсыңдар: «Мына қыздың ағасы — хирург. Ал мынау — мен туған қала». Мұнда who мен that жарамайды: «кімнің?» және «қайда?» деген сөз керек.
+= whose — «чей»: the man whose car was stolen. where — «где»: the city where I was born. whom — строгое «которого». the day we met — можно вообще без слова.
+> whose — «кімнің»: the man whose car was stolen. where — «қайда»: the city where I was born. whom — who-ның ресми түрі. the day we met — сөз қоспасаң да болады.
+= «Причина, по которой» — the reason why или просто the reason.
+> «Себебі» — the reason why не жай the reason.

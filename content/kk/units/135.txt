@@ -1,5 +1,3 @@
-= accuse of, approve of, die of, consist of; pay for (но pay the bill), thank / forgive / blame for, blame something on somebody; suffer from, protect from; depend on, rely on, live on, congratulate on.
-> accuse of, approve of, die of, consist of; pay for (бірақ pay the bill), thank / forgive / blame for, blame something on somebody; suffer from, protect from; depend on, rely on, live on, congratulate on.
 = for: pay for (но pay a bill / rent / tax), thank / forgive somebody for, apologise (to somebody) for, blame somebody for, be to blame for · blame something on somebody
 > for: pay for (бірақ pay a bill / rent / tax), thank / forgive somebody for, apologise (to somebody) for, blame somebody for, be to blame for · blame something on somebody
 = accuse / suspect somebody of (doing) something — обвинять / подозревать кого-то в чём-то (не in).
@@ -78,8 +76,8 @@
 > Студенттер көбіне кеспемен күн көреді.
 = Я поздравил её со сдачей экзаменов.
 > Оны емтихандарынан өтуімен құттықтадым.
-= Ловушки: «зависеть ОТ» = depend ON (не from), «состоять ИЗ» = consist OF (не from), «страдать ОТ» = suffer FROM, «поздравить С» = congratulate ON.
-> Мына үшеуінде жалғауға сенбе: «плазмаДАН тұрады» = consist OF (from емес), «жеңісіңМЕН» = congratulate ON (with емес), «ауа райыНА байланысты» = depend ON (to емес). Ал «аурудАН қиналу» = suffer FROM, мұнысы дәл келеді.
+= Ловушки: «зависеть ОТ» = depend on (не depend from), «состоять ИЗ» = consist of (не consist from), «страдать ОТ» = suffer from, «поздравить С» = congratulate on.
+> Мына үшеуінде жалғауға сенбе: «плазмаДАН тұрады» = consist of (consist from емес), «жеңісіңМЕН» = congratulate on (congratulate with емес), «ауа райыНА байланысты» = depend on (depend to емес). «АурудАН қиналу» = suffer from (мұнысы дәл келеді).
 = «Его обвинили в краже» → He was accused of theft (не accused in theft).
 > «Оны ұрлық жасады деп айыптады» → He was accused of theft (accused in theft емес).
 = «Извини за опоздание» → Sorry I'm late / I apologise for being late (не apologise for late).
@@ -198,8 +196,6 @@
 > Бізде «-мен», ағылшында with емес, on: congratulate on.
 = congratulate for — ошибка → congratulate on.
 > congratulate for — қате → congratulate on.
-= Пары, которые надо помнить: accuse of, die of, consist of; pay for, thank for; suffer from; depend on, rely on.
-> Жұбымен жатталатындар: accuse of, die of, consist of; pay for, thank for; suffer from; depend on, rely on.
 = Он страдает аллергией. Это зависит от погоды.
 > Ол аллергиядан қиналады. Бұл ауа райына байланысты.
 = Зависеть от → depend on.
@@ -210,3 +206,21 @@
 > «Неден тұрады?» → consist of.
 = «состоять из» — consist of.
 > «Он модульден тұрады» дегендегі «-ден» from емес: consist of.
+= approve of — «одобрять», of обязательно. Так же: accuse / suspect somebody of something (обвинять / подозревать в чём-то).
+> approve of — «құптау», of керек. Мыналар да солай: accuse / suspect somebody of something (айыптау / күдіктену).
+= apologise to somebody for something — извиниться перед кем-то за что-то. Перед человеком всегда to.
+> apologise to somebody for something — біреуден бір нәрсе үшін кешірім сұрау. Адамның алдында әрқашан to.
+= live on — «жить на что-то»: питаться чем-то или жить на какие-то деньги. С on также depend on, rely on, insist on.
+> live on — «сонымен күн көру»: не жеп, қандай ақшамен жүргенің. depend on, rely on, insist on да on сұрайды.
+= «Страдать чем, от чего» — suffer from.
+> «Немен ауыру» — suffer from.
+= Весной друг страдает от аллергии, и поедете ли вы в горы, зависит от погоды. По-русски оба раза «от», а в английском from и on. Перевод здесь не спасает, глагол и предлог учат парой.
+> Көктемде досың аллергиядан қиналады, тауға бару-бармауларың ауа райына байланысты. Ағылшынша бірі — from, екіншісі — on. Аударма көмектеспейді, жұбын жаттау керек.
+= Пары для памяти: accuse of, consist of, die of; pay for, thank for; suffer from, protect from; depend on, rely on, live on.
+> accuse of, approve of, die of, consist of; pay for (бірақ pay the bill), thank / forgive / blame for, blame something on somebody; suffer from, protect from; depend on, rely on, live on, congratulate on.
+= «Зависеть от» — depend on.
+> «Неге байланысты болу» — depend on.
+= «Состоять из» — consist of.
+> «Неден тұру» — consist of.
+= «Поздравляю с» — congratulations on.
+> «…мен құттықтау» — congratulations on.

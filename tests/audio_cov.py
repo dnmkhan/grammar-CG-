@@ -25,11 +25,14 @@ async def main():
             await pg.evaluate("h=>{location.hash=h}", '#u-' + u['id'].lower())
             await pg.wait_for_function("id=>document.querySelector('h1')&&document.body.innerText.includes(id)", arg=('Unit ' + u['id']) if u['id'].isdigit() else ('Приложение ' + u['id'][1:]), timeout=5000)
             await pg.wait_for_timeout(30)
+            # the start of the lesson, then the whole rule on one page
             r = await pg.evaluate(JS_KEYS); total += r['n']; miss += r['miss']
-            # listen tab
-            await pg.click('.tabs button[data-t="listen"]'); await pg.wait_for_timeout(30)
+            await pg.click('#lesson [data-lm="sum"]'); await pg.wait_for_selector('#rule')
             r = await pg.evaluate(JS_KEYS); total += r['n']; miss += r['miss']
-            await pg.click('.tabs button[data-t="theory"]')
+            # «Аудио»: every phrase of the player
+            await pg.click('.stp button[data-t="listen"]'); await pg.click('#stGo'); await pg.wait_for_timeout(30)
+            r = await pg.evaluate(JS_KEYS); total += r['n']; miss += r['miss']
+            await pg.click('.fx-x'); await pg.click('.stp button[data-t="theory"]')
         await pg.goto(BASE + '#verbs'); await pg.wait_for_selector('.vt'); await pg.click('#vAll'); await pg.wait_for_timeout(200)
         r = await pg.evaluate(JS_KEYS); total += r['n']; miss += r['miss']
         print('speaker buttons checked:', total, ' without a recording:', len(miss), miss[:5])

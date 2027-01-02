@@ -38,6 +38,6 @@ EXTRA.hear=[
 {"u":"26","s":"I **can** hear you very well.","o":["can","can't"],"x":"can перед глаголом почти проглатывается, ударение на hear."},
 {"u":"22","s":"We **won't** be late.","o":["won't","want"],"x":"won't /wəʊnt/, звук «оу»: «не опоздаем»."},
 {"u":"54","s":"They **want** to be on time.","o":["want","won't"],"x":"want /wɒnt/, короткое «о», и дальше to."},
-{"u":"13","s":"**We've** met before.","o":["We've met","We met"],"x":"Слышно /v/ между we и met: we've met — опыт до сейчас."},
+{"u":"13","s":"**We've** met before.","o":["We've met","We met"],"x":"Слышно /v/ между we и met: we've met — опыт до этой минуты."},
 {"u":"13","s":"**We met** last year.","o":["We met","We've met"],"x":"/v/ не слышно, и есть last year: простое прошедшее."}
 ];

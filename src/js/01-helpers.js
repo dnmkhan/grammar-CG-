@@ -34,7 +34,7 @@ $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();}
 
 /* ================= data ================= */
 let U=[],UB={},CARD={},SECS=[],VERBS=[];
-const TYPE={q:'Вопрос',g:'Вставь пропуск',c:'Выбери вариант',t:'Переведи на английский',e:'Найди и исправь ошибку'};
+const TYPE={q:'Вопрос',g:'Заполни пропуск',c:'Выбери вариант',t:'Переведи на английский',e:'Найди и исправь ошибку'};
 const unitLabel=u=>/^A/.test(u.id)?'Приложение '+u.id.slice(1):'Unit '+u.id;
 const unitHash=u=>'#u-'+u.id.toLowerCase();
 async function fetchJSON(url,onProg){

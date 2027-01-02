@@ -1,130 +1,187 @@
-/* ================= grammar diagrams (timelines, scales) ================= */
-const DGN=400;
-const dgT=(x,y,t,c='',a='middle')=>`<text class="dg-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
-const dgAxis=(y,lab=true,x1=24,x2=612)=>`<line class="dg-ax" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/><path class="dg-axh" d="M${x2} ${y-6}L${x2+12} ${y}L${x2} ${y+6}Z"/>${lab?dgT(x1+6,y+24,'прошлое','dg-m','start')+dgT(x2-4,y+24,'будущее','dg-m','end'):''}`;
-const dgNow=(y1,y2,x=DGN,l='сейчас')=>`<line class="dg-now" x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"/>${l?dgT(x,y1-6,l,'dg-nowt'):''}`;
-const dgPt=(x,y,l,c='',ly)=>`<circle class="dg-pt ${c}" cx="${x}" cy="${y}" r="7.5"/>${l?dgT(x,ly!=null?ly:y-17,l,'dg-l'):''}`;
-const dgX=(x,y)=>`<path class="dg-x" d="M${x-6} ${y-6}L${x+6} ${y+6}M${x+6} ${y-6}L${x-6} ${y+6}"/>`;
-function dgBar(x1,x2,y,l,wave=true,c='',ly){let w='';if(wave){let d=`M${x1+8} ${y}`;for(let x=x1+8,i=0;x<x2-8;x+=10,i++)d+=`L${Math.min(x+10,x2-8)} ${y+(i%2?-5:5)}`;w=`<path class="dg-wave ${c}" d="${d}"/>`;}
-  return `<rect class="dg-bar ${c}" x="${x1}" y="${y-13}" width="${x2-x1}" height="26" rx="13"/>${w}${l?dgT((x1+x2)/2,ly!=null?ly:y-22,l,'dg-l'):''}`;}
-const dgArc=(x1,x2,y,l,c='',h=58,dash=false)=>{const m=(x1+x2)/2;return `<path class="dg-arc ${c}" ${dash?'stroke-dasharray="6 5"':''} d="M${x1} ${y-10}Q${m} ${y-h-10} ${x2-6} ${y-14}" marker-end="url(#dgA)"/>${l?dgT(m,y-h/2-22,l,'dg-s'):''}`;};
-const dgBrace=(x1,x2,y,l)=>`<path class="dg-brace" d="M${x1} ${y+14}v8H${x2}v-8"/>${dgT((x1+x2)/2,y+42,l,'dg-s')}`;
-const dgRow=(y,l)=>dgT(28,y-40,l,'dg-row','start');
-const DEFS='<defs><marker id="dgA" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" class="dg-ah"/></marker></defs>';
-const dgBox=(x,y,w,h,t,sub,c='')=>`<rect class="dg-box ${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="12"/>${dgT(x+w/2,y+(sub?h/2-4:h/2+5),t,'dg-l')}${sub?dgT(x+w/2,y+h/2+16,sub,'dg-s'):''}`;
-const dgScale=(y,stops,lbl)=>{let s=`<defs><linearGradient id="dgG${y}" x1="0" x2="1"><stop offset="0" class="dg-g0"/><stop offset="1" class="dg-g1"/></linearGradient></defs><rect x="40" y="${y}" width="560" height="14" rx="7" fill="url(#dgG${y})"/>`;
-  for(const [p,t,sub] of stops){const x=40+560*p;s+=`<line class="dg-tick" x1="${x}" y1="${y-8}" x2="${x}" y2="${y+22}"/>${dgT(x,y-16,t,'dg-l')}${sub?dgT(x,y+42,sub,'dg-s'):''}`;}
-  return s+(lbl?dgT(40,y+70,lbl[0],'dg-m','start')+dgT(600,y+70,lbl[1],'dg-m','end'):'');};
+/* ================= the picture of a rule =================
+   «Суть» of a lesson = one sentence and one picture. A picture is made of one of these:
+   dgSvg    a timeline, a scale, a drawing: 320 units wide, as its box on a phone, so a word of 15 units is 15 px there; on a wide screen it grows
+   dgCards  two or four cards: what it is about, the English, a remark
+   dgList   rows: what it is about — the English
+   dgSay    sentences from blocks, every block with its name; the yellow block is what the rule is about
+   dgMap    «this → that»
+   In the words ** marks the form of the rule (yellow, as in the examples) and ~~ a slip (red, struck out). A picture does not repeat the key sentence of the topic.
+   Every string with Russian words needs its Kazakh pair in content/kk/ui.txt. */
+const dgT=(x,y,t,c='',a='middle')=>`<text class="dg-t ${c}" x="${x}" y="${y}" text-anchor="${a}"${/[\u0400-\u04FF]/.test(t)?'':' lang="en"'}>${t}</text>`;
+const dgRow=(y,l,x=4)=>dgT(x,y,l,'dg-row','start');
+const dgNow=(y,n=190,p=1,f=1)=>`<line class="dg-now" x1="${n}" y1="20" x2="${n}" y2="${y}"/>${dgT(n,13,'сейчас','dg-nowt')}${p?dgT(4,13,'прошлое','dg-m','start'):''}${f?dgT(316,13,'будущее','dg-m','end'):''}`;
+const dgAxis=y=>`<line class="dg-ax" x1="4" y1="${y}" x2="307" y2="${y}"/><path class="dg-axh" d="M306 ${y-5}L316 ${y}L306 ${y+5}Z"/>`;
+const dgPt=(x,y,c='')=>`<circle class="dg-pt ${c}" cx="${x}" cy="${y}" r="6.5"/>`;
+const dgXs=(y,...X)=>X.map(x=>`<path class="dg-x" d="M${x-5} ${y-5}L${x+5} ${y+5}M${x+5} ${y-5}L${x-5} ${y+5}"/>`).join('');
+function dgBar(x1,x2,y,c='',wave=1){let d='';if(wave){d=`M${x1+9} ${y}`;for(let x=x1+9,i=0;x<x2-9;x+=8,i++)d+=`L${Math.min(x+8,x2-9)} ${y+(i%2?-4:4)}`;}
+  return `<rect class="dg-bar ${c}" x="${x1}" y="${y-11}" width="${x2-x1}" height="22" rx="11"/>${d?`<path class="dg-wave" d="${d}"/>`:''}`;}
+/* an arrow over the line, h = how high; its head is drawn here, a <marker> would vanish when another picture with it is hidden */
+function dgArc(x1,x2,y,h=24,c=''){const m=(x1+x2)/2,a=y-9,e=y-11,cy=a-2*h,L=Math.hypot(x2-m,e-cy),u=(x2-m)/L,v=(e-cy)/L,r=n=>Math.round(n*10)/10,bx=x2-u*9,by=e-v*9;
+  return `<path class="dg-arc ${c}" d="M${x1} ${a}Q${m} ${cy} ${r(bx)} ${r(by)}"/><path class="dg-ah" d="M${x2} ${e}L${r(bx-v*4.6)} ${r(by+u*4.6)}L${r(bx+v*4.6)} ${r(by-u*4.6)}Z"/>`;}
+const dgTo=(x1,x2,y)=>`<path class="dg-arc" d="M${x1} ${y}H${x2-8}"/><path class="dg-ah" d="M${x2} ${y}l-10 -4.6v9.2Z"/>`;
+const dgBrace=(x1,x2,y)=>`<path class="dg-brace" d="M${x1} ${y+13}v5H${x2}v-5"/>`;
+const dgBox=(x,y,w,h,c='')=>`<rect class="dg-box ${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>`;
+const dgZone=(x,y,w,h,c='')=>`<rect class="dg-zone ${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="9"/>`;
+/* t: 'a' from «no» to «yes», 'b' from weak to strong */
+const dgScale=(y,t,...X)=>`<defs><linearGradient id="dgG${t}" x1="0" x2="1"><stop offset="0" class="dg-g0${t}"/><stop offset=".5" class="dg-g1${t}"/><stop offset="1" class="dg-g2${t}"/></linearGradient></defs><rect x="4" y="${y}" width="312" height="12" rx="6" fill="url(#dgG${t})"/>${X.map(x=>`<line class="dg-tick" x1="${x}" y1="${y-5}" x2="${x}" y2="${y+17}"/>`).join('')}`;
+const dgSvg=(h,cap,...p)=>({h,cap,p:p.join('')});
+const dgW=s=>s.split(/(~~.+?~~)/).map(x=>x.startsWith('~~')?`<del lang="en">${esc(x.slice(2,-2))}</del>`:!x?'':/[\u0400-\u04FF]/.test(x)?richMd(x):`<span lang="en">${md(x)}</span>`).join('');
+const dgCards=(...c)=>`<div class="dgc">${c.map(([h,e,n])=>`<div><b>${dgW(h)}</b><p>${dgW(e)}</p>${n?`<small>${dgW(n)}</small>`:''}</div>`).join('')}</div>`;
+const dgList=(...r)=>`<div class="dgl">${r.map(([h,e])=>`<div><b>${dgW(h)}</b><p>${dgW(e)}</p></div>`).join('')}</div>`;
+const dgSay=(...L)=>`<div class="dgs">${L.map(c=>`<div>${typeof c[0]==='string'?`<b>${dgW(c.shift())}</b>`:''}${c.map(([t,n])=>`<span${/\*\*/.test(t)?' class="y"':''}><i lang="en">${esc(plain(t))}</i>${n?`<small>${dgW(n)}</small>`:''}</span>`).join('')}</div>`).join('')}</div>`;
+const dgMap=(a,b,...r)=>`<div class="dgm"><b>${dgW(a)}</b><i></i><b>${dgW(b)}</b>${r.map(([x,y])=>`<p>${dgW(x)}</p><i aria-hidden="true">→</i><p>${dgW(y)}</p>`).join('')}</div>`;
 const DIAGS={
- now:()=>[170,dgAxis(110)+dgNow(28,140)+dgBar(300,500,110,"I'm cooking"),'Процесс начался до «сейчас» и ещё идёт — мы в его середине.'],
- habit:()=>[170,dgAxis(110)+dgNow(28,140)+[80,160,240,320,480,560].map(x=>dgX(x,110)).join('')+dgT(320,72,'I get up at 7 (каждый день)','dg-l'),'Повторяется регулярно — было раньше, есть сейчас и будет дальше.'],
- nowhabit:()=>[270,dgRow(110,'Simple — всегда')+dgAxis(110,false)+[80,160,240,320,480,560].map(x=>dgX(x,110)).join('')+dgT(500,82,'works in a hospital','dg-l')+dgRow(220,'Continuous — сейчас')+dgAxis(220)+dgBar(330,470,220,'is learning Spanish',true,'',192)+dgNow(40,250),'Сверху — то, что всегда; снизу — временный процесс вокруг «сейчас».'],
- past:()=>[180,dgAxis(110)+dgNow(28,140)+dgPt(190,110,'went to Shymbulak')+dgBrace(130,250,110,'last weekend'),'Действие закончилось в прошлом, и время известно.'],
- pastcont:()=>[180,dgAxis(110)+dgNow(28,140)+dgBar(110,330,110,'was sitting on the bus')+dgPt(240,110,'',"alt")+dgT(240,150,'⚡ you called','dg-s'),'Длинный процесс в прошлом, который «прервало» короткое событие.'],
- ppresult:()=>[190,dgAxis(130)+dgNow(28,160)+dgPt(200,130,'lost my keys',"",150+4)+dgArc(200,DGN,130,'результат сейчас: ключей нет','',62),'Действие в прошлом — результат виден сейчас. Когда — не важно.'],
- pplife:()=>[200,dgAxis(110,false)+dgNow(28,140)+dgPt(170,110,'Turkey')+dgPt(290,110,'Turkey')+dgBrace(60,DGN,110,'вся моя жизнь до сейчас')+dgT(230,177,'ever / never / twice','dg-s'),'Опыт за период, который ещё не закончился. Точная дата не называется.'],
- ppc:()=>[200,dgAxis(110)+dgNow(28,140)+dgBar(170,DGN,110,'have been waiting')+`<path class="dg-wave" stroke-dasharray="4 5" d="M${DGN} 110H460"/>`+dgBrace(170,DGN,110,'for an hour'),'Процесс начался в прошлом и длится до сейчас (возможно, продолжится).'],
- ppcvs:()=>[280,dgRow(110,'Процесс')+dgAxis(110,false)+dgBar(150,DGN,110,'writing all day')+dgRow(230,'Результат')+dgAxis(230)+[210,280,350].map((x,i)=>dgPt(x,230,'✓ '+(i+1),'ok')).join('')+dgT(280,272,'three chapters','dg-s')+dgNow(40,255),'Continuous — сам процесс и его длительность. Simple — что и сколько сделано.'],
- forsince:()=>[210,dgAxis(110)+dgNow(28,140)+dgBar(170,DGN,110,'',false)+`<path class="dg-flag" d="M170 110V58l34 9-34 9"/>`+dgT(170,48,'since 2019','dg-l')+dgBrace(170,DGN,110,'for five years'),'since — точка начала, for — длительность периода.'],
- ppvspast:()=>[312,dgRow(96,'Past simple — период закончился')+`<rect class="dg-zone" x="120" y="80" width="150" height="60" rx="10"/>`+dgAxis(110,false)+dgPt(195,110,'saw Dana')+dgT(195,162,'yesterday','dg-s')+dgRow(238,'Present perfect — период ещё идёт')+`<rect class="dg-zone ok" x="300" y="222" width="${DGN-300}" height="60" rx="10"/>`+dgAxis(252)+dgPt(345,252,"haven't seen",'alt')+dgT(345,304,'today','dg-s')+dgNow(28,282),'Закончилось время (yesterday, ago) → Past simple. Период до сейчас (today, this week) → Present perfect.'],
- pastperf:()=>[190,dgAxis(110)+dgNow(28,140)+dgPt(120,110,'① train had left')+dgPt(330,110,'② I got there','alt',146)+dgArc(120,330,110,'','',36),'Сначала ①, потом ②. Более раннее из двух прошлых действий → had + V3.'],
- pastperfc:()=>[190,dgAxis(110)+dgNow(28,140)+dgBar(100,300,110,'had been working')+dgPt(300,110,'',"alt")+dgT(300,150,'was tired','dg-s'),'Длительный процесс, который шёл до момента в прошлом.'],
- usedto:()=>[190,dgAxis(110)+dgNow(28,140)+[80,140,200,260].map(x=>dgX(x,110)).join('')+dgT(170,72,'used to live there','dg-l')+dgT(DGN,160,'✗ сейчас — нет','dg-s dg-bad'),'Повторялось или было так раньше — теперь уже нет.'],
- arrange:()=>[196,dgAxis(120,false)+dgT(30,144,'прошлое','dg-m','start')+dgNow(28,150)+dgPt(510,120,'meeting Arman','ok',156)+dgT(510,183,'18:00','dg-s')+dgArc(DGN,510,120,'уже договорились','',50),'Встреча в будущем уже организована → Present continuous.'],
- goingto:()=>[200,dgAxis(130)+dgNow(28,160)+`<circle class="dg-pt alt" cx="300" cy="130" r="6"/>`+dgT(300,158,'решение / признаки','dg-s')+dgArc(300,540,130,'',"",70)+dgPt(540,130,'apply / rain'),'Решение уже есть (или видны признаки) → be going to.'],
- willnow:()=>[200,dgAxis(130,false)+dgT(30,154,'прошлое','dg-m','start')+dgNow(28,160)+dgT(DGN,158,'⚡ решаю сейчас','dg-s')+dgArc(DGN,555,130,'',"",56)+dgPt(555,130,"I'll get it",'',166),'Решение принято в момент речи → will.'],
- willpred:()=>[200,dgAxis(130,false)+dgT(30,154,'прошлое','dg-m','start')+dgNow(28,160)+dgT(DGN,158,'🤔 думаю…','dg-s')+dgArc(DGN,555,130,'прогноз',"",60,true)+dgPt(555,130,"you'll pass",'alt',166),'Мнение или прогноз о будущем, без плана → will.'],
- willgoing:()=>[290,dgRow(110,'going to — решил раньше')+dgAxis(110,false)+`<circle class="dg-pt alt" cx="260" cy="110" r="6"/>`+dgT(260,138,'решил','dg-s')+dgArc(260,540,110,'','',52)+dgPt(540,110,'')+dgRow(230,'will — решаю сейчас')+dgAxis(230)+dgT(DGN,258,'⚡ решаю','dg-s')+dgArc(DGN,540,230,'','',48)+dgPt(540,230,'')+dgNow(40,260,DGN,'сейчас'),'Когда принято решение — главный вопрос при выборе will / going to.'],
- futcf:()=>[290,dgRow(110,"will be doing — в процессе")+dgAxis(110,false)+dgBar(440,560,110,"I'll be working")+`<line class="dg-tick" x1="500" y1="86" x2="500" y2="134"/>`+dgT(500,152,'10:00','dg-s')+dgRow(230,'will have done — уже сделано')+dgAxis(230)+dgBar(440,520,230,'',false,'ok')+dgPt(552,230,'✓ by 12:00','ok')+dgNow(40,260,300),'В точке будущего мы в процессе — или к ней действие уже завершено.'],
- truth:()=>[150,dgScale(60,[[0.16,"can't",'не может быть'],[0.5,'may / might / could','возможно'],[0.86,'must','наверняка']],['0% — точно нет','100% — точно да']),'Модальные глаголы показывают, насколько ты уверен.'],
- oblig:()=>[150,dgScale(60,[[0.07,"mustn't",'нельзя'],[0.36,"needn't",'не нужно'],[0.64,'should','совет'],[0.9,'must','обязательно']],['запрет','необходимость']),'От «нельзя» до «обязательно»: не путай mustn\'t и needn\'t.'],
- cond12:()=>[220,dgBox(30,20,280,170,'If it rains, I\'ll stay','реально возможно')+dgBox(330,20,280,170,'If I won, I\'d buy','маловероятно / фантазия','alt')+dgT(170,170,'if + Present → will','dg-s')+dgT(470,170,'if + Past → would','dg-s'),'Чем менее реальна ситуация, тем «дальше в прошлое» уходит время.'],
- cond2:()=>[230,dgAxis(150)+dgNow(28,180)+`<path class="dg-imag" d="M120 80H560"/>`+dgT(330,70,'воображаемо: if I had a car → I\'d drive','dg-l')+dgT(330,130,'реальность: машины нет','dg-s'),'Past после if — не прошлое, а «нереальное настоящее».'],
- cond3:()=>[240,dgAxis(170)+dgNow(28,200)+dgPt(200,170,'',"alt")+dgT(200,222,'не знал → не купил','dg-s')+`<path class="dg-imag" d="M200 165Q260 70 ${DGN} 75"/>`+dgT(300,60,'if I had known → would have bought','dg-l'),'Воображаем другое прошлое, которого не было.'],
- passive:()=>[240,dgBox(30,20,170,70,'Builders','кто делает')+dgArc(200,440,80,'built','',20)+dgBox(440,20,170,70,'the hospital','с чем делают')+dgBox(30,140,170,70,'The hospital','подлежащее','ok')+dgArc(200,440,200,'was built (by builders)','',20)+dgBox(440,140,170,70,'(by builders)','можно опустить','alt'),'В пассиве главным становится предмет, с которым что-то делают.'],
- reported:()=>[250,[["am / is","was"],["are","were"],["will","would"],["can","could"],["have done","had done"]].map(([a,b],i)=>dgT(170,42+i*44,a,'dg-l','end')+`<path class="dg-arc" d="M190 ${37+i*44}H300" marker-end="url(#dgA)"/>`+dgT(320,42+i*44,b,'dg-l','start')).join('')+dgT(170,240,'сказал','dg-m','end')+dgT(320,240,'пересказ','dg-m','start'),'При пересказе время сдвигается «на шаг назад».'],
- seedo:()=>[290,dgRow(110,'see him cross — целиком')+dgAxis(110,false)+dgBar(150,460,110,'',false)+`<path class="dg-brace" d="M150 84v52M460 84v52"/>`+dgT(305,156,'👁 видел от начала до конца','dg-s')+dgRow(230,'see him crossing — часть процесса')+dgAxis(230,false)+dgBar(150,460,230,'',true)+`<rect class="dg-zone ok" x="260" y="200" width="100" height="60" rx="10"/>`+dgT(310,276,'👁 видел только середину','dg-s'),'do — всё действие; doing — застал процесс в середине.'],
- article:()=>[180,dgBox(30,30,250,110,'a dog','впервые, «какая-то»')+dgArc(280,360,110,'дальше','',30)+dgBox(360,30,250,110,'the dog','та самая, уже знаем','ok'),'a / an — новое и любое; the — конкретное и понятное.'],
- quant:()=>[220,dgBox(30,20,290,85,'many / few / a few','исчисляемые: people, books')+dgBox(330,20,280,85,'much / little / a little','неисчисляемые: time, water','alt')+dgBox(130,120,380,80,'a lot of / lots of / plenty of','с любыми','ok'),'Сначала спроси: можно ли это посчитать?'],
- inged:()=>[200,dgBox(30,40,220,110,'🎬 the lecture','boring — вызывает скуку')+dgArc(250,390,120,'вызывает','',34)+dgBox(390,40,220,110,'🙂 me','bored — чувствую скуку','ok'),'-ing — причина чувства, -ed — само чувство человека.'],
- compare:()=>[230,`<rect class="dg-bar" x="110" y="130" width="90" height="60" rx="8"/><rect class="dg-bar" x="275" y="90" width="90" height="100" rx="8"/><rect class="dg-bar ok" x="440" y="40" width="90" height="150" rx="8"/>`+dgT(155,212,'tall','dg-l')+dgT(320,212,'taller than','dg-l')+dgT(485,212,'the tallest','dg-l')+dgT(320,80,'as … as = такой же','dg-s'),'Обычная, сравнительная и превосходная степень.'],
- byuntil:()=>[280,dgRow(110,'by Friday — не позже')+`<rect class="dg-zone ok" x="${DGN}" y="80" width="140" height="60" rx="10"/>`+dgAxis(110,false)+dgPt(470,110,'✓ any time before','ok',74)+`<line class="dg-dead" x1="540" y1="74" x2="540" y2="146"/>`+dgT(540,166,'Friday','dg-s')+dgRow(230,'until Friday — до самого момента')+dgAxis(230)+dgBar(DGN,540,230,'wait…')+`<line class="dg-dead" x1="540" y1="194" x2="540" y2="266"/>`+dgNow(40,260),'by — сделать к сроку; until — действие длится до этого момента.'],
- pyramid:()=>[250,`<path class="dg-box ok" d="M320 20L410 85H230Z"/><path class="dg-box" d="M228 92H412L470 150H170Z"/><path class="dg-box alt" d="M166 157H474L540 225H100Z"/>`+dgT(320,70,'AT','dg-l dg-in')+dgT(320,128,'ON Monday · on 5 May','dg-l dg-in')+dgT(320,198,'IN May · in 2025 · in winter','dg-l dg-in')+dgT(430,52,'at 7:00 · at night','dg-s','start'),'Точка → день → длинный период: at → on → in.'],
- place:()=>[226,`<rect class="dg-box" x="40" y="40" width="160" height="120" rx="12"/><circle class="dg-pt" cx="120" cy="100" r="10"/>`+dgT(120,187,'IN','dg-l')+dgT(120,213,'внутри','dg-s')+`<rect class="dg-box" x="240" y="110" width="160" height="50" rx="8"/><circle class="dg-pt" cx="320" cy="98" r="10"/>`+dgT(320,187,'ON','dg-l')+dgT(320,213,'на поверхности','dg-s')+`<line class="dg-ax" x1="440" y1="135" x2="600" y2="135"/><circle class="dg-pt alt" cx="520" cy="135" r="10"/>`+dgT(520,187,'AT','dg-l')+dgT(520,213,'в точке','dg-s'),'in — внутри пространства, on — на поверхности, at — в точке.'],
- motion:()=>[226,`<rect class="dg-box" x="40" y="40" width="160" height="120" rx="12"/>`+`<path class="dg-arc" d="M210 100H300" marker-end="url(#dgA)"/>`+`<path class="dg-arc" d="M330 100H470" marker-end="url(#dgA)"/><rect class="dg-box" x="440" y="40" width="160" height="120" rx="12" fill-opacity=".4"/>`+dgT(120,187,'IN / AT','dg-l')+dgT(120,213,'уже там','dg-s')+dgT(258,82,'TO','dg-l')+dgT(520,187,'INTO','dg-l')+dgT(520,213,'внутрь','dg-s'),'to — направление, into — движение внутрь, at / in — нахождение.'],
- aspects:()=>[260,dgBox(20,20,295,100,'Simple','I work — факт, привычка')+dgBox(325,20,295,100,'Continuous',"I'm working — процесс")+dgBox(20,135,295,100,'Perfect',"I've worked — результат",'ok')+dgBox(325,135,295,100,'Perfect continuous',"I've been working…",'alt'),'Четыре «взгляда» на действие — в настоящем и прошедшем.'],
- stative:()=>[210,dgBox(20,24,290,152,'Состояние → Simple','know · like · believe · need')+dgBox(330,24,290,152,'Действие → Continuous',"I'm thinking about…",'ok')+dgT(165,152,'обычно без -ing','dg-m')+dgT(475,152,'процесс сейчас','dg-m'),'Глаголы состояния (знаю, люблю, верю) ставим в Simple; активный процесс — в Continuous.'],
- havegot:()=>[210,dgBox(20,24,290,150,'Владение сейчас',"I have / I've got a car",'ok')+dgBox(330,24,290,150,'Действия и прошлое','have lunch · had a car','alt')+dgT(165,148,'have got — только сейчас','dg-m')+dgT(475,148,'без got!','dg-m'),'have got — про владение в настоящем; для действий (have breakfast) и прошлого — только have.'],
- whenfut:()=>[210,dgAxis(130)+dgNow(28,162,210)+dgBox(250,42,175,68,'when I arrive','Present (без will!)','ok')+dgArc(425,470,122,'','',26)+dgBox(468,42,152,68,"I'll call you",'Future (will)')+dgPt(338,130,'','ok')+dgPt(544,130,''),'После when, if, until, as soon as о будущем ставим Present — никогда не will.'],
- canable:()=>[220,dgBox(20,20,290,165,'Мог вообще','I could swim at 5')+dgBox(330,20,290,165,'Удалось один раз!','was able to / managed to','ok')+dgT(165,156,'общая способность','dg-m')+dgT(475,156,'не could для одного случая','dg-m'),'Общая способность в прошлом → could. Конкретный успех один раз → was able to / managed to.'],
- couldhave:()=>[210,dgAxis(145)+dgNow(28,172)+dgPt(185,145,'не случилось','alt',184)+`<path class="dg-imag" d="M185 140Q260 55 ${DGN} 62"/>`+dgT(262,50,'could have won','dg-l')+dgPt(505,145,'could win (сейчас)','ok',118),'could have + V3 — возможность в прошлом, которая не реализовалась.'],
- shouldhave:()=>[210,dgAxis(130)+dgNow(28,164,320)+dgBox(30,36,255,74,'should have studied','зря не сделал (прошлое)','alt')+dgBox(355,36,255,74,'should study','совет на сейчас / будущее','ok')+dgPt(158,130,'','alt')+dgPt(482,130,'','ok'),'should + V — совет сейчас; should have + V3 — сожаление о прошлом.'],
- hadbetter:()=>[225,dgBox(20,18,290,104,'should','общий совет, спокойно')+dgBox(330,18,290,104,"had better ('d better)",'срочно — иначе проблема!','alt')+dgBox(70,138,500,66,"It's time we went",'глагол в Past, а смысл — «уже пора сейчас»','ok'),'had better — совет в конкретной ситуации; после it\'s time ставим прошедшую форму.'],
- polite:()=>[160,dgScale(62,[[0.12,'Can I…?','своим'],[0.48,'Could / May I…?','вежливо'],[0.86,'Would you mind…?','очень вежливо']],['проще','вежливее']),'Чем вежливее просьба, тем мягче форма: can → could / may → would you mind + -ing.'],
- wish:()=>[190,dgBox(18,16,194,154,'О настоящем','I wish I knew','ok')+dgBox(223,16,194,154,'О прошлом','I wish I had gone','alt')+dgBox(428,16,194,154,'Раздражает','I wish it would stop')+dgT(115,148,'Past simple','dg-m')+dgT(320,148,'had + V3','dg-m')+dgT(525,148,'would + V','dg-m'),'wish сдвигает время назад: о настоящем → Past, о прошлом → had + V3, раздражение → would.'],
- havedone:()=>[210,dgBox(20,24,270,152,'Делаю сам','I repaired my phone')+dgArc(292,348,118,'','',22)+dgBox(350,24,270,152,'Делает мастер','I had my phone repaired','ok')+dgT(155,150,'обычный актив','dg-m')+dgT(485,150,'have + предмет + V3','dg-m'),'have + предмет + V3 — ты организовал услугу, а делает другой человек.'],
- qorder:()=>[230,dgBox(24,18,592,84,'Прямой вопрос: глагол перед подлежащим','Where does she live?  ·  What time did it start?')+dgBox(24,122,592,86,'Встроенный: обычный порядок, без do / does / did','Do you know where she lives?  ·  …what time it started?','ok'),'После Do you know / Could you tell me порядок слов прямой — как в утверждении.'],
- qtag:()=>[210,dgBox(24,20,260,72,'+ Утверждение',"You're ready,")+dgArc(286,356,74,'','',18)+dgBox(358,20,258,72,'− Хвостик',"aren't you?",'alt')+dgBox(24,114,260,72,'− Отрицание',"She doesn't smoke,",'alt')+dgArc(286,356,168,'','',18)+dgBox(358,114,258,72,'+ Хвостик','does she?','ok'),'Знак хвостика всегда обратный: утверждение → отрицательный, отрицание → положительный.'],
- ingto:()=>[215,dgBox(20,20,290,160,'V-ing — процесс / назад','remember locking (уже закрыл)')+dgBox(330,20,290,160,'to V — цель / вперёд','remember to lock (не забудь!)','ok')+dgT(165,152,'enjoy · finish · avoid · stop','dg-m')+dgT(475,152,'decide · want · plan · hope','dg-m'),'-ing часто указывает на сам процесс или прошлое; to V — на цель, план или шаг вперёд.'],
- prefer:()=>[215,dgBox(20,22,290,158,'Вообще → prefer','I prefer walking to driving','ok')+dgBox(330,22,290,158,'Сейчас → would rather',"I'd rather stay than go",'alt')+dgT(165,152,'prefer A to B (не than)','dg-m')+dgT(475,152,'would rather + V без to','dg-m'),'prefer связывает через to; после would rather ставим голый глагол без to и than.'],
- preping:()=>[190,dgBox(24,38,240,104,'Любой предлог','in · at · for · without')+dgArc(266,358,108,'всегда','',26)+dgBox(360,38,256,104,'Только V-ing','good at explaining','ok'),'После любого предлога глагол всегда ставится с -ing — никогда не to V.'],
- beusedto:()=>[195,dgBox(18,16,194,156,'used to + V','раньше было')+dgBox(223,16,194,156,'be used to -ing','уже привык','ok')+dgBox(428,16,194,156,'get used to -ing','привыкаю','alt')+dgT(115,150,'I used to live here','dg-m')+dgT(320,150,"I'm used to noise",'dg-m')+dgT(525,150,'getting used to it','dg-m'),'used to + V — привычка в прошлом; be / get used to + -ing / сущ. — привычность сейчас.'],
- purpose:()=>[220,dgBox(18,22,194,160,'to + V','цель (глагол)','ok')+dgBox(223,22,194,160,'for + сущ.','назначение')+dgBox(428,22,194,160,'so that + фраза','чтобы кто-то…','alt')+dgT(115,152,'to buy bread','dg-m')+dgT(320,152,'for a meeting','dg-m')+dgT(525,152,'so that I can…','dg-m'),'Цель с глаголом → to V; с существительным → for; с подлежащим и глаголом → so that.'],
- countable:()=>[225,dgBox(20,20,290,168,'Можно посчитать (1, 2, 3)','a book · two books · many','ok')+dgBox(330,20,290,168,'Нельзя посчитать','advice · news · information','alt')+dgT(165,158,'a / an · мн. число -s','dg-m')+dgT(475,158,'без a / an и без -s!','dg-m'),'advice, information, news, luggage, work в английском неисчисляемые — без a и без -s.'],
- thezero:()=>[225,dgBox(20,20,290,168,'Без артикля (вообще)','Children like games')+dgBox(330,20,290,168,'the (конкретно)','The children in our yard','ok')+dgT(165,158,'in hospital (лечиться)','dg-m')+dgT(475,158,'at the hospital (здание)','dg-m'),'О классе вообще или учреждении по назначению → без the; о конкретных объектах → the.'],
- possess:()=>[210,dgBox(20,24,290,152,"-'s — люди и время","my sister's car · today's news",'ok')+dgBox(330,24,290,152,'of — предметы и части','the roof of the house')+dgT(165,150,'кто владеет?','dg-m')+dgT(475,150,'часть чего?','dg-m'),'Для людей, животных и времени чаще -\'s; для неодушевлённых предметов — of.'],
- reflex:()=>[210,dgBox(20,20,290,160,'-self — на себя','I look at myself','ok')+dgBox(330,20,290,160,'each other — взаимно','We look at each other','alt')+dgT(165,148,'A ↻ A','dg-l')+dgT(475,148,'A ⇄ B','dg-l'),'-self возвращает действие на того же человека; each other — действие взаимно.'],
- thereit:()=>[215,dgBox(20,22,290,158,'There is / are','что-то есть в месте','ok')+dgBox(330,22,290,158,'It is','погода, время, оценка')+dgT(165,150,"There's a café nearby",'dg-m')+dgT(475,150,"It's cold · It's 5 km",'dg-m'),'There is вводит новый объект в пространстве; It is называет время, погоду, расстояние, факт.'],
- someany:()=>[230,dgBox(18,20,194,168,'some','+ и просьбы','ok')+dgBox(223,20,194,168,'any','? и not … any')+dgBox(428,20,194,168,'no','глагол без not','alt')+dgT(115,158,'Would you like some?','dg-m')+dgT(320,158,"don't have any",'dg-m')+dgT(525,158,'have no (не don\'t no!)','dg-m'),'В английском одно отрицание в предложении: don\'t have any ИЛИ have no.'],
- bothall:()=>[220,dgBox(20,20,290,165,'Ровно 2 объекта','both · either · neither','ok')+dgBox(330,20,290,165,'3 и больше','all · any · none','alt')+dgT(165,156,'оба · любой из 2 · ни один','dg-m')+dgT(475,156,'все · любой · ни один','dg-m'),'Для двух предметов — both / either / neither; для трёх и больше — all / any / none.'],
- relclause:()=>[230,dgBox(24,18,592,84,'Без запятых: уточняет, какой именно','The doctor who / that helped me  (that можно)','ok')+dgBox(24,122,592,86,'В запятых: доп. деталь — НЕЛЬЗЯ that!','Dr Ali, who works here, is very kind','alt'),'Без запятых определяем объект (можно that). В запятых — доп. факт, только who / which.'],
- sosuch:()=>[230,dgBox(20,18,290,88,'so + прилагательное','so tired · so fast')+dgBox(330,18,290,88,'such + (a) прил. + сущ.','such a long day','ok')+dgBox(20,122,290,88,'прил. + enough','warm enough (ПОСЛЕ)','alt')+dgBox(330,122,290,88,'enough + сущ.','enough time (ДО)','ok'),'so — перед прилагательным, such — перед существительным; enough — после прил., но до сущ.'],
- wordorder:()=>[210,dgBox(18,32,96,68,'Кто','She')+dgBox(122,32,110,68,'Наречие','always','alt')+dgBox(240,32,112,68,'Глагол','checks','ok')+dgBox(360,32,94,68,'Что','notes')+dgBox(462,32,76,68,'Где','here')+dgBox(546,32,76,68,'Когда','at 9')+dgT(320,148,'С глаголом be наречие ПОСЛЕ: She is always on time.','dg-s'),'Глагол и дополнение рядом; место раньше времени; наречие — до глагола, но после be.'],
- stillyet:()=>[220,dgAxis(134)+dgNow(28,168,320)+dgPt(130,134,'already ✓','ok',98)+dgBar(225,415,134,'still (всё ещё)',true,'',104)+dgPt(510,134,'yet? / not yet','alt',98)+dgT(320,196,'not … any more — было, но прекратилось','dg-m'),'still — продолжается; already — уже произошло; yet — в конце вопросов и отрицаний; any more — больше нет.'],
- although:()=>[215,dgBox(20,22,290,158,'although / though','+ подлежащее и глагол','ok')+dgBox(330,22,290,158,'despite / in spite of','+ сущ. или V-ing','alt')+dgT(165,152,'Although it rained…','dg-m')+dgT(475,152,'Despite the rain…','dg-m'),'Значение одно («несмотря на»), но после although — целое предложение, после despite — сущ. / -ing.'],
- incase:()=>[220,dgBox(20,20,290,165,'in case — ЗАРАНЕЕ','на всякий случай','ok')+dgBox(330,20,290,165,'if — ПОТОМ','только если случится','alt')+dgT(165,156,'Take it in case it rains','dg-m')+dgT(475,156,'Open it if it rains','dg-m'),'in case — перестраховка заранее; if — действие только при условии.'],
- likeas:()=>[215,dgBox(20,22,290,158,'like — похож на','works like a machine')+dgBox(330,22,290,158,'as — в роли / должности','works as a doctor','ok')+dgT(165,152,'сравнение («как будто»)','dg-m')+dgT(475,152,'настоящая роль / работа','dg-m'),'like — сравнение с чем-то другим; as — реальная должность, роль или функция.'],
- forduring:()=>[220,dgBox(18,22,194,160,'for','сколько времени','ok')+dgBox(223,22,194,160,'during','когда (+ сущ.)')+dgBox(428,22,194,160,'while','когда (+ фраза)','alt')+dgT(115,152,'for two hours','dg-m')+dgT(320,152,'during the film','dg-m')+dgT(525,152,'while I waited','dg-m'),'for — длительность; during — существительное; while — подлежащее + глагол.'],
- ontime:()=>[240,dgAxis(115,false)+`<rect class="dg-zone ok" x="150" y="85" width="210" height="60" rx="10"/>`+dgT(255,72,'in time (успел до срока)','dg-l')+`<line class="dg-dead" x1="360" y1="64" x2="360" y2="152"/>`+dgPt(360,115,'on time','alt',172)+dgT(500,104,'опоздал','dg-bad')+dgT(320,204,'at the end (of) = конец отрезка','dg-s')+dgT(320,231,'in the end = в итоге','dg-s'),'on time — точно по расписанию; in time — успеть не опоздать.'],
- phrasal:()=>[220,dgBox(20,20,290,165,'С существительным','оба порядка верны','ok')+dgBox(330,20,290,165,'С местоимением','ТОЛЬКО в середину!','alt')+dgT(165,156,'turn off the TV · turn the TV off','dg-m')+dgT(475,156,'turn it off ✓  ·  turn off it ✗','dg-m'),'Местоимение (it, them, him) в разделяемом фразовом глаголе всегда стоит внутри.'],
+ /* ---------- drawings ---------- */
+ now:()=>dgSvg(84,'Процесс начался до «сейчас» и ещё идёт — мы в его середине.',dgNow(80),dgAxis(66),dgBar(134,246,66),dgT(190,45,"I'm cooking")),
+ habit:()=>dgSvg(100,'Повторяется регулярно — было раньше, есть сейчас и будет дальше.',dgNow(80),dgAxis(66),dgXs(66,24,64,104,144,222,262),dgT(84,45,'I get up at 7'),dgT(84,95,'каждый день','dg-s')),
+ nowhabit:()=>dgSvg(168,'Сверху — то, что всегда; снизу — временный процесс вокруг «сейчас».',dgNow(164),dgRow(39,'Simple — всегда'),dgT(84,62,'works in a hospital'),dgAxis(80),dgXs(80,24,64,104,144,222,262),dgRow(112,'Continuous — сейчас'),dgT(190,135,'is learning Spanish'),dgAxis(152),dgBar(140,240,152)),
+ past:()=>dgSvg(106,'Действие закончилось в прошлом, и время известно.',dgNow(80),dgAxis(66),dgPt(92,66),dgT(92,45,'went to Shymbulak'),dgBrace(50,134,66),dgT(92,102,'last weekend')),
+ pastcont:()=>dgSvg(102,'Длинный процесс в прошлом, который «прервало» короткое событие.',dgNow(80),dgAxis(66),dgBar(32,164,66),dgPt(122,66,'alt'),dgT(98,45,'was sitting on the bus'),dgT(122,97,'⚡ you called')),
+ ppresult:()=>dgSvg(114,'Действие в прошлом — результат виден сейчас. Когда — не важно.',dgNow(98),dgAxis(84),dgPt(62,84),dgT(4,110,"I've lost my umbrella",'','start'),dgArc(62,188,84,28),dgT(198,56,'зонта нет','dg-ok','start')),
+ pplife:()=>dgSvg(106,'Опыт за период, который ещё не закончился. Точная дата не называется.',dgNow(80),dgAxis(66),dgPt(54,66),dgPt(132,66),dgT(91,45,"I've been there twice"),dgBrace(8,190,66),dgT(99,102,'вся моя жизнь','dg-s')),
+ ppc:()=>dgSvg(106,'Процесс начался в прошлом и ещё идёт (или только что закончился).',dgNow(80),dgAxis(66),dgBar(62,190,66),'<path class="dg-wave" stroke-dasharray="4 4" d="M194 66H240"/>',dgT(118,45,"I've been waiting"),dgBrace(62,190,66),dgT(126,102,'for an hour')),
+ ppcvs:()=>dgSvg(168,'Continuous — сам процесс и его длительность. Simple — что и сколько сделано.',dgNow(164,206),dgRow(39,'Процесс'),dgT(4,62,"I've been writing all day",'','start'),dgAxis(80),dgBar(52,206,80),dgRow(112,'Результат'),dgT(4,135,"I've written 3 chapters",'','start'),dgAxis(152),dgPt(66,152,'ok'),dgPt(118,152,'ok'),dgPt(170,152,'ok')),
+ forsince:()=>dgSvg(110,'since — точка начала, for — длительность периода.',dgNow(84),dgAxis(70),'<path class="dg-flag" d="M58 70V34l24 7-24 7"/>',dgBar(58,190,70,'',0),dgT(90,49,'since 9:00','','start'),dgBrace(58,190,70),dgT(124,106,'for two hours')),
+ ppvspast:()=>dgSvg(218,'Закончилось время (yesterday, ago) → Past simple. Период ещё идёт (today, this week) → Present perfect.',dgNow(198),dgRow(39,'Past simple — период закончился'),dgZone(46,49,100,46),dgAxis(82),dgPt(96,82),dgT(96,67,'saw Dana'),dgT(96,113,'yesterday'),dgRow(142,'Present perfect — период ещё идёт'),dgZone(56,151,134,46,'ok'),dgAxis(184),dgT(123,171,"haven't seen her"),dgT(123,214,'today')),
+ pastperf:()=>dgSvg(118,'Сначала ①, потом ②. Более раннее из двух прошлых действий → had + V3.',dgNow(98),dgAxis(84),dgPt(40,84),dgPt(142,84,'alt'),dgT(4,46,'① the train had left','','start'),dgArc(40,140,84,17),dgT(138,110,'② I got there')),
+ pastperfc:()=>dgSvg(102,'Длительный процесс, который шёл до момента в прошлом.',dgNow(80),dgAxis(66),dgBar(24,136,66),dgPt(136,66,'alt'),dgT(82,45,'had been working'),dgT(136,97,'was tired')),
+ usedto:()=>dgSvg(102,'Повторялось или было так раньше — теперь уже нет.',dgNow(80),dgAxis(66),dgXs(66,22,56,90,124),dgT(76,45,'used to live there'),dgT(190,97,'✗ сейчас — нет','dg-s dg-bad')),
+ arrange:()=>dgSvg(132,'Встреча в будущем уже организована → Present continuous.',dgNow(98,110),dgAxis(84),dgArc(110,236,84,24),dgT(186,43,'уже договорились','dg-s'),dgPt(238,84,'ok'),dgT(238,110,"I'm meeting Arman"),dgT(238,128,'18:00','dg-s')),
+ goingto:()=>dgSvg(114,'Решение уже есть (или видны признаки) → be going to.',dgNow(98,150),dgAxis(84),dgPt(68,84,'alt'),dgT(68,110,'уже решил','dg-s'),dgArc(68,246,84,32),dgPt(248,84),dgT(244,110,"I'm going to apply")),
+ willnow:()=>dgSvg(114,'Решение принято в момент речи → will.',dgNow(98,110),dgAxis(84),dgT(110,110,'⚡ решаю сейчас','dg-s'),dgArc(110,240,84,26),dgPt(242,84),dgT(242,110,"I'll get it")),
+ willpred:()=>dgSvg(114,'Мнение или прогноз о будущем, без плана → will.',dgNow(98,110),dgAxis(84),dgT(110,110,'🤔 думаю…','dg-s'),dgArc(110,240,84,24,'i'),dgT(175,43,'прогноз','dg-s'),dgPt(242,84,'alt'),dgT(242,110,"you'll pass")),
+ willgoing:()=>dgSvg(214,'Когда принято решение — главный вопрос при выборе will / going to.',dgNow(200,140),dgRow(39,'going to — решил раньше'),dgAxis(86),dgPt(60,86,'alt'),dgT(60,111,'решил','dg-s'),dgArc(60,250,86,26),dgPt(252,86),dgRow(141,'will — решаю сейчас'),dgAxis(186),dgT(140,211,'⚡ решаю','dg-s'),dgArc(140,250,186,22),dgPt(252,186)),
+ futcf:()=>dgSvg(212,'В точке будущего мы в процессе — или к ней действие уже завершено.',dgNow(196,40,0),dgRow(39,'will be doing — в процессе',60),dgT(212,62,"I'll be working"),dgAxis(82),dgBar(160,264,82),'<line class="dg-tick" x1="212" y1="68" x2="212" y2="96"/>',dgT(212,111,'10:00','dg-s'),dgRow(139,'will have done — уже сделано',60),dgT(200,162,"I'll have finished"),dgAxis(180),dgBar(108,204,180,'ok',0),dgPt(222,180,'ok'),dgT(222,206,'12:00','dg-s')),
+ truth:()=>dgSvg(86,'Модальные глаголы показывают, насколько ты уверен.',dgScale(36,'a',30,160,290),dgT(30,22,"can't"),dgT(160,22,'may, might, could'),dgT(290,22,'must'),dgT(4,76,'не может быть','dg-s','start'),dgT(166,76,'возможно','dg-s'),dgT(316,76,'наверняка','dg-s','end')),
+ oblig:()=>dgSvg(86,"От «нельзя» до «обязательно»: не путай mustn't и needn't.",dgScale(36,'a',36,122,206,288),dgT(36,22,"mustn't"),dgT(122,22,"needn't"),dgT(206,22,'should'),dgT(288,22,'must'),dgT(36,76,'нельзя','dg-s'),dgT(122,76,'не нужно','dg-s'),dgT(206,76,'совет','dg-s'),dgT(316,76,'обязательно','dg-s','end')),
+ quite:()=>dgSvg(86,'',dgScale(36,'b',40,160,284),dgT(40,22,'fairly'),dgT(160,22,'quite, pretty'),dgT(284,22,'very'),dgT(4,76,'более-менее','dg-s','start'),dgT(160,76,'довольно','dg-s'),dgT(284,76,'очень','dg-s')),
+ seedo:()=>dgSvg(170,'do — всё действие; doing — застал процесс в середине.',dgRow(14,'see him cross the road — целиком'),dgAxis(42),dgBar(30,270,42,'',0),dgT(150,74,'👁 видел от начала до конца','dg-s'),dgRow(108,'see him crossing the road — часть'),dgAxis(136),dgBar(30,270,136),dgZone(112,117,76,38,'ok'),dgT(150,167,'👁 видел только середину','dg-s')),
+ compare:()=>dgSvg(134,'Обычная, сравнительная и превосходная степень.',dgBox(28,64,64,46),dgBox(128,38,64,72),dgBox(228,8,64,102,'ok'),dgT(60,129,'tall'),dgT(160,129,'taller'),dgT(260,129,'the tallest')),
+ byuntil:()=>dgSvg(168,'by — сделать к сроку; until — действие длится до этого момента.',dgNow(164,60,0,0),'<line class="dg-dead" x1="250" y1="25" x2="250" y2="164"/>',dgT(250,18,'Friday'),dgRow(39,'by — не позже',70),dgZone(60,49,190,46,'ok'),dgAxis(82),dgPt(140,82,'ok'),dgT(155,67,"I'll finish by Friday"),dgRow(118,'until — всё это время',70),dgT(155,139,"I'm here until Friday"),dgAxis(156),dgBar(60,250,156)),
+ pyramid:()=>dgSvg(118,'Точка → день → длинный период: at → on → in.',dgBox(88,2,144,32,'ok'),dgBox(48,42,224,32),dgBox(6,82,308,32,'alt'),dgT(160,23,'at 9:30, at noon'),dgT(160,63,'on Friday, on 1 June'),dgT(160,103,'in July, in summer, in 2025')),
+ place:()=>dgSvg(106,'in — внутри пространства, on — на поверхности, at — в точке.',dgBox(22,6,64,54),dgPt(54,34),dgT(54,82,'in'),dgT(54,101,'внутри','dg-s'),dgBox(128,34,64,26),dgPt(160,26),dgT(160,82,'on'),dgT(160,101,'на поверхности','dg-s'),'<line class="dg-ax" x1="234" y1="52" x2="298" y2="52"/>',dgPt(266,52,'alt'),dgT(266,82,'at'),dgT(266,101,'в точке','dg-s')),
+ motion:()=>dgSvg(106,'to — направление, into — движение внутрь, at / in — нахождение.',dgTo(6,48,34),dgBox(54,10,32,48),dgT(48,82,'to'),dgT(48,101,'к месту','dg-s'),dgBox(134,6,64,54),dgTo(108,168,34),dgT(160,82,'into'),dgT(160,101,'внутрь','dg-s'),dgBox(234,6,64,54),dgPt(266,34),dgT(266,82,'in, at'),dgT(266,101,'уже там','dg-s')),
+ couldhave:()=>dgSvg(114,'could have + V3 — возможность в прошлом, которая не реализовалась.',dgNow(98),dgAxis(84),dgPt(56,84,'alt'),dgT(56,110,'не случилось','dg-s'),'<path class="dg-imag" d="M58 74Q112 32 182 58"/>',dgT(104,40,'could have won'),dgPt(256,84,'ok'),dgT(256,64,'could win'),dgT(256,110,'ещё возможно','dg-s')),
+ polite:()=>dgList(['друзьям','**Can you** help?'],['вежливо','**Could you** help?'],['очень вежливо','**Would you mind** helping?']),
+ stillyet:()=>dgSvg(102,"А «больше нет» — not … any more: He isn't here any more.",dgNow(80,160),dgAxis(66),dgPt(54,66,'ok'),dgT(54,45,'already'),dgT(54,97,'уже','dg-s'),dgBar(112,208,66),dgT(160,45,'still'),dgT(160,97,'всё ещё','dg-s'),dgPt(266,66,'alt'),dgT(266,45,'not yet'),dgT(266,97,'ещё нет','dg-s')),
+ /* ---------- blocks of words ---------- */
+ stative:()=>dgCards(['Состояние, чувство',"I **know** him.",'know, like, want: без -ing'],['Действие',"I**'m thinking** about it.",'сейчас обдумываю']),
+ havegot:()=>dgCards(['У меня есть',"I**'ve got** a car.",'= I have a car'],['Действие','I **have** a break at 11.','got тут не бывает']),
+ whenfut:()=>dgSay([['When I **arrive**,','здесь Present'],["I'll call you.",'здесь will']]),
+ canable:()=>dgCards(['Умел вообще','I **could** swim when I was five.'],['Удалось один раз','I **was able to** open the door.','could тут нельзя']),
+ shouldhave:()=>dgCards(['Совет сейчас','You **should study** more.'],['Жаль, не сделал','You **should have studied**.','а уже поздно']),
+ suggest:()=>dgCards(['С should','I suggest he **should go** now.'],['Без should','I suggest he **go** now.','и без -s']),
+ hadbetter:()=>dgCards(['Мне лучше…',"I**'d better run**.",'иначе опоздаю'],['Уже пора',"It's time we **went**.",'форма прошлого, а смысл «сейчас»']),
+ would:()=>dgCards(['Воображаем','I **would help** you.','«помог бы»'],['Бывало раньше','He **would tell** us stories.','«бывало, рассказывал»']),
+ cond12:()=>dgCards(['Реально',"If it **snows**, I**'ll walk**.",'if + Present → will'],['Вряд ли',"If I **saw** a bear, I**'d run**.",'if + Past → would']),
+ cond2:()=>dgCards(['На самом деле',"I **don't have** a car."],['Воображаем',"If I **had** a car, I**'d drive**.",'had — не прошлое, а «нереально»']),
+ cond3:()=>dgCards(['Так было',"I **didn't know**, so I **didn't come**."],['Воображаем','If I **had known**, I **would have come**.','другое прошлое']),
+ wish:()=>dgList(['о настоящем','I wish I **lived** closer.'],['о прошлом','I wish I **had gone**.'],['о чужой привычке','I wish he **would stop**.']),
+ passive:()=>dgSay(['Актив',['Dan','кто'],['built','что сделал'],['the house.','что']],['Пассив: начинаем с вещи',['The house'],['**was built**','be + V3'],['by Dan.','кем']]),
+ passive2:()=>dgList(['напечатают','It **will be printed**.'],['уже напечатали','It **has been printed**.'],['печатают сейчас','It **is being printed**.']),
+ passive3:()=>dgSay([['They','они'],['gave','дали'],['me','мне'],['a ticket.','билет']],[['**I**','мне'],['**was given**','дали'],['a ticket.','билет']]),
+ said:()=>dgSay([['**It is said that**','говорят, что'],['he is rich.','он богат']],[['**He is said**','говорят, он'],['**to be** rich.','богат']]),
+ havedone:()=>dgCards(['Сделал сам','I **repaired** my phone.'],['Сделал мастер','I **had** my phone **repaired**.','have + предмет + V3']),
+ reported:()=>dgMap('его слова','пересказ',['am, is','**was**'],['are','**were**'],['will','**would**'],['can','**could**'],['have done','**had done**']),
+ saytell:()=>dgCards(['say: что сказал','He **said** he was tired.'],['tell: сразу кому','He **told me** he was tired.','~~said me~~']),
+ question:()=>dgSay(['Фраза',['She'],['is'],['at home.']],['Вопрос',['**Is**'],['she'],['at home?']],['Нет is, can — нужен do',['**Do**'],['you'],['live here?']]),
+ qorder:()=>dgSay(['Вопрос',['Where'],['**does she live**?']],['Внутри фразы',['Do you know where'],['**she lives**?']]),
+ so:()=>dgCards(['Я тоже','"I like tea." — "**So do I**."'],['Я тоже нет','"I don\'t know." — "**Neither do I**."']),
+ qtag:()=>dgCards(['Фраза без not',"It's cold, **isn't it**?",'хвостик с not'],['Фраза с not',"He can't drive, **can he**?",'хвостик без not']),
+ ingto:()=>dgCards(['Дальше -ing','We finished **eating**.','enjoy, avoid, mind'],['Дальше to','We decided **to wait**.','hope, plan, manage']),
+ remember:()=>dgCards(['Уже сделал','I **remember paying** him.','помню, как платил'],['Ещё не сделал','**Remember to pay** him.','не забудь заплатить']),
+ trydo:()=>dgCards(['Стараться','I **tried to open** the window.','было трудно'],['Попробовать','**Try opening** the window.','вдруг поможет']),
+ liketo:()=>dgCards(['Вообще','I **like swimming**.','или like to swim'],['Хочу сейчас',"I**'d like to swim**.",'только to']),
+ wantyou:()=>dgSay([['I want','я хочу'],['you','чтобы ты'],['**to come**.','пришёл']],[['She made','заставила'],['me','меня'],['**wait**.','ждать: без to']]),
+ prefer:()=>dgCards(['Вообще','I **prefer** cats **to** dogs.'],['Сейчас',"I**'d rather stay** at home.",'без to']),
+ preping:()=>dgList(['перед','before **going** out'],['без','without **saying** goodbye'],['to — тоже предлог','look forward to **seeing** you']),
+ beusedto:()=>dgList(['раньше было','I **used to live** here.'],['уже привык',"I**'m used to living** here."],['привыкаю',"I**'m getting used to living** here."]),
+ verbprep:()=>dgSay([['I dream','глагол'],['of','предлог'],['**flying**.','-ing']],[['Thank you','глагол + кто-то'],['for','предлог'],['**coming**.','-ing']]),
+ nopoint:()=>dgList(['нет смысла',"There's no point in **arguing**."],['стоит того',"It's worth **seeing**."],['было трудно','I had trouble **sleeping**.']),
+ purpose:()=>dgList(['to + глагол','I went out **to buy** bread.'],['for + вещь','I went out **for** bread.'],['so that + фраза','Speak up **so that** we can hear.']),
+ hardto:()=>dgCards(['Наш дом легко найти',"It's easy **to find our house**."],['То же самое','Our house is easy **to find**.','it в конце не нужно']),
+ afraid:()=>dgCards(['Не решаюсь',"I'm **afraid to look**."],['Вдруг случится',"I'm **afraid of losing** it."]),
+ oneing:()=>dgCards(['Две фразы','She lost her ring. She was swimming.'],['Одна фраза','She lost her ring **swimming**.']),
+ countable:()=>dgCards(['Можно посчитать','**an** egg, three egg**s**'],['Нельзя посчитать','money, snow, butter','~~a money, moneys~~']),
+ paper:()=>dgList(['один стакан','**a glass**'],['стекло','**glass**'],['новость','**some news**, ~~a news~~']),
+ asome:()=>dgList(['один','**a** dog'],['несколько','**some** dogs'],['вообще все','dogs']),
+ article:()=>dgCards(['Говорим впервые','I saw **a** dog.','какую-то'],['Уже знаем','**The** dog was hungry.','та самая']),
+ theone:()=>dgCards(['Такое одно','**The** sky is grey today.'],['Еда, номера','We had dinner in room 12.','без the']),
+ hospital:()=>dgCards(['Лечится там',"He's **in hospital**.",'без the'],['Не пациент','I work **at the hospital**.','с the']),
+ thezero:()=>dgCards(['Вообще','**Children** love sweets.'],['Наши дети','**The children** are asleep.']),
+ thekind:()=>dgList(['весь вид','**The** snow leopard is rare.'],['такие люди','**the** old, **the** sick'],['народ','**the** Irish']),
+ names:()=>dgCards(['Без the','Almaty, Kazakhstan, Lake Balkhash'],['С the','**the** Ili, **the** Alps, **the** USA']),
+ names2:()=>dgCards(['Без the','Abay Avenue, Central Park, Astana Airport'],['С the','**the** Hilton, **the** Louvre, **the** University of Oxford']),
+ isare:()=>dgCards(['Всегда are','My trousers **are** wet.','glasses, police'],['Всегда is','Maths **is** hard.','news, physics']),
+ noun2:()=>dgSay([['school','какой?'],['**bus**','главное слово']],[['train','какой?'],['**ticket**','главное слово']]),
+ possess:()=>dgCards(["Чей? — 's","my sister**'s** car",'люди, животные'],['Часть чего? — of','the roof **of** the house','вещи']),
+ reflex:()=>dgCards(['Себя','She looked at **herself**.'],['Друг друга','They looked at **each other**.']),
+ thereit:()=>dgCards(['Что где есть','**There\'s** a café nearby.'],['Какое оно',"**It's** very cheap."]),
+ someany:()=>dgList(['есть','I have **some** water.'],['нет',"I don't have **any** water."],['вопрос','Do you have **any** water?']),
+ nobody:()=>dgCards(['Одно отрицание','She told **nobody**.','nobody — уже «не»'],['Или так',"She didn't tell **anybody**."]),
+ quant:()=>dgList(['можно посчитать','**many**, **few** friends'],['нельзя посчитать','**much**, **little** time'],['для всего','**a lot of** friends, time']),
+ mostof:()=>dgCards(['Вообще','**Most birds** can fly.','без of'],['Именно эти','**Most of these birds** can fly.','с of']),
+ both:()=>dgList(['оба','**Both** cafés are good.'],['любой из двух','**Either** café is fine.'],['ни один','**Neither** café is good.']),
+ everyall:()=>dgList(['каждый день','I cook **every day**.'],['весь день','We walked **all day**.'],['все люди','**Everybody** likes him.']),
+ eachevery:()=>dgCards(['По отдельности','**Each** student got a book.'],['Все до одного','**Every** student passed.']),
+ relwho:()=>dgCards(['Человек','the man **who** called','или that'],['Вещь','the bus **which** was late','или that']),
+ relomit:()=>dgCards(['Можно убрать','the cake (**that**) I made','испёк я'],['Убрать нельзя','the girl **who** won','победила она сама']),
+ relwhose:()=>dgList(['чья','a girl **whose** mother is a judge'],['где','the café **where** we met'],['почему',"the reason (**why**) I'm late"]),
+ relclause:()=>dgCards(['Какой именно?','My uncle **who lives in Paris** is a chef.','дядей несколько'],['Кстати','My uncle**, who lives in Paris,** is a chef.','дядя один']),
+ relwhich:()=>dgList(['все они','We invited ten people, **all of whom** came.'],['и это…','It snowed in May, **which** was strange.']),
+ parting:()=>dgCards(['Делает сам','the boy **sitting** by the door','= who is sitting'],['С ним сделали','the bike **stolen** yesterday','= which was stolen']),
+ inged:()=>dgCards(['Работа такая','My job is **tiring**.','утомляет'],['Моё состояние',"I'm **tired**.",'чувствую усталость']),
+ adjorder:()=>dgSay([['a lovely','мнение'],['big','размер'],['black','цвет'],['dog']],[['You look'],['**tired**.','какой? — без -ly']]),
+ adjadv:()=>dgCards(['Какой?','a **quick** answer'],['Как?','She answered **quickly**.']),
+ hardly:()=>dgCards(['Много, усердно','He **works hard**.'],['Почти не','He **hardly works**.']),
+ sosuch:()=>dgCards(['so + какой','This bag is **so heavy**.'],['such + вещь',"It's **such a heavy bag**."]),
+ enough:()=>dgList(['too + какой','The room is **too small**.'],['какой + enough',"It's **warm enough**."],['enough + вещь','We have **enough time**.']),
+ much:()=>dgList(['намного','**much** colder'],['чуть-чуть','**a bit** colder'],['всё холоднее','**colder and colder**'],['чем дольше, тем лучше','**the longer, the better**']),
+ asas:()=>dgCards(['Такой же','Ali is **as tall as** Dan.'],['Ниже','Max is**n\'t as tall as** Ali.']),
+ order1:()=>dgSay([['We know','глагол'],['**the city**','что'],['very well.','как']],[['I met','глагол'],['**him**','кого'],['here','где'],['today.','когда']]),
+ wordorder:()=>dgSay([['I'],['**always**','перед глаголом'],['check it.']],[["I'm"],['**always**','после am, is, are'],['on time.']],[["I've"],['**never**','после помощника'],['seen it.']]),
+ even:()=>dgList(['даже Али','**Even** Ali came.'],['ещё быстрее','**even** faster'],['хотя шёл дождь','**even though** it rained'],['даже если дождь','**even if** it rains']),
+ although:()=>dgCards(['+ целая фраза','**Although** I had a map, I got lost.'],['+ слово','**Despite** the map, I got lost.']),
+ incase:()=>dgCards(['Беру заранее',"I'll take an umbrella **in case** it rains.",'вдруг дождь'],['Возьму потом',"I'll take a taxi **if** it rains.",'только если пойдёт дождь']),
+ unless:()=>dgCards(['Если не',"We'll be late **unless** we run."],['Только если','You can come **as long as** you help.']),
+ as:()=>dgCards(['Пока, когда','**As** we walked, it got dark.'],['Потому что','**As** I was tired, I went home.']),
+ likeas:()=>dgCards(['Похоже','He works **like** a machine.','но он не машина'],['На самом деле','He works **as** a doctor.','он и есть врач']),
+ asif:()=>dgCards(['Похоже, так и есть',"She sounds **as if** she's tired."],['Но это не так','He acts **as if** he **lived** here.']),
+ forduring:()=>dgList(['как долго','We talked **for** two hours.'],['во время чего','He slept **during** the lesson.'],['пока кто-то…','He slept **while** I was reading.']),
+ ontime:()=>dgList(['точно по плану','The bus came **on time**.'],['успел, не опоздал','I got there **in time** to help.'],['в конце мая','**at the end of** May'],['в итоге','**In the end**, we stayed.']),
+ phrasal:()=>dgCards(['Вещь: как хочешь','turn **off** the TV = turn the TV **off**'],['it, them: в середине','turn it **off**','~~turn off it~~']),
+ inout:()=>dgCards(['in: внутрь','**Get in** the car!'],['out: наружу','**Get out** of the car!']),
+ out:()=>dgList(['горело — погасло','The light **went out**.'],['было — кончилось','We **ran out of** milk.'],['не знал — узнал','I **found out** the truth.']),
+ onoff:()=>dgCards(['on: включить, надеть','**Turn on** the light. **Put on** your gloves.'],['off: выключить, снять','**Turn off** the light. **Take off** your gloves.']),
+ onoff2:()=>dgCards(['on: дальше',"**Go on**, don't stop!",'продолжай'],['off: сработал','The alarm **went off**.','будильник']),
+ updown:()=>dgCards(['up: больше','Turn it **up**!','громче'],['down: меньше','Turn it **down**!','тише']),
+ up:()=>dgList(['до конца',"We've **used up** all the milk."],['появиться','He **turned up** late.'],['начать','I **took up** yoga.']),
+ up2:()=>dgList(['придумать','**come up with** an idea'],['выдумать','**make up** a story'],['терпеть','**put up with** the noise']),
+ awayback:()=>dgCards(['away: прочь','He **ran away**.','убежал'],['back: обратно','**Put** it **back**!','положи на место']),
+ aspects:()=>dgCards(['Simple','I **cook**.','вообще'],['Continuous',"I**'m cooking**.",'в процессе'],['Perfect',"I**'ve cooked** dinner.",'есть результат'],['Perfect continuous',"I**'ve been cooking**.",'уже давно']),
+ future:()=>dgList(['решаю сейчас',"I**'ll help** you."],['решил раньше',"I**'m going to** move."],['назначено',"I**'m meeting** Dana at six."],['расписание','The shop **opens** at 9.']),
+ forms:()=>dgSay([['take','начальная'],['**took**','прошлое'],['**taken**','после have, be']],[['work'],['**worked**'],['**worked**']]),
+ short:()=>dgList(["'s = is","He**'s** late."],["'s = has","He**'s** got a bike."],["'d = would","I**'d** like some tea."],["'d = had","I**'d** better go."]),
+ spelling:()=>dgList(['удваиваем','shop → sho**pp**ing'],['убираем e','use → us**ing**'],['y → ie','fly → fl**ies**']),
+ haveto:()=>dgList(['требуют правила','I **have to** wear a tie at work.'],['сам так считаю','I **must** call Mum.'],['в прошлом','I **had to** walk home.']),
+ gonewent:()=>dgCards(['Результат сейчас','Dana **has gone** home.','её здесь нет'],['Только прошлое','Dana **went** home at six.','просто о прошлом']),
+ might:()=>dgCards(['Возможно в будущем','I **might go** out tonight.'],['Почему бы и нет','We **might as well** eat here.','лучше варианта нет']),
+ modal:()=>dgCards(['Без -s','She **can dance**.','~~she cans~~'],['Без to','We **must wait**.','~~must to wait~~']),
+ more:()=>dgCards(['Короткое слово','Almaty is **warmer than** Astana.'],['Длинное слово','Snakes are **more dangerous than** cats.']),
+ places:()=>dgList(['в очереди','**in** a queue'],['в меню','**on** the menu'],['в конце улицы','**at** the end of the street']),
+ transport:()=>dgList(['автобус, поезд',"I'm **on** the bus."],['машина, такси',"I'm **in** the car."],['концерт, праздник',"We're **at** a concert."]),
+ usuk:()=>dgMap('UK','US',['autumn','fall'],['film','movie'],['theatre','theater'])
 };
-const UNIT_DIAG={
- '4':'stative','17':'havegot','25':'whenfut','26':'canable','27':'couldhave','34':'shouldhave','35':'hadbetter','37':'polite',
- '41':'wish','46':'havedone','49':'qorder','50':'qorder','52':'qtag',
- '53':'ingto','54':'ingto','56':'ingto','57':'ingto','58':'ingto','59':'prefer',
- '60':'preping','61':'beusedto','62':'preping','63':'preping','64':'purpose','66':'preping',
- '69':'countable','70':'countable','71':'countable','73':'thezero','74':'thezero','75':'thezero','76':'thezero','79':'countable',
- '81':'possess','82':'reflex','84':'thereit','85':'someany','86':'someany',
- '88':'bothall','89':'bothall','90':'bothall','91':'bothall',
- '92':'relclause','93':'relclause','94':'relclause','95':'relclause','96':'relclause',
- '102':'sosuch','103':'sosuch','109':'wordorder','110':'wordorder','111':'stillyet',
- '113':'although','114':'incase','117':'likeas','118':'likeas','119':'forduring','122':'ontime',
- '137':'phrasal','138':'phrasal','139':'phrasal','140':'phrasal','141':'phrasal','142':'phrasal','143':'phrasal','144':'phrasal','145':'phrasal'
-};
-const diagOf=u=>u&&(u.v||UNIT_DIAG[u.id]||null);
-/* words inside a box: no halo, and never wider than the box */
-function dgFit(t,bx){const x=+(/ x="([\d.]+)"/.exec(t)||[])[1],y=+(/ y="([\d.]+)"/.exec(t)||[])[1],b=bx.find(([a,c,w,h])=>x>=a&&x<=a+w&&y>=c&&y<=c+h);if(!b)return t;
-  const n=t.replace(/<[^>]*>/g,'').replace(/&[^;]+;/g,'x').length,fs=/dg-m/.test(t)?16:/dg-s|dg-row/.test(t)?18:21,k=(b[2]-14)/(n*(/dg-l/.test(t)?.6:.56));
-  return t.replace('class="','class="dg-in ').replace('<text',`<text style="font-size:${Math.min(fs,Math.floor(k*2)/2)}px"`);}
-/* phones: the whole width is 640 units, so a label of 21 units would be 10 px. Diagrams made of boxes become real boxes (dgBoxes);
-   the timelines keep their drawing with larger words: DGK = how much larger they can be without touching each other,
-   minus = only without «прошлое / будущее» under the axis (counted by tools/dgk.py for both languages) */
-const DGK={now:1.24,habit:1.24,nowhabit:1.24,past:-1.24,pastcont:1.24,ppresult:1.12,pplife:1.16,ppc:1.24,ppcvs:1.48,forsince:1.24,ppvspast:1.24,pastperf:1.24,pastperfc:1.24,usedto:1.24,arrange:1.24,goingto:1.24,willpred:1.12,willgoing:1.44,futcf:1.32,truth:1.32,oblig:1.44,cond2:1.24,cond3:1.24,reported:-1.48,seedo:1.48,compare:1.48,byuntil:1.12,pyramid:1.28,place:1.2,motion:1.16,couldhave:-1.24,polite:1.12,stillyet:1.24,ontime:1.28};
-function dgBoxes(raw){const B=[...raw.matchAll(/<rect class="dg-box([^"]*)" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)"(?: height="([\d.]+)")/g)].map(m=>({c:m[1].trim(),x:+m[2],y:+m[3],w:+m[4],h:+m[5],t:[]}));
-  if(B.length<2)return'';const out=[];
-  for(const m of raw.matchAll(/<text class="dg-t ([^"]*)" x="([\d.]+)" y="([\d.]+)"[^>]*>([\s\S]*?)<\/text>/g)){const t={c:m[1],x:+m[2],y:+m[3],h:m[4]},b=B.find(b=>t.x>=b.x&&t.x<=b.x+b.w&&t.y>=b.y&&t.y<=b.y+b.h);(b?b.t:out).push(t);}
-  if(B.some(b=>!b.t.length))return''; // a drawing, not a table of words
-  const A=[...raw.matchAll(/<path class="dg-arc[^"]*"[^>]*? d="M([\d.]+) ([\d.]+)Q\S+ \S+ ([\d.]+) /g)].map(m=>({a:+m[1],b:+m[3],y:+m[2]})),used=new Set();
-  const cell=b=>`<div class="dgb-i ${b.c}">${b.t.map((t,i)=>`<${i?'span':'b'}${/[А-Яа-яЁёӘәІіҢңҒғҮүҰұҚқӨөҺһ]/.test(t.h)?'':' lang="en"'}>${nbs(t.h)}</${i?'span':'b'}>`).join('')}</div>`;
-  const rows=[];for(const b of B){const r=rows.find(r=>Math.abs(r[0].y-b.y)<20);r?r.push(b):rows.push([b]);}
-  const h=rows.map(r=>{const a=r.length===2&&A.find(a=>a.a>=r[0].x+r[0].w-12&&a.b<=r[1].x+12&&a.y>r[0].y-20&&a.y<r[0].y+r[0].h+20);
-    const lg=Math.max(...r.flatMap(b=>b.t.flatMap(t=>t.h.replace(/<[^>]*>/g,'').split(/[\s/]+/).map(w=>w.length)))),w=lg>13?' one':lg>9?' lw':''; // a long word needs the whole width
-    if(!a)return `<div class="dgb-r n${r.length}${w}">${r.map(cell).join('')}</div>`;
-    const t=out.find(t=>!used.has(t)&&t.x>a.a&&t.x<a.b&&Math.abs(t.y-a.y)<60);if(t)used.add(t);
-    return `<div class="dgb-r ${t?'dn':'to'+w}">${cell(r[0])}<i>${t?'↓ '+t.h:'→'}</i>${cell(r[1])}</div>`;}).join('');
-  const rest=out.filter(t=>!used.has(t)&&!/dg-m|dg-nowt/.test(t.c)&&!A.length);
-  return `<div class="dgb">${h}${rest.map(t=>`<p>${t.h}</p>`).join('')}</div>`;}
-function diagHTML(code){const f=DIAGS[code];if(!f)return '';const [h,raw,cap]=f();const tx=[],bx=[...raw.matchAll(/<rect class="dg-box[^>]*?x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/g)].map(m=>m.slice(1).map(Number));
-  const body=raw.replace(/<text[\s\S]*?<\/text>/g,t=>{tx.push(dgFit(t,bx));return '';})+tx.join(''); // the words stand above the lines, so no line crosses a word
-  const svg=(c,b,k)=>`<svg class="dg ${c}" viewBox="0 0 640 ${h}" role="img" aria-label="${esc(cap)}"${k?` style="--k:${Math.abs(k)}"`:''}>${b}</svg>`;
-  return `<figure class="dgw">${svg('dg-w',DEFS+body)}${dgBoxes(raw)||svg('dg-n'+(DGK[code]<0?' na':''),(DEFS+body).replace(/id="dg(\w+)"/g,'id="dn$1"').replace(/url\(#dg/g,'url(#dn'),DGK[code]||1)}<figcaption>${nbs(esc(cap))}</figcaption></figure>`;}
+/* the picture of a topic. Without one: 83 and 127–136, there the key sentence already is a list of examples */
+const UNIT_DIAG={1:'now',2:'habit',3:'nowhabit',4:'stative',5:'past',6:'pastcont',7:'ppresult',8:'pplife',9:'ppc',10:'ppcvs',11:'ppc',12:'forsince',13:'gonewent',14:'ppvspast',15:'pastperf',16:'pastperfc',17:'havegot',18:'usedto',19:'arrange',20:'goingto',
+ 21:'willnow',22:'willpred',23:'willgoing',24:'futcf',25:'whenfut',26:'canable',27:'couldhave',28:'truth',29:'truth',30:'might',31:'haveto',32:'oblig',33:'shouldhave',34:'suggest',35:'hadbetter',36:'would',37:'polite',38:'cond12',39:'cond2',40:'cond3',
+ 41:'wish',42:'passive',43:'passive2',44:'passive3',45:'said',46:'havedone',47:'reported',48:'saytell',49:'question',50:'qorder',51:'so',52:'qtag',53:'ingto',54:'ingto',55:'wantyou',56:'remember',57:'trydo',58:'liketo',59:'prefer',60:'preping',
+ 61:'beusedto',62:'verbprep',63:'nopoint',64:'purpose',65:'hardto',66:'afraid',67:'seedo',68:'oneing',69:'countable',70:'paper',71:'asome',72:'article',73:'theone',74:'hospital',75:'thezero',76:'thekind',77:'names',78:'names2',79:'isare',80:'noun2',
+ 81:'possess',82:'reflex',84:'thereit',85:'someany',86:'nobody',87:'quant',88:'mostof',89:'both',90:'everyall',91:'eachevery',92:'relwho',93:'relomit',94:'relwhose',95:'relclause',96:'relwhich',97:'parting',98:'inged',99:'adjorder',100:'adjadv',
+ 101:'hardly',102:'sosuch',103:'enough',104:'quite',105:'more',106:'much',107:'asas',108:'compare',109:'order1',110:'wordorder',111:'stillyet',112:'even',113:'although',114:'incase',115:'unless',116:'as',117:'likeas',118:'asif',119:'forduring',120:'byuntil',
+ 121:'pyramid',122:'ontime',123:'place',124:'places',125:'transport',126:'motion',137:'phrasal',138:'inout',139:'out',140:'onoff',141:'onoff2',142:'updown',143:'up',144:'up2',145:'awayback',
+ A1:'forms',A2:'aspects',A3:'future',A4:'modal',A5:'short',A6:'spelling',A7:'usuk'};
+const diagOf=u=>u&&UNIT_DIAG[u.id]||null;
+function diagHTML(code){const f=DIAGS[code];if(!f)return '';const o=f();if(typeof o==='string')return `<figure class="dgw">${o}</figure>`;
+  const t=[],b=o.p.replace(/<text[\s\S]*?<\/text>/g,x=>{t.push(x);return '';})+t.join(''); // the words stand above the lines, so no line crosses a word
+  return `<figure class="dgw"><svg class="dg" viewBox="0 0 320 ${o.h}" role="img" aria-label="${esc(o.cap)}">${b}</svg>${o.cap?`<figcaption>${richMd(o.cap)}</figcaption>`:''}</figure>`;}

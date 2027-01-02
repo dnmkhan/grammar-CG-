@@ -1,5 +1,3 @@
-= Ещё набор пар: afraid of, proud of, aware of, full of, good at, married to, similar to, different from, interested in, keen on, dependent on, famous for, responsible for.
-> Тағы бір топ жұп: afraid of, proud of, aware of, full of, good at, married to, similar to, different from, interested in, keen on, dependent on, famous for, responsible for.
 = in: interested in · on: keen on, dependent on (но independent of) · with: crowded with · for: famous for, responsible for
 > in: interested in · on: keen on, dependent on (бірақ independent of) · with: crowded with · for: famous for, responsible for
 = Многие прилагательные чувств и знаний требуют of: afraid of, proud of, aware of, tired of, fond of, jealous of.
@@ -50,8 +48,8 @@
 > Түркістан кесенесімен әйгілі.
 = Кто отвечает за этот беспорядок?
 > Мына шашылғанға кім жауапты?
-= Ловушки: «хорош В чём-то» = good at (не in), «женат НА» = married to (не with / on), «похож НА» = similar to, «отличается ОТ» = different from, «зависит ОТ» = dependent on (глагол: depend on).
-> Бізде бәрі -ға, -ге, ағылшында әрқайсысы өзінше: «химияға мықты» — good at (in емес), «дәрігерге тұрмысқа шыққан» — married to (with / on емес), «соған ұқсайды» — similar to, «соған тәуелді» — dependent on (етістігі: depend on). Ал «содан басқаша» дәл келеді: different from.
+= Ловушки: «хорош В чём-то» = good at (не good in), «женат НА» = married to (не married with), «похож НА» = similar to, «отличается ОТ» = different from, «зависит ОТ» = dependent on (глагол: depend on).
+> Бізде бәрі «-ға, -ге», ағылшында әрқайсысы өзінше: «химияға мықты» = good at (good in емес), «дәрігерге тұрмысқа шыққан» = married to (married with емес), «соған ұқсайды» = similar to, «соған тәуелді» = dependent on (етістігі: depend on), «содан басқаша» = different from (мұнысы дәл келеді).
 = «Я горжусь тобой» (твор. падеж) → I'm proud of you (не proud with you).
 > «Сенімен мақтанамын» → I'm proud of you. -мен тұр екен деп proud with you деме.
 = «Я боюсь собак» → I'm afraid of dogs (не I afraid dogs / afraid from dogs).
@@ -174,8 +172,6 @@
 > of independent-пен жүреді; dependent → on.
 = калька с «зависит от»; правильно dependent on.
 > from емес: dependent on.
-= Ещё пары, которые запоминаются вместе: afraid of, proud of, good at, interested in, married to, different from, famous for.
-> Бірге жатталатын тағы бірнеше жұп: afraid of, proud of, good at, interested in, married to, different from, famous for.
 = Меня интересует кардиология. Она хорошо знает химию.
 > Кардиологияға қызығамын. Ол химияға мықты.
 = proud of + кто-то / что-то.
@@ -188,3 +184,21 @@
 > Бірдеңеден хабарың болса → aware of (afraid of, proud of сияқты). Мұнда about емес.
 = aware in не говорят → aware of.
 > aware in демейді → aware of.
+= married to — «замужем за, женат на» (не with и не on). married with two children — «в браке, есть двое детей».
+> married to — біреуге тұрмысқа шыққан не үйленген (with те, on да емес). married with two children — «отбасылы, екі баласы бар».
+= famous for — «известен чем». Учи прилагательное сразу с предлогом: famous for, responsible for, interested in, keen on.
+> famous for — «немен танымал». Мұндай сөзді предлогымен бірге жатта: famous for, responsible for, interested in, keen on.
+= «Бояться чего» — afraid of.
+> «Неден қорқу» — afraid of.
+= На собеседовании ты говоришь, чем интересуешься, а потом хвалишь подругу: она сильна в химии. У interested и good есть постоянные спутники: in и at. Учи их сразу парой.
+> Сұхбатта немен қызығатыныңды айтасың, сосын құрбыңды мақтайсың: химияға мықты. interested пен good-тың тұрақты серігі бар: in мен at. Бірден жұп қылып жатта.
+= Ещё пары: afraid of, proud of, good at, interested in, married to, similar to, different from, famous for. Учи их сразу с предлогом.
+> Тағы бір топ жұп: afraid of, proud of, aware of, full of, good at, married to, similar to, different from, interested in, keen on, dependent on, famous for, responsible for.
+= «Хорошо разбираться в» — good at.
+> «Неге мықты» — good at.
+= «Замужем за», «женат на» — married to.
+> «Кіммен үйленген, кімге тұрмысқа шыққан» — married to.
+= Интересно человеку: interested, дальше in.
+> Қызығатын — адам: interested, одан кейін in.
+= «Знаменит чем» — famous for.
+> «Немен танымал» — famous for.

@@ -1,7 +1,7 @@
 """The shell: four places, every page reachable, the practice screen with only the task, the sentence that completes itself, nothing wider than the phone."""
 import os, sys, json, datetime, asyncio
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE); sys.path.insert(0,HERE)
-from common import CHROME, APP
+from common import CHROME, APP, ls_answer, step
 from playwright.async_api import async_playwright
 t=(datetime.date.today()-datetime.date(1970,1,1)).days
 U=json.load(open(os.path.join(ROOT,'data','units.json'),encoding='utf-8'))
@@ -32,7 +32,7 @@ async def main():
         ok('only the task on the screen',not await pg.is_visible('#nav') and not await pg.is_visible('.hdr') and await pg.is_visible('[data-fxx]'))
         await pg.click('[data-fxx]'); await pg.wait_for_selector('.plan-home'); ok('the cross leads home',await pg.is_visible('#nav'))
         # cards: the gap shows the typed text, then the sentence completes itself; the main button does not move
-        await pg.evaluate("location.hash='#u-1'"); await pg.wait_for_selector('.tabs'); await pg.click('.tabs button[data-t="cards"]'); ys=[]; typed=filled=False; sheet=True
+        await pg.evaluate("location.hash='#u-1'"); await step(pg,'cards'); ys=[]; typed=filled=False; sheet=True
         for i in range(14):
             await pg.wait_for_selector('.fc'); c=await pg.evaluate('window.__eguCur()')
             if c['y']=='g' and c['f'].count('___')==1 and not typed:
@@ -46,21 +46,22 @@ async def main():
             ys.append(await pg.evaluate("Math.round(document.querySelector('[data-primary]').getBoundingClientRect().bottom)")) if await pg.query_selector('.act .big[data-primary]') else None
             await pg.click('[data-primary]'); await pg.wait_for_timeout(60)
         ok('the gap shows what is typed',typed); ok('the verdict and the button stand in one sheet',sheet); ok('the sentence completes itself',filled); ok('the main button stays in its place',len(ys)>5 and len(set(ys))==1,ys)
-        # a lesson: one thought on the screen, every part of the lesson is shown once, the end leads to the cards
-        await pg.evaluate("location.hash='#home'"); await pg.wait_for_selector('.plan-home'); await pg.evaluate("location.hash='#u-9'"); await pg.wait_for_selector('#lsGo'); await pg.click('#lsGo'); tall=[]; empty=0; k=0
-        ids=set(await pg.eval_on_selector_all('.lsn>.ls-sec','e=>e.map(x=>x.id)')); got=set()
-        while True:
-            k+=1; v=await pg.eval_on_selector_all('.lsn>*','e=>e.filter(x=>x.getClientRects().length).map(x=>[x.id,x.innerText.trim().length])')
-            got|={x[0] for x in v}; empty+=len(v)!=1 or v[0][1]<20; tall.append(await pg.evaluate('+(document.documentElement.scrollHeight/innerHeight).toFixed(1)'))
-            t=await pg.inner_text('#lsNx')
-            if t!='Дальше' or k>30: break
+        # a lesson: one thought or one task on the screen, every step of it is shown, the end leads to the cards
+        await pg.evaluate("location.hash='#home'"); await pg.wait_for_selector('.plan-home'); await pg.evaluate("location.hash='#u-9'"); await pg.wait_for_selector('#lsGo')
+        ids=[x['key'] for x in await pg.evaluate("window.__eguLesson('9')")]; await pg.click('#lsGo'); tall=[]; empty=[]; got=[]
+        for _ in range(60):
+            L=await pg.evaluate('window.__eguLs()'); got.append(L['key']); n=await pg.eval_on_selector_all('.lsr .fc','e=>e.filter(x=>x.getClientRects().length).map(x=>x.innerText.trim().length)')
+            if len(n)!=1 or n[0]<20: empty.append(L['key'])
+            tall.append(await pg.evaluate('+(document.documentElement.scrollHeight/innerHeight).toFixed(1)'))
+            if L['key']=='sum': break
+            if L['k']=='q': await ls_answer(pg)
             await pg.click('#lsNx')
-        ok('a lesson shows one part at a time',not empty and k>5,(empty,k)); ok('no part of the lesson is lost',ids<=got,ids-got); print('     steps',k,'screens a step',tall)
-        await pg.click('#lsNx'); await pg.wait_for_selector('.fc'); ok('the lesson leads to the cards',not await pg.query_selector('#lsb'))
+        ok('a lesson shows one step at a time',not empty and len(got)>20,(empty,len(got))); ok('no step of the lesson is lost',got==ids,set(ids)-set(got)); ok('a step is one screen, a few are a little longer',sorted(tall)[len(tall)*3//4]<=1.1 and max(tall)<=1.5,tall)
+        await pg.click('#lsNx'); await pg.wait_for_selector('.fc:not(.li)'); ok('the lesson leads to the cards',not await pg.query_selector('.lsr'))
         # «Back» closes the task first, the second «Back» leaves the page
-        await pg.go_back(); await pg.wait_for_timeout(300); ok('back from the cards stays in the topic','u-9' in pg.url and await pg.is_visible('.tabs') and await pg.is_visible('#nav'),pg.url)
-        await pg.click('#lsGo'); await pg.click('#lsNx'); await pg.evaluate('window.__eguSoft()'); await pg.wait_for_timeout(150); ok('a background sync does not close the lesson',await pg.query_selector('#lsb') is not None)
-        await pg.go_back(); await pg.wait_for_timeout(300); ok('back from a lesson stays in the topic','u-9' in pg.url and not await pg.query_selector('#lsb'))
+        await pg.go_back(); await pg.wait_for_timeout(300); ok('back from the cards stays in the topic','u-9' in pg.url and await pg.is_visible('.stp') and await pg.is_visible('#nav'),pg.url)
+        await step(pg,'theory',False); await pg.click('[data-lm="full"]'); await pg.click('#lsGo'); await pg.click('#lsNx'); await pg.evaluate('window.__eguSoft()'); await pg.wait_for_timeout(150); ok('a background sync does not close the lesson',await pg.query_selector('.lsr') is not None)
+        await pg.go_back(); await pg.wait_for_timeout(300); ok('back from a lesson stays in the topic','u-9' in pg.url and not await pg.query_selector('.lsr'))
         await pg.go_back(); await pg.wait_for_timeout(300); ok('then back leaves the topic',pg.url.endswith('#home'),pg.url)
         # the tense trainer never gives the answer first; all 12 tenses open
         await pg.evaluate("location.hash='#tenses'"); await pg.wait_for_selector('#twS'); seen=set(); early=0

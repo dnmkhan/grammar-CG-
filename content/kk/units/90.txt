@@ -6,8 +6,8 @@
 > all + зат · all of us · we all · all about · All I… = бар болғаны, тек қана
 = the whole + ед. ч. (the whole book) · all the + неисчисл. (all the money)
 > the whole + біреу (the whole book) · all the + саналмайтын (all the money)
-= every day (как часто) · all day / the whole day (весь день) · all the time vs every time
-> every day (қаншалықты жиі) · all day / the whole day (күні бойы) · all the time мен every time
+= every day (как часто) · all day / the whole day (весь день) · all the time (постоянно) · every time (каждый раз)
+> every day (күнде) · all day / the whole day (күні бойы) · all the time (үнемі) · every time (әр жолы)
 = everybody / everything вместо all
 > all емес, everybody / everything
 = «Все (люди)» = everybody / everyone. «Всё (все вещи)» = everything. Одно all в этих значениях обычно не используют: не All were happy, не He knows all.
@@ -78,8 +78,6 @@
 > Жалғыз all емес → everybody.
 = all без существительного — нежелательно.
 > Артында зат жоқ, жалғыз all қойылмайды.
-= everybody → ед. ч.
-> everybody → have емес, has.
 = all day — без the.
 > all day — the керек емес.
 = money — неисчисляемое → all the.
@@ -184,8 +182,6 @@
 > the all-дан кейін тұрады: all the patients.
 = whole не употребляют с мн. ч. в значении «все».
 > Пациенттер бірнешеу, «бәрі» деген жерге whole келмейді → all.
-= «Все пришли» — Everybody came (не All came). every day — каждый день, all day — весь день. whole — целый: the whole cake.
-> «Бәрі келді» — Everybody came (All came емес). «Күнде» — every day, «күні бойы» — all day. «Бүтін торт» — the whole cake.
 = Всем понравилась вечеринка. Я работал весь день.
 > Кеш бәріне ұнады. Күні бойы жұмыс істедім.
 = I work every day. I worked all day. Где речь об одном дне?
@@ -202,3 +198,19 @@
 > everybody, everyone, everything болса, етістік he / she-дегідей.
 = everybody — «каждый», единственное число.
 > everybody — адам көп болса да, ағылшын үшін «біреу».
+= У всех есть билет?
+> Бәрінде билет бар ма?
+= whole или all
+> whole мен all
+= every day или all day / the whole day
+> every day мен all day / the whole day
+= «Все люди» — everybody. all один так не говорит.
+> «Бәріңде» — everybody. all жалғыз тұрып мұны айтпайды.
+= «Целую пиццу» — a whole pizza: сначала a.
+> «Тұтас бір пицца» — a whole pizza: алдымен a.
+= «Каждый день» — every day, без -s. all day — «весь день».
+> «Күнде» — every day, -s жоқ. all day — «күні бойы».
+= everybody — как один человек: has.
+> everybody → have емес, has.
+= Вечеринка удалась, всем понравилось. А у тебя весь день была работа. И «все», и «весь» хочется перевести как all, но «все люди» по-английски — everybody.
+> Кеш керемет өтті, бәріне ұнады. Ал сенде күні бойы жұмыс болды. «Бәрі» де, «бойы» да all сияқты көрінеді, бірақ «бәрі» (адамдар) ағылшынша — everybody.

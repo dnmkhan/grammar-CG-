@@ -1,5 +1,3 @@
-= Похожие прилагательные — разные конструкции: afraid to do (боюсь сделать) vs afraid of something happening (боюсь, что случится); interested in doing vs interested to hear; sorry for doing vs sorry to hear.
-> Сөздері ұқсас, мағынасы бөлек. afraid to do — «істеуге батпаймын», afraid of something happening — «бірдеңе болып қала ма деп қорқамын». interested in doing — «істегім келеді», interested to hear — «естіп, қызық болды». sorry for doing — «істегенім үшін кешір», sorry to hear — «естіп, көңілім түсіп тұр».
 = afraid to + V — не решаюсь (из-за риска) · afraid of + -ing — боюсь, что это случится
 > afraid to + V — батпаймын (бірдеңе болып кетеді деп) · afraid of + -ing — болып қала ма деп қорқамын
 = interested in + -ing — хочу, интересуюсь · interested to + hear / know / see — интересно узнать
@@ -186,8 +184,6 @@
 > sorry for doing — өз қылығың үшін кешірім. Хабар естісең → sorry to hear.
 = После to — начальная форма: to hear.
 > sorry to тұр ғой, етістікті сөздіктегідей қалдыр: to hear.
-= Похожие фразы — разный смысл: afraid to do — боюсь сделать (поэтому не делаю), afraid of doing — боюсь, что это случится.
-> Ұқсас, бірақ екеуі екі бөлек: afraid to do — істеуге батпайсың, содан істемейсің. afraid of doing — болып қала ма деп қорқасың.
 = Я боялся ей сказать. Я боюсь потерять телефон.
 > Оған айтуға батпадым. Телефонымды жоғалтып алам ба деп қорқамын.
 = I was afraid to jump. I was afraid of falling. Где он сам решает, делать или нет?
@@ -210,3 +206,23 @@
 > afraid of + -ing — сенен сұрамай, өзінен-өзі болып қала ма деп қорқу.
 = Телефон теряют не нарочно — поэтому afraid of losing, а не afraid to lose.
 > Телефонды ешкім әдейі жоғалтпайды. Сондықтан afraid to lose емес, afraid of losing.
+= afraid to do или afraid of doing
+> afraid to do мен afraid of doing
+= interested in doing или interested to hear
+> interested in doing мен interested to hear
+= sorry for doing или sorry to…
+> sorry for doing мен sorry to…
+= С нетерпением жду знакомства с твоей семьёй.
+> Отбасыңмен танысуды асыға күтіп жүрмін.
+= В look forward to слово to — предлог, поэтому дальше -ing: to meeting. Проверка: сюда подходит существительное — look forward to the weekend.
+> look forward to ішіндегі to — предлог, сондықтан -ing: to meeting. Тексеріп көр: орнына зат та сыяды — look forward to the weekend.
+= Боится сделать сама: afraid to + глагол. После afraid of нужен -ing.
+> Өзі істеуге қорқады: afraid to + етістік. afraid of-тан кейін -ing керек.
+= Услышал новость — и стало интересно: interested to hear. interested in — про увлечение.
+> Естіп, қызық көрдім: interested to hear. interested in — неге қызығатының туралы.
+= Жаль, что уеду, — это впереди: sorry to leave. sorry for + -ing — извиняюсь за сделанное.
+> Кететініме өкінемін, ол әлі алда: sorry to leave. sorry for + -ing — істегенің үшін кешірім сұрау.
+= Разбилась мамина чашка, и страшно признаться: сказать или нет, решаешь ты. А в толпе ты крепко держишь телефон: вдруг потеряется, и это от тебя не зависит. Страх один, а фразы разные.
+> Анаңның кесесін сындырып алдың, айтуға қорқасың: айту-айтпауды өзің шешесің. Ал көп адамның ішінде телефоныңды қатты ұстайсың: жоғалып кетсе ше? Ол сенің еркіңде емес. Қорқыныш біреу, тіркес екеу.
+= Похожие фразы, разный смысл. afraid to do — боюсь это сделать, решаю я. afraid of doing — боюсь, что это случится само. sorry to hear — жаль слышать, sorry for doing — извини, что так вышло.
+> Сөздері ұқсас, мағынасы бөлек. afraid to do — «істеуге батпаймын», afraid of doing — «болып қала ма деп қорқамын». sorry to hear — «естіп, көңілім түсті», sorry for doing — «істегенім үшін кешір».

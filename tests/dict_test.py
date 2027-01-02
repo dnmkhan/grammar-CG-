@@ -2,7 +2,7 @@
 saving, the search page, a swipe / Escape, the switch, the big dictionary offline (site)."""
 import asyncio, json, os, re, sys
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
-from common import CHROME, APP, SITE
+from common import CHROME, APP, SITE, ls_answer
 from playwright.async_api import async_playwright
 SH=os.path.join(HERE,'shots','dict')+'/'; os.makedirs(SH,exist_ok=True)
 bad=[]
@@ -23,12 +23,18 @@ async def text(pg):
     await pg.wait_for_function("(()=>{const m=document.querySelector('#dxM');return m&&!m.querySelector('.spin')&&m.innerText})()",timeout=15000); return await pg.inner_text('#dxM')
 close=lambda pg:pg.keyboard.press('Escape')
 prog=lambda pg:pg.evaluate("window.__eguFlush&&window.__eguFlush(),JSON.parse(localStorage.getItem('egu5.progress.v1')||'{}')")
+async def rule(pg):
+    """The rule of the open topic on one page, every case open."""
+    await pg.wait_for_selector('#lesson, #rule')
+    if await pg.query_selector('#lesson'): await pg.click('#lesson [data-lm="sum"]')
+    if await pg.inner_text('#rule [data-acall]')=='Открыть всё': await pg.click('#rule [data-acall]')
+    await pg.wait_for_selector('.ex .en')
 async def main():
     errs=[]
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
         ctx=await b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True); pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
-        await pg.goto(APP+'#u-7'); await pg.wait_for_selector('.ex .en'); await pg.wait_for_function('window.__eguDx'); await pg.evaluate("__eguDx.load('core')")
+        await pg.goto(APP+'#u-7'); await rule(pg); await pg.wait_for_function('window.__eguDx'); await pg.evaluate("__eguDx.load('core')")
         # --- a word in an example: the meaning of this very sentence
         seen=await hold(pg,'.ex .en','passed'); t=await text(pg)
         ok(seen=='сдать','short translation while the finger holds',seen)
@@ -38,18 +44,29 @@ async def main():
         ok(any(x['w']=='pass' and 'anatomy exam' in x['ctx'] and x['u']=='7' and 'сдать' in x['tr'] for x in g),'saved with translation, sentence and unit',g)
         # --- a button: the word opens, the button is not pressed; a short tap still works
         await hold(pg,'button','Карточки'); t=await text(pg)
-        ok('card' in t and await pg.evaluate("document.querySelector('.tabs .on').textContent.trim()")=='Теория','a held button is not pressed',t[:80]); await close(pg)
-        await pg.evaluate("[...document.querySelectorAll('.tabs button')].find(b=>b.textContent.includes('Слушать')).scrollIntoView({block:'center'})")
-        await pg.tap('.tabs button:has-text("Слушать")'); await pg.wait_for_timeout(200)
-        ok(not await opened(pg) and 'Слушать' in await pg.evaluate("document.querySelector('.tabs .on').textContent"),'a tap on a button works as before')
-        await pg.tap('.tabs button:has-text("Теория")'); await pg.wait_for_timeout(200)
-        # --- «Проверь себя» in the lesson: the card must not show the hidden sentence, not even one tap further
-        await hold(pg,'.ls-q .ls-q-f','charger'); t=await text(pg); ok('зарядка' in t and 'Примеры' not in t and 'seen' not in t,'an open question is not answered by the examples',t[:200]); await close(pg)
-        # --- every open task of a lesson is a task: warm-up, worked examples; the Russian line of a gap is not translated at once
-        T=await pg.evaluate("""async()=>{const o=[],sl=ms=>new Promise(r=>setTimeout(r,ms));for(const u of ['5','35','38']){location.hash='#u-'+u;await sl(500);
-          for(const el of document.querySelectorAll('.pre-q,.we[data-we]')){const m=/\\(([a-z]+)\\)/.exec(el.textContent);if(m)o.push([u,el.className,!!__eguDx.task(el)]);const r=el.querySelector('.ruh');if(r)o.push([u,'ruh',__eguDx.gate(r)]);}}
-          location.hash='#u-7';await sl(500);const q=document.querySelector('.ls-q .ruh');o.push(['7','ls-q ruh',__eguDx.gate(q)]);return o}""")
-        ok(len(T)>3 and all(x[2] for x in T),'open tasks do not give their answers away',T); await pg.wait_for_selector('.ex .en')
+        ok('card' in t and await pg.evaluate("document.querySelector('.stp .on').dataset.t")=='theory','a held button is not pressed',t[:80]); await close(pg)
+        await pg.evaluate("document.querySelector('.stp button[data-t=listen]').scrollIntoView({block:'center'})")
+        await pg.tap('.stp button[data-t="listen"]'); await pg.wait_for_timeout(200)
+        ok(not await opened(pg) and await pg.evaluate("document.querySelector('.stp .on').dataset.t")=='listen','a tap on a button works as before')
+        # --- every open task of a lesson is a task: the card of a word shows no examples, the Russian line of a gap is not translated at once
+        T=[]; held=0
+        for u in ('7','5','35'):
+            await pg.evaluate("h=>{location.hash='#home';location.hash=h}",'#u-'+u); await pg.wait_for_selector('.stp'); await pg.click('.stp button[data-t="theory"]')
+            if await pg.query_selector('#rule'): await pg.click('#rule [data-lm="full"]')
+            await pg.click('#lsGo')
+            for _ in range(60):
+                L=await pg.evaluate('window.__eguLs()')
+                if L['key']=='sum': break
+                if L['k']=='q':
+                    T.append((u,L['key'],*await pg.evaluate("()=>{const g=(q,f)=>{const e=document.querySelector('.lsr .fc '+q);return e?!!f(e):null};return [g('.fr',__eguDx.task),g('.ruh',__eguDx.gate)]}")))
+                    w=next((w for w in re.findall(r'[a-z]{5,}',re.sub(r'\*\*.*?\*\*','',L['c']['f'])) if w not in ('there','their','about')),None) if '___' in L['c']['f'] else None
+                    if w and held<2:
+                        await hold(pg,'.lsr .fr',w); t=await text(pg); held+=1; ok('Примеры' not in t and 'seen' not in t,'an open question is not answered by the examples: '+w,t[:200]); await close(pg)
+                    await ls_answer(pg)
+                await pg.click('#lsNx')
+        ok(len(T)>30 and held and all(x[2] is not False and x[3] is not False for x in T),'open tasks do not give their answers away',[x for x in T if x[2] is False or x[3] is False][:6])
+        await pg.evaluate("location.hash='#home';location.hash='#u-7'"); await pg.wait_for_selector('.stp'); await pg.click('.stp button[data-t="theory"]')
+        await rule(pg)
         # --- a phrase
         await hold(pg,'.ex .en','technical',slide='problem'); t=await text(pg); ok('technical problem' in t and 'По словам' in t,'sliding on takes a phrase',t[:120]); await close(pg)
         # --- a scroll is not a hold
@@ -106,7 +123,7 @@ async def main():
             if mode['k']=='off': return await r.abort()
             if mode['k']=='limit': return await r.fulfill(json={'responseData':{'translatedText':'MYMEMORY WARNING: YOU USED ALL AVAILABLE FREE TRANSLATIONS FOR TODAY'},'quotaFinished':True},headers={'Access-Control-Allow-Origin':'*'})
             await r.fulfill(json={'responseData':{'translatedText':'чужая похожая фраза','match':.9},'quotaFinished':False,'matches':[{'translation':'чужая похожая фраза','created-by':'Kuzz','match':.9},{'translation':'I was in hospital &amp; slept.' if 'ru%7Cen' in r.request.url or 'ru|en' in r.request.url else 'Где находится приёмный покой?','created-by':'MT!','match':.85}]},headers={'Access-Control-Allow-Origin':'*'})
-        await ctx.route('**/api.mymemory.translated.net/**',mm); await pg.evaluate("window.EGU_SITE=1"); await pg.evaluate("location.hash='#u-7'"); await pg.wait_for_selector('.ex .en')
+        await ctx.route('**/api.mymemory.translated.net/**',mm); await pg.evaluate("window.EGU_SITE=1"); await pg.evaluate("location.hash='#u-7'"); await rule(pg)
         await hold(pg,'.ex .en','passed'); await text(pg); await pg.click('[data-dxsen]'); t=await text(pg); ok("I've passed my anatomy exam!" in t and 'Я сдал экзамен по анатомии!' in t and not calls,'a sentence of the lesson: its own translation, nothing is sent',t[:200]); await close(pg)
         await pg.evaluate("location.hash='#glossary'"); await pg.wait_for_selector('#dxQ'); await pg.fill('#dxQ','Where is the emergency department?'); await pg.wait_for_timeout(400); ok(not calls,'nothing is sent while typing')
         await pg.press('#dxQ','Enter'); await pg.wait_for_function("document.querySelector('#dxPg')?.innerText.includes('приёмный покой')",timeout=9000);
@@ -119,17 +136,17 @@ async def main():
         mode['k']='off'; await pg.fill('#dxQ','My arm hurts since morning today.'); await pg.press('#dxQ','Enter'); await pg.wait_for_function("document.querySelector('[data-dxtry]')",timeout=9000); ok('По словам' in await pg.inner_text('#dxPg'),'limit and no answer: said plainly, the words stay')
         P=await pg.evaluate("__eguDx.parts('Привет, как дела у тебя сегодня? '.repeat(40)).map(x=>new TextEncoder().encode(x).length)"); ok(max(P)<=500 and len(P)>3,'a long text goes in parts',P)
         # --- the switch
-        await pg.evaluate("location.hash='#prefs'"); await pg.wait_for_selector('#pGl'); await pg.evaluate("document.querySelector('#pGl').click()"); await pg.evaluate("location.hash='#u-7'"); await pg.wait_for_selector('.ex .en')
+        await pg.evaluate("location.hash='#prefs'"); await pg.wait_for_selector('#pGl'); await pg.evaluate("document.querySelector('#pGl').click()"); await pg.evaluate("location.hash='#u-7'"); await rule(pg)
         await hold(pg,'.ex .en','passed'); ok(not await opened(pg),'can be switched off'); await ctx.close()
         # --- computer: click in an example, double click elsewhere, Escape
-        ctx=await b.new_context(viewport={'width':1280,'height':800}); pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e))); await pg.goto(APP+'#u-7'); await pg.wait_for_selector('.ex .en')
+        ctx=await b.new_context(viewport={'width':1280,'height':800}); pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e))); await pg.goto(APP+'#u-7'); await rule(pg)
         q=await pg.evaluate(PT,['.ex .en','passed']); await pg.mouse.click(q[0],q[1]); t=await text(pg); await pg.wait_for_timeout(100); r=await pg.evaluate("(()=>{const r=document.querySelector('#dxIn').getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]})()")
         ok('сдать' in t and r[0]>=0 and r[1]>=0 and r[2]<=1280 and r[3]<=800 and not(r[0]<q[0]<r[2] and r[1]<q[1]<r[3]),'the window stands beside the word',r); await pg.screenshot(path=SH+'desktop.png'); await close(pg); ok(not await opened(pg),'Escape closes')
         await ctx.close()
         # --- a long translation arrives late: the window near the bottom edge moves up and stays on the screen
         ctx=await b.new_context(viewport={'width':1280,'height':800}); pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
         async def late(r): await asyncio.sleep(1); await r.fulfill(json={'responseData':{'translatedText':'Очень длинный перевод предложения. '*22,'match':1},'quotaFinished':False,'matches':[]},headers={'Access-Control-Allow-Origin':'*'})
-        await ctx.route('**/api.mymemory.translated.net/**',late); await pg.goto(APP+'#u-7'); await pg.wait_for_selector('.ex .en'); await pg.evaluate("window.EGU_SITE=1"); await pg.evaluate("Promise.all(['core','base','ru'].map(__eguDx.load))")
+        await ctx.route('**/api.mymemory.translated.net/**',late); await pg.goto(APP+'#u-7'); await rule(pg); await pg.evaluate("window.EGU_SITE=1"); await pg.evaluate("Promise.all(['core','base','ru'].map(__eguDx.load))")
         B="(()=>{const r=document.querySelector('#dxIn').getBoundingClientRect();return[Math.round(r.top),Math.round(r.bottom)]})()"; q="Zorbles wibbly"
         await pg.evaluate("q=>__eguDx.openAt(q,{left:300,right:420,top:100,bottom:120})",q); r0=await pg.evaluate(B); y=800-8-10-(r0[1]-r0[0])-4 # just enough room under the word for the short window
         await pg.evaluate("([q,y])=>{document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));__eguDx.openAt(q,{left:300,right:420,top:y-20,bottom:y})}",[q,y]); r0=await pg.evaluate(B)
@@ -137,14 +154,14 @@ async def main():
         # --- while a task waits: no translation of a whole phrase, no question to the AI with the sentence of the task
         ctx=await b.new_context(viewport={'width':390,'height':844}); pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e))); sent=[]
         async def mm(r): sent.append(r.request.url); await r.fulfill(json={'responseData':{'translatedText':'The answer is ready' if 'ru%7Cen' in r.request.url or 'ru|en' in r.request.url else 'Перевод готов','match':1},'matches':[]},headers={'Access-Control-Allow-Origin':'*'})
-        await ctx.route('**/api.mymemory.translated.net/**',mm); await pg.goto(APP+'#u-7'); await pg.wait_for_selector('.ex .en'); await pg.evaluate("window.EGU_SITE=1"); await pg.evaluate("Promise.all(['core','base','ru'].map(__eguDx.load))")
+        await ctx.route('**/api.mymemory.translated.net/**',mm); await pg.goto(APP+'#u-7'); await rule(pg); await pg.evaluate("window.EGU_SITE=1"); await pg.evaluate("Promise.all(['core','base','ru'].map(__eguDx.load))")
         U7=next(u for u in json.load(open(os.path.join(HERE,'..','data','units.json'))) if str(u.get('id'))=='7'); c0=next(c for c in U7['c'] if c['y']=='t'); L=[c0['a'][0],re.sub(r'\s*\(.*','',c0['f']).strip()]; print('   ',L)
         async def view(w,quiet):
             await pg.evaluate("([w,q])=>__eguDx.openAt(w,null,{quiet:q,ctx:q?null:{en:w,ru:'',u:'7'}})",[w,quiet]); t=await text(pg); await pg.wait_for_timeout(250); t=await text(pg); await close(pg); return t
         for w in [L[0],'Zorbles wibbly','Он забыл мне перезвонить']:
             sent.clear(); a=await view(w,1); k=len(sent); c=await view(w,0)
             ok('после ответа' in a and 'По словам' in a.replace('ПО СЛОВАМ','По словам') and k==0 and not re.search('Перевод готов|The answer|'+re.escape(L[1]),a),'a phrase of an open task: only word by word',(w,a[:200],k)); ok(bool(re.search('Перевод готов|The answer|'+re.escape(L[1]),c)),'after the answer it is translated',(w,c[:200]))
-        pa=await ctx.new_page(); pa.on('pageerror',lambda e:errs.append(str(e))); await pa.add_init_script("window.claude={use:async()=>({json:()=>Promise.reject({code:'x'})})}"); await pa.goto(APP+'#u-7'); await pa.wait_for_selector('.ex .en'); await pa.evaluate("Promise.all(['core','base'].map(__eguDx.load))"); H=[]
+        pa=await ctx.new_page(); pa.on('pageerror',lambda e:errs.append(str(e))); await pa.add_init_script("window.claude={use:async()=>({json:()=>Promise.reject({code:'x'})})}"); await pa.goto(APP+'#u-7'); await rule(pa); await pa.evaluate("Promise.all(['core','base'].map(__eguDx.load))"); H=[]
         for q in (1,0): await pa.evaluate("q=>__eguDx.openAt('Zorblesque',null,{quiet:q})",q); await pa.wait_for_selector('#dx .dx-a'); H.append(await pa.locator('#dx [data-dxai]').count()); await close(pa)
         ok(H==[0,1],'no «ask the AI» in an open task',H); await pa.close()
         # --- a crossed out word is not a part of the sentence

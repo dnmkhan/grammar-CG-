@@ -1,5 +1,3 @@
-= quite / pretty = довольно (меньше, чем very). rather = довольно (часто о плохом; о хорошем — «на удивление»). fairly — слабее всех. quite с некоторыми словами = «совершенно» (quite sure, quite right).
-> quite / pretty — «біршама» (very-ден әлсіздеу). rather де сол, көбіне жаман нәрсеге; жақсыға айтсаң — «күткеннен де жақсы екен». fairly — ең әлсізі. Кейде quite — «әбден» (quite sure, quite right).
 = quite / pretty + adj: quite good, pretty good (pretty — разговорное)
 > quite / pretty + қандай?: quite good, pretty good (pretty — ауызекі)
 = quite a / an + adj + сущ.: quite an old house (не a quite old house)
@@ -190,8 +188,6 @@
 > «Біршама» → quite / pretty (ауызекі) / fairly / rather.
 = a ставят только перед существительным: quite a good result.
 > a-ға зат керек, ал мұнда зат жоқ. Болса: quite a good result.
-= quite / pretty — «довольно» (слабее, чем very). rather — тоже «довольно», чаще о неприятном. fairly — самое слабое.
-> quite / pretty — «біршама» (very-ден әлсіз). rather де «біршама», көбіне жақпайтын нәрсеге. fairly — ең әлсізі.
 = Экзамен был довольно трудным. Сегодня довольно холодно.
 > Емтихан қиындау болды. Бүгін күн суықтау.
 = «How was the film?» — «Quite good.» Британец в восторге?
@@ -204,8 +200,6 @@
 > Британдықтың quite good дегені — «жаман емес», very good-тан әлсіз. Ал америкалықтар quite десе, көбіне «өте» деп тұр.
 = В восторге — brilliant, really good. У британцев quite good = «довольно хороший».
 > Қатты ұнаса, brilliant, really good дер еді. Британдық үшін quite good — «жаман емес».
-= I'm quite sure. Насколько он уверен?
-> I'm quite sure. Ол қаншалықты сенімді?
 = немного
 > аздап
 = полностью
@@ -214,3 +208,17 @@
 > quite sure / right / different = әбден.
 = С sure, right, different слово quite = «совершенно».
 > sure, right, different сияқты сөзбен quite — «әбден».
+= Перед глаголом (like, enjoy) ставят quite, но не pretty: I quite like it. pretty — с прилагательным и наречием: pretty good.
+> Етістіктің алдына (like, enjoy) quite қоясың, pretty емес: I quite like it. pretty «қандай?», «қалай?» деген сөзбен жүреді: pretty good.
+= С артиклем возможны оба порядка: rather a long day = a rather long day. Но сам артикль a терять нельзя.
+> Екеуі де болады: rather a long day = a rather long day. Бірақ a қалып қоймасын.
+= «Довольно хороший» — fairly good. enough стоит после: good enough.
+> «Жаман емес» — fairly good. enough кейін тұрады: good enough.
+= quite встаёт сразу после don't: «не совсем понимаю».
+> quite don't-тан кейін бірден тұрады: «толық түсінбедім».
+= После экзамена друг спрашивает, сложно ли было. «Довольно», — говоришь ты: не ужас, но и не легко. Для этого «довольно» в английском есть четыре слова, одни теплее, другие холоднее.
+> Емтиханнан кейін досың «қиын болды ма?» деп сұрады. «Біраз қиын», — дейсің: сұмдық емес, бірақ оңай да емес. Осы «біраз» үшін ағылшынша төрт сөз бар, бірі жылырақ, бірі салқындау естіледі.
+= I'm quite sure. Насколько говорящий уверен?
+> I'm quite sure. Ол қаншалықты сенімді?
+= quite, pretty — «довольно», слабее, чем very. rather — чаще о неприятном, fairly — слабее всех. Но quite sure, quite right — «совершенно».
+> quite / pretty — «біршама» (very-ден әлсіздеу). rather де сол, көбіне жаман нәрсеге; жақсыға айтсаң — «күткеннен де жақсы екен». fairly — ең әлсізі. Кейде quite — «әбден» (quite sure, quite right).

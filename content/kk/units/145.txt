@@ -1,5 +1,3 @@
-= away — прочь, от (go away, run away, give away, throw away, put away). back — обратно, в ответ (come back, give back, call back, pay back, smile back).
-> away — «кету, аулақ» (go away, run away, give away, throw away, put away). back — «қайту, қайтару, жауап беру» (come back, give back, call back, pay back, smile back).
 = away = из дома / от места: go away, drive / fly / run / walk / look away, take away
 > away = үйден, бір жерден кету: go away, drive / fly / run / walk / look away, take away
 = back = обратно: be back, come / go / get back, give / put / take back
@@ -220,8 +218,6 @@
 > you ортаға кіреді: call you back.
 = back идёт после глагола: call you back.
 > back етістіктен кейін тұрады: call you back.
-= away — прочь (go away, throw away, give away). back — обратно, в ответ (come back, call back, pay back).
-> away — «кету, аулақ» (go away, throw away, give away). back — «қайту, қайтару» (come back, call back, pay back).
 = Выброси этот старый телефон. Я тебе перезвоню.
 > Ана ескі телефонды лақтырып таста. Саған қайта звондаймын.
 = «Верну её тебе завтра» (о зарядке). Как сказать?
@@ -240,3 +236,17 @@
 > back — қайтару: call back, pay back, give back.
 = pay back = вернуть долг: вернёт говорящий.
 > pay back = қарызды қайтару. I'll деп тұр, демек өзі қайтарады.
+= put away — «убрать» (на место, с глаз). put back — «положить обратно», put out — «потушить».
+> put away — «жинап қою» (орнына, көзден таса). put back — «орнына қайта қою», put out — «сөндіру».
+= back = «в ответ»: wave back, smile back; call back (перезвонить), get back to somebody (ответить позже).
+> back — «жауап қайтару»: wave back, smile back; call back (қайта звондау), get back to somebody (кейін жауап беру).
+= away — «прочь»: улетела.
+> away — «ұшып кетті».
+= back — «обратно»: возвращаешься.
+> back — «қайтып келесің».
+= Старый телефон сломался, и друг советует его выбросить. Сам он торопится и перезвонит позже. away уносит вещь прочь, back возвращает: и вещь, и звонок.
+> Ескі телефоның істен шықты, досың «лақтырып таста» дейді. Өзі асығып тұр, кейін хабарласады. away — әрі әкетеді, back — қайтып әкеледі: затты да, қоңырауды да.
+= away — прочь: go away, throw away, give away. back — обратно, в ответ: come back, call back, pay back.
+> away — «кету, аулақ» (go away, run away, give away, throw away, put away). back — «қайту, қайтару, жауап беру» (come back, give back, call back, pay back, smile back).
+= «Перезвонить» — call somebody back, без to.
+> «Қайта қоңырау шалу» — call somebody back, to жоқ.

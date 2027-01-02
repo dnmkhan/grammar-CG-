@@ -54,7 +54,7 @@ c6b9fa97 | I'll send you the photos as soon as I ___ (download) them. | have dow
 90037b80 | Я сниму повязку, когда рана заживёт. | I'll take off the bandage when the wound heals. // {I'll|I will} {take off the bandage|take the bandage off|remove the bandage|take off the dressing|take the dressing off|remove the dressing} when the wound {heals|has healed|is healed|heals up|has healed up}. | После when о будущем — Present simple или Present perfect: when the wound heals.
 
 ## 26
-aa50d923 | Aidar ___ (not / be able to) play football since he broke his ankle. | hasn't been able to // has not been able to | since + до сейчас → Present perfect, а у can его нет → hasn't been able to.
+aa50d923 | Aidar ___ (not / be able to) play football since he broke his ankle. | hasn't been able to // has not been able to | since + до сих пор → Present perfect, а у can его нет → hasn't been able to.
 7802f67d | The lift stopped between floors, but luckily we ___ (open) the doors ourselves. | were able to open // managed to open // opened | Удалось в одной конкретной ситуации → were able to / managed to, не could.
 1c905fe4 | My grandfather ___ (speak) four languages when he was young. | could speak // was able to speak // spoke | Общее умение в молодости, а не разовый успех → could speak.
 2cbc9a2a | To work in this warehouse, you must ___ lift heavy boxes. | be able to // can // could | Два модальных подряд нельзя: после must вместо can → be able to.

@@ -18,41 +18,39 @@ function unitBrief(u){
 }
 function unitIndexList(){return U.map(u=>u.id+' — '+plain(u.t)).join('\n');}
 function prState(u){if(!PR||PR.uid!==u.id){const us=P.us[u.id]||{};PR={uid:u.id,task:us.pt||null,text:prDraft(u.id),res:null,phase:'idle',err:'',lvl:PR&&PR.lvl||'normal',status:''};}return PR;}
-function tabSpeak(u,tab){
-  const s=prState(u);const us=P.us[u.id]||{};const hist=(Array.isArray(us.sp)?us.sp:[]).slice(0,5);
-  const can=!!SMP.api&&!SMP.denied,nokey=SMP.ready&&!can&&!SMP.denied&&!!SMP.site;
-  let h=`<div class="panel pr"><div class="pr-h"><h3>Скажи своё</h3><span class="tag ${esc(u.lv)}">${esc(u.lv)}</span></div>
-   <p class="muted" style="margin:4px 0 14px">Claude даст задание по теме, ты ответишь 3–5 своими предложениями, голосом или текстом. Он исправит ошибки и объяснит их, а они вернутся карточками.</p>`;
-  if(!SMP.ready)h+=`<div class="box small muted">Подключаю Claude…</div>`;
-  else if(!can)h+=`<div class="box">${SMP.denied?'Доступ к Claude для тренажёра не разрешён. Обнови страницу и нажми «Разрешить», когда Claude спросит.':(SMP.site?'<p>Для этого нужен ключ ИИ. У Gemini он бесплатный, получить его можно за две минуты.</p><a class="btn pri big" href="#prefs" data-key>Добавить ключ ИИ</a>':'Проверка работает, когда тренажёр открыт в Claude — на сайте claude.ai или в приложении.')}</div>`;
-  if(nokey)h+='<details class="pr-nk"><summary>Написать ответ без проверки</summary>';
-  if(s.task){const T=s.task;
-    h+=`<div class="pr-task"><div class="small muted">Задание${T.free?'':' · '+esc(T.goal||'')}</div><p class="pr-q">${esc(T.task)}</p>
-      ${(T.starters||[]).length?`<div class="chips pr-st">${T.starters.map((x,i)=>`<button class="chip" data-st="${i}" title="Вставить в ответ">${esc(x)}</button>`).join('')}</div>`:''}
-      ${(T.words||[]).length?`<div class="pr-w small">${T.words.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}</div>`;}
-  else h+=`<div class="pr-empty"><p style="margin:0 0 10px">Получи задание — или сразу напиши что-нибудь своё на тему юнита.</p></div>`;
-  h+=`<div class="pr-ctl row" style="margin:10px 0"><span class="small muted">Сложность:</span><div class="seg">${[['easy','легче'],['normal','обычно'],['hard','сложнее']].map(([k,l])=>`<button class="chip ${s.lvl===k?'on':''}" data-lv="${k}">${l}</button>`).join('')}</div>
-     <button class="btn" id="prTask" ${can&&s.phase!=='busy'?'':'disabled'}>${s.task?'Другое задание':'Получить задание'}</button>${s.task&&!s.task.free?'<button class="btn ghost" id="prFree">Свободная тема</button>':''}</div>
-   <textarea id="prIn" class="pr-in" placeholder="Напиши ответ по-английски: 3–5 предложений…" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false">${esc(s.text)}</textarea>
-   <div class="miclive" id="mlive"></div>
-   <div class="row" style="margin-top:8px"><button class="btn pri" id="prChk" ${can&&s.phase!=='busy'?'':'disabled'}>Проверить</button>${D.api?`<button class="ico mic" id="prMic" title="Сказать вслух" aria-label="Сказать вслух">${IC.mic}</button>`:''}<span class="small muted" id="prCnt"></span></div>
-   <div id="prSt" class="pr-st2" ${s.phase==='busy'||s.err?'':'hidden'}>${s.phase==='busy'?`<span class="spin"></span><span id="prStT">${esc(s.status||'Claude думает…')}</span><button class="btn ghost" id="prStop">Стоп</button>`:`<span class="bad-t">${esc(s.err)}</span>`}</div>
-   <div id="prRes">${s.res?prResultHTML(s,u):''}</div>${nokey?'</details>':''}</div>`;
-  if(hist.length)h+=`<div class="panel" style="margin-top:14px"><h4 style="margin:0 0 8px">Твои попытки по этому юниту</h4>${hist.map(x=>`<div class="pr-hi"><b class="${x.score>=85?'ok-t':x.score>=60?'warn-t':'bad-t'}">${x.score}</b><span class="small">${esc(x.t||'Свободная тема')}</span><span class="small muted">${new Date(x.ts).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}</span></div>`).join('')}</div>`;
-  tab.innerHTML=h;
-  const inp=$('#prIn',tab);const cnt=$('#prCnt',tab);
-  const upd=()=>{const n=(inp.value.match(/[A-Za-z’'-]+/g)||[]).length;const ss=(inp.value.match(/[.!?]+(\s|$)/g)||[]).length;cnt.textContent=n?`${n} слов · ${ss||1} предл.`:'';};
+/* three screens, as in every step of a topic: the start, the task with the answer on a clean screen, the result with the next step */
+function tabSpeak(u,tab){const s=prState(u),can=!!SMP.api&&!SMP.denied;tab.dataset.pr='';if(s.res)return prResult(s,u,tab);if(s.open&&s.task)return prWrite(s,u,tab,can);
+  const us=P.us[u.id]||{},hist=(Array.isArray(us.sp)?us.sp:[]).slice(0,5),busy=s.phase==='busy',T=s.task,nokey=SMP.ready&&!can;
+  const top=can?(T?`<div class="pr-task"><div class="small muted">Твоё задание</div><p class="pr-q">${nbs(esc(T.task))}</p></div>`:`<div class="seg lmode" role="group" aria-label="Сложность">${[['easy','легче'],['normal','обычно'],['hard','сложнее']].map(([k,l])=>`<button class="chip ${s.lvl===k?'on':''}" type="button" data-lv="${k}" aria-pressed="${s.lvl===k}">${l}</button>`).join('')}</div>`):'';
+  const say=nokey?SMP.denied?'Доступ к Claude для тренажёра не разрешён. Обнови страницу и нажми «Разрешить», когда Claude спросит.':SMP.site?'Расскажи о себе по-английски и используй правило этой темы в каждом предложении. Потом проверишь себя.':'Расскажи о себе по-английски и используй правило этой темы. Ошибки исправит Claude, когда тренажёр открыт на claude.ai или в приложении.'
+    :`${esc(aiName())} даст задание по теме. Ответишь своими словами, голосом или текстом, он исправит ошибки и объяснит их. Потом они вернутся карточками.`;
+  const btn=can?`<button class="btn pri big" id="${T?'prGo':'prTask'}" type="button" data-primary ${busy?'disabled':''}>${T?'Продолжить':'Получить задание'}</button>`:nokey?'<button class="btn pri big" id="prFree" type="button" data-primary>Начать</button>':'<button class="btn pri big" type="button" disabled>Подключаю Claude…</button>';
+  tab.innerHTML=`<div class="stc stg pr">${tl('talk')}<div class="stc-t"><h2>Речь</h2><p class="muted">3–5 предложений, около 5 минут</p></div>${top}<p class="stc-p">${say}</p>${btn}${prStHTML(s)}
+   <div class="stc-f">${can&&T?`<button class="lnk" id="prTask" type="button" ${busy?'disabled':''}>Другое задание</button>`:''}${nokey?SMP.site&&!SMP.denied?'<a class="lnk" href="#prefs" data-key>Подключить проверку ИИ</a>':'':'<button class="lnk" id="prFree" type="button">Своя тема</button>'}</div>
+   ${more('Прошлые ответы',hist.length,hist.map(x=>`<div class="pr-hi"><b>${x.score}</b><span class="small">${esc(x.t||'Своя тема')}</span><span class="small muted">${new Date(x.ts).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}</span></div>`).join(''))}</div>`;
+  $$('[data-lv]',tab).forEach(b=>b.addEventListener('click',()=>{s.lvl=b.dataset.lv;tabSpeak(u,tab);}));prCtl(s,u,tab);
+  const go=$('#prGo',tab);if(go)go.addEventListener('click',()=>{s.open=1;tabSpeak(u,tab);});}
+const prStHTML=s=>`<div id="prSt" class="pr-st2" role="status" ${s.phase==='busy'||s.err?'':'hidden'}>${s.phase==='busy'?`<span class="spin"></span><span id="prStT">${esc(s.status||'Claude думает…')}</span><button class="btn ghost" id="prStop" type="button">Стоп</button>`:`<span class="bad-t">${esc(s.err)}</span>`}</div>`;
+function prCtl(s,u,tab){const on=(q,f)=>{const b=$(q,tab);if(b)b.addEventListener('click',f);};
+  on('#prTask',()=>prGetTask(u,tab));on('#prStop',()=>{try{SMP.ctl&&SMP.ctl.abort();}catch(e){}});
+  on('#prFree',()=>{s.task={free:1,task:'Напиши 3–5 предложений о своей жизни, учёбе или планах. Используй грамматику этой темы.',goal:plain(u.r),starters:[],words:[]};s.res=null;s.open=1;tabSpeak(u,tab);});}
+/* the task and the answer */
+function prWrite(s,u,tab,can){const T=s.task,busy=s.phase==='busy';tab.dataset.pr='w';
+  tab.innerHTML=`<div class="sess"><div class="prog">${FXX}<span>${esc(unitLabel(u))}</span><span class="pr-cnt" id="prCnt"></span></div><div class="fc prw"><div class="ty"><span>${T.free?'Своя тема':'Задание'}</span></div><div class="fr fr-rq pr-q">${nbs(esc(T.task))}</div>${T.goal?`<div class="ruh">${nbs(esc(T.goal))}</div>`:''}
+    ${(T.starters||[]).length?`<div class="chips pr-st">${T.starters.map((x,i)=>`<button class="chip" type="button" lang="en" data-st="${i}" title="Вставить в ответ">${esc(x)}</button>`).join('')}</div>`:''}
+    <textarea id="prIn" class="pin pr-in" placeholder="Напиши ответ по-английски…" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false">${esc(s.text)}</textarea>
+    ${(T.words||[]).length?more('Полезные слова',T.words.length,`<div class="pr-w">${T.words.map(w=>`<span>${rich(w)}</span>`).join('')}</div>`):''}
+    ${prStHTML(s)}<div class="act">${can?`<button class="btn pri big" id="prChk" type="button" ${busy?'disabled':''}>Проверить</button>`:'<button class="btn pri big" id="prKeep" type="button">Готово</button>'}${D.api?`<button class="ico mic" id="prMic" type="button" title="Сказать вслух" aria-label="Сказать вслух">${IC.mic}</button>`:''}</div></div></div>`;
+  const inp=$('#prIn',tab),cnt=$('#prCnt',tab),upd=()=>{const n=(inp.value.match(/[A-Za-z’'-]+/g)||[]).length;cnt.textContent=n?plural(n,'слово','слова','слов'):'';};
   upd();inp.addEventListener('input',()=>{s.text=inp.value;prDraft(u.id,inp.value);upd();});
-  $$('[data-lv]',tab).forEach(b=>b.addEventListener('click',()=>{s.lvl=b.dataset.lv;tabSpeak(u,tab);}));
-  $$('[data-st]',tab).forEach(b=>b.addEventListener('click',()=>{const t=s.task.starters[+b.dataset.st]||'';const v=inp.value;inp.value=(v&&!/\s$/.test(v)?v+' ':v)+t+(/[.!?…]$/.test(t)?' ':' ');s.text=inp.value;prDraft(u.id,inp.value);upd();inp.focus();}));
-  const tb=$('#prTask',tab);if(tb)tb.addEventListener('click',()=>prGetTask(u,tab));
-  const fb=$('#prFree',tab);if(fb)fb.addEventListener('click',()=>{s.task={free:1,task:'Свободная тема: напиши 3–5 предложений о своей жизни, учёбе или планах, используя грамматику этого юнита.',goal:plain(u.r),starters:[],words:[]};s.res=null;tabSpeak(u,tab);});
-  const cb=$('#prChk',tab);if(cb)cb.addEventListener('click',()=>prCheck(u,tab));
-  const st=$('#prStop',tab);if(st)st.addEventListener('click',()=>{try{SMP.ctl&&SMP.ctl.abort();}catch(e){}});
-  const mic=$('#prMic',tab);if(mic)mic.addEventListener('click',()=>micClick(mic,inp));
-  inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();prCheck(u,tab);}});
-  prBindResult(s,u,tab);
-}
+  $$('[data-st]',tab).forEach(b=>b.addEventListener('click',()=>{const t=T.starters[+b.dataset.st]||'',v=inp.value;inp.value=(v&&!/\s$/.test(v)?v+' ':v)+t+' ';s.text=inp.value;prDraft(u.id,inp.value);upd();inp.focus();}));
+  prCtl(s,u,tab);const on=(q,f)=>{const b=$(q,tab);if(b)b.addEventListener('click',f);};
+  on('#prChk',()=>prCheck(u,tab));on('#prMic',()=>micClick($('#prMic',tab),inp));on('#prKeep',()=>{if((inp.value.match(/[A-Za-z]+/g)||[]).length<4){toast('Напиши хотя бы одно-два полных предложения');return;}prKeep(s,u,tab);});
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&can){e.preventDefault();prCheck(u,tab);}});}
+/* written without a check: the learner compares it with the rule himself, the step is done. us.wr = the day */
+function prKeep(s,u,tab){const us=P.us[u.id]||(P.us[u.id]={}),plan=VIEW.r==='plan'&&PLC&&PLC.uid===u.id;us.wr=today();touchUnit(u.id);s.open=0;if(plan)planDone(PLC.i);const k=stgAfter(u,'speak');tab.dataset.pr='';
+  tab.innerHTML=finHTML({p:null,t:'Готово!',l:'Теперь проверь себя: грамматика темы есть в каждом предложении?',a:`${plan?planNextBtn():`<button class="btn pri big" id="prNextSt" type="button" data-primary>${stgLabel(u,k)}</button>`}<button class="btn" id="prRedo" type="button">Исправить ответ</button>`,m:more('Твой ответ','',`<div class="full"><span lang="en">${nbs(esc(s.text))}</span></div>`,true)+more('Правило коротко','',`<div class="sumc"><p>${rich(u.k)}</p>${u.f.length?fmlHTML(u,2):''}</div>`,true)});
+  bindPlanNext(tab);stgSync(u);window.scrollTo(0,0);const n=$('#prNextSt',tab);if(n)n.addEventListener('click',()=>stgGo(u,k));$('#prRedo',tab).addEventListener('click',()=>{s.open=1;tabSpeak(u,tab);});}
 function prRender(u){if(VIEW.r==='unit'&&VIEW.uid===u.id&&VIEW.tab==='speak'){const t=$('#tab');if(t)tabSpeak(u,t);}else if(VIEW.r==='plan'&&PLC&&PLC.uid===u.id){const b=$('#planBox');if(b)tabSpeak(u,b);}}
 function prBusy(s,u,tab,msg){s.phase='busy';s.err='';s.status=msg;tabSpeak(u,tab);}
 function prStatus(msg){const el=$('#prStT');if(el)el.textContent=msg;if(PR)PR.status=msg;}
@@ -76,7 +74,7 @@ Reply with only JSON, no other text:
     const j=await SMP.api.json(prompt,{modelTier:'quick',cache:false,signal:SMP.ctl.signal});
     const T={task:String(j&&j.task||'').trim(),goal:String(j&&j.goal||'').trim(),starters:(Array.isArray(j&&j.starters)?j.starters:[]).map(String).filter(Boolean).slice(0,4),words:(Array.isArray(j&&j.words)?j.words:[]).map(String).filter(Boolean).slice(0,6)};
     if(!T.task)throw{code:'invalid_json'};
-    s.task=T;s.res=null;s.phase='idle';
+    s.task=T;s.res=null;s.open=1;s.phase='idle';
     const us=P.us[u.id]||(P.us[u.id]={});us.pt=T;us.ptl=[T.task.slice(0,90),...(us.ptl||[])].slice(0,8);touchUnit(u.id);
   }catch(e){s.phase='idle';s.err=e&&e.code==='cancelled'?'':smpErr(e);}
   prRender(u);
@@ -93,7 +91,7 @@ async function prCheck(u,tab){
   const s=prState(u);if(!SMP.api)return;
   const text=($('#prIn',tab)||{}).value||s.text||'';s.text=text;
   if((text.match(/[A-Za-z]+/g)||[]).length<4){s.err='Напиши хотя бы одно-два полных предложения по-английски.';tabSpeak(u,tab);return;}
-  const task=s.task?s.task.task:'Свободная тема: несколько предложений о себе с грамматикой юнита.';
+  const task=s.task?s.task.task:'Своя тема: несколько предложений о себе с грамматикой этой темы.';
   const prompt=`You are a careful, kind English teacher checking a written answer of a Russian-speaking student. About the student: ${aboutMe()}
 
 Grammar topic of the lesson:
@@ -125,8 +123,7 @@ Reply with only JSON, no other text:
     prSave(u,s,R);
     if(VIEW.r==='plan'&&PLC&&PLC.uid===u.id)planDone(PLC.i);
   }catch(e){s.phase='idle';s.err=e&&e.code==='cancelled'?'':smpErr(e);}
-  prRender(u);
-  const r=$('#prRes');if(r&&s.res)r.scrollIntoView({behavior:'smooth',block:'start'});
+  prRender(u);if(s.res)window.scrollTo(0,0);
 }
 function prSave(u,s,R){
   const us=P.us[u.id]||(P.us[u.id]={});
@@ -141,24 +138,14 @@ function prSave(u,s,R){
 }
 /* whole sentences worth a card: one per sentence, the topic of the lesson first, 6 at most */
 function prMine(R,u){const seen=new Set();return R.errors.slice().sort((a,b)=>b.target-a.target).map(e=>Object.assign({},e,{known:!!e.unit,unit:e.unit||u.id})).filter(e=>{if(!myOk(e))return false;e.id=myId(e);if(seen.has(e.id))return false;seen.add(e.id);return true;}).slice(0,6);}
-function prResultHTML(s,u){
-  const R=s.res;const cls=R.score>=85?'ok':R.score>=60?'mid':'bad';
-  const tgt={good:['ok','Тема юнита использована верно'],partly:['mid','Тема юнита — частично'],no:['bad','Тема юнита не использована']}[R.target_ok];
-  const changed=normBase(R.corrected)!==normBase(R.text);
-  let h=`<div class="pr-r"><div class="pr-score ${cls}"><b>${R.score}</b><span>/100</span></div><div><div class="res ${tgt[0]}" style="margin:0 0 6px">${esc(tgt[1])}</div>${R.target_note?`<div class="small">${esc(R.target_note)}</div>`:''}</div></div>`;
-  if(changed)h+=`<h4 class="pr-h4">Твой текст с исправлениями</h4><div class="diff pr-diff">${diffHTML(R.text,R.corrected)}</div>`;
-  if(R.errors.length){h+=`<h4 class="pr-h4">Ошибки · ${R.errors.length}</h4>${(R.mine||[]).length?'<p class="small muted" style="margin:0 0 6px">Вернутся карточками, первый раз завтра. Лишнюю можно убрать.</p>':''}`+R.errors.map(e=>{const eu=UB[e.unit];const mc=(R.mine||[]).find(m=>m.wrong===e.wrong&&m.right===e.right&&m.sentence===e.sentence);return `<div class="pr-e"><div class="diff"><del>${esc(e.wrong||'—')}</del> → <ins>${esc(e.right||'—')}</ins>${e.target?' <span class="tag">тема юнита</span>':''}</div>${e.why?`<div class="small">${esc(e.why)}</div>`:''}${eu&&eu.id!==u.id?`<a class="small" href="${unitHash(eu)}">${esc(unitLabel(eu))} · ${esc(eu.t)} →</a>`:''}${mc?`<div class="my-f"><span></span>${myBtn(mc.id)}</div>`:''}</div>`;}).join('');}
-  else h+=`<div class="res ok" style="margin-top:12px">${IC.ok} Ошибок не найдено — отлично!</div>`;
-  if(R.natural)h+=`<h4 class="pr-h4">Как сказал бы носитель</h4><div class="full"><span>${esc(R.natural)}</span>${spkBtn(R.natural)}</div>`;
-  if(R.good)h+=`<div class="pr-good small"><b>Хорошо:</b> ${esc(R.good)}</div>`;
-  if(R.tip)h+=`<div class="pr-tip small"><b>Совет:</b> ${esc(R.tip)}</div>`;
-  h+=`<div class="row" style="margin-top:14px">${VIEW.r==='plan'?planNextBtn():''}<button class="btn" id="prNew">Новое задание</button><button class="btn ghost" id="prRedo">Исправить и проверить снова</button></div>`;
-  return h;
-}
-function prBindResult(s,u,tab){
-  const R=s.res;if(!R)return;bindPlanNext(tab);
-  myRowsBind(tab,R.mine||[]);
-  const nw=$('#prNew',tab);if(nw)nw.addEventListener('click',()=>{s.res=null;s.text='';prDraft(u.id,'');prGetTask(u,tab);});
-  const rd=$('#prRedo',tab);if(rd)rd.addEventListener('click',()=>{s.res=null;tabSpeak(u,tab);const i=$('#prIn',tab);if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}});
-}
-
+function prResult(s,u,tab){const R=s.res,t={good:'Грамматика темы на месте',partly:'Грамматика темы есть, но не везде',no:'Грамматики темы пока нет'}[R.target_ok],plan=VIEW.r==='plan',k=stgAfter(u,'speak');
+  const errs=R.errors.map(e=>{const eu=UB[e.unit],mc=(R.mine||[]).find(m=>m.wrong===e.wrong&&m.right===e.right&&m.sentence===e.sentence);return `<div class="pr-e"><div class="diff" lang="en"><del>${esc(e.wrong||'—')}</del> → <ins>${esc(e.right||'—')}</ins></div>${e.why?`<div class="qi-x">${nbs(esc(e.why))}</div>`:''}${eu&&eu.id!==u.id?`<a class="qi-u" href="${unitHash(eu)}">${esc(unitLabel(eu))}</a>`:''}${mc?`<div class="my-f"><span></span>${myBtn(mc.id)}</div>`:''}</div>`;}).join('');
+  const fold=(normBase(R.corrected)!==normBase(R.text)?more('Твой текст с исправлениями','',`<div class="diff pr-diff" lang="en">${diffHTML(R.text,R.corrected)}</div>`,true):'')
+    +more('Ошибки',R.errors.length,errs?`${(R.mine||[]).length?'<p class="small muted">Вернутся карточками, первый раз завтра. Лишнюю можно убрать.</p>':''}${errs}`:'',true)
+    +(R.natural?more('Как сказал бы носитель','',`<div class="full"><span lang="en">${esc(R.natural)}</span>${spkBtn(R.natural)}</div>`,true):'');
+  const note=[R.good&&`<b>Хорошо:</b> ${esc(R.good)}`,R.tip&&`<b>Совет:</b> ${esc(R.tip)}`].filter(Boolean).map(x=>`<p class="pr-n">${x}</p>`).join('');
+  tab.innerHTML=`<div class="pr-r">${finHTML({p:R.score,t,l:R.target_note?esc(R.target_note):R.errors.length?'':'Ошибок не найдено.',n:note,a:`${plan?planNextBtn():`<button class="btn pri big" id="prNextSt" type="button" data-primary>${stgLabel(u,k)}</button>`}<button class="btn" id="prRedo" type="button">Исправить и проверить снова</button><button class="lnk" id="prNew" type="button">Новое задание</button>`,m:fold})}</div>`;
+  bindPlanNext(tab);myRowsBind(tab,R.mine||[]);stgSync(u);const on=(q,f)=>{const b=$(q,tab);if(b)b.addEventListener('click',f);};
+  on('#prNextSt',()=>{s.res=null;s.open=0;s.text='';s.task=null;prDraft(u.id,'');stgGo(u,k);});
+  on('#prNew',()=>{s.res=null;s.open=0;s.task=null;s.text='';prDraft(u.id,'');prGetTask(u,tab);});
+  on('#prRedo',()=>{s.res=null;s.open=1;tabSpeak(u,tab);const i=$('#prIn',tab);if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}});}

@@ -1,4 +1,4 @@
-/* ================= learn v4: FSRS-6 · leeches · explain · pretest · progress ================= */
+/* ================= learn v4: FSRS-6 · leeches · explain · the guess before a rule ================= */
 /* FSRS-6 default parameters (open-spaced-repetition). State array: [due, ivl, ease(compat), reps, lapses, lastDay, S, D] */
 const FW=[0.212,1.2931,2.3065,8.2956,6.4133,0.8334,3.0194,0.001,1.8722,0.1666,0.796,1.4835,0.0614,0.2629,1.6483,0.6014,1.8729,0.5425,0.0912,0.0658,0.1542];
 const FDEC=FW[20],FFAC=Math.pow(0.9,-1/FDEC)-1;
@@ -42,7 +42,7 @@ function leechHTML(c,s){const st=P.c[c.id];if(!st||isSusp(c.id))return '';const 
     const full=!ln[c.id]||s.lnAt===k;if(!ln[c.id]){ln[c.id]=today();touchUnit(c.u);}if(full)s.lnAt=k;
     const btns=`<a class="btn" href="${unitHash(u)}" data-lt="1">Правило: ${esc(unitLabel(u))}</a><button class="btn ghost" data-sp="1">Отложить карточку</button>`;
     if(!full)return `<div class="leech"><div class="row">${btns}</div></div>`;
-    return `<div class="leech"><b>Эта карточка пока не даётся</b> — ${(st[4]||0)>=LEECH?'ошибок: '+st[4]:plural(sw+1,'ошибка','ошибки','ошибок')+' подряд'}. Обычно мешает одна непонятая деталь — перечитай правило в теории юнита. Можно и отложить карточку: она перестанет приходить в повторение, а вернуть её можно в разделе «Повторение».<div class="row" style="margin-top:8px">${btns}</div></div>`;}
+    return `<div class="leech"><b>Эта карточка пока не даётся</b> — ${(st[4]||0)>=LEECH?'ошибок: '+st[4]:plural(sw+1,'ошибка','ошибки','ошибок')+' подряд'}. Обычно мешает одна непонятая деталь, поэтому перечитай правило темы. Можно и отложить карточку: она перестанет приходить в повторение, а вернуть её можно в разделе «Повторение».<div class="row" style="margin-top:8px">${btns}</div></div>`;}
   if((st[4]||0)<LEECH)return '';
   return `<div class="leech"><b>Эта карточка не держится в памяти</b> — ошибок: ${st[4]}. Перечитай правило — обычно мешает одна непонятая деталь.<div class="row" style="margin-top:8px"><a class="btn" href="${unitHash(u)}" data-lt="1">Правило: ${esc(unitLabel(u))}</a></div></div>`;}
 /* «Почему?» — explanation of the learner's answer by Claude */
@@ -68,27 +68,11 @@ function exHTML(ex){if(!ex)return '';if(ex.busy)return `<div class="ai-box"><spa
   return `<div class="ai-box ex"><b>Почему так</b><div>${esc(ex.why)}</div>${ex.tip?`<div class="small"><span class="muted">Запомни:</span> ${esc(ex.tip)}</div>`:''}</div>`;}
 function bindExplain(box,st,c,rerender){const b=$('#exBtn',box);if(!b)return;b.addEventListener('click',async()=>{const cid=c.id;st.ex={busy:1};rerender();
   try{const j=await aiExplain(c,st.res||st.cur);if(st.exFor!==cid)return;st.ex=j;}catch(e){if(st.exFor!==cid)return;st.ex={err:smpErr(e)};}rerender();});}
-/* pretest («разминка» before theory) */
-function pretestCards(u,reserve){const res=reserve||new Set();
-  const cs=shuffle(u.c.filter(c=>c.y==='c'&&!res.has(c.id)));
-  const gs=shuffle(u.c.filter(c=>c.y==='g'&&!res.has(c.id)&&!c.a.some(isEmptyAns)&&plain(c.a[0]).split(/\s+/).length<=3));
-  const out=[];if(cs[0])out.push(cs[0]);if(cs.length>=3)out.push(cs[1]);else if(gs[1])out.push(gs[1]);if(gs[0])out.push(gs[0]);
-  return out.slice(0,3);}
-function pretestHTML(u,reserve){const st=P.us[u.id];if((st&&st.on)||unitStats(u).seen>0||(P.m.preDone||{})[u.id]){PRE[u.id]=[];return '';}
-  const cs=pretestCards(u,reserve);if(cs.length<2){PRE[u.id]=[];return '';}PRE[u.id]=cs;
-  return `<section class="ls-sec ls-pre" id="ls-pre"><div class="ls-q-h">Разминка до теории · 1 минута</div><p class="small muted" style="margin:0 0 10px">Попробуй ответить, даже наугад. Ошибаться здесь нормально: вопрос заранее направляет внимание, и правило потом запоминается лучше. Ответы не влияют на статистику.</p>
-   ${cs.map((c,i)=>`<div class="pre-q" data-pre="${i}"><div class="ls-q-f">${md(c.f)}</div>${c.y==='c'?`<div class="pre-o">${c.o.map((o,k)=>`<button class="chip" data-po="${k}">${esc(o)}</button>`).join('')}</div>`:`<div class="ls-q-row"><input class="inp" data-en placeholder="Твой вариант…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button class="btn" data-pg="1">Ответить</button></div>`}<div class="pre-fb small" hidden></div></div>`).join('')}
-   <div class="pre-sum small" id="preSum" hidden></div>
-   <div class="row" style="margin-top:6px"><button class="lnk" id="preSkip">пропустить разминку</button></div></section>`;}
-const PRE={};
-function pretestBind(u,tab){const box=$('.ls-pre',tab);if(!box)return;const cs=PRE[u.id]||[];let done=0,right=0;
-  const fin=(el,c,ok,typo)=>{el.dataset.d=1;done++;if(ok)right++;const fb=$('.pre-fb',el);fb.hidden=false;srAt(fb);const f=fullOf(c);
-    fb.innerHTML=`${ok?'<b class="ok-t">✓ Угадал!</b>':typo?`<b class="warn-t">Почти — проверь написание: ${esc(ansOf(c))}</b>`:`<b class="warn-t">Правильно: ${esc(ansOf(c))}</b>`} <span class="muted">— ответ найдёшь в правиле ниже.</span>${f?` ${spkBtn(f,'sm')}`:''}`;
-    if(done>=cs.length){const pd=P.m.preDone||(P.m.preDone={});pd[u.id]=1;persist();const sm=$('#preSum',box);if(sm){sm.hidden=false;sm.innerHTML=`<b>Разминка: ${right} из ${cs.length}.</b> Ниже в уроке разберём, почему именно так.`;}const sk=$('#preSkip',box);if(sk)sk.hidden=true;}};
-  $$('.pre-q',box).forEach(el=>{const c=cs[+el.dataset.pre];
-    $$('[data-po]',el).forEach(b=>b.addEventListener('click',()=>{if(el.dataset.d)return;const k=+b.dataset.po;b.classList.add(k===c.k?'ok':'bad');$$('[data-po]',el).forEach(x=>{if(+x.dataset.po===c.k)x.classList.add('ok');x.disabled=true;});fin(el,c,k===c.k,false);}));
-    const gb=$('[data-pg]',el);if(gb){const inp=$('input',el);const go=()=>{if(el.dataset.d)return;if(!inp.value.trim()){inp.focus();return;}const r=judge(c,inp.value);inp.disabled=true;gb.disabled=true;fin(el,c,r.ok,r.typo);};gb.addEventListener('click',go);inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();go();}});}});
-  const sk=$('#preSkip',box);if(sk)sk.addEventListener('click',()=>{const pd=P.m.preDone||(P.m.preDone={});pd[u.id]=1;persist();box.remove();});}
+/* the one guess before the rule («Попробуй угадать», 08b-lesson-steps.js). Three typed questions stood here first: a beginner met what he could not know,
+   and the gain of such questions reaches mostly the asked ones (Pan & Carpenter 2023). Every topic has 3+ choice cards, so the practice keeps enough of them */
+/* the guess before the rule is about the thing that the topic is named after: the right option shares the most words with the name and the model sentence. A random card could ask about a side case */
+function pretestCard(u){const L=u.c.filter(c=>c.y==='c');if(L.length<2)return null;const w=s=>normBase(plain(s).replace(/[()…/]/g,' ')).split(' ').filter(Boolean),T=w(u.t),B=u.in?(u.in.en.match(/\*\*.+?\*\*/g)||[]).flatMap(w):[];
+  const sc=c=>{const R=w(c.o[c.k]);return R.reduce((a,x)=>a+(T.includes(x)?2:0)+(B.includes(x)?2:0),0)/Math.max(1,R.length);};if(u.g&&CARD[u.g])return CARD[u.g];let best=null,b=-1;for(const c of L){if((c.f.match(/___/g)||[]).length>1)continue;const v=sc(c);if(v>b+1e-9){b=v;best=c;}}return best;}
 /* spoken answer check */
 function spkTarget(t){return plain(t).replace(/^[^A-Za-z:]*[А-Яа-яЁё][^A-Za-z:]*:\s*/,'').replace(/\s*\((?:[^()]*[А-Яа-яЁё][^()]*|\s*(?:not|AmE|BrE|=)[^()]*)\)/g,' ').replace(/\s[→=]\s/g,' ').replace(/\s+/g,' ').trim();}
 function speakDiff(given,target){const a=normBase(given).split(' ').filter(Boolean),b=normBase(spkTarget(target)).split(' ').filter(Boolean);return a.length?lev(a,b):b.length;}

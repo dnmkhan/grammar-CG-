@@ -1,7 +1,7 @@
 import os, sys
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
 sys.path.insert(0,HERE)
-from common import CHROME
+from common import CHROME, ls_answer
 import asyncio, json, re
 from playwright.async_api import async_playwright
 BASE='http://127.0.0.1:8766/index.html'
@@ -54,15 +54,22 @@ async def main():
             title=await pg.inner_text('.pl-run .small'); print('running:',title)
             if 'Новая тема' in title:
                 await pg.screenshot(path=HERE+'/shots/52_theory.png')
-                while await pg.inner_text('#lsNx')=='Дальше': await pg.click('#lsNx')
+                for _ in range(60):
+                    L=await pg.evaluate('window.__eguLs()')
+                    if L['key']=='sum': break
+                    if L['k']=='q': await ls_answer(pg)
+                    await pg.click('#lsNx')
+                assert (await pg.inner_text('#lsNx')).startswith('Дальше по плану'),await pg.inner_text('#lsNx')
                 await pg.click('#lsNx'); continue
             if 'Скажи своё' in title:
                 await pg.wait_for_selector('#prTask:not([disabled])'); await pg.click('#prTask'); await pg.wait_for_selector('.pr-q')
                 await pg.fill('#prIn',"I have lived in Almaty for 2019. I like the city Almaty. I study hard.")
                 await pg.click('#prChk'); await pg.wait_for_selector('#plNext',timeout=8000); await pg.click('#plNext'); continue
             if 'Повторяй' in title:
-                await pg.click('#plLsOk'); continue
-            if 'Проверка' in title or 'Смешанное' in title or 'Не путай' in title:
+                if await pg.query_selector('#stGo'): await pg.click('#stGo')
+                while await pg.query_selector('#shNext'): await pg.click('#shNext'); await pg.wait_for_timeout(30)
+                await pg.screenshot(path=HERE+'/shots/52_listen_end.png'); await pg.click('#plNext' if await pg.query_selector('#plNext') else '#shNextSt'); continue
+            if any(w in title for w in ('Проверка','Смешанное','Не путай','До «закреплено»')):
                 await answer_quiz(pg); await pg.screenshot(path=HERE+'/shots/53_check_done.png',full_page=True)
                 print('  notes:',await pg.eval_on_selector_all('.ms-note, .done .small','e=>e.map(x=>x.textContent)'))
                 await pg.click('#plNext'); continue

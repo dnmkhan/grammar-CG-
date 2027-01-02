@@ -14,8 +14,6 @@
   .uh .kick{font-size:13px;margin-bottom:3px;letter-spacing:.02em}
   .uh h1{font-size:25px;line-height:1.15;margin-bottom:3px}
   .uh .ru{font-size:15px;margin-bottom:8px}
-  .tabs{margin:2px 0 12px}
-  .ls-bar{margin-bottom:8px}
 }
 /* ===== UI refresh 2: answer feedback, run counter, celebration ===== */
 .prog .bar i{transition:width .35s cubic-bezier(.2,.8,.2,1)}
@@ -39,12 +37,6 @@
 @media(max-width:480px){.es-grid{grid-template-columns:1fr}}
 /* separators and compact formula chips */
 .sep{display:inline-block;width:1.5px;height:.85em;margin:0 .12em;border-radius:1px;background:currentColor;opacity:.3;vertical-align:-.08em}
-.fx-box.fx-c{gap:6px}
-.fx-c .fx-row{padding:8px 10px}
-.fx-c .fx b,.fx-c .fx-ex{font-size:14.5px;padding:3px 8px}.fx-c .fx .fx-a b{padding:0}
-.sum-m{display:flex;flex-direction:column;gap:6px}
-.sm-p{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
-.sm-a{color:var(--mute)}
 /* mastery: three steps, the nearest checks */
 .ms-st{list-style:none;margin:14px 0;padding:0;display:grid;gap:14px}
 .ms-st li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}

@@ -53,9 +53,10 @@ async def main():
         r=await pg.evaluate("()=>{const f=document.querySelector('.fc .fr').cloneNode(true),n=f.querySelectorAll('ins').length;f.querySelectorAll('del,button').forEach(x=>x.remove());return [f.textContent.replace(/\\s+/g,' ').trim(),n,[...document.querySelectorAll('.sheet .full')].filter(x=>x.getClientRects().length).length]}")
         ok('the largest text is the right sentence, once, with the changed words marked',r[0]==right and r[1]>0 and r[2]==0,[r,right]); await ctx.close()
         # a double tap on «Дальше»
-        ch=[c['id'] for u in U[:20] for c in u['c'] if c['y']=='c'][:3]; ctx,pg=await phone(ch); o=await pg.locator('.opt >> nth=0').bounding_box(); await pg.touchscreen.tap(o['x']+40,o['y']+20); await pg.wait_for_selector('.fc.flipped'); await pg.wait_for_timeout(500)
+        ch=[c['id'] for u in U[:20] for c in u['c'] if c['y']=='c'][:3]; ctx,pg=await phone(ch); c0=(await pg.evaluate('window.__eguCur()'))['id']; o=await pg.locator('.opt >> nth=0').bounding_box(); await pg.touchscreen.tap(o['x']+40,o['y']+20); await pg.wait_for_selector('.fc.flipped'); await pg.wait_for_timeout(500)
+        q=(await pg.evaluate('window.__eguQueue()'))['ids']; ch2=q[q.index(c0)+1]   # the very next card, whatever the first answer was
         n=await pg.locator('.sheet [data-primary]').bounding_box(); x,y=n['x']+n['width']/2,n['y']+n['height']/2; await pg.touchscreen.tap(x,y); await pg.touchscreen.tap(x,y); await pg.wait_for_timeout(200)
-        ok('a double tap on «Дальше» does not press «Не знаю» of the next card',not await pg.query_selector('.fc.flipped') and (await pg.inner_text('.prog')).startswith('2'),await pg.inner_text('.prog'))
+        ok('a double tap on «Дальше» does not press «Не знаю» of the next card',not await pg.query_selector('.fc.flipped') and (await pg.evaluate('window.__eguCur()'))['id']==ch2,await pg.inner_text('.prog'))
         await pg.wait_for_timeout(400); await pg.touchscreen.tap(x,y); await pg.wait_for_timeout(150); ok('later the same tap works',bool(await pg.query_selector('.fc.flipped'))); await ctx.close()
         # verbs: the keyboard is open, the button stands right under the fields
         ctx,pg=await phone([],at='#verbs'); await pg.focus('#v2'); await pg.wait_for_timeout(100); d=await pg.evaluate("document.querySelector('#vchk').getBoundingClientRect().top-document.querySelector('.vin').getBoundingClientRect().bottom"); ok('verbs: the button is not under the keyboard',0<=d<70,d)

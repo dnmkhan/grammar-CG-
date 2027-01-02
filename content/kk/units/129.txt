@@ -1,5 +1,3 @@
-= После многих существительных идёт определённый предлог: reason for, cause of, increase in, solution to, relationship with, difference between. Их нужно запоминать парами.
-> Ағылшынша көп сөздің өз жұбы бар: reason for, cause of, increase in, solution to, relationship with, difference between. Жеке жаттама, бірден жұбымен ал.
 = + of: cause, picture / photo / map / plan, advantage / disadvantage (но there is an advantage in / to + -ing)
 > + of: cause, picture / photo / map / plan, advantage / disadvantage (бірақ there is an advantage in / to + -ing)
 = + in: increase, decrease, rise, fall (в чём-то)
@@ -68,8 +66,8 @@
 > Бұл екі оқиғаның арасында байланыс жоқ.
 = Избегай близкого контакта с больными.
 > Ауырған адамдарға жақындама.
-= Ловушки для русскоговорящих: «причина решения» = reason for (не reason of), «причина болезни» = cause of, «решение проблемы» = solution to (не of), «рост цен» = rise in prices, «ответ на вопрос» = answer to.
-> Бізде «шешімнің себебі» де, «аурудың себебі» де — «себеп». Ағылшында екі бөлек: reason for және cause of. «Мәселенің шешімі» — solution to (of емес), «бағаның өсуі» — rise in prices, «сұраққа жауап» — answer to.
+= Ловушки для русскоговорящих: «причина решения» = reason for (не reason of), «причина болезни» = cause of, «решение проблемы» = solution to (не solution of), «рост цен» = rise in prices, «ответ на вопрос» = answer to.
+> Бізде «себеп» біреу, ал ағылшында екеу. Қалғанын бірден жаттап ал: «шешімнің себебі» = reason for, «аурудың себебі» = cause of, «мәселенің шешімі» = solution to (solution of емес), «бағаның өсуі» = rise in prices, «сұраққа жауап» = answer to.
 = «Отношение к учёбе» → attitude to / towards studying (не relation to studying).
 > «Оқуға көзқарасы» → attitude to / towards studying (relation to studying емес).
 = «Приглашение на свадьбу» → an invitation to the wedding (не invitation on the wedding).
@@ -174,8 +172,6 @@
 > on мұнда артық, не көбейсе де → increase in.
 = at здесь не подходит → increase in.
 > at келмейді → increase in.
-= После многих существительных — свой предлог: the reason for (причина чего-то), the cause of, an increase in, a solution to.
-> Көп сөздің өз жұбы бар: the reason for (неге олай), the cause of (неден болды), an increase in, a solution to.
 = Какова причина задержки? Причина пожара неизвестна.
 > Кідірістің себебі не? Өрттің неден шыққаны белгісіз.
 = cause of, но reason for.
@@ -188,3 +184,21 @@
 > Неге олай шештің → reason for. Ауру неден болды → cause of.
 = cause of — что вызвало болезнь или пожар; решение объясняют через reason for.
 > cause of — ауру не өрт неден шықты. Неге олай шешкеніңді reason for-мен айтасың.
+= of = «чего»: advantage of (преимущество), cause of (причина), a map of, a photo of.
+> of — «ненің?»: advantage of (артықшылығы), cause of (себебі), a map of, a photo of.
+= «Спрос на» — demand for.
+> «Сұраныс» + неге — demand for.
+= «Рост чего» — increase in.
+> «Ненің өсуі» — increase in.
+= «Решение чего» — solution to.
+> «Ненің шешімі» — solution to.
+= «Разница между» — difference between … and.
+> «Екеуінің айырмасы» — difference between … and.
+= Рейс задержали, и ты спрашиваешь о причине. В новостях говорят о причине пожара. «Причина» есть и там и там, но слова разные, и у каждого свой предлог: reason for, cause of.
+> Рейс кешігіп жатыр, себебін сұрап тұрсың. Жаңалықта өрттің себебін айтып жатыр. Екеуі де «себеп», бірақ сөзі екі бөлек, әрқайсысының өз предлогы бар: reason for, cause of.
+= У многих слов есть свой предлог: reason for, cause of, increase in, solution to, relationship with, difference between. Учи их парой.
+> Ағылшынша көп сөздің өз жұбы бар: reason for, cause of, increase in, solution to, relationship with, difference between. Жеке жаттама, бірден жұбымен ал.
+= «Причина чего» — reason for.
+> «Ненің себебі» — reason for.
+= «Отношения с кем» — relationship with.
+> «Кіммен қарым-қатынас» — relationship with.

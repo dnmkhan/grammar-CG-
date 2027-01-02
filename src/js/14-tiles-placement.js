@@ -52,7 +52,7 @@ function vDiag(app){
   app.innerHTML=`<h1>С чего начать?</h1>
    <p class="muted" style="margin:0 0 14px">Короткая диагностика по всей книге: ${G.length*2} вопросов, около 10–12 минут. Тренажёр отметит темы, которые ты уже знаешь, и план на день не будет тратить на них время. Их всегда можно открыть вручную.</p>
    ${last}
-   <div class="panel mc"><ol class="how"><li><span>Вопросы идут от простых тем к сложным.</span></li><li><span><b>Не угадывай.</b> Если не знаешь — жми «Не знаю». Так результат будет точным.</span></li><li><span>В конце увидишь свой уровень, карту тем и юнит, с которого стоит начать.</span></li></ol>
+   <div class="panel mc"><ol class="how"><li><span>Вопросы идут от простых тем к сложным.</span></li><li><span><b>Не угадывай.</b> Если не знаешь — жми «Не знаю». Так результат будет точным.</span></li><li><span>В конце увидишь свой уровень, карту тем и тему, с которой стоит начать.</span></li></ol>
    <div class="row" style="margin-top:12px"><button class="btn pri big" id="dgGo">${last?'Пройти заново':'Начать диагностику'}</button>${last?'<a class="btn" href="#plan">К плану на сегодня</a>':''}</div></div>`;
   $('#dgGo').addEventListener('click',()=>{const {items,gmap}=diagItems();QZ={items,i:0,phase:'q',log:[],diag:1,gmap,title:'Диагностика'};vDiag(app);window.scrollTo(0,0);});
 }
@@ -67,7 +67,7 @@ function diagDone(q,box){
   P.m.diag={d:today(),r:res};touchMeta();P.m.plan=null;
   const ok=q.log.filter(x=>x.ok).length;const [lv,txt]=diagLevel(res,G);const nu=nextNewUnit();
   const known=G.filter((_,gi)=>res[gi][1]&&res[gi][0]===res[gi][1]).reduce((s,us)=>s+us.length,0);
-  box.innerHTML=`<div class="sess"><div class="done panel"><div class="small muted">Твой уровень по грамматике</div><div class="dg-lv">${esc(lv)}</div><p>${esc(txt)}</p><p class="muted small">Верно ${ok} из ${q.items.length}. ${known?`Отмечено как знакомые: ${plural(known,'юнит','юнита','юнитов')} — план на день их пропустит.`:'План пойдёт по порядку, с первой темы маршрута.'}</p>
+  box.innerHTML=`<div class="sess"><div class="done panel"><div class="small muted">Твой уровень по грамматике</div><div class="dg-lv">${esc(lv)}</div><p>${esc(txt)}</p><p class="muted small">Верно ${ok} из ${q.items.length}. ${known?`Отмечено как знакомые: ${plural(known,'тема','темы','тем')} — план на день их пропустит.`:'План пойдёт по порядку, с первой темы маршрута.'}</p>
    <div class="row" style="justify-content:center;margin-top:10px">${nu?`<a class="btn pri" href="${unitHash(nu)}">Начать: ${esc(unitLabel(nu))}</a>`:''}<a class="btn" href="#plan">План на сегодня</a></div></div>
    <div class="panel" style="margin-top:16px"><h3 style="font-size:19px;margin:0 0 8px">Карта тем</h3>${diagMapHTML(res,G)}</div></div>`;
   QZ=null;logDay('q');{const e=$('#endQ');if(e&&e.parentNode)e.parentNode.remove();}

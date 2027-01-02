@@ -70,7 +70,7 @@ async def main():
         # a mistake: the same twin returns in the session, the result shows the twin
         ctx,pg=await page(b,errs,['dd16003c'])
         c=await answer(pg,False); await pg.click('[data-primary]'); await pg.wait_for_timeout(100); c2=await answer(pg); ok('after a mistake the same sentence returns',c2['f']==c['f']==TW['dd16003c'][0]['f'],[c['f'],c2['f']])
-        await pg.click('[data-primary]'); await pg.wait_for_selector('.done'); txt=await pg.inner_text('#app'); ok('result list and «Скажи правильно» show the twin','climbing' in txt and 'The bus' not in txt,txt[:600])
+        await pg.click('[data-primary]'); await pg.wait_for_selector('.done'); await pg.evaluate("document.querySelectorAll('#app details').forEach(d=>d.open=true)"); txt=await pg.inner_text('#app'); ok('result list and «Скажи правильно» show the twin','climbing' in txt and 'The bus' not in txt,txt[:600])
         await pg.wait_for_timeout(400); S=await pg.evaluate(P); ok('the mistake is logged for the card',S['m']['mx'][0][0]=='dd16003c',S['m'].get('mx')); await ctx.close()
         # switched off in settings
         ctx,pg=await page(b,errs,['dd16003c'],m={'tw':False})

@@ -1,5 +1,3 @@
-= Модальные глаголы (can, could, may, might, must, should, will, would, shall) стоят перед глаголом без to (но ought to) и не меняются по лицам. О прошлом — модальный + have + V3 (should have gone) или другая форма: could, had to.
-> can, could, may, might, must, should, will, would, shall — бәрі етістіктің алдында to-сыз тұрады (тек ought to бөлек) және he / she болса да өзгермейді. Бұрынғыны айтсаң: осындай сөз + have + V3 (should have gone) немесе басқа сөз: could, had to.
 = модальный + V (без to): She can swim. You should go.
 > can, should… + V (to жоқ): She can swim. You should go.
 = модальный + have + V3 — о прошлом: must have gone, should have called, could have been
@@ -180,8 +178,6 @@
 > mustn't — «істеме» деген тыйым. «Рас болуы мүмкін емес» → can't.
 = После can't — без to: can't be.
 > can't тұрса, to керек емес: can't be.
-= Модальные глаголы (can, must, should, might…) стоят перед глаголом без to и не меняются по лицам: she can (не she cans).
-> can, must, should, might… етістіктің алдында to-сыз тұрады, he / she болса да өзгермейді: she can (she cans емес).
 = Она умеет плавать. Тебе следует отдохнуть. Может пойти дождь.
 > Ол жүзе алады. Демалғаның жөн. Жаңбыр жауып қалуы мүмкін.
 = Нужен ли to после can?
@@ -200,3 +196,11 @@
 > can бәріне бірдей: I can, she can.
 = -s к модальным не добавляется: she can, he must.
 > Мұндай сөздерге -s қосылмайды: she can, he must.
+= don't have to = «не обязательно, можешь не…». mustn't = «нельзя». Отрицание have to — через don't (не haven't to).
+> don't have to — «міндетті емес, қаласаң істеме». mustn't — «болмайды». have to-ны «жоқ» қылсаң, don't керек (haven't to емес).
+= О прошлом, «не мог быть»: can't have + been. После can't всегда have.
+> Бұрын болған, «ол болуы мүмкін емес»: can't have + been. can't-тан кейін әрқашан have.
+= Подруга умеет плавать, тебе пора отдохнуть, а к вечеру, возможно, дождь. Всё это говорят короткие слова can, should, might. Ведут они себя одинаково: без to и без -s.
+> Құрбың жүзе алады, саған демалған дұрыс, ал кешке жаңбыр жауып қалуы мүмкін. Мұның бәрін қысқа сөздер айтады: can, should, might. Бәрінің мінезі бірдей: to да, -s те жоқ.
+= can, could, may, might, must, should, will, would — перед глаголом, без to и без -s. О прошлом: should have gone. Особый случай — ought to.
+> can, could, may, might, must, should, will, would етістіктің алдында тұрады: to да, -s те жоқ. Бұрынғыны айтсаң: should have gone. Тек ought to бөлек.

@@ -1,5 +1,3 @@
-= Глаголы с двумя дополнениями (give, offer, show…) в пассиве обычно начинаются с человека: I was given… Пассив от -ing: being done. Рождение — только was / were born. get можно использовать вместо be в разговорной речи.
-> give, offer, show сияқты етістікпен пассив көбіне адамнан басталады: I was given… -ing керек жерде — being done. «Туғанмын» — тек was / were born. Ауызекі сөйлегенде be орнына get те айтылады.
 = being + V3 (после like, remember, without…): I hate being interrupted
 > being + V3 (like, remember, without… тұрса): I hate being interrupted
 = was / were born (не am born) · get + V3 = be + V3 (о событиях)
@@ -66,8 +64,8 @@
 > «Маған сыйлады / айтты / ұсынды» → I was given / told / offered. «Туғанмын» → I was born (I born да, I am born да емес).
 = «Меня попросили подождать» → I was asked to wait (не It was asked me / Me asked to wait).
 > «Менен күте тұруымды сұрады» → I was asked to wait (It was asked me / Me asked to wait емес).
-= «Мы поженились» → We got married (не We married each other). We were married = «мы были женаты» (состояние).
-> «Біз үйлендік» → We got married (We married each other емес). We were married — «ол кезде үйленген едік».
+= «Мы поженились» → We got married (не We married each other). «Мы были женаты» (состояние) → We were married.
+> «Біз үйлендік» → We got married (We married each other емес). «Ол кезде үйленген едік» → We were married.
 = Рождение — прошедшее: was born.
 > Туып қойған, өткен шақ: was born.
 = После like нужно it (like it when…) или -ing; короче всего — being told.
@@ -206,8 +204,6 @@
 > was тұр ғой, V3 керек: given.
 = yesterday — прошлое → was given.
 > yesterday — кеше → was given.
-= «Мне дали стипендию», «Мне показали лабораторию» — в английском пассив часто начинается с человека: I was given… А «Я не люблю, когда мне указывают» — being told.
-> «Маған стипендия берді», «маған зертхананы көрсетті». Біз «маған» деп бастаймыз ғой, ағылшындар да өзінен бастайды, тек I дейді: I was given… Ал «маған не істеу керегін айтып тұрғанды ұнатпаймын» — being told.
 = Мне дали стипендию. Не люблю, когда мне указывают.
 > Маған стипендия берді. Маған не істеу керегін айтып тұрғанды ұнатпаймын.
 = Кто получил стипендию?
@@ -230,3 +226,15 @@
 > being + V3 — «мені оятқанды»: оны оятады.
 = «Он будит» было бы I hate waking people up. Being woken up — действие направлено на него.
 > «Өзі оятады» болса, I hate waking people up дер еді. Being woken up — оны біреу оятады.
+= Платят ему: is + paid. He pays — платит он.
+> Оған төлейді: is + paid. He pays десең, өзі төлейді.
+= Меня водили: being + taken. taking — если водишь ты. remember + -ing — о том, что было.
+> Мені апарған: being + taken. taking десең, апарған — сен. remember + -ing — болған нәрсе туралы.
+= «Рождаются» — are born. born само не работает, а borned не существует.
+> «Туады» — are born. born жалғыз тұрмайды, ал borned деген сөз жоқ.
+= got hurt — «пострадал». У hurt все формы одинаковые.
+> got hurt — «жарақат алды». hurt-тың үш формасы бірдей.
+= Тебе звонят из университета: дали стипендию! Ты пишешь друзьям: «Мне дали стипендию». Главный здесь ты, а не тот, кто дал. По-английски фраза тоже начнётся с I.
+> Университеттен қоңырау шалды: саған стипендия берілді! Достарыңа жазасың: «Маған стипендия берді». Мұнда бастысы — сен, берген адам емес. Ағылшынша да I-ден басталады.
+= Если человеку что-то дали, показали или сказали, фразу начинаем с него: I was given… «Когда меня будят» — being woken. «Родиться» — was / were born.
+> give, offer, show сияқты етістікпен пассив көбіне адамнан басталады: I was given… -ing керек жерде — being done. «Туғанмын» — тек was / were born. Ауызекі сөйлегенде be орнына get те айтылады.

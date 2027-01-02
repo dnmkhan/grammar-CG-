@@ -9,7 +9,7 @@ function glSave(o){const w=String(o.w||'').trim();if(!w)return null;const ex=glF
   if(glList().length>1500)glList().length=1500;touchMeta();return glFind(w);}
 function glDel(w){(P.m.gx||(P.m.gx={}))[glKey(w)]=Date.now();P.m.gl=glList().filter(x=>glKey(x.w)!==glKey(w));touchMeta();}
 /* here one tap on an English word is enough (see 49-dict.js) */
-const GL_SEL='.ex .en, .full > span, .du-ex .en, .rt-en, .ls-model .en, .mx-r .mx-t';
+const GL_SEL='.ex .en, .full > span, .du-ex .en, .rt-en, .ls-model .en, .mx-r .mx-t, .c-t [lang=en], .rup-e [lang=en], .wk .en, .ls-ctx, .stc blockquote, .qi-a > span, .sh1 .she';
 let GQ='',GD=null;
 /* the dictionary: on top any word can be typed (49-dict.js), below are the learner's own words with their training */
 function vGlossary(app){

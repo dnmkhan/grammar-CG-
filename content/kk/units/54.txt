@@ -1,5 +1,3 @@
-= После некоторых глаголов следующий глагол — с to (инфинитив): decide to do, hope to do, manage to do… Также: seem / pretend + to, вопросительное слово + to (how to do).
-> Кейбір етістік артынан to сұрайды: decide to do, hope to do, manage to do… seem мен pretend те сондай, сұрау сөз де солай: how to do.
 = Отрицание: not to + V (decided not to go)
 > «Жоқ» десең: not to + V (decided not to go)
 = Глаголы + to
@@ -172,8 +170,6 @@
 > to қалып қойды: planning to do.
 = plan for doing так не говорят: plan to do (или plan on doing).
 > plan for doing демейді: plan to do (не plan on doing).
-= А после других глаголов нужен to: decide to, hope to, plan to, manage to. «Я решил поступать в магистратуру» — I decided to apply.
-> Енді келесі топ: бұлардан кейін to керек — decide to, hope to, plan to, manage to. «Магистратураға құжат тапсырамын деп шештім» — I decided to apply.
 = Я решил поступать в магистратуру. Нам удалось закончить вовремя.
 > Магистратураға құжат тапсырамын деп шештім. Уақытында бітіріп үлгердік.
 = We decided not to go. Они поехали?
@@ -196,3 +192,19 @@
 > manage to do = қиын болса да, қолынан келді.
 = Опоздала было бы She didn't manage to catch it.
 > Қалып қойса, She didn't manage to catch it дер еді.
+= После tend — to + глагол: tends to talk. Так же decide, hope, manage, refuse, promise, afford. А после enjoy, avoid, finish — -ing.
+> tend тұрса — to + етістік: tends to talk. decide, hope, manage, refuse, promise, afford та солай. Ал enjoy, avoid, finish — -ing.
+= daren't — как can't: дальше глагол без to. С don't dare говорят dare (to) tell.
+> daren't — can't сияқты: ары қарай to жоқ. don't dare десең, dare (to) tell.
+= После seem — to + глагол: seems to know.
+> seem-нен кейін to + етістік: seems to know.
+= «Куда поехать» — where + to + глагол.
+> «Қайда барарыңды» — where + to + етістік.
+= Родители спрашивают о планах. Решено: ты поступаешь в магистратуру. Второй глагол здесь идёт с to: decided to apply. Так ведут себя многие слова о планах и попытках.
+> Ата-анаң жоспарыңды сұрады. Шештің: магистратураға түсесің. Мұнда екінші етістік to-мен тұрады: decided to apply. Жоспар мен талпыныс туралы көп сөз осылай жүреді.
+= После некоторых глаголов следующий — с to: decide, hope, manage, plan… И ещё: how to, where to, what to do.
+> Кейбір етістік артынан to сұрайды: decide to do, hope to do, manage to do… seem мен pretend те сондай, сұрау сөз де солай: how to do.
+= После decide — to + глагол.
+> decide-тан кейін — to + етістік.
+= После agree — to + глагол.
+> agree-ден кейін — to + етістік.

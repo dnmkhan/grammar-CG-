@@ -1,5 +1,3 @@
-= Без the: улицы, площади, парки; составные названия «место / имя + здание» (Almaty Airport, Harvard University); магазины с -'s; компании. С the: отели, театры, музеи, большинство зданий, названия с of, газеты и многие организации.
-> the-сіз: көше, алаң, саябақ; «жер / адам аты + ғимарат» (Almaty Airport, Harvard University); -'s-пен біткен дүкендер; компаниялар. the-мен: қонақүй, театр, музей, ғимараттардың көбі, of бар атаулар, газеттер мен көп ұйым.
 = Без the: Abay Avenue, Republic Square, Central Park, Astana Airport, Oxford University, McDonald's, Samsung
 > the-сіз: Abay Avenue, Republic Square, Central Park, Astana Airport, Oxford University, McDonald's, Samsung
 = С the: the Hilton, the Bolshoi Theatre, the Louvre, the White House, the University of Oxford, the BBC, the UN
@@ -82,8 +80,6 @@
 > НАТО 1949 жылы құрылған.
 = Я часто слушаю Би-би-си, чтобы практиковать английский.
 > Ағылшынымды жаттықтыру үшін Би-би-си-ді жиі тыңдаймын.
-= streets, squares, parks, X Airport, X University, shops with -'s, companies — без the · hotels, museums, theatres, of-names, newspapers, organizations — the
-> streets, squares, parks, X Airport, X University, shops with -'s, companies — the-сіз · hotels, museums, theatres, of-names, newspapers, organizations — the
 = «Работает в Google» → works for / at Google (без the). «Учится в Гарварде» → studies at Harvard (University). «ВОЗ» → the WHO.
 > «Google-да істейді» → works for / at Google (the-сіз). «Гарвардта оқиды» → studies at Harvard (University). «ДДСҰ» → the WHO.
 = «На проспекте Абая» → on Abay Avenue (не on the Abay Avenue): улицы и проспекты — без the.
@@ -200,8 +196,6 @@
 > Атауы адамның атынан басталып, -'s тұрса, the керек емес.
 = Название конкретной больницы не бывает с a.
 > «Бір St Mary's» демейміз ғой: аурухананың өз аты бар, a артық.
-= Улицы, парки, аэропорты (Almaty Airport) — без the. Отели, театры, музеи (the Rixos Hotel, the British Museum) — обычно с the.
-> Көше, саябақ, әуежай (Almaty Airport) — the-сіз. Қонақүй, театр, музей (the Rixos Hotel, the British Museum) — көбіне the-мен.
 = Мы встретились в парке Горького и пошли к Казахскому театру оперы.
 > Горький саябағында кездесіп, Қазақ опера театрына бардық.
 = «Встретимся на улице Абая.» Как сказать?
@@ -220,3 +214,21 @@
 > Қонақүй, музей, театр көбіне the-мен.
 = the перед названием подсказывает: это отель, а не человек.
 > Алдында the тұр: демек бұл қонақүй, адам емес.
+= Сокращения, которые читают по буквам, обычно с the: the BBC, the WHO, the USA. Читаются как слово — без the: NATO, UNESCO.
+> Әріптеп оқитын қысқартуға көбіне the керек: the BBC, the WHO, the USA. Сөз қылып оқысаң, the жоқ: NATO, UNESCO.
+= Улицы и площади — без the: Times Square.
+> Көше мен алаңда the жоқ: Times Square.
+= Место + University — без the: Cambridge University.
+> Жердің аты + University болса, the жоқ: Cambridge University.
+= Башня, музей, отель — с the: the Eiffel Tower.
+> Мұнара, музей, қонақүй — the-мен: the Eiffel Tower.
+= В названии есть of, поэтому the.
+> Атында of бар, сондықтан the.
+= Ты рассказываешь о прогулке: встретились в парке Горького, дошли до оперного театра. Парк обходится без the, а театру он нужен. Здания и улицы делятся на две группы.
+> Серуен туралы айтып отырсың: Горький паркінде кездесіп, опера театрына дейін жаяу бардыңдар. Паркке the керек емес, ал театрға керек. Ғимарат пен көшелер екі топқа бөлінеді.
+= Без the: улицы, площади, парки, аэропорты, университеты с именем (Harvard University). С the: отели, театры, музеи и всё, где есть of.
+> the жоқ: көше, алаң, саябақ, әуежай, Harvard University сияқты атаулар. the бар: қонақүй, театр, музей және of бар атаулардың бәрі.
+= без the:
+> the жоқ:
+= с the:
+> the бар:

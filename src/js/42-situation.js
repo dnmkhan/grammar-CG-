@@ -73,7 +73,7 @@ function sitTurnHTML(s,x,i,cur){const tr=s.turns[i],a=x.ans[i];
     else if(a.st==='ok')h+=`<div class="res ok">${IC.ok}Отлично — так и можно сказать!</div>`;
     else if(a.st==='mid')h+=`<div class="res mid">${IC.mid}Почти! Сравни с образцом.</div><div class="diff"><span class="muted small">Ты сказал → образец:</span><br>${diffHTML(a.given,spkTarget(best))}</div>`;
     else if(a.st==='cmp')h+=`<div class="res shown">Сравни с образцом. Если сказал по-другому, но с той же конструкцией — это тоже верно.</div><div class="small muted">Ты сказал: <span lang="en">${esc(a.given)}</span></div>`;
-    if(!ai&&a.dg&&a.st!=='ok')h+=`<div class="whyw"><b>${esc(a.dg.lab)}:</b> ${md(a.dg.t)}</div>`;
+    if(!ai&&a.dg&&a.st!=='ok')h+=`<div class="whyw"><b>${esc(a.dg.lab)}:</b> ${mix(a.dg.t)}</div>`;
     if(a.bl&&a.bl.length)h+=`<div class="sit-bl small"><span class="ok-t">✓ Своя фраза в разговоре:</span> ${a.bl.map(id=>`<b lang="en">${esc(BLB[id].t)}</b>`).join(', ')}</div>`;
     h+=`<div class="sit-samp"><div class="small muted">${tr.a.length>1?'Так можно ответить':'Образец'}:</div>${tr.a.map(t=>`<div class="full"><span lang="en">${md(t)}</span>${spkBtn(t)}</div>`).join('')}</div>
      <div class="act sit-act"><button class="btn" id="sitRep" data-say="${esc(spkTarget(best))}">${IC.spk}Повтори вслух${a.rep?' ✓':''}</button><button class="btn pri" id="sitNext" data-primary>${i<s.turns.length-1?'Дальше →':'Завершить диалог'}</button></div>`;

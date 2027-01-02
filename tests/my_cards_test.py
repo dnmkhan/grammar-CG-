@@ -2,7 +2,7 @@
 removed and put back, an unknown unit is not marked as started; the card first asks to mend the sentence, then to say it from Russian."""
 import os, sys, json, datetime, asyncio
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
-from common import CHROME, APP
+from common import CHROME, APP, step
 from playwright.async_api import async_playwright
 T=(datetime.date.today()-datetime.date(1970,1,1)).days
 E=lambda w,r,u,t,s,f,ru='': dict(wrong=w,right=r,why='Правило.',unit=u,target=t,sentence=s,fixed=f,ru=ru)
@@ -28,7 +28,7 @@ async def main():
         for s in (INIT,seed,PATCH): await ctx.add_init_script(s)
         pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
         on=lambda: pg.eval_on_selector_all('.my-b.on','e=>e.length')
-        await pg.goto(APP+'#u-5'); await pg.wait_for_selector('.tabs'); await pg.click('.tabs button[data-t="speak"]'); await pg.wait_for_selector('#prChk:not([disabled])')
+        await pg.goto(APP+'#u-5'); await step(pg,'speak',False); await pg.wait_for_selector('#prTask:not([disabled])'); await pg.click('#prFree'); await pg.wait_for_selector('#prChk:not([disabled])')
         await pg.fill('#prIn','Yesterday I go home. I have a exam. I like home.'); await pg.click('#prChk'); await pg.wait_for_selector('.pr-r')
         ok(await on()==2,'two mistakes are cards at once, a sentence without changes is not')
         await pg.screenshot(path=os.path.join(HERE,'shots','my_cards.png'),full_page=True)

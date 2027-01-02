@@ -60,8 +60,8 @@
 > Кезекшілік тыныш өтеді деп ойлағанбыз, бірақ олай болмады.
 = «собираюсь» = going to. «Собирался, но не…» = was going to. «Сейчас упадёт!» (видно по ситуации) = is going to fall.
 > «Істейін деп жүрмін» — going to. «Істейін деп едім, бірақ…» — was going to. «Құлағалы тұр!» — is going to fall.
-= «Я собираюсь в Астану» → I'm going to Astana или I'm going to go to Astana (не I going to Astana — нужен am).
-> «Астанаға барайын деп жүрмін» → I'm going to Astana не I'm going to go to Astana. am-ды ұмытпа: I going to Astana болмайды.
+= «Я собираюсь в Астану» → I'm going to Astana / I'm going to go to Astana (не I going to Astana: нужен am).
+> «Астанаға барайын деп жүрмін» → I'm going to Astana / I'm going to go to Astana. am-ды ұмытпа: I going to Astana болмайды.
 = «Ты будешь это есть?» (о намерении) → Are you going to eat that? (не Will you eat that? — это звучит как просьба «съешь, пожалуйста»).
 > «Мынаны жейсің бе?» (жегің келіп тұр ма?) → Are you going to eat that? Ал Will you eat that? десең, «жеп қойшы» дегендей естіледі.
 = Нужен be: am / is / are.
@@ -70,8 +70,6 @@
 > Бұлтты көріп тұрсың ғой → going to.
 = was going to = намерение, которое НЕ осуществилось.
 > was going to — «звондайын деп едім, бірақ звондамадым».
-= going to = «уже решено» или «уже видно». Если решаешь прямо сейчас — это will (юнит 21).
-> «Шешіп қойдым» не «көрініп тұр» десең — going to. Дәл қазір шеше салсаң — will (21-тақырып).
 = Два значения be going to?
 > be going to-ны қандай екі жағдайда айтамыз?
 = 1) намерение, решение уже принято (I'm going to buy a bike); 2) событие, которое видно по признакам сейчас (It's going to rain).
@@ -196,3 +194,15 @@
 > Қазір көрініп тұр → going to.
 = Он видит тучи — признак есть сейчас, поэтому going to.
 > Look at those clouds деді ғой, бұлтты көріп тұр → going to.
+= I'm doing или I'm going to do
+> I'm doing мен I'm going to do
+= «Собираешься?» — are you going to + глагол. to терять нельзя.
+> «…гелі тұрсың ба?» — are you going to + етістік. to түсіп қалмасын.
+= Решение уже принято: am + going to. Без am фразы не получится.
+> Шешіп қойдым: am + going to. am-сіз сөйлем шықпайды.
+= Температура растёт, всё к этому идёт: is going to. Нужны и is, и to.
+> Қызуы көтеріліп барады, соған келе жатыр: is going to. is де, to да керек.
+= Так казалось в прошлом: was going to. it — одно, поэтому was, а не were.
+> Бұрын солай ойладым: was going to. it — біреу, сондықтан were емес, was.
+= going to = «уже решено» или «уже видно». Если решаешь прямо сейчас — это will (тема 21).
+> «Шешіп қойдым» не «көрініп тұр» десең — going to. Дәл қазір шеше салсаң — will (21-тақырып).

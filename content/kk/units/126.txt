@@ -1,5 +1,3 @@
-= to — движение куда-то (go to the bank). at и in — нахождение где-то (be at the bank, be in Almaty). into — движение внутрь (go into the room). После arrive не ставим to: arrive in — в город или страну, arrive at — в здание или на событие. Перед home предлог не нужен: go home.
-> to — «-ға, -ге»: бара жатырсың (go to the bank). at мен in — «-да, -де»: сонда отырсың (be at the bank, be in Almaty). into — «ішіне»: go into the room. arrive to деме: қала мен елге arrive in, ғимарат пен тойға arrive at. home алдына предлог қойма: go home.
 = get to · arrive in + город / страна · arrive at + здание / событие
 > get to · arrive in + қала / ел · arrive at + ғимарат / той, жиын
 = go home / get home / come home (без to)
@@ -88,7 +86,7 @@
 > «Алматыға келу» = arrive in Almaty («-ға» тұрса да, arrive to емес). «Үйге қайту» = go home (go to home емес). «Автобусқа міну» = get on the bus.
 = «Перевести на английский» → translate into English (не translate on English).
 > «Ағылшыншаға аудару» → translate into English (translate on English емес).
-= «Я был в Дубае» (ездил туда) → I've been to Dubai — to, потому что о поездке, а не о месте.
+= «Я был в Дубае» (ездил туда) → I've been to Dubai (to, потому что это поездка, а не место).
 > «Дубайда болдым» → I've been to Dubai. Бізде «-да», ал ағылшында to, өйткені «барып келдім» деп тұрсың.
 = «Войти в комнату» → enter the room / go into the room (не enter to the room, не enter in the room).
 > «Бөлмеге кіру» → enter the room / go into the room. enter өзі-ақ «кіру», қасына to да, in де қойма.
@@ -214,3 +212,17 @@
 > go, come, get home — to жоқ.
 = Перед home предлог не нужен.
 > home алдына предлог қойма.
+= bump into somebody — «случайно встретить», буквально «врезаться». into — движение внутрь или удар: walk into the room, crash into.
+> bump into somebody — «кездейсоқ кездесіп қалу», сөзбе-сөз «соғылып қалу». into — ішке кіру не соғылу: walk into the room, crash into.
+= Куда? Движение — to.
+> Қайда? Бара жатыр — to.
+= После arrive не to, а at: аэропорт — место. in — для города и страны.
+> arrive-тан кейін to емес, at: әуежай — орын. Қала мен елге — in.
+= home без предлога: go home.
+> home-ның алдына предлог қоймайды: go home.
+= Ты идёшь в библиотеку и пишешь об этом подруге. Через десять минут ты уже там, а кто-то входит в зал. Идти, войти и быть на месте — в английском три разных предлога.
+> Кітапханаға бара жатырсың, құрбыңа жаздың. Он минуттан кейін сол жердесің, біреу залға кіріп келді. Бара жатыр, кірді, сол жерде тұр — ағылшынша үш бөлек предлог.
+= to — куда идёшь, at / in — где ты уже, into — входишь внутрь. arrive без to: arrive in Almaty, arrive at the airport. И просто go home.
+> to — қайда барасың, at / in — қазір қайдасың, into — ішіне кіресің. arrive-тан кейін to жоқ: arrive in Almaty, arrive at the airport. Үйге болса, жай go home.
+= «Добро пожаловать в» — welcome to.
+> «…ға қош келдің» — welcome to.

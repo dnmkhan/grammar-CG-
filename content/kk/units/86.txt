@@ -1,5 +1,3 @@
-= no + существительное = not a / not any (I have no time = I don't have any time). none — без существительного или в none of… nothing, nobody, nowhere = not anything, not anybody, not anywhere. Двух отрицаний в одном предложении быть не должно: I didn't see anybody (не I didn't see nobody).
-> no артынан бір зат сұрап тұрады: I have no time = I don't have any time. none жалғыз тұрады не none of… болады. nothing, nobody, nowhere = not anything, not anybody, not anywhere. Бір сөйлемге бір «жоқ» жетеді: I didn't see anybody (I didn't see nobody емес).
 = no + сущ.: There's no bus. = There isn't a bus.
 > no + зат: There's no bus. = There isn't a bus.
 = none (без сущ.) · none of + the / my / them…
@@ -56,7 +54,7 @@
 > Ол ешкімге айтпады.
 = Им негде жить.
 > Олардың тұратын жері жоқ.
-= После nobody / no-one — they / them / their. Сравни: no- (никакой) vs any- (любой, неважно какой).
+= После nobody / no-one — they / them / their. Сравни: no- (никакой) и any- (любой, неважно какой).
 > nobody / no-one айтқан соң, ол адамдарды they / them / their дейсің. Тағы бірі: no- — «ешкім, ештеңе», any- — «кез келгені, бәрібір».
 = Никто в группе не сделал домашку.
 > Топта ешкім үй жұмысын істемеген.
@@ -182,8 +180,6 @@
 > anybody-мен бастап, артына not қоспайды: nobody керек.
 = Двойное отрицание: nobody + didn't.
 > Екі рет «жоқ» болып кетті: nobody + didn't.
-= «У меня нет денег» = I have no money = I don't have any money. В английском только одно отрицание: nobody, nothing уже значат «никто», «ничего».
-> Біз «ешкім келмеді» дейміз: «ешкім» де бар, «-ме» де бар. Ағылшын бір рет-ақ айтады: Nobody came. Ақша туралы да солай: I have no money = I don't have any money.
 = Никто не звонил. У меня нет времени.
 > Ешкім звондаған жоқ. Уақытым жоқ.
 = «Никто не пришёл.» Как сказать?
@@ -200,3 +196,19 @@
 > жоқ, тамақ болмаған
 = nothing = ничего. Еды не было.
 > nothing — «ештеңе». Жейтін ештеңе болмаған.
+= nobody + they; no- или any-
+> nobody + they; no- мен any-
+= После no сразу слово: no problem. none стоит одно, без слова.
+> no-дан кейін бірден сөз: no problem. none жалғыз тұрады.
+= «Ничто из этого» — none of it. no и nothing с of не сочетаются.
+> «Ештеңесі» — none of it. no мен nothing of-пен жүрмейді.
+= «Никуда» — Nowhere. Слова с any одни не отрицают.
+> «Ешқайда» — Nowhere. any- сөздері жалғыз тұрып «жоқ» демейді.
+= «Никто» — Nobody. nothing — о вещах, anybody в начале не отрицает.
+> «Ешкім» — Nobody. nothing — зат туралы, anybody сөйлем басында «ешкім» болмайды.
+= Весь день тишина: никто не звонил. По-русски в такой фразе отрицаем дважды: «никто» и «не». В английском хватает одного раза, второй будет ошибкой.
+> Күні бойы тыныш: ешкім қоңырау шалмады. Қазақша екі рет «жоқ» дейміз: «ешкім» де, «шалмады» да. Ағылшынша біреуі жетеді, екіншісі — қате.
+= no + слово = not any: I have no time. none — когда слова после него нет. nobody, nothing, nowhere уже отрицают, второе «не» не нужно.
+> no + сөз = not any: I have no time. none — артында сөз болмаса. nobody, nothing, nowhere дегеннің ішінде «жоқ» бар, екіншісі керек емес.
+= no стоит прямо перед словом, а с of нужно none.
+> no сөздің алдында тұрады, ал of болса, none керек.

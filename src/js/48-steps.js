@@ -1,31 +1,6 @@
-/* ================= lesson step by step, verdict sheet, map of the book, «Покрути время» ================= */
-/* ---------- a lesson: one thought on the screen. The page of the unit stays the same page, the steps only show one part of it at a time ---------- */
-let LSX=null;
-function lsStop(){if(!LSX)return;document.body.classList.remove('lsm');$$('.lsm-h').forEach(e=>e.classList.remove('lsm-h'));$$('.lsm-c').forEach(e=>e.classList.remove('lsm-c'));const b=$('#lsb');if(b)b.remove();LSX=null;focusSync();}
-function lsSlides(root){const S=[];for(const s of $$('.lsn>.ls-sec',root)){
-    if(s.id!=='ls-use'){S.push({s,c:[s]});continue;}
-    const pts=$$(':scope>.ls-pt',s),box=$$(':scope>.box',s);pts.forEach(p=>S.push({s,c:[s,p]}));
-    if(box.length){if(pts.length)S[S.length-1].c.push(...box);else S.push({s,c:[s,...box]});}}
-  return S;}
-function lsStart(u,root,end){lsStop();stopAll();const S=lsSlides(root);if(S.length<2)return; // the cheat sheet alone needs no steps
-  const pos=(P.m.lsPos||{})[u.id+':s']||0;LSX={u,root,end,S,i:pos<S.length-1?pos:0};
-  for(let e=$('.lsn',root);e&&e.id!=='app';e=e.parentElement)for(const x of e.parentElement.children)if(x!==e)x.classList.add('lsm-h');
-  const b=document.createElement('div');b.id='lsb';b.innerHTML=`<div class="lsb-t"><div><button class="fx-x" id="lsX" type="button" aria-label="Закончить урок">${icn('x')}</button><div class="lsb-p" role="img"></div><span class="small muted" id="lsN"></span></div></div><div class="lsb-b"><div><button class="btn ghost" id="lsPv" type="button" aria-label="Назад">←</button><button class="btn pri big" id="lsNx" type="button"></button></div></div>`;
-  document.body.appendChild(b);document.body.classList.add('lsm');focusSync();
-  $('#lsX').addEventListener('click',()=>{const c=LSX.S[LSX.i].s;lsStop();c.scrollIntoView({block:'start'});});
-  $('#lsPv').addEventListener('click',()=>lsTo(LSX.i-1));$('#lsNx').addEventListener('click',()=>LSX.i<LSX.S.length-1?lsTo(LSX.i+1):lsEnd());lsTo(LSX.i);}
-function lsTo(i){const x=LSX;if(!x||i<0)return;stopAll();x.i=i;const n=x.S.length,cur=x.S[i];
-  $$('.lsm-c').forEach(e=>e.classList.remove('lsm-c'));cur.c.forEach(e=>e.classList.add('lsm-c'));
-  const p=P.m.lsPos||(P.m.lsPos={});p[x.u.id+':s']=i<n-1?i:0;persist();
-  $('#lsb .lsb-p').innerHTML=x.S.map((_,k)=>`<i class="${k<i?'d':k===i?'c':''}"></i>`).join('');$('#lsb .lsb-p').setAttribute('aria-label',`Шаг ${i+1} из ${n}`);$('#lsN').textContent=`${i+1} / ${n}`;
-  $('#lsPv').hidden=!i;$('#lsNx').textContent=i<n-1?'Дальше':x.end?'К карточкам':'Готово';window.scrollTo(0,0);
-  const h=$('.ls-k,h3,.ls-q-h',cur.c[cur.c.length>1?1:0]);if(h){h.tabIndex=-1;h.focus({preventScroll:true});}
-  const a=$('.ls-model .spk,.ls-ex .spk',cur.c[cur.c.length>1?1:0]);if(i===n-1){const us=P.us[x.u.id]||(P.us[x.u.id]={});us.th=today();touchUnit(x.u.id);}return a;}
-function lsEnd(){const e=LSX&&LSX.end;lsStop();if(e)e();window.scrollTo(0,0);}
-document.addEventListener('keydown',e=>{if(!LSX||document.querySelector('.modal:not([hidden])')||e.target.closest&&e.target.closest('input,textarea,button,a,[contenteditable]')||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();$('#lsNx').click();}else if(e.key==='ArrowLeft'&&LSX.i)lsTo(LSX.i-1);});
-
+/* ================= verdict sheet, map of the book, «Покрути время» ================= */
 /* ---------- the verdict stands in one sheet at the bottom, under the thumb; the question above does not move ---------- */
-function sheetWrap(box,c,r){const f=$('.sess .fc.flipped',box);if(!f||$('.sheet',f))return;const keep=['ty','fr','ruh','opts','ehint'];const rest=[...f.children].filter(e=>!keep.some(k=>e.classList.contains(k)));if(!rest.length)return;
+function sheetWrap(box,c,r){const f=$('.sess .fc.flipped',box);if(!f||$('.sheet',f))return;const keep=['ty','fr','ruh','opts','ehint','ls-ctx'];const rest=[...f.children].filter(e=>!keep.some(k=>e.classList.contains(k)));if(!rest.length)return;
   const s=document.createElement('div');s.className='sheet '+(!r?'':r.ok||r.ov?'ok':r.mid?'mid':'no');f.appendChild(s);rest.forEach(e=>s.appendChild(e));
   const a=$('.ans',s),u=$('.full>span',s);if(a&&u&&normBase(a.textContent)===normBase(u.textContent))a.classList.add('dup');}
 

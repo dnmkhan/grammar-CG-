@@ -21,7 +21,7 @@ function duelAfterHTML(units){const t=today(),n={};units.forEach(u=>{n[u]=(n[u]|
   const x=DUELS.map(d=>({d,k:d.units.reduce((s,u)=>s+(n[u]||0),0),r:duelRec(d.id)})).filter(x=>x.k&&duelStarted(x.d)>=2&&(!x.r||x.r.d<t-2)).sort((a,b)=>b.k-a.k||duelErrs(b.d)-duelErrs(a.d))[0];
   return x?`<p class="small" style="margin:14px 0 0">Похоже, путаются: <a href="#compare-${esc(x.d.id)}">${esc(duelHeads(x.d).join(' / '))}</a></p>`:'';}
 function duelMixHTML(uid){const ds=duelsOf(uid);if(!ds.length)return '';
-  return `<div class="mixbox"><b>Не путай с похожими темами</b><div class="small muted">Сравни с похожей конструкцией и потренируйся выбирать — это самая частая ошибка.</div><div class="chips" style="justify-content:center;margin-top:8px">${ds.map(d=>`<a class="chip" href="#compare-${esc(d.id)}">${esc(duelHeads(d).join(' · '))}</a>`).join('')}</div></div>`;}
+  return more('Не путай с похожими темами','',`<div class="chips">${ds.map(d=>`<a class="chip" href="#compare-${esc(d.id)}">${nbs(esc(duelHeads(d).join(' / ')))}</a>`).join('')}</div>`);}
 function duelItems(d,n=12){const own=shuffle(d.cards.map(c=>c.id));const us=d.units.map(id=>UB[id]).filter(Boolean);const more=quizItems(us,Math.max(0,n-own.length),false,true).filter(id=>!own.includes(id));return shuffle(own.concat(more)).slice(0,n);}
 function duelRec(id){return (P.m.du||{})[id]||null;}
 function duelStarted(d){return d.units.filter(id=>P.us[id]&&P.us[id].on).length;}
@@ -33,7 +33,7 @@ function planDuel(){if((P.m.duLast||0)>=today()-1)return null;const c=duelRank()
 /* why this pair: a reason from the data, never a generic phrase */
 function duelWhy(x){const t=today();
   if(x.e>=2){const us=[...new Set((P.m.mx||[]).filter(m=>m&&m[1]>=t-7&&CARD[m[0]]&&x.d.units.includes(String(CARD[m[0]].u))).map(m=>String(CARD[m[0]].u)))];
-    const n=plural(x.e,'ошибка','ошибки','ошибок'),l=us.join(', ');return us.length>1?`${n} за неделю в юнитах ${l}`:`${n} за неделю в юните ${l}`;}
+    const n=plural(x.e,'ошибка','ошибки','ошибок'),l=us.join(', ');return us.length>1?`${n} за неделю в темах ${l}`:`${n} за неделю в теме ${l}`;}
   if(x.r)return x.r.l<80?`последний результат ${x.r.l}%`:`последний раз ${x.r.l}%, ${plural(t-x.r.d,'день','дня','дней')} назад`;
   return duelStarted(x.d)>1?'темы начаты, пару ещё не пробовал':'тема начата, пару ещё не пробовал';}
 function duelDone(q,pct){if(!q.duel)return;if(q.duel==='tenses'){P.m.tnBest=Math.max(P.m.tnBest||0,pct);touchMeta();return;}
@@ -51,7 +51,7 @@ function vCompare(app){
   <p class="muted" style="margin:0 0 14px">Пары, которые легко спутать. Тема задания скрыта до ответа.</p>
   ${top?`<div class="panel du-rec mc"><div><div class="kick">Сейчас важнее</div><div class="du-rh">${duelT(top.d,' · ')}</div><div class="small muted">${esc(duelWhy(top))}</div></div><a class="btn pri big" href="#compare-${esc(top.d.id)}">Разобрать пару</a></div>`:''}
   <div class="seg u-lv" role="group" aria-label="Какие пары">${chip('all','Все')}${chip('A2','A2')}${chip('B1','B1')}${chip('mine','Мои темы')}</div>
-  <div class="du-grid">${list.map(x=>{const r=duelRec(x.id);const st=duelStarted(x);return `<a class="du-card" href="#compare-${esc(x.id)}"><div class="du-vs">${duelHeads(x).map((h,i)=>`<span class="du-w">${i?'<i>vs</i>':''}<span class="du-p p${i}"${duelL(h)}>${nbs(esc(h))}</span></span>`).join('')}</div><div class="du-q">${esc(x.q)}</div><div class="du-ft"><span class="tag ${esc(x.lv)}">${esc(x.lv)}</span><span class="small muted">Юниты ${x.units.join(', ')}</span>${r?`<span class="du-sc ${r.b>=90?'ok':r.b>=70?'mid':'bad'}">${r.b}%</span>`:st?'<span class="du-sc new">начато</span>':''}</div></a>`;}).join('')||'<p class="muted">В этом фильтре пока пусто — начни любой юнит.</p>'}</div>`;
+  <div class="du-grid">${list.map(x=>{const r=duelRec(x.id);const st=duelStarted(x);return `<a class="du-card" href="#compare-${esc(x.id)}"><div class="du-vs">${duelHeads(x).map((h,i)=>`<span class="du-w">${i?'<i>vs</i>':''}<span class="du-p p${i}"${duelL(h)}>${nbs(esc(h))}</span></span>`).join('')}</div><div class="du-q">${esc(x.q)}</div><div class="du-ft"><span class="tag ${esc(x.lv)}">${esc(x.lv)}</span><span class="small muted">Темы ${x.units.join(', ')}</span>${r?`<span class="du-sc ${r.b>=90?'ok':r.b>=70?'mid':'bad'}">${r.b}%</span>`:st?'<span class="du-sc new">начато</span>':''}</div></a>`;}).join('')||'<p class="muted">В этом фильтре пока пусто — начни любую тему.</p>'}</div>`;
   $$('[data-df]',app).forEach(b=>b.addEventListener('click',()=>{DF.lv=b.dataset.df;vCompare(app);}));
 }
 function duelPage(app,d){
@@ -62,9 +62,9 @@ function duelPage(app,d){
   <div class="box du-trap"><b>Ловушка для русскоговорящих</b><div>${esc(d.trap)}</div></div>
   <div class="du-cols n${d.cols.length}">${d.cols.map((c,i)=>`<div class="du-col p${i}"><h3>${esc(c.h)}</h3><div class="du-f">${esc(c.f)}</div><ul>${c.p.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="du-ex">${exRow(c.e[0],c.e[1])}</div></div>`).join('')}</div>
   ${dg?`<div class="panel du-dg">${dg}</div>`:''}
-  <div class="panel du-act mc"><div><b>Проверь себя</b><div class="small muted">12 заданий вперемешку: 6 на выбор между формами и 6 из карточек этих юнитов. ${r?`Лучший результат: <b>${r.b}%</b>, последний: ${r.l}%.`:''}</div></div>
+  <div class="panel du-act mc"><div><b>Проверь себя</b><div class="small muted">12 заданий вперемешку: 6 на выбор между формами и 6 из карточек этих тем. ${r?`Лучший результат: <b>${r.b}%</b>, последний: ${r.l}%.`:''}</div></div>
    <div class="row"><button class="btn pri big" id="duGo">Начать, 12 заданий</button><button class="btn" id="duBz">Блиц 60 секунд</button></div></div>
-  <div class="row" style="margin-top:12px;flex-wrap:wrap;gap:6px"><span class="small muted">Юниты:</span>${us.map(u=>`<a class="chip" href="${unitHash(u)}">${esc(unitLabel(u))} · ${esc(u.t.replace(/\s*\(.*$/,''))}</a>`).join('')}</div>`;
+  <div class="row" style="margin-top:12px;flex-wrap:wrap;gap:6px"><span class="small muted">Темы:</span>${us.map(u=>`<a class="chip" href="${unitHash(u)}">${esc(unitLabel(u))} · ${esc(u.t.replace(/\s*\(.*$/,''))}</a>`).join('')}</div>`;
   $('#duGo').addEventListener('click',()=>{QZ={items:duelItems(d),i:0,phase:'q',log:[],duel:d.id,blind:1,title:'Не путай: '+duelHeads(d).join(' · ')};vCompare(app);window.scrollTo(0,0);});
   $('#duBz').addEventListener('click',()=>startBlitz(us,{from:'duel',extra:d.cards.map(c=>c.id),title:duelHeads(d).join(' · '),back:()=>{BZ=null;vCompare($('#app'));}}));
 }

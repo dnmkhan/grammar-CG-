@@ -1,5 +1,3 @@
-= should встречается после глаголов «требования / рекомендации» (suggest, insist, recommend, demand, propose) и после It's important / essential that… Его можно опустить (сослагательная форма).
-> «Сөйтсін» деп ақыл айтса, талап етсе (suggest, insist, recommend, demand, propose) немесе It's important / essential that… десе, артынан should шығады. Оны тастап кетсең де болады, етістік сөздіктегідей қалады.
 = suggest + -ing · suggest that somebody (should) do — но НЕ suggest somebody to do
 > suggest + -ing · suggest that somebody (should) do — ал suggest somebody to do деген ЖОҚ
 = should после suggest, insist, recommend…
@@ -62,7 +60,7 @@
 > Мен болсам, бұған уайымдамас едім.
 = «Поехать на автобусе?» — «Я бы взял такси. Уже поздно».
 > «Автобуспен барайын ба?» — «Мен болсам, такси алар едім. Кеш болып қалды».
-= «Он предложил мне пойти» → He suggested that I (should) go / He suggested going. Конструкция suggest me to go — ошибка!
+= «Он предложил мне пойти» → He suggested that I (should) go / He suggested going (не He suggested me to go).
 > «Маған баруды ұсынды» → He suggested that I (should) go / He suggested going. «Маған» дегенге еріп, suggest me to go деп қойма, олай болмайды!
 = «Я настаиваю, чтобы ты пошёл» → I insist that you (should) go (не that you went / would go — русское «чтобы» + прошедшее здесь не работает).
 > «Барасың, болды!» деп тұрсың → I insist that you (should) go (you went та, would go да емес). Біз «ол барсын» дейміз, ағылшындар that he go дейді, -s қоспайды.
@@ -176,8 +174,6 @@
 > If … should + V — «керек болып қалса»: If you should need…
 = После should — начальная форма: need.
 > should тұр ғой, -ing қоспа: need.
-= Врач настаивает, чтобы пациент бросил курить. После insist, suggest, recommend, demand и It's important that… в английском ставится should + глагол или просто глагол без -s.
-> Дәрігер: «Темекіні тастасын!» — деп тұрып алды. Осындай insist, suggest, recommend, demand, It's important that… тұрса, артынан should + етістік не жалаң етістік келеді, -s қосылмайды.
 = Врач рекомендовал ему бросить курить.
 > Дәрігер оған темекіні таста деп кеңес берді.
 = Он точно бросил курить?
@@ -194,3 +190,19 @@
 > suggest / recommend that тұрса, етістік жалаң қалады, to да, -s те жоқ: she see, he stop. she should see десең де болады.
 = После suggest that she… частица to не нужна: that she see или that she should see.
 > suggest that she… десең, to артық: that she see немесе that she should see.
+= После recommend, suggest, insist + that — should + глагол или просто начальная форма: that I (should) rest.
+> recommend, suggest, insist + that тұрса, should + етістік не жай етістіктің өзі: that I (should) rest.
+= После It's essential that глагол стоит просто так: everyone be.
+> It's essential that-тан кейін етістік сөздіктегідей тұрады: everyone be.
+= После suggest — глагол с -ing, не to: suggested going.
+> suggest-тен кейін to емес, -ing: suggested going.
+= It's funny you should… — «забавно, что ты это сказал». Здесь говорят should.
+> It's funny you should… — «қызық, дәл соны айтқаныңды қарашы». Мұнда should дейді.
+= If you should need — «если вдруг понадобится», вежливо. После if will не ставим.
+> If you should need — «керек болып қалса», сыпайы айтылады. if-тен кейін will қоймайсың.
+= I should wait — мягкий совет: «лучше бы подождать». will — уже решение.
+> I should wait — жұмсақ кеңес: «мен болсам күте тұрар едім». will десең, шешіп қойғансың.
+= Врач настаивает, чтобы пациент бросил курить. Ты пересказываешь его совет: recommended that he stop. Хотя это he, буквы -s нет: перед stop как будто спрятано should.
+> Дәрігер емделушіге «темекіні таста» деп тұр. Сол кеңесін айтып берсең: recommended that he stop. he тұрса да, -s жоқ: stop-тың алдында should жасырынып тұрғандай.
+= После «советую, настаиваю, важно, чтобы…» (suggest, insist, recommend) ставим should + глагол. should можно опустить, тогда глагол остаётся без -s.
+> «Сөйтсін» деп ақыл айтса, талап етсе (suggest, insist, recommend, demand, propose) немесе It's important / essential that… десе, артынан should шығады. Оны тастап кетсең де болады, етістік сөздіктегідей қалады.

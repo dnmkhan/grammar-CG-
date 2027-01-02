@@ -284,7 +284,7 @@ function dxCtx(h){const {s,b}=h.box,ln=s.lastIndexOf('\n',h.a-1)+1,le=s.indexOf(
   if(!c.ru){const q=b.closest('.fc.flipped');const r=q&&$('.fr-ru',q);if(r)c.ru=r.textContent;}
   return c;}
 /* a task that still waits for an answer: forms and lesson examples could give it away */
-const dxTask=b=>!!(b.closest('.fc:not(.flipped)')&&!$('.ap-en:not(.ap-hid)',b.closest('.fc'))||b.closest('.sit-t.cur')&&$('#sitIn')||b.closest('.tw-ru')&&!TW.open||[...$$('.ls-q-fb[hidden]')].some(f=>f.parentNode.contains(b))||b.closest('.lc:not([data-d]),.we[data-we]:not([data-d]),.pre-q:not([data-d])'));
+const dxTask=b=>!!(b.closest('.fc:not(.flipped,.li,.sh1,.prw)')&&!$('.ap-en:not(.ap-hid)',b.closest('.fc'))||b.closest('.sit-t.cur')&&$('#sitIn')||b.closest('.tw-ru')&&!TW.open); // .li = a step of a lesson that is read, .sh1 = «повтори за диктором», .prw = an answer of one's own
 /* its Russian line that has to be said in English: not translated at once */
 const dxGate=b=>dxTask(b)&&!!b.closest('.fr,.ruh,.sit-t,.tw-ru');
 function dxOpenHit(h){const t=h.box.s.slice(h.a,h.z).replace(/\s+/g,' ').trim(),r=h.box.range(h.a,h.z).getBoundingClientRect(),b=h.box.b;

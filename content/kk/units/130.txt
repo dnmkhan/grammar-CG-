@@ -1,5 +1,3 @@
-= Многие прилагательные требуют определённого предлога: nice of you (оценка поступка), nice to me (отношение ко мне), angry with somebody / about something, pleased with, surprised at / by, tired of, sorry about / for.
-> Мұндай сөздердің де өз жұбы бар: nice of you (істегенің жақсы екен), nice to me (маған жақсы қарады), angry with somebody / about something, pleased with, surprised at / by, tired of, sorry about / for.
 = nice / kind / stupid … OF somebody (to do) — оценка поступка · nice / kind / rude / friendly … TO somebody — как ведёт себя
 > nice / kind / stupid … OF somebody (to do) — істегеніне баға бересің · nice / kind / rude / friendly … TO somebody — біреуге қалай қарайды
 = fed up / bored WITH · tired OF · sorry ABOUT (ситуация) / FOR (свой поступок) · feel sorry FOR somebody
@@ -52,8 +50,8 @@
 > Оны аяймын, бұл жылы өте ауыр өтті.
 = Жаль, что так вышло с экзаменом. В следующий раз сдашь.
 > Емтиханың олай болғаны өкінішті. Келесіде өтесің.
-= «Злиться НА кого-то» = angry with somebody (не on). «Добр КО мне» = kind to me (не with). «Надоело» = tired of (tired of waiting), но «устал от» физически = tired from (tired from the trip). «Жаль его» = I feel sorry for him.
-> Бізде «маған ашуланба» да, «маған жақсы қарады» да — «маған». Ағылшында екі бөлек: angry with me, kind to me. «Күтуден шаршадым» — tired of waiting, ал жолдан денең шаршаса — tired from the trip. «Оны аяймын» — I feel sorry for him.
+= «Злиться НА кого-то» = angry with somebody (не angry on). «Добр КО мне» = kind to me (не kind with me). «Надоело» = tired of (tired of waiting). «Устал от» (физически) = tired from (tired from the trip). «Жаль его» = I feel sorry for him.
+> Бізде екеуі де «маған», ал ағылшында бөлек: «маған ашулы» = angry with me, «маған жақсы қарайды» = kind to me, «күтуден шаршадым» = I'm tired of waiting, «жолдан шаршадым» (денең шаршаса) = I'm tired from the trip, «оны аяймын» = I feel sorry for him.
 = «Это мило с твоей стороны» → That's nice of you (не nice from your side).
 > «Сенің тарапыңнан жақсы болды» → That's nice of you (nice from your side емес).
 = «Я рад за тебя» → I'm happy for you (не happy about you).
@@ -168,8 +166,6 @@
 > «Медбикеге» деген on емес: angry with (at).
 = angry to не говорят → angry with.
 > -ге тұр екен деп to қойма → angry with.
-= «Мило с твоей стороны» — nice of you (оценка поступка). «Он добр ко мне» — kind to me (отношение). «Злюсь на тебя» — angry with you, «злюсь из-за этого» — angry about it.
-> «Көмектескенің жақсы болды» — nice of you: істегенін мақтайсың. «Маған жақсы қарайды» — kind to me. «Саған ашулымын» — angry with you, «соған бола ашулымын» — angry about it.
 = Очень мило, что ты помог. Она всегда добра к своим пациентам.
 > Көмектескенің қандай жақсы болды. Ол науқастарына әрқашан мейірімді.
 = rude / kind / nice to + человек — как он с нами обращался; of you — оценка поступка: It was rude of him to…
@@ -182,3 +178,23 @@
 > «Маған ашулысың ба?» — ағылшынша angry with, on емес.
 = Волнение из-за события → nervous about. before («перед экзаменом») тоже верно.
 > Алдағы бірдеңеге қобалжысаң → nervous about. before («емтихан алдында») десең де дұрыс.
+= nice of или nice to
+> nice of пен nice to
+= Оцениваем поступок: kind of you. kind to — «добр к кому-то».
+> Қылығын бағалап тұр: kind of you. kind to — «біреуге мейірімді».
+= Злиться на человека — angry with.
+> Адамға ашулану — angry with.
+= Человек потрясён: shocked, а чем — by.
+> Адам қатты таңғалды: shocked, неден — by.
+= «Мне жаль, что так с экзаменом» — sorry about.
+> «Емтиханың үшін өкінем» — sorry about.
+= Ты благодаришь соседа за помощь: «Как мило с твоей стороны!» Это про его поступок. А медсестра добра к пациентам всегда, это про отношение к людям. Поступок — of, отношение — to.
+> Көршіңе рақмет айтып тұрсың: «Қандай жақсы адамсың!» Бұл — оның істегені туралы. Ал медбике емделушілерге әрқашан мейірімді, бұл — кімге қалай қарайтыны. Біріншісі — of, екіншісі — to.
+= После «какой?» тоже свой предлог: nice of you — о поступке, nice to me — об отношении, angry with somebody, tired of, sorry about.
+> Мұндай сөздердің де өз жұбы бар: nice of you (істегенің жақсы екен), nice to me (маған жақсы қарады), angry with somebody / about something, pleased with, surprised at / by, tired of, sorry about / for.
+= «Добр к кому» — kind to.
+> «Кімге мейірімді» — kind to.
+= «Злиться на кого» — angry with.
+> «Кімге ашулану» — angry with.
+= «Мне его жаль» — feel sorry for.
+> «Оны аяймын» — feel sorry for.

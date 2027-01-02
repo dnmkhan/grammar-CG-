@@ -1,7 +1,7 @@
 import os, sys
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
 sys.path.insert(0,HERE)
-from common import CHROME
+from common import CHROME, step
 import asyncio, json
 from playwright.async_api import async_playwright
 BASE='http://127.0.0.1:8767/'
@@ -30,8 +30,9 @@ async def main():
         print('sw controls:',await pg.evaluate('!!navigator.serviceWorker.controller'))
         print('manifest:',await pg.evaluate("fetch('manifest.webmanifest').then(r=>r.json()).then(j=>j.short_name+' '+j.icons.length)"))
         print('plan steps (no key):',await pg.evaluate("JSON.parse(localStorage.getItem('egu5.progress.v1')).m.plan.steps.map(s=>s.k)"))
-        await pg.goto(BASE+'#u-12'); await pg.wait_for_selector('.tabs'); await pg.click('.tabs button[data-t="speak"]'); await pg.wait_for_timeout(300)
-        print('speak no key:',(await pg.text_content('.pr .box'))[:90],'| task disabled:',await pg.eval_on_selector('#prTask','b=>b.disabled'))
+        await pg.goto(BASE+'#u-12'); await step(pg,'speak',False); await pg.wait_for_timeout(300)
+        t=await pg.inner_text('.pr'); print('speak no key:',t.replace('\n',' ')[:150]); assert 'Подключить проверку ИИ' in t and await pg.is_visible('.pr a[href="#prefs"]') and await pg.inner_text('#prFree')=='Начать' and not await pg.query_selector('#prTask')
+        await pg.click('#prFree'); await pg.fill('#prIn','I have lived here for three years.'); await pg.click('#prKeep'); await pg.wait_for_selector('.fin'); assert await pg.query_selector('.stp [data-t=speak].d'),'an answer without a check is a done step'
         await pg.goto(BASE+'#prefs'); await pg.wait_for_selector('#apiKey')
         await pg.fill('#apiKey','sk-ant-bad'); await pg.click('#apiSave'); await pg.wait_for_selector('#apiTest'); await pg.click('#apiTest'); await pg.wait_for_timeout(800)
         print('bad key ->',await pg.text_content('#apiSt'))
@@ -40,7 +41,7 @@ async def main():
         await pg.screenshot(path=HERE+'/shots/90_site_prefs.png',full_page=True)
         await pg.click('#exp'); await pg.wait_for_timeout(200); print('export has key:', 'sk-ant' in await pg.input_value('#io'))
         print('plan steps (key):',await pg.evaluate("(JSON.parse(localStorage.getItem('egu5.progress.v1')).m.plan||{steps:[]}).steps.map(s=>s.k)"))
-        await pg.goto(BASE+'#u-12'); await pg.wait_for_selector('.tabs'); await pg.click('.tabs button[data-t="speak"]')
+        await pg.goto(BASE+'#u-12'); await step(pg,'speak',False)
         await pg.wait_for_selector('#prTask:not([disabled])'); await pg.click('#prTask'); await pg.wait_for_selector('.pr-q',timeout=6000)
         await pg.fill('#prIn','I have lived in Almaty for 2019. I study medicine for three years.'); await pg.click('#prChk'); await pg.wait_for_selector('.pr-r',timeout=8000)
         print('speak result errors shown:',await pg.eval_on_selector_all('.pr-e','e=>e.length'))

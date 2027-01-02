@@ -1,5 +1,3 @@
-= in — внутрь (get in, move in, check in), out — наружу (get out, move out, check out). Плюс глаголы с особым смыслом: drop in, join in, fill in, eat out, drop out, leave out, cross out.
-> in — ішке (get in, move in, check in), out — сыртқа (get out, move out, check out). Мағынасы бөлек тұрғандары да бар, оларды жаттап ал: drop in, join in, fill in, eat out, drop out, leave out, cross out.
 = in = внутрь: come / go / get / walk / break / move / check in · in → into + место
 > in — ішке: come / go / get / walk / break / move / check in · «қайда?» десең, in → into + орын
 = out = наружу: go / get / move / check out, locked out · out → out of + место
@@ -228,8 +226,6 @@
 > leave off басқа мағына береді. Қалдырып кетсең → leave out.
 = drop out = бросить (учёбу); пропустить → leave out.
 > drop out — оқуды тастап кету. Детальді қалдырып кетсең → leave out.
-= in — внутрь (get in, move in, check in), out — наружу (get out, move out, check out).
-> in — ішке (get in, move in, check in), out — сыртқа (get out, move out, check out).
 = Мы заселились в отель. Мои соседи съехали на прошлой неделе.
 > Қонақүйге орналастық. Көршілерім өткен аптада көшіп кетті.
 = «Выйди из такси здесь.» Как сказать?
@@ -248,3 +244,15 @@
 > let in — ішке кіргізу.
 = in = внутрь. Наружу — let me out.
 > in — ішке. Сыртқа шығарса — let me out.
+= in = внутрь, out = наружу. Перед местом — into / out of: moved into a flat. Без места — просто in / out: Come in!
+> in — ішке, out — сыртқа. Артында орын тұрса — into / out of: moved into a flat. Орын айтылмаса — жай in / out: Come in!
+= in или out
+> in мен out
+= «Заполнить, вписать» — fill in. fill up — «наполнить».
+> «Толтырып жазу» — fill in. fill up — «лықа толтыру».
+= «Бросить учёбу» — drop out. drop in — «забежать в гости».
+> «Оқуды тастап кету» — drop out. drop in — «кіріп шығу».
+= Вы приехали в гостиницу и заселились. А дома соседи собрали вещи и съехали. in — внутрь, out — наружу: в этих глаголах маленькое слово рисует направление.
+> Қонақүйге келіп, орналастыңдар. Ал үйдегі көршілерің заттарын жинап, көшіп кетіпті. in — ішке, out — сыртқа: мұндай етістіктерде кішкентай сөз бағытты көрсетеді.
+= in — внутрь: get in, move in, check in. out — наружу: get out, move out, check out. Есть и особые: drop in — заглянуть, eat out — поесть в кафе.
+> in — ішке (get in, move in, check in), out — сыртқа (get out, move out, check out). Мағынасы бөлек тұрғандары да бар, оларды жаттап ал: drop in, join in, fill in, eat out, drop out, leave out, cross out.

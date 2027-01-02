@@ -1,5 +1,3 @@
-= После некоторых глаголов следующий глагол ставим только с -ing (не to): enjoy doing, avoid doing, suggest doing…
-> Кейбір етістіктен кейін келесі етістікке тек -ing қосылады, to келмейді: enjoy doing, avoid doing, suggest doing…
 = Отрицание: not + -ing (I enjoy not having to…) · having + V3 — о законченном действии
 > «Жоқ» десең: not + -ing (I enjoy not having to…) · having + V3 — болып қойғанды айтсаң
 = Глаголы + -ing
@@ -184,8 +182,6 @@
 > imagine-ге to жүрмейді: imagine working.
 = После imagine глагол с -ing: working.
 > imagine тұр ғой, -ing қос: working.
-= После некоторых глаголов следующий глагол стоит только с -ing: «Я люблю читать» — I enjoy reading (не to read). Их надо запомнить: enjoy, avoid, finish, mind, suggest…
-> «Кітап оқығанды жақсы көремін» → I enjoy reading (to read емес). Кейбір етістік артынан тек -ing сұрайды, соларды жаттап аласың: enjoy, avoid, finish, mind, suggest…
 = Я люблю читать перед сном. Ты закончил заниматься?
 > Ұйықтар алдында кітап оқығанды жақсы көремін. Сабағыңды оқып бітірдің бе?
 = He stopped eating meat. Он сейчас ест мясо?
@@ -208,3 +204,23 @@
 > finish + -ing — «істеп болу». Мұнда using the computer.
 = finish + -ing = закончить делать то, что назвал глагол: using.
 > finish-тен кейін не тұрса, соны істеп болдың: using — пайдаланып болдың.
+= После stop («перестать») — -ing: Stop putting off… И после самого put off («откладывать») тоже -ing: putting off doing.
+> stop («қой, доғар») тұрса — -ing: Stop putting off… put off («кейінге қалдыра беру») де -ing сұрайды: putting off doing.
+= suggest + that + подлежащее + глагол: He suggested that we take a break. С want и tell иначе: wanted us to take, told us to take.
+> suggest + that + кім + етістік: He suggested that we take a break. want пен tell басқаша: wanted us to take, told us to take.
+= После enjoy — только глагол с -ing.
+> enjoy-дан кейін тек -ing.
+= После mind — -ing. Кто это делает, ставим перед ним: me asking.
+> mind-тан кейін -ing. Кім істейтіні оның алдында тұрады: me asking.
+= Ты рассказываешь, что любишь читать перед сном. Хочется сказать enjoy to read, ведь «люблю читать». Но после enjoy говорят только reading. Таких глаголов немного, зато они нужны каждый день.
+> Ұйықтар алдында кітап оқығанды ұнататыныңды айтып отырсың. Ағылшынша enjoy-дан кейін reading дейді, to read десең — қате. Мұндай етістіктер көп емес, бірақ күнде керек.
+= После некоторых глаголов следующий — только с -ing, не to: enjoy, avoid, finish, mind, suggest…
+> Кейбір етістіктен кейін келесі етістікке тек -ing қосылады, to келмейді: enjoy doing, avoid doing, suggest doing…
+= После enjoy — только -ing.
+> enjoy-дан кейін тек -ing.
+= После suggest — только -ing.
+> suggest-тен кейін тек -ing.
+= После mind — только -ing.
+> mind-тан кейін тек -ing.
+= После finish — только -ing.
+> finish-тен кейін тек -ing.

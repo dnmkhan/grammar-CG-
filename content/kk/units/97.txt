@@ -1,5 +1,3 @@
-= Сокращённые придаточные: the woman talking to Tom (= who is talking — активно), the car parked outside (= which was parked — пассивно).
-> who is, which was дегенді түсіріп, қысқа айтамыз: the woman talking to Tom — «сөйлесіп тұрған әйел» (өзі сөйлесіп тұр), the car parked outside — «қойылған көлік» (оны біреу қойған).
 = сущ. + V-ing … = who / which is / was doing (активно)
 > адам / зат + V-ing … = who / which is / was doing (өзі істейді)
 = сущ. + V3 … = who / which was done (пассивно)
@@ -66,8 +64,6 @@
 > Бәрін дерлік жеп қойдық. Кішкене ғана торт қалды.
 = У меня не осталось денег до пятницы.
 > Жұмаға дейін ақшам қалмады.
-= -ing (активно: who is doing) · V3 (пассивно: which was done) · there is … -ing · left
-> -ing (өзі: who is doing) · V3 (оған істелген: which was done) · there is … -ing · left
 = Это аналог русских причастий: «разговаривающий», «пострадавший», «украденный». -ing = действующий сам, V3 = над которым действие совершили.
 > Біздегі «-ған, -тін» де солай: «сөйлесіп тұрған» → talking, «ұрланған» → stolen. Өзі істесе — -ing, оған істелсе — V3.
 = «Мужчина, сидящий у окна» → the man sitting by the window (не the man who sitting и не the man is sitting).
@@ -184,8 +180,6 @@
 > took — V2. Мұнда V3 керек: taken.
 = Два сказуемых; нужно taken или which are taken.
 > Бір сөйлемде екі are болып кетті. taken немесе which are taken де.
-= Короче, чем придаточное: the woman talking to Tom (= who is talking — она делает) и the car parked outside (= which was parked — с ней сделали).
-> Ұзын айтпай, қысқарта саламыз: the woman talking to Tom (= who is talking, өзі сөйлесіп тұр), the car parked outside (= which was parked, оны біреу қойған).
 = Женщина, которая говорит с Томом, — моя тётя. Мальчик, пострадавший в аварии, в больнице.
 > Томмен сөйлесіп тұрған әйел — менің нағашы апам. Апаттан жарақат алған бала ауруханада жатыр.
 = the man driving the bus. Он водит автобус?
@@ -208,3 +202,17 @@
 > injured (V3) = who was injured: жарақатты бала алған.
 = V3 (injured) — пассив: ранили его, а не он.
 > injured — V3: ол ешкімді жаралаған жоқ, өзі жарақат алған.
+= «Который разговаривает» одним словом — talking. Со словом is нужен ещё who: who is talking.
+> «Сөйлесіп тұрған» бір-ақ сөз — talking. is қойсаң, who керек: who is talking.
+= Деньги украли: stolen. Без which слово was не ставим.
+> Ақшаны біреу ұрлаған: stolen. which жоқ болса, was қоймаймыз.
+= «Кто-нибудь, кто ждёт» — anybody waiting. is waiting — только вместе с who.
+> «Мені күтіп тұрған біреу» — anybody waiting. is waiting — тек who-мен бірге.
+= На празднике спрашивают, кто твоя тётя. «Вон та женщина, она разговаривает с Томом». В английском хватает одного предложения и одного слова: the woman talking to Tom.
+> Тойда «нағашы апаң қайсысы?» деп сұрады. «Анау, Томмен сөйлесіп тұрған әйел», — дейсің. Қазақша «сөйлесіп тұрған» бір тіркес қой, ағылшынша да солай: talking to Tom.
+= Короче, чем who is…: the woman talking to Tom — она делает, the car parked outside — с ней сделали.
+> who is, which was дегенді түсіріп, қысқа айтамыз: the woman talking to Tom — «сөйлесіп тұрған әйел» (өзі сөйлесіп тұр), the car parked outside — «қойылған көлік» (оны біреу қойған).
+= -ing, делает сам:
+> -ing, өзі істеп тұр:
+= V3, с ним сделали:
+> V3, оған істелген:

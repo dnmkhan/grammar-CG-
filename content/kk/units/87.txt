@@ -1,5 +1,3 @@
-= С неисчисляемыми — much и little (much time). С исчисляемыми во множественном — many и few (many people). a lot of, lots of и plenty of подходят к обоим. Без a слова little и few значат «мало» (и это плохо), а с a — a little и a few — «немного, несколько» (и этого хватает).
-> Саналмайтынға — much, little (much time). Саналатынға — many, few (many people). a lot of, lots of, plenty of екеуіне де жүреді. little / few (a жоқ) — «аз, жетпейді», көңіл толмай тұр. a little / a few — «аздап, бірнеше», аз да болса бар.
 = much time, little energy · many friends, few cars · a lot of / lots of / plenty of + оба
 > much time, little energy · many friends, few cars · a lot of / lots of / plenty of — екеуіне де
 = little = мало (почти нет) · a little = немного (есть) · few = мало · a few = несколько
@@ -86,7 +84,7 @@
 > Оның мұнда досы аз, сондықтан жалғызсырайды.
 = У неё здесь есть несколько друзей, поэтому ей не одиноко.
 > Оның мұнда бірнеше досы бар, сондықтан жалғызсырамайды.
-= «Немного» (есть) = a little / a few; «мало» (не хватает) = little / few. Один артикль a меняет настроение фразы!
+= «Немного» (есть) → a little / a few. «Мало» (не хватает) → little / few. Один артикль a меняет весь смысл!
 > Бізде де екі бөлек: «досым аз» — few friends, «бірнеше досым бар» — a few friends. «Уақытым аз» — little time, «аздап уақытым бар» — a little time. Бір a-мен сөйлемнің көңіл күйі өзгереді!
 = «Много работы / информации» → a lot of work / a lot of information (не many works / many informations).
 > Біз «жұмыс көп», «ақпарат көп» дейміз де қоямыз → a lot of work / a lot of information (many works та, many informations та емес).
@@ -206,8 +204,6 @@
 > few — саналатынға. Оның үстіне don't + few мағынаға келмейді.
 = times = «раз(ы)», смысл другой.
 > times — «рет». Мүлде басқа сөз болып кетті.
-= Много / мало: much и little — с неисчисляемыми (water, time), many и few — с исчисляемыми (people, books). a lot of — со всеми.
-> Бізде «көп» біреу-ақ: «су көп», «адам көп». Ағылшын бөледі: саналмайтынға (water, time) — much, little, саналатынға (people, books) — many, few. a lot of — бәріне жүреді.
 = У меня мало времени. Людей было немного.
 > Уақытым аз. Адам көп болған жоқ.
 = snow неисчисляемое → much.
@@ -218,3 +214,21 @@
 > Адамды санайсың → many.
 = people — множественное: one person, two people.
 > people — бірнешеу: one person, two people.
+= plenty of = «полно, более чем достаточно», of обязателен: plenty of time, plenty of seats. many — только с исчисляемыми.
+> plenty of — «толып жатыр», of керек: plenty of time, plenty of seats. many — тек санауға болатынмен.
+= little или a little, few или a few
+> little мен a little, few мен a few
+= a lot в конце — «много». of нужен только перед словом: a lot of books.
+> Соңында тұрса, a lot жеткілікті. of сөздің алдында ғана керек: a lot of books.
+= friends считаем: few. little — для воды, времени, денег.
+> friends саналады: few. little — су, уақыт, ақша үшін.
+= «Несколько друзей, и это хорошо» — a few. Без a — «почти нет».
+> «Бірнеше дос, жаман емес» — a few. a жоқ болса, «жоққа тән».
+= «Всего несколько» — only a few. a терять нельзя.
+> «Бар болғаны бірнешеу» — only a few. a түсіп қалмасын.
+= Ты забегаешь на концерт: народу немного, да и времени у тебя немного. По-русски «много» одно на всё, а в английском для людей одно слово, а для времени другое.
+> Концертке кіріп шықтың: адам көп емес, уақытың да көп емес. Қазақша «көп» бәріне жарайды, ал ағылшынша адамға бір сөз, уақытқа басқа сөз.
+= Что не считают: much, little (time, money). Что считают: many, few (people, books). a lot of — для всего. little, few — «мало», a little, a few — «немного есть».
+> Саналмаса: much, little (time, money). Саналса: many, few (people, books). a lot of — екеуіне де. little, few — «аз, жетпейді», a little, a few — «аздап бар».
+= «Всего несколько» — only a few, с a.
+> «Бар болғаны бірнешеу» — only a few, a-мен.
