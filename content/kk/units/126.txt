@@ -86,7 +86,7 @@
 > «Алматыға келу» = arrive in Almaty («-ға» тұрса да, arrive to емес). «Үйге қайту» = go home (go to home емес). «Автобусқа міну» = get on the bus.
 = «Перевести на английский» → translate into English (не translate on English).
 > «Ағылшыншаға аудару» → translate into English (translate on English емес).
-= «Я был в Дубае» (ездил туда) → I've been to Dubai — to, потому что о поездке, а не о месте.
+= «Я был в Дубае» (ездил туда) → I've been to Dubai (to, потому что это поездка, а не место).
 > «Дубайда болдым» → I've been to Dubai. Бізде «-да», ал ағылшында to, өйткені «барып келдім» деп тұрсың.
 = «Войти в комнату» → enter the room / go into the room (не enter to the room, не enter in the room).
 > «Бөлмеге кіру» → enter the room / go into the room. enter өзі-ақ «кіру», қасына to да, in де қойма.

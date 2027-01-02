@@ -30,7 +30,7 @@ async def main():
             await pg.goto(APP+'#u-1'); await pg.wait_for_selector('#rule'); await pg.wait_for_timeout(300)
             s=await pg.evaluate(STATE)
             ok(f'{th}: read #u-1 opens as the rule on one page',s['rule'] and not s['les'],s)
-            ok(f'{th}: one main button «Дальше: карточки»',s['next']==1 and s['nextT']=='Дальше: карточки' and not s['go'] and s['prim']==1,s)
+            ok(f'{th}: one main button «Дальше: карточки»',s['next']==1 and s['nextT'].startswith('Дальше: карточки') and not s['go'] and s['prim']==1,s)
             await pg.screenshot(path=os.path.join(HERE,'shots',f'cheat_first_{th}.png'),full_page=True)
             # everything about the topic is on this page: the cases are folded, so it is about five screens (the long lesson was 13,7)
             ok(f'{th}: the whole rule is at most 5,2 screens',s['screens']<=5.2,round(s['screens'],1))

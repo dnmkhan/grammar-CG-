@@ -67,7 +67,7 @@
 = Она хотела знать, могу ли я работать ночью.
 > Ол түнде жұмыс істей алатын-алмайтынымды білгісі келді.
 = Русский порядок не меняется («Ты знаешь, где он живёт?»), а английский — меняется: Do you know where he lives? (не where does he live).
-> Бізде де сұрақ ішке кірсе, өзгереді: «Қайда тұрады?» → «Қайда тұратынын білесің бе?». Ағылшында does түсіп қалады: Do you know where he lives? (where does he live емес).
+> Бізде де сұрақ ішке кірсе, өзгереді: «Қайда тұрады?», бірақ «Қайда тұратынын білесің бе?». Ағылшында does түсіп қалады: Do you know where he lives? (where does he live емес).
 = «Скажите, пожалуйста, где аптека?» → Could you tell me where the pharmacy is? (не Tell me please where is the pharmacy?).
 > «Дәріхана қайда екенін айтып жібересіз бе?» → Could you tell me where the pharmacy is? (Tell me please where is the pharmacy? емес).
 = «Спроси его, придёт ли он» → Ask him if he's coming (не Ask him will he come): частица «ли» = if / whether.

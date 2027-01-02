@@ -140,7 +140,7 @@
 > орындықтар, үстелдер
 = мебель
 > жиһаз
-= Самые коварные: «советы» = advice, «новости» = news (is!), «информация» = information, «мебель» = furniture, «деньги» = money (is). «Поездка» = a trip, не a travel.
+= Самые коварные: «советы» = advice, «новости» = news (is!), «информация» = information, «мебель» = furniture, «деньги» = money (is). «Поездка» = a trip (не a travel).
 > Біз «екі кеңес берді», «екі жаңалық айтайын» дей береміз. Ағылшында олай болмайды: кеңес — advice, жаңалық — news (is!), ақпарат — information, жиһаз — furniture, ақша — money (is). «Сапар» — a trip, a travel емес.
 = «Это хорошая новость» → That's good news (не That's a good news).
 > «Бұл жақсы жаңалық» → That's good news (That's a good news емес).

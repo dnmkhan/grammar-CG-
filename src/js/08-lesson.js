@@ -17,8 +17,10 @@ function rich(s){const keep=[],hold=h=>'\u0001'+(keep.push(h)-1)+'\u0002';
 /* ---------- blocks ---------- */
 const sayIn=en=>`<button class="ico spk in" data-say="${esc(plain(en))}" aria-label="Озвучить" title="Озвучить">${IC.spk}</button>`;
 const txHTML=d=>d.length?`<div class="tx ${d.length>1?'many':''}">${d.map(x=>`<p>${rich(x)}</p>`).join('')}</div>`:'';
+/* what waits under the button: e = examples, otherwise rows of a table */
+const moreN=(n,e)=>`Ещё ${e?plural(n,'пример','примера','примеров'):plural(n,'строка','строки','строк')}`;
 const exsHTML=(ex,n=2)=>{if(!ex.length)return'';const a=ex.slice(0,n),b=ex.slice(n),r=([en,ru])=>exRow(en,ru);
-  return `<div class="exs">${a.map(r).join('')}${b.length?`<div class="ls-more" hidden>${b.map(r).join('')}</div><button class="lnk ls-mb" type="button">Ещё ${plural(b.length,'пример','примера','примеров')}</button>`:''}</div>`;};
+  return `<div class="exs">${a.map(r).join('')}${b.length?`<div class="ls-more" hidden>${b.map(r).join('')}</div><button class="lnk ls-mb" type="button">${moreN(b.length,1)}</button>`:''}</div>`;};
 /* the same for a text with marks: the marked words stay marked */
 const richMd=s=>/\*\*/.test(s)&&plain(s).replace(PAIRS,'').trim()?nbs(s.split(/(\*\*.+?\*\*)/).map(x=>x.startsWith('**')?`<b class="hl"${/[A-Za-z]/.test(x)?' lang="en"':''}>${esc(x.slice(2,-2))}</b>`:enRuns(x)).join('')):rich(s);
 /* the same for everything that stands around a task: a question (q: nothing is struck out), a reason, a hint, an option. English inside Russian stands in its own face, as in the lesson */
@@ -54,7 +56,7 @@ const fmlHTML=(u,n=99)=>{const L=u.f.slice(0,n).flatMap(x=>x.split(/\s+·\s+(?=[
 const cmpTwo=x=>{const a=x.slice(1).flat();return x[0].length===2&&a.reduce((s,c)=>s+plain(c[0]).length,0)/Math.max(1,a.length)<=34&&!a.some(c=>/[\p{L}]{13}/u.test(plain(c.join(' '))))&&!x[0].some(c=>/[\p{L}]{16}/u.test(plain(c[0])));}; // a word of 13 letters does not fit half of a phone, in the small heading 16
 /* the first column names the row: on a phone it becomes its heading */
 const CMP_T=/^(время|форма|значение|звук|шақ|уақыт|формасы?|мағына(сы)?|дыбыс)$/i;
-function cmpCell(c,two){const [en,ru]=c,e=plain(en).trim();if(!e)return'';const hasEn=/[A-Za-z]/.test(e),t=hasEn&&!/[\u0400-\u04FF]/.test(e)?`<span lang="en">${md(en)}</span>`:/\*\*/.test(en)?md(en):rich(en),r=ru?`<div class="rt">${nbs(esc(ru))}</div>`:'',v=hasEn&&ru;
+function cmpCell(c,two){const [en,ru]=c,e=plain(en).trim();if(!e)return'';const hasEn=/[A-Za-z]/.test(e),t=hasEn&&!/[\u0400-\u04FF]/.test(e)?`<span lang="en">${md(en)}</span>`:/\*\*/.test(en)?richMd(en):rich(en),r=ru?`<div class="rt">${nbs(esc(ru))}</div>`:'',v=hasEn&&ru;
   return two?`<div class="c-t">${t}${v?sayIn(en):''}</div>${r}`:`<div class="c-w"><div><div class="c-t">${t}</div>${r}</div>${v?spkBtn(en):''}</div>`;}
 /* a table that is a list of words («carry out | проводить: They carried out a survey.»): every word with its meaning is seen at once, because that is what has to be learned; its example opens on a tap.
    Returns [{en,ru,ex,exRu}] or null when it is another kind of table */
@@ -66,16 +68,31 @@ function wordRows(x){if(x.length<5||x[0].length!==2)return null;const L=x.slice(
   return L.every(Boolean)?L:null;}
 /* «there will be | There will be a test»: the first column only repeats what is marked in the example, so the examples alone are enough */
 const selfRows=x=>x.length>3&&x[0].length===2&&x.slice(1).every(([a,b])=>b&&b[0]&&!/[\u0400-\u04FF]/.test(a[0])&&/\*\*/.test(b[0])&&normBase(plain(b[0])).includes(normBase(plain(a[0]))));
-const wordHTML=L=>`<div class="cmp wl">${L.map((r,i)=>{const h=`<span class="wl-w"><b lang="en">${nbs(md(r.en))}</b> <span>${nbs(esc(r.ru))}</span></span>`;return `<details class="wl-i" ${i?'':'open'}><summary>${h}<i aria-hidden="true">${icn('go')}</i></summary>${exRow(r.ex,r.exRu)}</details>`;}).join('')}</div>`;
+const wordHTML=L=>`<div class="cmp wl">${L.map((r,i)=>{const h=`<span class="wl-w"><b lang="en">${nbs(esc(plain(r.en)))}</b> <span>${nbs(esc(r.ru))}</span></span>`;return `<details class="wl-i" ${i?'':'open'}><summary>${h}<i aria-hidden="true">${icn('go')}</i></summary>${exRow(r.ex,r.exRu)}</details>`;}).join('')}</div>`;
 /* «Глагол | Пример»: the headings say nothing that is not seen, so a phone does not repeat them in every row */
 const cmpPlain=x=>x[0].length===2&&LS_TB.test(x[0].map(c=>plain(c[0])).join('|'));
-function cmpHTML(x,n=99){if(!x.length)return'';const wl=wordRows(x);if(wl)return wordHTML(wl);if(selfRows(x)){const R=x.slice(1).map(r=>r[1]),b=R.slice(n);return `<div class="cmp xs">${R.slice(0,n).map(r=>exRow(...r)).join('')}${b.length?`<div class="ls-more" hidden>${b.map(r=>exRow(...r)).join('')}</div><button class="lnk ls-mb" type="button">Ещё ${plural(b.length,'пример','примера','примеров')}</button>`:''}</div>`;}const [head,...rows]=x,two=cmpTwo(x),a=rows.slice(0,n),b=rows.slice(n);
-  const tr=L=>L.map(r=>`<div class="cmp-r" role="row">${r.map((c,i)=>`<div role="cell" data-h="${esc(plain(head[i][0]))}">${cmpCell(c,two)}</div>`).join('')}</div>`).join('');
-  return `<div class="cmp ${two?'two':CMP_T.test(plain(head[0][0]))&&head.length>2?'long many':cmpPlain(x)?'long nl':'long'}" role="table" style="--n:${head.length}"><div class="cmp-h" role="row">${head.map(c=>`<div role="columnheader">${rich(c[0])}</div>`).join('')}</div>${tr(a)}${b.length?`<div class="ls-more" hidden>${tr(b)}</div><button class="lnk ls-mb" type="button">Ещё ${plural(b.length,'строка','строки','строк')}</button>`:''}</div>`;}
-/* «Я сейчас учу английский» → I'm learning English now (не I learn…): the phrase, its English and the usual slip stand in three lines; free text stays text */
-function ruPairs(t){const L=plain(t).split(/(?<=[.!?)»]) (?=«[^»]*»[^→=«]{0,40}(?:→|=) )/).map(x=>/^«(.+?)»([^→=«]{0,40}?) ?(?:→|=) (.+)$/.exec(x));if(!L.length||!L.every(Boolean))return null;
-  return L.map(([,ru0,note,rest])=>{let bad=null,bn='';const ru=/[«»]/.test(ru0)?`«${ru0}»`:ru0,en=rest.replace(WRONG,(m,a,w,tail,kk)=>{if(bad)return m;bad=kk?[kk]:w.split(/, (?:а )?не /);bn=kk?'':(tail||'').replace(/^[\s,:—]+/,'');return'';}).replace(/\s+([.,])/g,'$1').replace(/\s*\.\s*$/,'').trim();return{ru,note:note.trim(),en,bad,bn};});}
-const ruHTML=L=>`<div class="rup">${L.map(t=>{const p=ruPairs(t);return p?p.map(x=>`<div class="rup-i"><div class="rup-r">${nbs(esc(x.ru))}${x.note?` <span class="muted">${nbs(esc(x.note))}</span>`:''}</div><div class="rup-e">${rich(x.en)}</div>${x.bad?`<div class="rup-n"><span class="sr-only">неверно: </span>${x.bad.map(w=>`<del lang="en">${esc(w)}</del>`).join(', ')}${x.bn?` <span class="muted">${rich(x.bn)}</span>`:''}</div>`:''}</div>`).join(''):`<p>${rich(t)}</p>`;}).join('')}</div>`;
+function cmpHTML(x,n=99){if(!x.length)return'';const wl=wordRows(x);if(wl)return wordHTML(wl);if(selfRows(x)){const R=x.slice(1).map(r=>r[1]),b=R.slice(n);return `<div class="cmp xs">${R.slice(0,n).map(r=>exRow(...r)).join('')}${b.length?`<div class="ls-more" hidden>${b.map(r=>exRow(...r)).join('')}</div><button class="lnk ls-mb" type="button">${moreN(b.length,1)}</button>`:''}</div>`;}const [head,...rows]=x,two=cmpTwo(x),a=rows.slice(0,n),b=rows.slice(n);
+  const tr=L=>L.map(r=>`<div class="cmp-r" role="row">${r.map((c,i)=>`<div role="cell"${/^[—–-]$/.test(c[0]||'')?' class="nil"':''} data-h="${esc(plain(head[i][0]))}">${cmpCell(c,two)}</div>`).join('')}</div>`).join('');
+  return `<div class="cmp ${two?'two':CMP_T.test(plain(head[0][0]))&&head.length>2?'long many':cmpPlain(x)?'long nl':'long'}" role="table" style="--n:${head.length}"><div class="cmp-h" role="row">${head.map(c=>`<div role="columnheader">${rich(c[0])}</div>`).join('')}</div>${tr(a)}${b.length?`<div class="ls-more" hidden>${tr(b)}</div><button class="lnk ls-mb" type="button">${moreN(b.length)}</button>`:''}</div>`;}
+/* «Я сейчас учу английский» → I'm learning English now (не I learn…): the phrase, its English, the usual slip and a remark each stand on a line of their own.
+   Words before the first pair («Ловушки: …») open the list as a sentence; a line without pairs stays text. */
+const RU_A='«[^»]*»(?: ?\\([^()]*\\)|[^→=«(]){0,50}?(?:→|=) ',RU_P=/^«(.+?)»((?: ?\([^()]*\)|[^→=«(]){0,50}?) ?(?:→|=) (.+)$/,RU_CUT=new RegExp('(?<=[.!?…:;,)»]) (?='+RU_A+')');
+const ruEnd=s=>s.replace(/\s+([.,:;])/g,'$1').replace(/^[\s,:;—.]+|[\s,:;—]+$/g,'').replace(/(?<! [а-яё])\.$/,'');
+/* sentences outside brackets; «мн. ч.» is not an end: a Russian sentence starts with a capital */
+function ruSent(s){const L=[];let d=0,a=0;for(let i=0;i<s.length;i++){const c=s[i],p=s[i-1],n=s[i+1]||'';if(c==='(')d++;else if(c===')')d--;else if(!d&&c===' '&&/[.!?…]/.test(p||'')&&(/[A-Z«А-ЯЁӘІҢҒҮҰҚӨҺ]/.test(n)||p!=='…'&&/[a-z-]/.test(n))){L.push(s.slice(a,i));a=i+1;}}L.push(s.slice(a));return L;}
+function ruPair(x){const m0=RU_P.exec(x);if(!m0)return null;let bad=null,bn='';const ru=/[«»]/.test(m0[1])?`«${m0[1]}»`:m0[1];
+  let en=m0[3].replace(WRONG,(m,a,w,tail,kk)=>{if(bad)return m;bad=kk?[kk]:w.split(/(?:[,;]| \/| и)? (?:а )?не /);bn=kk?'':(tail||'');return'\u0001';});
+  const add=(a,b)=>[a,b].map(ruEnd).filter(Boolean).join('. '),z=en.indexOf('\u0001');if(z>=0){const t=en.slice(z+1);if(/[\u0400-\u04FF]/.test(t))bn=add(bn,t);en=en.slice(0,z)+(/[\u0400-\u04FF]/.test(t)?'':t);}
+  en=en.replace(/\s+([.,:;])/g,'$1').replace(/([^.])\.\.(?!\.)/g,'$1.').trim();
+  /* the remark: every sentence from the first one with Russian words, then a bracket at the end or the words after a dash or a comma */
+  const S=ruSent(en),k=S.findIndex((s,i)=>i&&/[\u0400-\u04FF]/.test(s));if(k>0){bn=add(bn,S.slice(k).join(' '));en=S.slice(0,k).join(' ');}
+  const m=/^([^\u0400-\u04FF]*?[A-Za-z0-9…?!.'’)\]]) \(((?=[^()]*[\u0400-\u04FF])(?:[^()]|\([^()]*\))*)\)[.,;]?$/.exec(en)||/^([^\u0400-\u04FF(]*?[A-Za-z…?!.'’)])(?:[.,:;]? —|[,:;.])? («?[\u0400-\u04FF].*)$/.exec(en);
+  if(m){en=m[1];bn=add(m[2],bn);}
+  en=en.trim().replace(/[,:;]$/,'');if(!/(\.\.| [а-яё]\.)$/.test(en))en=en.replace(/\.$/,'');
+  return (en.match(/[\u0400-\u04FF]/g)||[]).length>25?null:{ru,note:m0[2].trim(),en,bad,bn:ruEnd(bn)};}
+function ruPairs(t){const C=plain(t).split(RU_CUT).reduce((a,c)=>{const l=a[a.length-1];if(l&&/,$/.test(l)&&!/[→=]/.test(l))a[a.length-1]=l+' '+c;else a.push(c);return a;},[]),first=ruPair(C[0]),L=C.slice(first?0:1).map(ruPair);return L.length&&L.every(Boolean)?{t:first?'':C[0].trim(),L}:null;}
+const ruHTML=L=>`<div class="rup">${L.map(t=>{const p=ruPairs(t);const two=p&&p.L.length>2&&p.L.every(x=>(x.ru+x.note).length<30&&x.en.length<27)?' two':''; // short words stand side by side, like in a dictionary
+  return p?(p.t?`<p>${rich(p.t)}</p>`:'')+p.L.map(x=>`<div class="rup-i${two}"><div class="rup-r">${nbs(esc(x.ru))}${x.note?` <span class="muted">${nbs(esc(x.note))}</span>`:''}</div><div><div class="rup-e">${rich(x.en)}</div>${x.bad?`<div class="rup-n"><span class="sr-only">неверно: </span>${x.bad.map(w=>`<del lang="en">${esc(w)}</del>`).join(', ')}</div>`:''}${x.bn?`<div class="rup-y">${rich(x.bn)}</div>`:''}</div></div>`).join(''):`<p>${rich(t)}</p>`;}).join('')}</div>`;
 const swHTML=L=>`<div class="tags">${L.map(w=>`<span lang="en">${nbs(esc(w))}</span>`).join('')}</div>`;
 const tipHTML=u=>u.tip.length?`<div class="tipb">${u.tip.map(x=>`<p><b>Совет.</b> ${rich(x)}</p>`).join('')}</div>`:'';
 const mistW=w=>{const m=/^(.*?)\s*\(([^()]*[\u0400-\u04FF][^()]*)\)\s*(.*)$/.exec(plain(w));return m?`<del lang="en">${esc((m[1]+' '+m[3]).trim())}</del> <span class="muted">${nbs(esc(m[2]))}</span>`:`<del lang="en">${md(w)}</del>`;};

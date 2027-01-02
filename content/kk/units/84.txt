@@ -90,7 +90,7 @@
 > Көріспегелі қай заман!
 = Было ветрено. / Был сильный ветер.
 > Күн желді болды. / Қатты жел соқты.
-= Русское «Есть / Был / Будет…» → There is / was / will be… «Это (факт)…» → It is… «Было много людей» → There were a lot of people (не It was a lot of people).
+= «Есть / был / будет…» → There is / was / will be… «Это (факт)…» → It is… «Было много людей» → There were a lot of people (не It was a lot of people).
 > Сөйлемің «бар, болды, болады» деп бітсе → There is / was / will be… «Бұл — …» десең → It is… «Адам көп болды» → There were a lot of people (It was a lot of people емес).
 = «В моей группе 12 студентов» → There are 12 students in my group (не In my group are 12 students).
 > «Менің тобымда 12 студент бар» → There are 12 students in my group. Біз «топта» деп бастаймыз, ағылшын there-ден бастайды (In my group are 12 students емес).

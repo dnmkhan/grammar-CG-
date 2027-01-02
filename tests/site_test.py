@@ -31,7 +31,7 @@ async def main():
         print('manifest:',await pg.evaluate("fetch('manifest.webmanifest').then(r=>r.json()).then(j=>j.short_name+' '+j.icons.length)"))
         print('plan steps (no key):',await pg.evaluate("JSON.parse(localStorage.getItem('egu5.progress.v1')).m.plan.steps.map(s=>s.k)"))
         await pg.goto(BASE+'#u-12'); await step(pg,'speak',False); await pg.wait_for_timeout(300)
-        t=await pg.inner_text('.pr'); print('speak no key:',t.replace('\n',' ')[:150]); assert 'ключ ИИ' in t and await pg.is_visible('.pr a[href="#prefs"]') and not await pg.query_selector('#prTask')
+        t=await pg.inner_text('.pr'); print('speak no key:',t.replace('\n',' ')[:150]); assert 'Подключить проверку ИИ' in t and await pg.is_visible('.pr a[href="#prefs"]') and await pg.inner_text('#prFree')=='Начать' and not await pg.query_selector('#prTask')
         await pg.click('#prFree'); await pg.fill('#prIn','I have lived here for three years.'); await pg.click('#prKeep'); await pg.wait_for_selector('.fin'); assert await pg.query_selector('.stp [data-t=speak].d'),'an answer without a check is a done step'
         await pg.goto(BASE+'#prefs'); await pg.wait_for_selector('#apiKey')
         await pg.fill('#apiKey','sk-ant-bad'); await pg.click('#apiSave'); await pg.wait_for_selector('#apiTest'); await pg.click('#apiTest'); await pg.wait_for_timeout(800)

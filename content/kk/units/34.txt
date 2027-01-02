@@ -60,7 +60,7 @@
 > Мен болсам, бұған уайымдамас едім.
 = «Поехать на автобусе?» — «Я бы взял такси. Уже поздно».
 > «Автобуспен барайын ба?» — «Мен болсам, такси алар едім. Кеш болып қалды».
-= «Он предложил мне пойти» → He suggested that I (should) go / He suggested going. Конструкция suggest me to go — ошибка!
+= «Он предложил мне пойти» → He suggested that I (should) go / He suggested going (не He suggested me to go).
 > «Маған баруды ұсынды» → He suggested that I (should) go / He suggested going. «Маған» дегенге еріп, suggest me to go деп қойма, олай болмайды!
 = «Я настаиваю, чтобы ты пошёл» → I insist that you (should) go (не that you went / would go — русское «чтобы» + прошедшее здесь не работает).
 > «Барасың, болды!» деп тұрсың → I insist that you (should) go (you went та, would go да емес). Біз «ол барсын» дейміз, ағылшындар that he go дейді, -s қоспайды.

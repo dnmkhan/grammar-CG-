@@ -164,8 +164,8 @@ async def main():
         await step(pg, 'cards')
         await pg.wait_for_selector('.fc')
         c = await pg.evaluate('window.__eguCur()')
-        if c['y'] == 'c':
-            await pg.click(f'.opt[data-o="{c["k"]}"]')
+        if c['y'] == 'c':   # a mistake: the link to the rule stands where it is needed
+            await pg.click(f'.opt[data-o="{(c["k"] + 1) % len(c["o"])}"]')
         else:
             await pg.click('#flip')
         await pg.wait_for_selector('.rl-b')

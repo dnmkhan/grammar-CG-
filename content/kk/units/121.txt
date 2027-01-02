@@ -110,8 +110,8 @@
 > Ол көлік айдауды екі айда үйреніп алды.
 = Мы познакомились в мае, а через год поженились.
 > Біз мамырда таныстық, ал бір жылдан кейін үйлендік.
-= «Через 10 минут» = in 10 minutes (не after 10 minutes!). «В следующий понедельник» = next Monday (без on).
-> «Он минуттан кейін» = in 10 minutes (after 10 minutes емес!). «Келесі дүйсенбіде» = next Monday: бізде «-де» бар, ал мұнда on керек емес.
+= «Через 10 минут» → in 10 minutes (не after 10 minutes). «В следующий понедельник» → next Monday (без on).
+> «Он минуттан кейін» → in 10 minutes (after 10 minutes емес). «Келесі дүйсенбіде» → next Monday: бізде «-де» бар, ал мұнда on керек емес.
 = «В субботу утром» → on Saturday morning (не in Saturday morning).
 > «Сенбі күні таңертең» → on Saturday morning (in Saturday morning емес).
 = «Через неделю после операции» → a week after the operation (не in a week after the operation).

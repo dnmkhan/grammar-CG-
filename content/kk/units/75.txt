@@ -77,7 +77,7 @@
 = Русский не различает «Дети любят сладкое» (вообще) и «Дети спят» (наши). В английском: Children love sweets / The children are asleep.
 > «Балалар тәттіні жақсы көреді» — жалпы, «балалар ұйықтап жатыр» — біздікі. Қазақша екеуі де жай «балалар», ағылшынша бөлек: Children love sweets / The children are asleep.
 = «Врачи говорят, что сахар вреден» → Doctors say sugar is bad for you (не The doctors say… — если речь о врачах вообще).
-> «Кофені жақсы көремін» дегендегі «-ні» алдап кетпесін: жалпы айтып тұрсың → I love coffee. «Дәрігерлер қант зиян дейді» де солай → Doctors say sugar is bad for you (The doctors say… емес).
+> «Дәрігерлер қант зиян дейді» → Doctors say sugar is bad for you (The doctors say… емес). «Кофені жақсы көремін» → I love coffee («-ні» алдап кетпесін: жалпы айтып тұрсың).
 = Вообще → без the.
 > Жалпы → the жоқ.
 = I love the cats. (вообще)

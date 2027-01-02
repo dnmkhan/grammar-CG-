@@ -688,7 +688,7 @@
  ],
  "sw":["for","since","ago","how long","when","all day","all my life"],
  "ru":[
-  "Ловушка: «с двух лет» = since I was two; «два года» = for two years. «Уже два года» (уже + срок) не переводится словом already: I have lived here for two years.",
+  "«С двух лет» = since I was two. «Два года» = for two years. «Уже два года» (уже + срок) не переводится словом already: I have lived here for two years.",
   "«Я жду тебя с трёх часов» → I've been waiting for you since three o'clock (не from three o'clock).",
   "«Я здесь уже неделю» → I've been here for a week (не I'm here already a week)."
  ],
@@ -981,7 +981,7 @@
  ],
  "sw":["have got: что у тебя есть, семья, болезнь, встречи · have (действие): breakfast, a shower, a break, fun, a look, trouble"],
  "ru":[
-  "«У меня есть…» — I have / I've got. «Я завтракаю» — I'm having breakfast (I'm eating breakfast тоже возможно, но с have звучит естественнее).",
+  "«У меня есть…» → I have / I've got. «Я завтракаю» → I'm having breakfast (I'm eating breakfast тоже можно, но с have естественнее).",
   "«У меня болит голова» → I have / I've got a headache (естественнее, чем My head is hurting).",
   "«Давай выпьем кофе» → Let's have a coffee (have звучит естественнее, чем drink)."
  ],
@@ -1160,7 +1160,7 @@
  "sw":["tomorrow","next week","this weekend","soon","Look!","Careful!"],
  "ru":[
   "«собираюсь» = going to. «Собирался, но не…» = was going to. «Сейчас упадёт!» (видно по ситуации) = is going to fall.",
-  "«Я собираюсь в Астану» → I'm going to Astana или I'm going to go to Astana (не I going to Astana — нужен am).",
+  "«Я собираюсь в Астану» → I'm going to Astana / I'm going to go to Astana (не I going to Astana: нужен am).",
   "«Ты будешь это есть?» (о намерении) → Are you going to eat that? (не Will you eat that? — это звучит как просьба «съешь, пожалуйста»)."
  ],
  "m":[
@@ -1993,7 +1993,7 @@
  ],
  "sw":["suggest","recommend","insist","demand","propose","essential","important","vital","necessary","if…should","should you…"],
  "ru":[
-  "«Он предложил мне пойти» → He suggested that I (should) go / He suggested going. Конструкция suggest me to go — ошибка!",
+  "«Он предложил мне пойти» → He suggested that I (should) go / He suggested going (не He suggested me to go).",
   "«Я настаиваю, чтобы ты пошёл» → I insist that you (should) go (не that you went / would go — русское «чтобы» + прошедшее здесь не работает)."
  ],
  "m":[
@@ -2109,7 +2109,7 @@
  ],
  "sw":["would","would have","wouldn't","I'd love to","I'd rather","I wouldn't…"],
  "ru":[
-  "would ≈ русская частица «бы»: «я бы позвонил» = I'd call / I would have called. would для привычек = «бывало».",
+  "would ≈ русская частица «бы»: «я бы позвонил» = I'd call / I would have called. А ещё would = «бывало» (привычка в прошлом).",
   "«Каждое лето мы ездили на море» (привычка) → we went / we used to go / we would go (не we were going — это «в тот момент ехали»)."
  ],
  "m":[
@@ -2288,7 +2288,7 @@
  "sw":["if","I wish","if only","if I were you","I'd…"],
  "ru":[
   "«Жаль, что я не знаю» = I wish I knew (по-английски — без отрицания, буквально «хотел бы я знать»). «На твоём месте я бы…» = If I were you, I'd…",
-  "«Если бы я жил в Алматы…» → If I lived in Almaty… — Past simple, хотя речь о настоящем (не If I live — это реальное условие: «если я буду жить»)."
+  "«Если бы я жил в Алматы…» → If I lived in Almaty… (не If I live). Речь о настоящем, а форма прошедшая: так видно, что на самом деле это не так."
  ],
  "m":[
   ["I wish I know the answer.","I wish I knew the answer.","После wish (о настоящем) — Past simple."],
@@ -2468,7 +2468,7 @@
  "sw":["by","is made of","was built in","is called","was born"],
  "ru":[
   "Русские конструкции «Здесь говорят по-английски», «Меня пригласили», «Дом построили в 1990» — в английском обычно пассив: English is spoken here; I was invited; The house was built in 1990.",
-  "«Билеты продаются онлайн» → Tickets are sold online (пассив). Но «Дверь открылась» (сама) → The door opened (не was opened): русское -ся не всегда = пассив.",
+  "«Билеты продаются онлайн» → Tickets are sold online (пассив). «Дверь открылась» (сама) → The door opened (не was opened): русское -ся — не всегда пассив.",
   "«Мне сказали…» → I was told… (не Me was told / Me told): в пассиве подлежащее — I, he, she, а не me, him, her."
  ],
  "m":[
@@ -2592,7 +2592,7 @@
  "ru":[
   "«Мне подарили / сказали / предложили» → I was given / told / offered. «Я родился» → I was born (не I born, не I am born).",
   "«Меня попросили подождать» → I was asked to wait (не It was asked me / Me asked to wait).",
-  "«Мы поженились» → We got married (не We married each other). We were married = «мы были женаты» (состояние)."
+  "«Мы поженились» → We got married (не We married each other). «Мы были женаты» (состояние) → We were married."
  ],
  "m":[
   ["I am born in 2004.","I was born in 2004.","Рождение — прошедшее: was born."],
@@ -3251,7 +3251,7 @@
  ],
  "sw":["want somebody to","ask somebody to","tell somebody to","advise somebody to","remind somebody to","warn somebody not to","allow somebody to","make somebody do","let somebody do"],
  "ru":[
-  "«Я хочу, чтобы ты пришёл» → I want you to come (НЕ I want that you come). «Заставил меня ждать» → made me wait (без to).",
+  "«Я хочу, чтобы ты пришёл» → I want you to come (не I want that you come). «Заставил меня ждать» → made me wait (без to).",
   "«Мама попросила, чтобы я позвонил» → Mum asked me to call (не asked me that I call).",
   "«Он не дал мне закончить» → He didn't let me finish (не didn't give me to finish)."
  ],
@@ -3659,7 +3659,7 @@
   "apologise to + кто-то + for + -ing: apologise to her for being late"
  ],
  "p":[
-  {"h":"Глагол + предлог + -ing","d":["Многие глаголы требуют своего предлога (approve of, decide against, dream of, insist on, succeed in). Если после такого глагола идёт действие, оно стоит в форме -ing.","Предлог не переводится дословно — запоминай глагол вместе с ним, как одно слово.","После предлога стоит слово (dream of a big house) или -ing (dream of becoming), но не to + глагол. В look forward to маленькое to — тоже предлог, поэтому look forward to seeing."],"e":[["Try to **concentrate on breathing** slowly.","Постарайся сосредоточиться на медленном дыхании."],["Don't **worry about making** mistakes.","Не переживай из-за ошибок."],["He **keeps on interrupting** me.","Он постоянно меня перебивает."]],"x":[[["Глагол + предлог",""],["Пример",""]],[["approve of (одобрять)",""],["My parents don't **approve of** me **working** at night.","Родители не одобряют, что я работаю по ночам."]],[["decide against (решить не)",""],["We **decided against buying** a car.","Мы решили не покупать машину."]],[["dream of (мечтать о)",""],["I **dream of becoming** a neurosurgeon.","Я мечтаю стать нейрохирургом."]],[["feel like (хотеться)",""],["I don't **feel like cooking** tonight.","Мне не хочется готовить сегодня."]],[["insist on (настаивать)",""],["She **insisted on paying** for dinner.","Она настояла на том, чтобы заплатить за ужин."]],[["look forward to (с нетерпением ждать)",""],["I'm **looking forward to starting** my internship.","С нетерпением жду начала стажировки."]],[["succeed in (преуспеть, суметь)",""],["Did you **succeed in finding** a flat?","Тебе удалось найти квартиру?"]],[["think of / about (думать о, подумывать)",""],["I'm **thinking of learning** German.","Я подумываю учить немецкий."]],[["talk about (говорить о)",""],["We **talked about going** to the mountains.","Мы говорили о поездке в горы."]]],"q":{"e":1,"o":["worry to make","worry about make"],"b":1,"x":"worry about, а после предлога — глагол с -ing: making."}},
+  {"h":"Глагол + предлог + -ing","d":["Многие глаголы требуют своего предлога (approve of, decide against, dream of, insist on, succeed in). Если после такого глагола идёт действие, оно стоит в форме -ing.","Предлог не переводится дословно — запоминай глагол вместе с ним, как одно слово.","После предлога стоит слово (dream of a big house) или -ing (dream of becoming), но не to + глагол. В look forward to маленькое to — тоже предлог, поэтому look forward to seeing."],"e":[["Try to **concentrate on breathing** slowly.","Постарайся сосредоточиться на медленном дыхании."],["Don't **worry about making** mistakes.","Не переживай из-за ошибок."],["He **keeps on interrupting** me.","Он постоянно меня перебивает."]],"x":[[["Глагол + предлог",""],["Пример",""]],[["approve of (одобрять)",""],["My parents don't **approve of** me **working** at night.","Родители не одобряют, что я работаю по ночам."]],[["decide against (решить не делать)",""],["We **decided against buying** a car.","Мы решили не покупать машину."]],[["dream of (мечтать о)",""],["I **dream of becoming** a neurosurgeon.","Я мечтаю стать нейрохирургом."]],[["feel like (хотеться)",""],["I don't **feel like cooking** tonight.","Мне не хочется готовить сегодня."]],[["insist on (настаивать)",""],["She **insisted on paying** for dinner.","Она настояла на том, чтобы заплатить за ужин."]],[["look forward to (с нетерпением ждать)",""],["I'm **looking forward to starting** my internship.","С нетерпением жду начала стажировки."]],[["succeed in (преуспеть, суметь)",""],["Did you **succeed in finding** a flat?","Тебе удалось найти квартиру?"]],[["think of / about (думать о, подумывать)",""],["I'm **thinking of learning** German.","Я подумываю учить немецкий."]],[["talk about (говорить о)",""],["We **talked about going** to the mountains.","Мы говорили о поездке в горы."]]],"q":{"e":1,"o":["worry to make","worry about make"],"b":1,"x":"worry about, а после предлога — глагол с -ing: making."}},
   {"h":"Глагол + кто-то + предлог + -ing","d":["Схема: глагол + кто-то + предлог + -ing. Тот, на кого направлено действие, стоит между глаголом и предлогом: accuse him of cheating, congratulate Asel on passing.","В пассиве этот человек становится подлежащим: He was accused of stealing."],"e":[["You can't **stop me (from) doing** what I want.","Ты не можешь помешать мне делать то, что я хочу."],["He accused me **of not telling** the truth.","Он обвинил меня в том, что я не сказал правду."],["He **was accused of stealing** a phone. (пассив)","Его обвинили в краже телефона."],["I **apologised to** my teacher **for being** late. (not apologised my teacher)","Я извинился перед преподавателем за опоздание."]],"x":[[["Глагол",""],["Пример",""]],[["accuse somebody of (обвинять)",""],["They **accused** him **of cheating**.","Его обвинили в списывании."]],[["congratulate somebody on (поздравлять с)",""],["We **congratulated** Asel **on passing** her exams.","Мы поздравили Асель со сдачей экзаменов."]],[["prevent / stop somebody from (помешать)",""],["The rain **prevented** us **from going** out.","Дождь помешал нам выйти."]],[["suspect somebody of (подозревать)",""],["Nobody **suspected** her **of lying**.","Никто не подозревал её во лжи."]],[["thank somebody for (благодарить за)",""],["I **thanked** the nurse **for helping** me.","Я поблагодарил медсестру за помощь."]]],"q":{"e":1,"o":["in not telling","to not tell"],"x":"«Обвинить в чём» — accuse of, дальше -ing: of not telling."}}
  ],
  "sw":["insist on","dream of","think of","feel like","succeed in","apologise for","accuse of","congratulate on","prevent from","thank for"],
@@ -4133,7 +4133,7 @@
  ],
  "sw":["advice","information","news","furniture","luggage","traffic","weather","work","travel","progress","permission","a piece of"],
  "ru":[
-  "Самые коварные: «советы» = advice, «новости» = news (is!), «информация» = information, «мебель» = furniture, «деньги» = money (is). «Поездка» = a trip, не a travel.",
+  "Самые коварные: «советы» = advice, «новости» = news (is!), «информация» = information, «мебель» = furniture, «деньги» = money (is). «Поездка» = a trip (не a travel).",
   "«Это хорошая новость» → That's good news (не That's a good news)."
  ],
  "m":[
@@ -4976,7 +4976,7 @@
  ],
  "sw":["there is / are, there was / were, there will be, there must be, there used to be · it is, it was, it's + adj + to"],
  "ru":[
-  "Русское «Есть / Был / Будет…» → There is / was / will be… «Это (факт)…» → It is… «Было много людей» → There were a lot of people (не It was a lot of people).",
+  "«Есть / был / будет…» → There is / was / will be… «Это (факт)…» → It is… «Было много людей» → There were a lot of people (не It was a lot of people).",
   "«В моей группе 12 студентов» → There are 12 students in my group (не In my group are 12 students).",
   "«Это далеко?» → Is it far? (не Is there far?): расстояние — через it."
  ],
@@ -5158,7 +5158,7 @@
  ],
  "sw":["much","many","a lot of","lots of","plenty of","little","a little","few","a few","very little","very few","too much","too many"],
  "ru":[
-  "«Немного» (есть) = a little / a few; «мало» (не хватает) = little / few. Один артикль a меняет настроение фразы!",
+  "«Немного» (есть) → a little / a few. «Мало» (не хватает) → little / few. Один артикль a меняет весь смысл!",
   "«Много работы / информации» → a lot of work / a lot of information (не many works / many informations).",
   "«Сколько это стоит?» → How much is it? (не How many is it?): про деньги — much."
  ],
@@ -5462,7 +5462,7 @@
  ],
  "sw":["who","that","which","what","whose","where"],
  "ru":[
-  "Русское «который / которая / которые» = who (люди) / which (вещи) / that (оба). «То, что…» = what. «Всё, что…» = everything that (не everything what).",
+  "«Который, которая, которые» → who (люди) / which (вещи) / that (оба). «То, что…» → what. «Всё, что…» → everything that (не everything what).",
   "«Кто хочет, может уйти» → Anyone who wants to can leave (не Who wants can leave).",
   "«Люди, которые опаздывают…» → People who are late… (не people who is late): глагол — как у слова people.",
   "Запятую перед who / that, как в русском, здесь не ставим: The man who called you… (не The man, who called you, …)."
@@ -5814,7 +5814,7 @@
  ],
  "sw":["boring / bored","interesting / interested","tiring / tired","exciting / excited","surprising / surprised","confusing / confused"],
  "ru":[
-  "Русское «мне скучно» → I'm bored (не I'm boring!). «Мне интересно» → I'm interested. «Я устал» → I'm tired.",
+  "«Мне скучно» → I'm bored (не I'm boring). «Мне интересно» → I'm interested. «Я устал» → I'm tired.",
   "«Я волнуюсь перед экзаменом» → I'm nervous / I'm worried (не I'm excited: excited — радостное ожидание, «жду не дождусь»)."
  ],
  "m":[
@@ -5874,7 +5874,7 @@
  ],
  "sw":["opinion → size → age → shape → colour → origin → material → noun · look / feel / sound / taste / smell + adj"],
  "ru":[
-  "«Ты выглядишь усталым» → You look tired (прилагательное, не tiredly). «Пахнет вкусно» → smells good (не well).",
+  "«Ты выглядишь усталым» → You look tired (прилагательное, не tiredly). «Пахнет вкусно» → smells good (не smells well).",
   "«Мне холодно» → I'm cold / I feel cold (не It's cold to me — в английском нет конструкции «мне + состояние»)."
  ],
  "m":[
@@ -5994,7 +5994,7 @@
  "sw":["good / well","fast","hard","late","early","hardly","hardly any","hardly ever","lately"],
  "ru":[
   "Ловушка: hardly ≠ «тяжело». «Я усердно работаю» = I work hard. «Я почти не работаю» = I hardly work.",
-  "«Я лёг поздно» → I went to bed late (не lately: lately = «в последнее время»).",
+  "«Я лёг поздно» → I went to bed late (не I went to bed lately: lately = «в последнее время»).",
   "«Я еле дышал» → I could hardly breathe (не I breathed hardly)."
  ],
  "m":[
@@ -6236,7 +6236,7 @@
  "sw":["-er","more","than","better","worse","further","farther"],
  "ru":[
   "Русское «дешевле / дороже» — одно слово. В английском для длинных прилагательных нужно два слова: more expensive (не expensiver).",
-  "«Он выше меня» → He's taller than me (не higher: о росте людей — tall; и не more tall).",
+  "«Он выше меня» → He's taller than me (не higher than me: о росте людей — tall; и не more tall).",
   "«Старше, чем я» → older than me (не older as me / older that me)."
  ],
  "m":[
@@ -6662,7 +6662,7 @@
  ],
  "sw":["even","not even","can't even","didn't even","even more","even better","even though","even if","even when"],
  "ru":[
-  "«Даже» = even. «Хотя» = even though / although. «Даже если» = even if (+ предложение), «даже для / даже в» = even + сущ.",
+  "«Даже» → even. «Хотя» → even though / although. «Даже если» → even if (+ предложение). «Даже для меня» → even for me.",
   "«Даже если пойдёт дождь» → even if it rains (не even if it will rain: о будущем после if — настоящее время)."
  ],
  "m":[
@@ -7195,7 +7195,7 @@
  ],
  "sw":["at 5","at night","at the weekend","on Monday","on 1 May","in June","in 2025","in summer","in 10 minutes","next / last / this / every"],
  "ru":[
-  "«Через 10 минут» = in 10 minutes (не after 10 minutes!). «В следующий понедельник» = next Monday (без on).",
+  "«Через 10 минут» → in 10 minutes (не after 10 minutes). «В следующий понедельник» → next Monday (без on).",
   "«В субботу утром» → on Saturday morning (не in Saturday morning).",
   "«Через неделю после операции» → a week after the operation (не in a week after the operation)."
  ],
@@ -7313,7 +7313,7 @@
  ],
  "sw":["in a room, in the water, in a city · at the door, at the stop, at the lights · on the wall, on the floor, on a page, on an island"],
  "ru":[
-  "Русское «на» не всегда = on: «на остановке» = at the bus stop, «на работе» = at work, «на улице» = in the street / outside. «В» не всегда = in: «в университете (учусь)» = at university.",
+  "Русское «на» — не всегда on, а «в» — не всегда in: «на остановке» = at the bus stop, «на работе» = at work, «на улице» = in the street / outside, «в университете» (учусь) = at university.",
   "«За столом» → at the table / at my desk (не behind the table).",
   "«На перекрёстке» → at the crossroads / at the junction (не on the crossroads)."
  ],
@@ -7376,7 +7376,7 @@
  ],
  "sw":["in a photo","in the sky","on the left","on the first floor","on the list","on the way","at the top","at the end","in the corner","at the corner"],
  "ru":[
-  "«На фото» = in the photo (не on). «На этаже» = on the floor. «На углу (улицы)» = at / on the corner, «в углу (комнаты)» = in the corner.",
+  "«На фото» = in the photo (не on the photo). «На этаже» = on the floor. «На углу (улицы)» = at / on the corner, «в углу (комнаты)» = in the corner.",
   "«Перед больницей» → in front of the hospital (не before the hospital — before говорят о времени).",
   "«На небе» → in the sky (не on the sky).",
   "«На первом этаже» → в BrE on the ground floor, в AmE on the first floor. Британский first floor — это наш второй этаж."
@@ -7441,7 +7441,7 @@
  ],
  "sw":["in bed","in hospital","at home","at work","at school","at a party","at Dana's","at the airport","in Almaty","on the bus","in a car"],
  "ru":[
-  "«На работе» = at work. «На вечеринке» = at a party. «В автобусе» = on the bus (не in). «В больнице (лежит)» = in hospital.",
+  "«На работе» = at work. «На вечеринке» = at a party. «В автобусе» = on the bus (не in the bus). «В больнице (лежит)» = in hospital.",
   "«Я у друга» / «я у врача» → I'm at my friend's / at the doctor's (не by my friend / by the doctor).",
   "«Встретимся в аэропорту / на вокзале» → at the airport / at the station (как точка встречи; не on the station)."
  ],
@@ -7505,7 +7505,7 @@
  "ru":[
   "«Приехать в Алматы» = arrive in Almaty (не arrive to). «Пойти домой» = go home (не go to home). «Сесть в автобус» = get on the bus.",
   "«Перевести на английский» → translate into English (не translate on English).",
-  "«Я был в Дубае» (ездил туда) → I've been to Dubai — to, потому что о поездке, а не о месте.",
+  "«Я был в Дубае» (ездил туда) → I've been to Dubai (to, потому что это поездка, а не место).",
   "«Войти в комнату» → enter the room / go into the room (не enter to the room, не enter in the room)."
  ],
  "m":[
@@ -7626,7 +7626,7 @@
  ],
  "sw":["by car","by bus","on foot","by card","in cash","by hand","by mistake","by chance","on purpose","by (автор)","with (инструмент)"],
  "ru":[
-  "«На автобусе» = by bus (вообще) / on the bus (конкретный). «Пешком» = on foot. «Картой» = by card. «Наличными» = in cash. «Случайно» = by chance.",
+  "«На автобусе» = by bus. «В том автобусе» = on the bus. «Пешком» = on foot. «Картой» = by card. «Наличными» = in cash. «Случайно» = by chance.",
   "«Выучить наизусть» → learn by heart (не learn by memory).",
   "«Связаться по телефону» → contact by phone / talk on the phone (не by the phone — это «рядом с телефоном»)."
  ],
@@ -7689,7 +7689,7 @@
  ],
  "sw":["reason for","need for","cause of","photo of","advantage of","increase in","solution to","answer to","invitation to","relationship with","difference between"],
  "ru":[
-  "Ловушки для русскоговорящих: «причина решения» = reason for (не reason of), «причина болезни» = cause of, «решение проблемы» = solution to (не of), «рост цен» = rise in prices, «ответ на вопрос» = answer to.",
+  "Ловушки для русскоговорящих: «причина решения» = reason for (не reason of), «причина болезни» = cause of, «решение проблемы» = solution to (не solution of), «рост цен» = rise in prices, «ответ на вопрос» = answer to.",
   "«Отношение к учёбе» → attitude to / towards studying (не relation to studying).",
   "«Приглашение на свадьбу» → an invitation to the wedding (не invitation on the wedding)."
  ],
@@ -7750,7 +7750,7 @@
  ],
  "sw":["nice of","kind to","angry with","angry about","nervous about","pleased with","surprised at / by","impressed by","fed up with","tired of","sorry about","sorry for","feel sorry for"],
  "ru":[
-  "«Злиться НА кого-то» = angry with somebody (не on). «Добр КО мне» = kind to me (не with). «Надоело» = tired of (tired of waiting), но «устал от» физически = tired from (tired from the trip). «Жаль его» = I feel sorry for him.",
+  "«Злиться НА кого-то» = angry with somebody (не angry on). «Добр КО мне» = kind to me (не kind with me). «Надоело» = tired of (tired of waiting). «Устал от» (физически) = tired from (tired from the trip). «Жаль его» = I feel sorry for him.",
   "«Это мило с твоей стороны» → That's nice of you (не nice from your side).",
   "«Я рад за тебя» → I'm happy for you (не happy about you)."
  ],
@@ -7810,7 +7810,7 @@
  ],
  "sw":["afraid of","proud of","aware of","full of","good at","married to","similar to","different from","interested in","keen on","dependent on","famous for","responsible for"],
  "ru":[
-  "Ловушки: «хорош В чём-то» = good at (не in), «женат НА» = married to (не with / on), «похож НА» = similar to, «отличается ОТ» = different from, «зависит ОТ» = dependent on (глагол: depend on).",
+  "Ловушки: «хорош В чём-то» = good at (не good in), «женат НА» = married to (не married with), «похож НА» = similar to, «отличается ОТ» = different from, «зависит ОТ» = dependent on (глагол: depend on).",
   "«Я горжусь тобой» (твор. падеж) → I'm proud of you (не proud with you).",
   "«Я боюсь собак» → I'm afraid of dogs (не I afraid dogs / afraid from dogs)."
  ],
@@ -8057,7 +8057,7 @@
  ],
  "sw":["accuse of","approve of","die of","consist of","pay for","thank for","blame for","blame on","suffer from","protect from","depend on","rely on","congratulate on"],
  "ru":[
-  "Ловушки: «зависеть ОТ» = depend ON (не from), «состоять ИЗ» = consist OF (не from), «страдать ОТ» = suffer FROM, «поздравить С» = congratulate ON.",
+  "Ловушки: «зависеть ОТ» = depend on (не depend from), «состоять ИЗ» = consist of (не consist from), «страдать ОТ» = suffer from, «поздравить С» = congratulate on.",
   "«Его обвинили в краже» → He was accused of theft (не accused in theft).",
   "«Извини за опоздание» → Sorry I'm late / I apologise for being late (не apologise for late).",
   "«Поздравляю с Новым годом!» → Happy New Year! (не I congratulate you on New Year: congratulate on — об успехах и личных событиях, например о свадьбе)."
@@ -8773,7 +8773,7 @@
  "sw":["always","now","already","yet","since","for","ago","yesterday","when","while","by the time"],
  "ru":[
   "В русском одно настоящее и одно прошедшее, в английском — по четыре. Смотри не на перевод, а на смысл: процесс? результат? длительность?",
-  "«Я видел этот фильм» (опыт, без «когда») → I've seen this film (в BrE не I saw this film; в разговорном AmE так тоже говорят).",
+  "«Я видел этот фильм» (опыт, а когда — не важно) → I've seen this film (в BrE не I saw this film; в разговорном AmE так тоже говорят).",
   "«Вчера я написал эссе» → I wrote the essay yesterday (не I have written it yesterday)."
  ],
  "m":[

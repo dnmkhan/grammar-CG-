@@ -79,7 +79,7 @@
 = Во сколько ты добрался домой?
 > Үйге нешеде жеттің?
 = «Пойти домой» = go home (без to!). «Лежать в больнице» = be in hospital (британский; в американском — in the hospital).
-> «Үйге бару» = go home: бізде «-ге» бар, ал мұнда to жоқ. «Ауруханада жату» = be in hospital (британдықтар), америкалықтар — in the hospital.
+> «Үйге бару» = go home (бізде «-ге» бар, ал мұнда to жоқ). «Ауруханада жату» = be in hospital (америкалықтар in the hospital дейді).
 = «На работе» → at work (не on work / in the work). «После работы» → after work.
 > «Жұмыста» → at work (on work / in the work емес). «Жұмыстан кейін» → after work.
 = go home — без to и без the.

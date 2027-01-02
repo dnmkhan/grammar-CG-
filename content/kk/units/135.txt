@@ -76,8 +76,8 @@
 > Студенттер көбіне кеспемен күн көреді.
 = Я поздравил её со сдачей экзаменов.
 > Оны емтихандарынан өтуімен құттықтадым.
-= Ловушки: «зависеть ОТ» = depend ON (не from), «состоять ИЗ» = consist OF (не from), «страдать ОТ» = suffer FROM, «поздравить С» = congratulate ON.
-> Мына үшеуінде жалғауға сенбе: «плазмаДАН тұрады» = consist OF (from емес), «жеңісіңМЕН» = congratulate ON (with емес), «ауа райыНА байланысты» = depend ON (to емес). Ал «аурудАН қиналу» = suffer FROM, мұнысы дәл келеді.
+= Ловушки: «зависеть ОТ» = depend on (не depend from), «состоять ИЗ» = consist of (не consist from), «страдать ОТ» = suffer from, «поздравить С» = congratulate on.
+> Мына үшеуінде жалғауға сенбе: «плазмаДАН тұрады» = consist of (consist from емес), «жеңісіңМЕН» = congratulate on (congratulate with емес), «ауа райыНА байланысты» = depend on (depend to емес). «АурудАН қиналу» = suffer from (мұнысы дәл келеді).
 = «Его обвинили в краже» → He was accused of theft (не accused in theft).
 > «Оны ұрлық жасады деп айыптады» → He was accused of theft (accused in theft емес).
 = «Извини за опоздание» → Sorry I'm late / I apologise for being late (не apologise for late).
