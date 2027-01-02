@@ -32,7 +32,7 @@
 > Көп күттің бе?
 = Повторяющиеся действия в течение периода
 > Содан бері қайта-қайта
-= Действие повторялось много раз и продолжается до сейчас.
+= Действие повторялось много раз и продолжается до сих пор.
 > Бұрын бастадың, содан бері қайта-қайта істеп жүрсің, әлі қойған жоқсың.
 = Он играет на гитаре с десяти лет.
 > Ол он жасынан бері гитара тартады.
@@ -46,7 +46,7 @@
 > Белгісі — «бері» деген сөз. «40 минуттан бері күтіп тұрмын» десең, have been -ing керек.
 = Present continuous — сейчас
 > Present continuous — қазір
-= Present perfect continuous — до сейчас
+= Present perfect continuous — до сих пор
 > Present perfect continuous — содан бері
 = Не мешай. Я занимаюсь.
 > Мазамды алма. Сабақ оқып отырмын.
@@ -62,9 +62,9 @@
 > «Соңғы кезде ұйқым болмай жүр» → I haven't been sleeping well lately (I don't sleep well lately емес).
 = «Я звоню тебе уже целый час!» → I've been calling you for an hour! (не I call you an hour).
 > «Саған бір сағаттан бері звондап жатырмын!» → I've been calling you for an hour! (I call you an hour емес).
-= Как долго (до сейчас) → Present perfect continuous.
+= Как долго (до этой минуты) → Present perfect continuous.
 > «Екі сағаттан бері» деп тұр → Present perfect continuous.
-= how long + до сейчас.
+= how long + до сих пор.
 > «Қанша уақыттан бері?» десең, have been + -ing керек.
 = Видишь «уже + время» в русском настоящем («учу уже 2 года») — это сигнал для have been + -ing.
 > Қазақша «бері» десең («екі жылдан бері оқып жүрмін»), көбіне have been + -ing керек.
@@ -82,11 +82,11 @@
 > Қазір жүгіріп бара жатқан жоқ, тек ентігіп тұр → have been running.
 = После been нужна форма с -ing: running.
 > been тұр ғой, -ing қос: running.
-= since 9 o'clock — ожидание началось в прошлом и идёт до сейчас → have been waiting.
+= since 9 o'clock — ожидание началось в прошлом и идёт до сих пор → have been waiting.
 > since 9 o'clock — «тоғыздан бері». Күтіп отыр, әлі кірген жоқ → have been waiting.
 = Present continuous не сочетается с since; нужно have been waiting.
 > am waiting — тек қазір, since-пен бірге жүрмейді. Мұнда have been waiting керек.
-= since + до сейчас → have been waiting.
+= since + до сих пор → have been waiting.
 > «Тоғыздан бері» → have been waiting.
 = How long + процесс, который ещё идёт → How long has it been raining?
 > «Қанша уақыттан бері жауып тұр?» Әлі басылған жоқ → How long has it been raining?
@@ -94,13 +94,13 @@
 > How long is it raining? деп айтпайды. Present perfect continuous керек.
 = it — единственное число → has.
 > it болса, has.
-= recently + длительный процесс до сейчас → hasn't been sleeping. Можно и hasn't slept (Present perfect simple).
+= recently + длительный процесс до этой минуты → hasn't been sleeping. Можно и hasn't slept (Present perfect simple).
 > «Соңғы кезде ұйқысы болмай жүр» → hasn't been sleeping. hasn't slept десең де болады (Present perfect simple).
-= recently охватывает период до сейчас → hasn't been sleeping.
+= recently охватывает период до этой минуты → hasn't been sleeping.
 > recently — «соңғы кезде», қазірге дейін → hasn't been sleeping.
 = После been нужна форма с -ing: sleeping.
 > been тұр ғой, -ing қос: sleeping.
-= for five years — как долго до сейчас → have been learning.
+= for five years — как долго до этой минуты → have been learning.
 > for five years — «бес жылдан бері үйреніп жүрмін» → have been learning.
 = learn — Present simple не говорит «уже пять лет».
 > I learn — «жалпы үйренемін». «Бес жылдан бері» десең, ол келмейді.
@@ -122,33 +122,33 @@
 > have been waiting керек. Тағы for қалып қойды: «сені күту» — wait for you.
 = Как долго ты здесь работаешь?
 > Мұнда қанша уақыттан бері жұмыс істейсің?
-= Как долго — с прошлого до сейчас → How long have you been working here? (или have you worked).
+= Как долго — с прошлого и до сих пор → How long have you been working here? (или have you worked).
 > «Қанша уақыттан бері?» → How long have you been working here? (have you worked десең де болады).
-= Present simple не передаёт «с прошлого до сейчас».
+= Present simple не передаёт «с прошлого и до сих пор».
 > do you work — «жалпы істейсің бе?». «Қанша уақыттан бері» десең, ол келмейді.
 = Present continuous тут не подходит → have you been working.
 > are you working — тек қазір. Мұнда have you been working керек.
 = Он учится в университете с 2022 года.
 > Ол (he) 2022 жылдан бері университетте оқиды.
-= since 2022 — начало в прошлом, учёба идёт до сейчас → has been studying.
+= since 2022 — начало в прошлом, учёба идёт до сих пор → has been studying.
 > 2022 жылы бастады, әлі оқып жүр → has been studying.
 = С since нужен Present perfect, а не Present simple.
 > since тұрса, Present simple емес, Present perfect керек.
-= since + до сейчас → has been studying.
+= since + до сих пор → has been studying.
 > since — «содан бері» → has been studying.
 = since 2020, и ситуация продолжается → Present perfect: have been living / have lived.
 > 2020 жылдан бері тұрып жатыр, көшкен жоқ → Present perfect: have been living / have lived.
-= all morning — процесс шёл до сейчас, а усталость — его след → I've been working.
+= all morning — процесс шёл до этой минуты, а усталость — его след → I've been working.
 > Таңертеңнен бері жұмыс істеген, содан шаршаған → I've been working.
-= Present continuous не охватывает всё утро до сейчас; нужно I've been working.
+= Present continuous не охватывает всё утро до этой минуты; нужно I've been working.
 > I'm working — тек қазір. Таңертеңнен бергісін айтсаң, I've been working.
 = После been нужна форма с -ing: working.
 > been тұр ғой, -ing қос: working.
-= since 7 a.m. и усталость — процесс шёл до сейчас → have been checking.
+= since 7 a.m. и усталость — процесс шёл до этой минуты → have been checking.
 > Таңғы жетіден бері қарап отыр, содан шаршаған → have been checking.
 = Present continuous не сочетается с since: нужно have been checking.
 > since тұрса, am checking келмейді: have been checking.
-= Present simple не передаёт процесс «с 7 утра до сейчас».
+= Present simple не передаёт процесс «с 7 утра и до сих пор».
 > I check — «жалпы қараймын». «Таңғы жетіден бері» десең, ол келмейді.
 = for six months — процесс начался в прошлом и продолжается → has been learning.
 > for six months — «алты айдан бері үйреніп жүр» → has been learning.
@@ -168,15 +168,15 @@
 > Бұл таблеткаларды қанша уақыттан бері ішіп жүрсіз?
 = Действие началось в прошлом и продолжается сейчас («как долго») → How long have you been + V-ing?
 > Бұрын бастаған, әлі ішіп жүр → How long have you been + V-ing?
-= «Как долго» до сейчас → have been taking, а не Present simple.
+= «Как долго» до этой минуты → have been taking, а не Present simple.
 > «Қанша уақыттан бері» десең, Present simple емес, have been taking.
-= Present continuous не говорит о длительности до сейчас → have been taking.
+= Present continuous не говорит о длительности до этой минуты → have been taking.
 > are you taking — тек қазір. «Қанша уақыттан бері» болса, have been taking.
 = После been нужен глагол с -ing: taking.
 > been тұр ғой, -ing қос: taking.
-= Процесс шёл до сейчас, видны последствия (устал) → has been + V-ing: has been working.
+= Процесс шёл до этой минуты, видны последствия (устал) → has been + V-ing: has been working.
 > Түні бойы жұмыс істеген, содан қатты шаршаған → has been + V-ing: has been working.
-= Нужна связь «работал до сейчас» → has been working.
+= Нужна связь «работал до этой минуты» → has been working.
 > is working — «қазір істеп жатыр». Ал ол түні бойы істеген → has been working.
 = He → has, а не have.
 > He болса, have емес, has.
@@ -200,7 +200,7 @@
 > баяғыда бітті
 = длилось до этого момента
 > осы уақытқа дейін созылды
-= have been + -ing: действие тянулось до сейчас.
+= have been + -ing: действие тянулось до сих пор.
 > have been + -ing: содан бері, осы уақытқа дейін.
 = have been waiting — процесс дошёл до настоящего момента, а не закончился давно.
 > have been waiting — баяғыда біткен жоқ, осы уақытқа дейін күтіп тұр.

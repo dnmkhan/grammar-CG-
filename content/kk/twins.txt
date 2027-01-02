@@ -274,7 +274,7 @@
 > Жаңалық айтып тұр: ноутбук қазір істемейді → has + V3: broken.
 = Опыт за всю жизнь → Have you ever + V3: ridden.
 > «Атқа мініп көрдің бе?» → Have you ever + V3: ridden.
-= recently — период до сейчас → haven't called.
+= recently — период до этой минуты → haven't called.
 > recently — «соңғы кезде», қазірге дейін → haven't called.
 = Опыт (twice): была и вернулась → has been to.
 > Екі рет барып келген → has been to.
@@ -300,17 +300,17 @@
 > «Болған кезі бар ма?» деп сұрап тұрсың → Have you ever + V3: broken.
 = Вопрос об опыте → Have you ever + V3: given.
 > «Қан тапсырып көрдің бе?» → Have you ever + V3: given.
-= so far — сколько сделано до сейчас → has written.
+= so far — сколько сделано до сих пор → has written.
 > so far — «әзірге»: осы уақытқа дейін үш кітап жазыпты → has written.
 = Видны следы недавнего процесса → Have you been crying?
 > Көзің қызарып тұр, жаңа ғана жылағансың → Have you been crying?
-= since lunch — с тех пор и до сейчас → has been studying.
+= since lunch — с тех пор и до сих пор → has been studying.
 > since lunch — «түскі астан бері», әлі оқып отыр → has been studying.
 = How long + процесс, который ещё идёт → has she been crying.
 > «Қанша уақыттан бері жылап жатыр?» Әлі қойған жоқ → has she been crying.
-= lately — период до сейчас → haven't been feeling (можно и haven't felt).
+= lately — период до этой минуты → haven't been feeling (можно и haven't felt).
 > lately — «соңғы кезде», қазірге дейін → haven't been feeling (haven't felt десең де болады).
-= for two hours — сколько длится до сейчас → have been driving.
+= for two hours — сколько длится до сих пор → have been driving.
 > Екі сағаттан бері жолда, әлі жеткен жоқ → have been driving.
 = Запах — след недавнего процесса → Have you been smoking?
 > Темекі иісі шығып тұр, жаңа ғана шеккен → Have you been smoking?
@@ -320,17 +320,17 @@
 > «Бес жылдан бері», әлі үйреніп жүр → has been learning.
 = Как долго ты учишь английский?
 > Ағылшынды қанша уақыттан бері үйреніп жүрсің?
-= «Как долго» до сейчас → have you been learning.
+= «Как долго» до этой минуты → have you been learning.
 > «Қанша уақыттан бері?» → have you been learning.
 = Мой брат работает здесь с мая.
 > Ағам мамырдан бері осында жұмыс істейді.
-= since May — началось в прошлом и идёт до сейчас → has been working.
+= since May — началось в прошлом и идёт до сих пор → has been working.
 > Мамырда бастаған, әлі істеп жүр → has been working.
 = since he was ten, и играет до сих пор → has been playing.
 > Он жасынан бері тартады, әлі қойған жоқ → has been playing.
-= since 8 a.m. — процесс шёл до сейчас, боль — его след → have been sitting.
+= since 8 a.m. — процесс шёл до этой минуты, боль — его след → have been sitting.
 > Таңғы сегізден бері отыр, содан арқасы ауырып тұр → have been sitting.
-= since early morning — процесс до сейчас → has been working.
+= since early morning — процесс до этой минуты → has been working.
 > Таңертеңнен бері тынбай жұмыс істеп жүр → has been working.
 = for three weeks, и ещё ищем → have been looking.
 > for three weeks — «үш аптадан бері». Іздеп жүр, әлі тапқан жоқ → have been looking.
@@ -342,7 +342,7 @@
 > Қанша уақыттан бері темекі шегесіз?
 = Началось в прошлом и продолжается → How long have you been smoking?
 > Бұрын бастаған, әлі тастаған жоқ → How long have you been smoking?
-= Процесс шёл до сейчас → have been + -ing: walking.
+= Процесс шёл до этой минуты → have been + -ing: walking.
 > Күні бойы аяғынан тік тұрған → have been + -ing: walking.
 = all day, и дело не закончено — важен процесс → have been painting.
 > Күні бойы бояп жатыр, әлі бітпеген → have been painting.
@@ -376,17 +376,17 @@
 > Таңнан бері звондап отыр, ешкім алмай жатыр → have been trying.
 = ten … so far — сколько уже → has seen.
 > Он науқас қарап үлгерген, санап тұр → has seen.
-= how long + be до сейчас → has your brother been.
+= how long + be до сих пор → has your brother been.
 > «Ағаң қашаннан бері дәрігер?» деп сұрап тұр → has your brother been.
 = for ten years, и сейчас здесь → has been.
 > Кафе он жылдан бері осында, әлі тұр → has been.
 = Отрицание + since: сколько уже этого нет → hasn't eaten.
 > Қаңтардан бері аузына ет алған жоқ → hasn't eaten.
-= always до сейчас; want — глагол состояния → has always wanted.
+= always до сих пор; want — глагол состояния → has always wanted.
 > Бұрыннан хирург болғысы келеді, әлі де солай. always тұрса, -ing жоқ → has always wanted.
 = Боль началась раньше и есть сейчас → How long have you had…?
 > Басың әлі ауырып тұр, қашаннан бері екенін сұрап тұр → How long have you had…?
-= for ten years — до сейчас → have been.
+= for ten years — до сих пор → have been.
 > Он жылдан бері дос, әлі де дос → have been.
 = Он водит машину с восемнадцати лет.
 > Ол (he) он сегіз жасынан бері көлік айдайды.
@@ -394,19 +394,19 @@
 > Он сегізінде бастаған, әлі айдап жүр → has been driving since.
 = Как давно у тебя эта собака?
 > Бұл ит сенде қашаннан бері?
-= have = «иметь», с прошлого до сейчас → have you had.
+= have = «иметь», с прошлого и до сих пор → have you had.
 > Ит әлі сенде. «Менде бар» деген have-ке -ing қоспаймыз → have you had.
 = Я не ел мяса уже месяц.
 > Ет жемегеніме бір ай болды.
 = Отрицание + for: сколько прошло с последнего раза → haven't eaten.
 > Бір айдан бері жеген жоқсың → haven't eaten.
-= Как долго до сейчас; know — состояние → has he known.
+= Как долго до этой минуты; know — состояние → has he known.
 > «Қашаннан бері таниды?» деп сұрап тұр. know-ға -ing қоспаймыз → has he known.
 = since Friday, и болеет до сих пор → has been.
 > Жұмадан бері ауырып жүр, әлі жазылған жоқ → has been.
 = Проблема есть и сейчас; спрашиваем, как долго → have you had.
 > Тізең әлі мазалап жүр, қашаннан бері екенін сұрап тұр → have you had.
-= since + отрицание: солнца не было до сейчас → haven't seen.
+= since + отрицание: солнца не было до сих пор → haven't seen.
 > Дүйсенбіден бері күн бір шыққан жоқ → haven't seen.
 = Они женаты два года.
 > Олар екі жылдан бері ерлі-зайыпты.
@@ -428,11 +428,11 @@
 > «Ата-анамды көрмегеніме екі ай болды» → It's two months since…
 = days — длительность («уже несколько дней») → for days.
 > «Бірнеше күннен бері»: қанша уақыт екені → for days.
-= Сколько это длится до сейчас (have you had) → How long.
+= Сколько это длится до сих пор (have you had) → How long.
 > «Бөртпе шыққанына қанша болды?» деп сұрап тұр, әлі кеткен жоқ → How long.
 = Я ношу очки со школы.
 > Мектептен бері көзілдірік тағып жүрмін.
-= Момент начала и до сейчас → Present perfect + since.
+= Момент начала и до сих пор → Present perfect + since.
 > Мектептен бері тағасың, әлі де солай → Present perfect + since.
 = Когда вы познакомились?
 > Қашан таныстыңдар?
@@ -446,7 +446,7 @@
 > Алты ай — қанша уақыт екені → for.
 = How long were you a student? (ты всё ещё студент)
 > How long were you a student? (сен әлі студентсің)
-= Ты и сейчас студент: «как долго до сейчас» → have you been.
+= Ты и сейчас студент: «как долго до этой минуты» → have you been.
 > Әлі студентсің ғой → have you been. were десең, бітіріп кеткен болып шығасың.
 = После since может стоять целое предложение — точка начала.
 > «Темекіні тастағаннан бері»: қай кезден бері екені → since. Артынан бүтін сөйлем келе береді.
@@ -458,7 +458,7 @@
 > «Бастауышта оқып жүргеннен бері»: қай кезден бері екені → since.
 = У меня болит голова уже два дня.
 > Екі күннен бері басым ауырып жүр.
-= Сколько длится до сейчас → Present perfect + for.
+= Сколько длится до сих пор → Present perfect + for.
 > Екі күннен бері ауырып жүр, әлі қойған жоқ → have had + for.
 = Человек из прошлого, его жизнь закончилась → Past simple: was, wrote.
 > Моцарт баяғыда өмірден өткен → Past simple: was, wrote.
@@ -534,13 +534,13 @@
 > ever деп бүкіл өмірін сұрап тұр → Have you ever seen.
 = at seven — точный момент, который уже прошёл → sent.
 > Таңғы жетіде деп дәл айтып тұр, ол уақыт өтіп кетті → sent.
-= so far this week — период до сейчас → have had.
+= so far this week — период до этой минуты → have had.
 > so far this week — «осы аптада әзірге», апта бітпеді → have had.
 = last night — законченное время → lost.
 > Кеше түнде жоғалтқан, ол түн өтіп кетті → lost.
 = ago — законченное время → started.
 > ago — «бұрын», have-мен бірге жүрмейді → started.
-= so far this year — до сейчас → have had.
+= so far this year — до сих пор → have had.
 > so far this year — «биыл әзірге», жыл әлі бітпеді → have had.
 = Ушла раньше, чем я позвонил → had already left.
 > Сен звондағанша кеңседен шығып кетіпті → had already left.
@@ -980,7 +980,7 @@
 > Жара жазылғанда таңғышты шешемін.
 = После when о будущем — Present simple или Present perfect: when the wound heals.
 > «Жазылғанда» → Present simple не Present perfect: when the wound heals.
-= since + до сейчас → Present perfect, а у can его нет → hasn't been able to.
+= since + до сих пор → Present perfect, а у can его нет → hasn't been able to.
 > «Аяғы сынғалы бері» әлі солай → Present perfect. can оған сыймайды → hasn't been able to.
 = Удалось в одной конкретной ситуации → were able to / managed to, не could.
 > Лифт тұрып қалды, бірақ сол жолы есікті ашып шықты → were able to / managed to. could емес.
@@ -5760,7 +5760,7 @@
 > have тұрса, 3-форма: drive – drove – driven.
 = Be quiet! — ребёнок спит прямо сейчас → is sleeping.
 > Be quiet! деп тұр, бала дәл қазір ұйықтап жатыр → is sleeping.
-= since 2010 — период до сейчас → has worked или has been working.
+= since 2010 — период до этой минуты → has worked или has been working.
 > since 2010 — «2010 жылдан бері», әлі істеп жүр → has worked немесе has been working.
 = Боль прошла раньше приезда скорой → Past perfect: had already stopped.
 > Жедел жәрдем келгенше, ауырғаны басылып қалған → Past perfect: had already stopped.
@@ -5780,17 +5780,17 @@
 > Оның (her) көзі қызыл, өйткені жылаған.
 = Следы недавнего процесса видны сейчас → has been crying.
 > Жаңа ғана жылаған, көзінен көрініп тұр → has been crying.
-= since nine — период до сейчас → have been waiting.
+= since nine — период до этой минуты → have been waiting.
 > since nine — «тоғыздан бері», әлі күтіп отыр → have been waiting.
 = last month — законченное время → Past simple: moved.
 > last month — «өткен айда», ол ай бітіп кетті → Past simple: moved.
-= since early morning — дождь начался утром и тянется до сейчас → has been raining.
+= since early morning — дождь начался утром и тянется до сих пор → has been raining.
 > Таң атқалы жауып тұр, әлі басылған жоқ (since early morning) → has been raining.
 = Был за рулём в момент сообщения, процесс → was driving.
 > Хабарлама келгенде, көлік айдап келе жатқан → was driving.
 = Мы никогда не ели суши.
 > Біз ешқашан суши жеген емеспіз.
-= Опыт за всю жизнь до сейчас → Present perfect: have never eaten.
+= Опыт за всю жизнь до этой минуты → Present perfect: have never eaten.
 > Осы күнге дейін бір рет те жемеген → Present perfect: have never eaten.
 = Автобус идёт по расписанию → Present simple: leaves.
 > Автобус кестемен жүреді → Present simple: leaves.

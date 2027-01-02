@@ -51,9 +51,9 @@ def cq_audit():
                 en = re.match(r"([A-Za-z]+)\b[^А-Яа-яЁё«]*[.!?]\s+([А-Яа-яЁё]+)", c['q'])
                 if en and en.group(2).lower() in RU_SUBJ and en.group(1).lower() in EN_SUBJ and EN_SUBJ[en.group(1).lower()] != en.group(2).lower():
                     out.append(f"u-{u['id']} cq[{i}]: «{en.group(1)}» in English, «{en.group(2)}» in the question")
-    # 132: prepositions are separate short chips, not one glued line (#107)
-    sw132 = next(u['sw'] for u in json.load(open(os.path.join(ROOT, 'data', 'units.json'), encoding='utf-8')) if u['id'] == '132')
-    if len(sw132) < 2 or any('·' in s or len(s) > 30 for s in sw132): out.append(f'u-132 sw: glued chips {sw132}')
+    # signal words are separate short chips, not one glued line (#107); «Continuous:» names the group after it
+    for u in json.load(open(os.path.join(ROOT, 'data', 'units.json'), encoding='utf-8')):
+        if any('·' in s or len(s) > 30 for s in u['sw']) or u['sw'] and (len(u['sw']) < 2 or u['sw'][-1].endswith(':')): out.append(f"u-{u['id']} sw: glued chips {u['sw']}")
     # hint chips explain in Russian: no English glosses like «discuss (no prep)» or «have (action)» (#117)
     for u in json.load(open(os.path.join(ROOT, 'data', 'units.json'), encoding='utf-8')):
         for s in u['sw']:
@@ -172,7 +172,7 @@ async def main():
         await pg.click('.rl-b')
         await pg.wait_for_selector('#rdrawer:not([hidden])')
         rd = await pg.evaluate("""() => { const q = s => document.querySelectorAll('#rdrawer ' + s).length;
-          return {dg: q('.dg'), fx: q('[data-s=form] .fx-row'), cases: q('.ac'), sw: q('[data-s=sw]'), ru: q('[data-s=ru]'), ms: q('[data-s=mist] .spk')}; }""")
+          return {dg: q('.dgw'), fx: q('[data-s=form] .fx-row'), cases: q('.ac'), sw: q('[data-s=sw]'), ru: q('[data-s=ru]'), ms: q('[data-s=mist] .spk')}; }""")
         assert all(rd.values()), f"Rule window: something is missing {rd}"
         await pg.click('#rdrawer [data-rfull]')
         await pg.wait_for_selector('#lesson, #rule')

@@ -1,6 +1,6 @@
 = Настоящие времена
 > Қазір
-= Три главных настоящих времени. Present simple — факты и привычки (как обычно). Present continuous — что происходит сейчас или временно. Present perfect — связь прошлого с настоящим: результат, опыт, период до сейчас.
+= Три главных настоящих времени. Present simple — факты и привычки (как обычно). Present continuous — что происходит сейчас или временно. Present perfect — связь прошлого с настоящим: результат, опыт, период до этой минуты.
 > Ең керегі үшеу. «Күнде жаяу барамын» — Present simple. «Қазір жүріп келе жатырмын» немесе «әзірше солай» — Present continuous. Бұрын болды, бірақ қазірге дейін ізі бар — Present perfect: «жоғалтып алдым», «көргенмін», «мамырдан бері».
 = Я обычно хожу в клинику пешком.
 > Клиникаға көбіне жаяу барамын.
@@ -24,11 +24,11 @@
 > қазір, уақытша, жоспар
 = Я сейчас работаю.
 > Қазір жұмыс істеп жатырмын.
-= результат сейчас, опыт, до сейчас
+= результат сейчас, опыт, до сих пор
 > ізі қазір бар, басынан өткен, осы күнге дейін
 = Я работаю здесь с мая.
 > Мұнда мамырдан бері жұмыс істеймін.
-= процесс до сейчас (как долго)
+= процесс до этой минуты (как долго)
 > әлі істеп жатыр (қанша уақыт)
 = Я работаю весь день.
 > Күні бойы жұмыс істеп жатырмын.
@@ -92,7 +92,7 @@
 > «Бұл киноны көргенмін» (қашан екенін айтпадың) → I've seen this film. Британдықтар мұнда I saw this film демейді, ал америкалықтар ауызекіде айта береді.
 = «Вчера я написал эссе» → I wrote the essay yesterday (не I have written it yesterday).
 > «Кеше эссе жаздым» → I wrote the essay yesterday (I have written it yesterday емес).
-= Состояние + до сейчас → Present perfect.
+= Состояние + до сих пор → Present perfect.
 > Көптен бері таниды, әлі де таниды → Present perfect.
 = Раньше другого прошлого → Past perfect.
 > Екеуі де бұрын, бірақ бұл одан да бұрын → Past perfect.
@@ -112,11 +112,11 @@
 > sings — «ән айтады» (жалпы). Listen! болса, дәл қазір: is singing.
 = Пропущен is: Present continuous = be + -ing.
 > is қалып қойды: Present continuous = be + -ing.
-= Период до сейчас (for three years) → have lived или have been living. Present simple тут нельзя.
+= Период до сих пор (for three years) → have lived или have been living. Present simple тут нельзя.
 > Үш жылдан бері тұрады, әлі де тұрып жатыр (for three years) → have lived немесе have been living. Мұнда Present simple болмайды.
-= По-русски «живу три года», но период до сейчас → have lived.
+= По-русски «живу три года», но период до этой минуты → have lived.
 > «Үш жылдан бері тұрамын» дейміз ғой, бірақ ағылшынға live аз. Осы күнге дейін болса → have lived.
-= Continuous без perfect не показывает «до сейчас»: have been living.
+= Continuous без perfect не показывает «до сих пор»: have been living.
 > am living «бері»-ні көрсете алмайды. Дұрысы: have been living.
 = Фильм начался раньше нашего прихода (тоже прошлое) → Past perfect: had + V3; already — между had и V3.
 > Біз келдік, ал кино одан да бұрын басталып кеткен → Past perfect: had + V3. already had пен V3-тің ортасында.
@@ -148,7 +148,7 @@
 > Астанада екі жыл тұрдым, сосын көшіп кеттім.
 = Период закончился (потом переехал) → Past simple: lived for two years. Present perfect здесь нельзя.
 > Тұрды, болды, көшіп кетті → Past simple: lived for two years. Present perfect мұнда келмейді.
-= have lived — период до сейчас; он закончился → lived.
+= have lived — период до этой минуты; он закончился → lived.
 > have lived десең, әлі сонда тұрып жатқандай шығады. Көшіп кеткен → lived.
 = Past perfect не нужен: события идут по порядку → lived.
 > Алдымен тұрды, сосын көшті, бәрі ретімен. had керек емес → lived.
@@ -160,7 +160,7 @@
 > is қалып қойды: «шаршап тұр» = is tired.
 = is running — бежит сейчас; а бег уже закончился → has been running.
 > is running — «қазір жүгіріп бара жатыр». Ал ол тоқтап қойған → has been running.
-= since 2022 — период до сейчас → Present perfect continuous (have been studying), а не Present continuous.
+= since 2022 — период до этой минуты → Present perfect continuous (have been studying), а не Present continuous.
 > since 2022 — «2022 жылдан бері», әлі оқып жүр → Present perfect continuous (have been studying). Present continuous мұнда келмейді.
 = Нужен perfect, а «с 2022» = since, не from.
 > have керек. Ал «2022 жылдан бері» — from емес, since.
@@ -172,27 +172,27 @@
 > have мүлде керек емес: Yesterday I saw…
 = Past perfect нужен только «раньше другого прошлого»; здесь просто saw.
 > had seen — «одан да бұрын» дегенге керек. Мұнда жай ғана saw.
-= since Monday + процесс до сейчас (и я устал) → Present perfect continuous.
+= since Monday + процесс до этой минуты (и я устал) → Present perfect continuous.
 > Дүйсенбіден бері оқып отыр, әлі бітпеген, әбден шаршаған → Present perfect continuous.
 = Present continuous не сочетается с since: нужен have been studying.
 > since тұрса, am studying аз: have been studying.
-= studied — законченное прошлое; а процесс идёт до сейчас.
+= studied — законченное прошлое; а процесс идёт до сих пор.
 > studied — «оқыдым, бітті». Ал ол әлі оқып жатыр.
 = Процесс шёл в момент звонка (поэтому не ответил) → Past continuous: was cooking.
 > Телефон шырылдағанда, тамақ жасап жатқан, сондықтан ала алмаған → Past continuous: was cooking.
 = cooked — законченное действие; в момент звонка готовка шла → was cooking.
 > cooked — «жасадым, бітті». Ал сен звондағанда, әлі жасап жатқан → was cooking.
-= Речь о моменте в прошлом (called), а не «до сейчас» → was cooking.
+= Речь о моменте в прошлом (called), а не «до сих пор» → was cooking.
 > called деп тұр, бұл бұрын болған. have been — қазірге дейін созылғанда керек → was cooking.
 = Я никогда не был в Лондоне.
 > Лондонда ешқашан болған емеспін.
-= Опыт за всю жизнь до сейчас → Present perfect: I've never been to London.
+= Опыт за всю жизнь до этой минуты → Present perfect: I've never been to London.
 > Өмірі болмаған, осы күнге дейін → Present perfect: I've never been to London.
 = Perfect строится с have: I have never been.
 > am емес, have керек: I have never been.
 = «Побывать» — been to; gone to значит «уехал и ещё там».
 > «Барып келу» — been to. gone to десең, «кетті, әлі сонда» болып шығады.
-= работаю (вообще) · работаю (сейчас) · поработал (результат) · работаю уже (процесс до сейчас).
+= работаю (вообще) · работаю (сейчас) · поработал (результат) · работаю уже (процесс до этой минуты).
 > істеймін (жалпы) · істеп жатырмын (қазір) · істеп қойдым (дайын) · қашаннан бері істеп жатырмын (әлі біткен жоқ).
 = Continuous подчёркивает…?
 > Continuous нені көрсетеді?
@@ -222,5 +222,5 @@
 > Етістік біреу — work, ал сөйлем төртеу: жалпы істеймін, қазір істеп жатырмын, істеп қойдым, көптен бері істеп келемін. Сегіз бөлек ереже емес, екі ой ғана: қашан және қалай.
 = Восемь времён — это два вопроса. Когда: сейчас или в прошлом. Как: simple, continuous, perfect, perfect continuous. Всё на одной странице.
 > Қазірге төрт шақ, бұрынғыға төрт шақ: Simple, Continuous, Perfect және Perfect continuous, Present пен Past. Сегізі де, қайсысын қалай таңдайтының да — осы бетте.
-= since — с тех пор и до сейчас: have lived.
+= since — с тех пор и до сих пор: have lived.
 > since — содан бері осы күнге дейін: have lived.

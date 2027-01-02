@@ -82,8 +82,6 @@
 > Сапарымыз керемет болды. Әр күні ұнады.
 = Мой дядя жил в Германии десять лет. Теперь он живёт в Казахстане.
 > Ағам Германияда он жыл тұрды. Қазір Қазақстанда тұрады.
-= PS: yesterday, ago, last…, in 2019, when…?, what time…?, from … to … · PP: today, this week, since, for (до сейчас), ever, never, recently
-> PS: yesterday, ago, last…, in 2019, when…?, what time…?, from … to … · PP: today, this week, since, for (қазірге дейін), ever, never, recently
 = Русское «Я сегодня много работал» — если день ещё не закончился, по-английски I've worked a lot today.
 > Бізде бүгін де «істедім», кеше де «істедім». Ал ағылшынша күн әлі бітпесе, I've worked a lot today.
 = «Ты уже ходил к врачу на этой неделе?» → Have you been to the doctor this week? (неделя ещё идёт; в американском скажут и Did you go…).
@@ -122,7 +120,7 @@
 > 2019 жылдан бері тұрып жатырмыз, көшкен жоқпыз → Present perfect: have lived.
 = С since по-русски «живём», но по-английски нужен Present perfect: have lived.
 > Біз «тұрамыз» дей саламыз, бірақ since тұрса, live жетпейді: have lived.
-= lived значит, что мы там больше не живём; since + до сейчас → have lived.
+= lived значит, что мы там больше не живём; since + до сих пор → have lived.
 > lived десең, ол пәтерден көшіп кеткен боласың. since — «содан бері, әлі де» → have lived.
 = three days ago — точное законченное время в прошлом → только Past simple: lost.
 > «Үш күн бұрын» — өтіп кетті, қашан екені белгілі → тек Past simple: lost.
@@ -158,7 +156,7 @@
 > this week әлі біткен жоқ → Present perfect: haven't missed.
 = В английском одно отрицание: haven't missed any lectures.
 > Біз «бірде-бір» деп те, «жоқ» деп те айтамыз. Ағылшынша бір «жоқ» жетеді: haven't missed any lectures.
-= Это настоящее время; про результат недели до сейчас → haven't missed.
+= Это настоящее время; про результат недели до сих пор → haven't missed.
 > I don't miss — «қалмаймын» (жалпы). Ал сен осы аптаны санап тұрсың → haven't missed.
 = in 2020 — конкретный год в прошлом → Past simple: finished, без have.
 > 2020 жыл баяғыда өтіп кетті → Past simple: finished, have керек емес.
@@ -180,7 +178,7 @@
 > last Tuesday тұр ғой, have gone келмейді → went.
 = have been тоже Present perfect — с last Tuesday не сочетается.
 > have been де — сол Present perfect. last Tuesday тұрса, ол да болмайды → went.
-= so far today — день ещё идёт, считаем до сейчас → Present perfect.
+= so far today — день ещё идёт, считаем до сих пор → Present perfect.
 > «Бүгін әзірге он екі науқас қарады», күн әлі бітпеді → Present perfect: has seen.
 = so far today — период не закончился, Past simple не подходит.
 > so far today — күн әлі жүріп жатыр, saw ерте → has seen.
@@ -238,3 +236,5 @@
 > When…? өткен сәтті сұрап тұр: did you finish.
 = last year — время прошло: was.
 > last year — өтіп кеткен уақыт: was.
+= for (до сих пор)
+> for (әлі күнге)

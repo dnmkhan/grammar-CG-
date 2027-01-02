@@ -92,7 +92,7 @@ eb68e065 | We have moved to Almaty in 2019. | We moved to Almaty in 2019. | in 2
 001b3cea | ___ you ever ___ (ride) a horse? | Have ... ridden | Опыт за всю жизнь → Have you ever + V3: ridden.
 4396c684 | It's the most boring lecture I ___ ever ___ (hear). | have ... heard // 've ... heard | the most boring + ever → have ever heard.
 b2166f4f | It's the third time you ___ (ask) me this question. | have asked // 've asked | It's the third time … → Present perfect: have asked.
-0b7154ae | My parents ___ (not / call) me recently. I hope they're OK. | haven't called // have not called | recently — период до сейчас → haven't called.
+0b7154ae | My parents ___ (not / call) me recently. I hope they're OK. | haven't called // have not called | recently — период до этой минуты → haven't called.
 34150eb4 | She ___ to Paris twice, and she wants to go again. | has been // has went // has gone | Опыт (twice): была и вернулась → has been to.
 6d33f884 | Is this the first time you ___ blood? | have given // give // gave | Is this the first time … → Present perfect: have given.
 9e56b004 | Она никогда не ела суши. | She's never eaten sushi. // She has never eaten sushi. // She's never had sushi. // She's never tried sushi. // She has never tried sushi. | Опыт за всю жизнь → has never + V3.
@@ -104,25 +104,25 @@ ca8a359d | She's the kindest nurse I ___. | have ever met // have never met // e
 40fa82fa | My grandfather ___ never ___ (fly) in a plane. | has ... flown | Опыт за всю жизнь: has never + V3 → flown.
 04e85f45 | Ты когда-нибудь ломал ногу? | Have you ever broken your leg? // Have you ever broken a leg? | Опыт за всю жизнь → Have you ever + V3: broken.
 cc128bf3 | Have you ever ___ blood? | given // give // giving | Вопрос об опыте → Have you ever + V3: given.
-ab1ac499 | Our teacher ___ (write) three books about the brain so far. | has written // 's written | so far — сколько сделано до сейчас → has written.
+ab1ac499 | Our teacher ___ (write) three books about the brain so far. | has written // 's written | so far — сколько сделано до сих пор → has written.
 
 ## 9
 c32dcdda | Your eyes are red. ___ you ___ (cry)? | Have ... been crying // Were ... crying | Видны следы недавнего процесса → Have you been crying?
-29a193d4 | She ___ (study) in the library since lunch. | has been studying // 's been studying // has studied | since lunch — с тех пор и до сейчас → has been studying.
+29a193d4 | She ___ (study) in the library since lunch. | has been studying // 's been studying // has studied | since lunch — с тех пор и до сих пор → has been studying.
 434fe5d4 | The baby is still crying! How long ___ she ___ (cry)? | has ... been crying | How long + процесс, который ещё идёт → has she been crying.
-41365e9a | I ___ (not / feel) well lately. | haven't been feeling // have not been feeling // haven't felt // have not felt | lately — период до сейчас → haven't been feeling (можно и haven't felt).
-35bc731e | They ___ for two hours, and they're still on the road. | have been driving // drive // are driving | for two hours — сколько длится до сейчас → have been driving.
+41365e9a | I ___ (not / feel) well lately. | haven't been feeling // have not been feeling // haven't felt // have not felt | lately — период до этой минуты → haven't been feeling (можно и haven't felt).
+35bc731e | They ___ for two hours, and they're still on the road. | have been driving // drive // are driving | for two hours — сколько длится до сих пор → have been driving.
 de86b45f | You smell of smoke. ___? | Have you been smoking // Have you been smoke // You have been smoking | Запах — след недавнего процесса → Have you been smoking?
 a7bcde8a | Она учит английский уже пять лет. | She's been {learning|studying} English for five years{| now| already}. // She's already been {learning|studying} English for five years. // She has {studied|learned} English for five years. | «Уже пять лет», и продолжает → has been learning.
-a3c4bc46 | Как долго ты учишь английский? | How long have you been {learning|studying} English{| for}? // How long have you {studied|learned} English? | «Как долго» до сейчас → have you been learning.
-9bfdf015 | Мой брат работает здесь с мая. | My brother has been working here since May. // My brother has worked here since May. // My brother's been working here since May. | since May — началось в прошлом и идёт до сейчас → has been working.
+a3c4bc46 | Как долго ты учишь английский? | How long have you been {learning|studying} English{| for}? // How long have you {studied|learned} English? | «Как долго» до этой минуты → have you been learning.
+9bfdf015 | Мой брат работает здесь с мая. | My brother has been working here since May. // My brother has worked here since May. // My brother's been working here since May. | since May — началось в прошлом и идёт до сих пор → has been working.
 ddcd5c8e | He is playing the guitar since he was ten. | He has been playing the guitar since he was ten. // He's been playing the guitar since he was ten. // He has played the guitar since he was ten. | since he was ten, и играет до сих пор → has been playing.
-3eb4f095 | My back hurts because I sit at the computer since 8 a.m. | My back hurts because I've been sitting at the computer since 8 a.m. // My back hurts because I have been sitting at the computer since 8 a.m. | since 8 a.m. — процесс шёл до сейчас, боль — его след → have been sitting.
-0007808e | She's hungry. She ___ since early morning without a break. | has been working // is working // works | since early morning — процесс до сейчас → has been working.
+3eb4f095 | My back hurts because I sit at the computer since 8 a.m. | My back hurts because I've been sitting at the computer since 8 a.m. // My back hurts because I have been sitting at the computer since 8 a.m. | since 8 a.m. — процесс шёл до этой минуты, боль — его след → have been sitting.
+0007808e | She's hungry. She ___ since early morning without a break. | has been working // is working // works | since early morning — процесс до этой минуты → has been working.
 80af8f8b | We ___ (look) for a flat for three weeks. | have been looking // 've been looking | for three weeks, и ещё ищем → have been looking.
 8a309d14 | Мы ждём автобус уже сорок минут! | We've been waiting for {the|a} bus for forty minutes{| already| now}! // We've already been waiting for {the|a} bus for forty minutes! | «Уже + время», ждём до сих пор → have been waiting.
 5fcddf86 | Как давно вы курите? | How long have you been smoking? // How long have you smoked? | Началось в прошлом и продолжается → How long have you been smoking?
-3541818f | The nurses are tired. They have been walked all day. | The nurses are tired. They have been walking all day. // The nurses are tired. They have walked all day. | Процесс шёл до сейчас → have been + -ing: walking.
+3541818f | The nurses are tired. They have been walked all day. | The nurses are tired. They have been walking all day. // The nurses are tired. They have walked all day. | Процесс шёл до этой минуты → have been + -ing: walking.
 
 ## 10
 2ab01bbc | We ___ (paint) the kitchen all day, and it's still not finished. | have been painting // 've been painting | all day, и дело не закончено — важен процесс → have been painting.
@@ -141,19 +141,19 @@ e2ff6856 | I ___ to call the lab all morning, but nobody's answering. | have bee
 ac8cc02e | She's been seeing ten patients so far today. | She's seen ten patients so far today. // She has seen ten patients so far today. | ten … so far — сколько уже → has seen.
 
 ## 11
-8c87fc89 | How long ___ your brother ___ (be) a doctor? | has ... been | how long + be до сейчас → has your brother been.
+8c87fc89 | How long ___ your brother ___ (be) a doctor? | has ... been | how long + be до сих пор → has your brother been.
 488a92c4 | This café ___ (be) here for ten years. | has been // 's been | for ten years, и сейчас здесь → has been.
 ef78943e | She ___ (not / eat) meat since January. | hasn't eaten // has not eaten // hasn't been eating | Отрицание + since: сколько уже этого нет → hasn't eaten.
-6649fea8 | He ___ always ___ (want) to be a surgeon. | has ... wanted | always до сейчас; want — глагол состояния → has always wanted.
+6649fea8 | He ___ always ___ (want) to be a surgeon. | has ... wanted | always до сих пор; want — глагол состояния → has always wanted.
 44cdd188 | ___ this headache? | How long have you had // How long do you have // How long are you having | Боль началась раньше и есть сейчас → How long have you had…?
-79ccede5 | They ___ friends for ten years. | have been // are // are being | for ten years — до сейчас → have been.
+79ccede5 | They ___ friends for ten years. | have been // are // are being | for ten years — до сих пор → have been.
 0aca4242 | Он водит машину с восемнадцати лет. | He has {been driving|driven}{| a car} since {he was eighteen|he was eighteen years old|the age of eighteen}. | Начал в прошлом и водит до сих пор → has been driving since.
-1ae67608 | Как давно у тебя эта собака? | How long have you had this dog? // How long have you had that dog? // How long have you had the dog? | have = «иметь», с прошлого до сейчас → have you had.
+1ae67608 | Как давно у тебя эта собака? | How long have you had this dog? // How long have you had that dog? // How long have you had the dog? | have = «иметь», с прошлого и до сих пор → have you had.
 142e2dc4 | Я не ел мяса уже месяц. | I haven't {eaten|had} {meat|any meat} {for|in} a month. // It's been a month since {I|I last} ate meat. | Отрицание + for: сколько прошло с последнего раза → haven't eaten.
-5be9bc34 | How long does he know your sister? | How long has he known your sister? | Как долго до сейчас; know — состояние → has he known.
+5be9bc34 | How long does he know your sister? | How long has he known your sister? | Как долго до этой минуты; know — состояние → has he known.
 23ea4bbb | She is ill since Friday. | She has been ill since Friday. // She's been ill since Friday. | since Friday, и болеет до сих пор → has been.
 781cd182 | How long ___ a problem with your knee? | have you had // do you have // did you having | Проблема есть и сейчас; спрашиваем, как долго → have you had.
-4da5306e | We ___ (not / see) the sun since Monday. | haven't seen // have not seen | since + отрицание: солнца не было до сейчас → haven't seen.
+4da5306e | We ___ (not / see) the sun since Monday. | haven't seen // have not seen | since + отрицание: солнца не было до сих пор → haven't seen.
 20c98327 | Они женаты два года. | They've been married for two years. // They have been married for two years. | Началось в прошлом и продолжается → have been married.
 01848327 | Как давно у него температура? | How long has he had {a temperature|a fever|a high temperature}? // How long has he been running {a temperature|a fever}? | Температура есть и сейчас → How long has he had…?
 5f50cf1a | I ___ (have) a bad back since the accident. | have had // 've had | since the accident, и до сих пор → have had.
@@ -164,14 +164,14 @@ bd5e1c66 | We've lived here ___ 2015. | since | 2015 — точка начала
 df1f71f8 | ___ did you start learning English? — In 2015. | When // What year // In what year // In which year | Ответ — момент в прошлом → When + Past simple.
 7463139c | It's two months ___ I last saw my parents. | since | It's + период + since + Past simple: «прошло два месяца с тех пор, как…»
 f39bbe50 | My knee has hurt ___ days. | for // since // from | days — длительность («уже несколько дней») → for days.
-2fb9e29c | ___ have you had this rash? | How long // When // What time | Сколько это длится до сейчас (have you had) → How long.
-10c247c7 | Я ношу очки со школы. | I've {worn|been wearing} glasses since {school|I was at school|I was in school}. | Момент начала и до сейчас → Present perfect + since.
+2fb9e29c | ___ have you had this rash? | How long // When // What time | Сколько это длится до сих пор (have you had) → How long.
+10c247c7 | Я ношу очки со школы. | I've {worn|been wearing} glasses since {school|I was at school|I was in school}. | Момент начала и до сих пор → Present perfect + since.
 58385a7c | Когда вы познакомились? | When did you {meet|first meet}{| each other}? // When did you get to know each other? | When…? — момент в прошлом → Past simple: did you meet.
 37050cc8 | Я не был в кино целую вечность! | I haven't been to {the cinema|the movies} {for|in} ages! // {It's been|It's} ages since {I|I last} went to {the cinema|the movies}! | Не был до сих пор → haven't been + for ages.
 7651ae91 | She has worked here since six months. | She has worked here for six months. // She's worked here for six months. // She has been working here for six months. // She's been working here for six months. | six months — период → for.
-f4a2940d | How long were you a student? (ты всё ещё студент) | How long have you been a student? | Ты и сейчас студент: «как долго до сейчас» → have you been.
+f4a2940d | How long were you a student? (ты всё ещё студент) | How long have you been a student? | Ты и сейчас студент: «как долго до этой минуты» → have you been.
 61605eb1 | He's felt much better ___ he stopped smoking. | since // for // from | После since может стоять целое предложение — точка начала.
 a63f2792 | The patient has been in this ward ___ three days. | for | three days — сколько времени → for.
 199b5446 | When have you had your last operation? | When did you have your last operation? | When…? — момент в прошлом → did you have.
 7fadef93 | I've known Aidar ___ we were at primary school. | since // for // during | since + момент начала (целое предложение).
-2c83fff2 | У меня болит голова уже два дня. | I've had a headache for two days{| now}. // My head has been {hurting|aching} for two days{| now}. // My head has {hurt|ached} for two days. | Сколько длится до сейчас → Present perfect + for.
+2c83fff2 | У меня болит голова уже два дня. | I've had a headache for two days{| now}. // My head has been {hurting|aching} for two days{| now}. // My head has {hurt|ached} for two days. | Сколько длится до сих пор → Present perfect + for.

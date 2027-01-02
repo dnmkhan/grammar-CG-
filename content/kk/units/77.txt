@@ -86,8 +86,6 @@
 > Бөлем Қазақстанның шығысында тұрады.
 = Мексика — часть Северной Америки.
 > Мексика — Солтүстік Американың бір бөлігі.
-= countries, cities, Mount, Lake — без the · oceans, seas, rivers, deserts, plural names, Republic / Kingdom / States — с the
-> countries, cities, Mount, Lake — the-сіз · oceans, seas, rivers, deserts, plural names, Republic / Kingdom / States — the-мен
 = Россия = Russia, но Великобритания = the UK, США = the USA. Каспий = the Caspian (Sea), Балхаш = Lake Balkhash.
 > Ресей — жай Russia, ал Ұлыбритания — the UK, АҚШ — the USA. Каспий — the Caspian (Sea), ал Балқаш — Lake Balkhash.
 = «Река Сырдарья / Иртыш» → the Syr Darya / the Irtysh (не просто Syr Darya): перед названием реки нужен the.
@@ -244,3 +242,7 @@
 > the-сіз: адамдар, құрлықтар, елдердің көбі, қалалар, аралдар, жеке таулар мен көлдер. the-мен: мұхиттар, теңіздер, өзендер, шөлдер, «-лар» деп тұрған атаулар (the Alps, the Philippines), «республика / корольдік / штат».
 = В названии есть States, поэтому the USA.
 > States бар → the керек.
+= без the:
+> the жоқ:
+= с the:
+> the бар:

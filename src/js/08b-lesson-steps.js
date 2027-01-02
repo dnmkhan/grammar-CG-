@@ -123,7 +123,7 @@ function lsRender(){const x=LSX;if(!x)return;const {u,box}=x,s=x.S[x.i],n=x.S.le
   box.innerHTML=h+'</div></div></div>';if(r)sheetWrap(box,c,r);if(!q){focusSync();lsFill(box);/* the card has its full height only without the header and the menu */}window.scrollTo(0,0);if(r)scrollIntoComfort($('.fc',box));lsBind(x,s,c,r);}
 /* rows that wait under «Ещё N» come out while the card does not grow: a button does not hide what would fit, and never one short row (it is as high as the button). Four examples are enough for one look */
 function lsFill(box){const fc=$('.fc.li',box),b=$('.ls-mb',fc);if(!b)return;const w=b.parentElement,m=$('.ls-more',w),e=w.matches('.exs,.xs'),h=fc.offsetHeight;
-  while(m.firstElementChild){if(w.matches('.exs')&&m.children.length>1&&$$('.ex',w).length-m.children.length>=4)return;const r=m.firstElementChild;m.before(r);const n=m.children.length;b.hidden=!n;if(n)b.textContent=moreN(n,e);if(fc.offsetHeight>h+(n?0:60)){m.prepend(r);b.hidden=false;b.textContent=moreN(n+1,e);return;}}
+  while(m.firstElementChild){if(w.matches('.exs')&&m.children.length>1&&$$('.ex',w).length-m.children.length>=4)return;const r=m.firstElementChild;m.before(r);const n=m.children.length;b.hidden=!n;if(n)b.textContent=moreN(n,e);if(fc.offsetHeight>h+(n?0:24)){m.prepend(r);b.hidden=false;b.textContent=moreN(n+1,e);return;}}
   m.remove();b.remove();}
 function lsBind(x,s,c,r){const box=x.box;blocksBind(box);
   {const b=$('#lsPv',box);if(b)b.addEventListener('click',()=>lsGo(x.i-1));const n=$('#lsNx',box);if(n)n.addEventListener('click',()=>x.i<x.S.length-1?lsGo(x.i+1):lsDone());}

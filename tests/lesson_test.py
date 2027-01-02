@@ -70,6 +70,15 @@ async def main():
           for(const u in S)for(const s of S[u]){const c=s.c;if(!c||!/^p\\d+q$/.test(s.key)||!/___/.test(c.f))continue;const a=p(c.a[0]),g={id:'t',y:'g',f:c.f,a:c.a,full:c.full},ok=t=>window.__eguJudgeCard(g,t).ok;
             if(!ok(a))out.push(u+' '+s.key+': the answer is not accepted');
             (c.gt?[...new Set(perm(c.gt,a.split(/\\s+/).length).map(x=>x.join(' ')))]:c.o).forEach(t=>{if(t!==a&&t!=='—'&&t.replace(/['-]/g,'')!==a.replace(/['-]/g,'')&&ok(t))out.push(u+' '+s.key+': «'+t+'» is right too');});}return out}""",S); ok('the check after every part has one right answer',not W,W[:6])
+        # the picture under the key sentence has sentences of its own: it neither repeats the key sentence nor gives away a check, a card or the model sentence of the topic
+        G=await pg.evaluate('ids=>Object.fromEntries(ids.map(i=>[i,window.__eguPic(i)]))',[u['id'] for u in U]); nz=lambda s:' '.join(re.findall(r"[a-z0-9']+",s.replace('**','').lower())); rep={}
+        for u in U:
+            own=[nz(x['c'].get('full') or '') for x in S[u['id']] if x['c']]+[nz(c.get('full') or '') for c in await pg.evaluate('i=>window.__eguCards(i)',u['id'])]+[nz(p) for p in re.split(r'(?<=[.!?])\s',u['in']['en'])]
+            for t in G[u['id']] or []:
+                for w in re.split(r'(?<=[.!?])\s+|\s=\s',t):
+                    w=nz(w)
+                    if len(w.split())>=4 and (w in own or w in nz(u['k'])): rep.setdefault(u['id'],[]).append(w)
+        ok('the picture of a rule has its own sentences',not rep,rep); ok('a picture in at least 140 topics',sum(bool(x) for x in G.values())>=140)
         n=sorted(len(s) for s in S.values()); print('     steps in a lesson: from',n[0],'to',n[-1],', usually',n[len(n)//2])
 
         # the start: what I will be able to say, one button, five parts. The line of five steps
@@ -152,10 +161,10 @@ async def main():
         await ctx.add_init_script("if(!localStorage.getItem('egu5.progress.v1'))localStorage.setItem('egu5.progress.v1',"+json.dumps(json.dumps(seed))+")")
         pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e))); await pg.goto(APP+'#units'); await pg.wait_for_selector('.us'); lost=[]; dg=0
         for u in U:
-            await pg.evaluate("h=>{location.hash=h}",'#u-'+u['id'].lower()); await pg.wait_for_selector('#rule'); x=await pg.evaluate("()=>({ac:document.querySelectorAll('.ac').length,p:document.querySelectorAll('.ac .tx>p').length,mx:document.querySelectorAll('.mx-i').length,ex:document.querySelectorAll('.ac .exs .ex').length,wl:document.querySelectorAll('.ac .wl-i,.ac .cmp.xs .ex').length,row:document.querySelectorAll('.ac .cmp-r').length,cmp:document.querySelectorAll('.ac .cmp').length,dg:document.querySelectorAll('.dg').length})")
+            await pg.evaluate("h=>{location.hash=h}",'#u-'+u['id'].lower()); await pg.wait_for_selector('#rule'); x=await pg.evaluate("()=>({ac:document.querySelectorAll('.ac').length,p:document.querySelectorAll('.ac .tx>p').length,mx:document.querySelectorAll('.mx-i').length,ex:document.querySelectorAll('.ac .exs .ex').length,wl:document.querySelectorAll('.ac .wl-i,.ac .cmp.xs .ex').length,row:document.querySelectorAll('.ac .cmp-r').length,cmp:document.querySelectorAll('.ac .cmp').length,dg:document.querySelectorAll('.dgw').length})")
             dg+=bool(x['dg'])
             if x['ac']!=len(u['p']) or x['p']!=sum(len(q['d']) for q in u['p']) or x['mx']!=len(u['m']) or x['ex']!=sum(len(q['e']) for q in u['p']) or x['cmp']!=sum(1 for q in u['p'] if q['x']) or x['wl']+x['row']!=sum(len(q['x'])-1 for q in u['p'] if q['x']): lost.append((u['id'],x))
-        ok('the rule page has every case, example, table and mistake',not lost,lost[:4]); ok('diagrams on at least 115 pages',dg>=115,dg)
+        ok('the rule page has every case, example, table and mistake',not lost,lost[:4]); ok('a picture of the rule on at least 140 pages',dg>=140,dg)
         await b.close()
     print('errors:',errs[:5]); sys.exit(1 if bad or errs else 0)
 asyncio.run(main())

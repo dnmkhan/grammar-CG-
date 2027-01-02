@@ -62,27 +62,6 @@ textarea.inp{min-height:110px;font-size:16px;font-family:ui-monospace,Menlo,mono
 .ms-due{color:var(--blue2)}.ms .ms-due{font-weight:700}.ms .ms-due{background:var(--card);border-radius:99px;padding:0 7px;margin-right:-7px}
 .ms-note{font-weight:600;margin:10px 0 0}
 
-.dgw{margin:14px 0 0;padding:12px 10px 8px;border-radius:var(--r2);background:var(--soft);border:1px solid var(--line)}
-.dgw figcaption{font-size:14.5px;color:var(--mute);text-align:center;margin-top:6px;line-height:1.45}
-@media(max-width:560px){.dgw{margin-left:-8px;margin-right:-8px;padding:10px 4px 8px}}
-.dg{width:100%;height:auto;display:block}
-.dg-ax{stroke:var(--mute);stroke-width:2}.dg-axh{fill:var(--mute)}
-.dg-now{stroke:var(--bad);stroke-width:2;stroke-dasharray:5 4}.dg-nowt{fill:var(--bad);font-weight:700}
-.dg-t{font:600 21px "Golos Text",system-ui,sans-serif;fill:var(--ink)}.dg-l{font-weight:700}.dg-s{font-size:18px;font-weight:500;fill:var(--mute)}
-.dg-m{font-size:16px;font-weight:500;fill:var(--mute)}.dg-row{font-size:18px;font-weight:700;fill:var(--blue2)}.dg-bad{fill:var(--bad)}
-.dg-pt{fill:var(--blue2);stroke:var(--card);stroke-width:2}.dg-pt.alt{fill:var(--warn)}.dg-pt.ok{fill:var(--ok)}
-.dg-x{stroke:var(--blue2);stroke-width:3.2;stroke-linecap:round}
-.dg-bar{fill:var(--blue2);fill-opacity:.16;stroke:var(--blue2);stroke-width:2}.dg-bar.ok{fill:var(--ok);stroke:var(--ok)}
-.dg-wave{fill:none;stroke:var(--blue2);stroke-width:2.4;stroke-linejoin:round}
-.dg-arc{fill:none;stroke:var(--ok);stroke-width:2.6}.dg-ah{fill:var(--ok)}
-.dg-brace{fill:none;stroke:var(--mute);stroke-width:1.8}
-.dg-flag{fill:var(--warn);stroke:var(--warn);stroke-width:2}
-.dg-zone{fill:var(--blue2);fill-opacity:.08;stroke:var(--blue2);stroke-opacity:.35;stroke-dasharray:4 4}.dg-zone.ok{fill:var(--ok);stroke:var(--ok)}
-.dg-imag{fill:none;stroke:var(--warn);stroke-width:2.6;stroke-dasharray:8 6}
-.dg-box{fill:var(--card);stroke:var(--line);stroke-width:1.6}.dg-box.ok{stroke:var(--ok);fill:var(--okbg)}.dg-box.alt{stroke:var(--warn);fill:var(--warnbg)}
-.dg-tick{stroke:var(--ink);stroke-width:2}.dg-dead{stroke:var(--bad);stroke-width:2.5}
-.dg-g0{stop-color:var(--bad)}.dg-g1{stop-color:var(--ok)}
-
 /* ===== platform layout ===== */
 .ni{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .btn>svg{width:20px;height:20px;flex:none}

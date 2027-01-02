@@ -96,7 +96,7 @@ silly a: глупый = stupid, foolish # sensible
 similar a: похожий, схожий = alike # different + similar to — похожий на
 simple a: простой = easy # complicated
 simply r: просто = just
-since c: с тех пор как; так как = because|p: с (момента в прошлом до сейчас) + since Monday — с понедельника|r: с тех пор
+since c: с тех пор как; так как = because|p: с (момента в прошлом и до сих пор) + since Monday — с понедельника|r: с тех пор
 sing v: петь
 singer n: певец, певица
 single a: один, единственный; не в браке # married, double

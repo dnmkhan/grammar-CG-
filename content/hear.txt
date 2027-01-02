@@ -39,5 +39,5 @@
 26 | I **can** hear you very well. | can // can't | can перед глаголом почти проглатывается, ударение на hear.
 22 | We **won't** be late. | won't // want | won't /wəʊnt/, звук «оу»: «не опоздаем».
 54 | They **want** to be on time. | want // won't | want /wɒnt/, короткое «о», и дальше to.
-13 | **We've** met before. | We've met // We met | Слышно /v/ между we и met: we've met — опыт до сейчас.
+13 | **We've** met before. | We've met // We met | Слышно /v/ между we и met: we've met — опыт до этой минуты.
 13 | **We met** last year. | We met // We've met | /v/ не слышно, и есть last year: простое прошедшее.
