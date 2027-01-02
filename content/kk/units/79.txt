@@ -219,7 +219,7 @@
 = Ты ищешь очки: они одни, но слово во множественном числе, как и по-русски. А физика по-английски кончается на -s, хотя предмет один. Смотри не на букву, а на смысл.
 > Көзілдірігіңді іздеп жүрсің. Ол біреу, бірақ ағылшынша glasses бірнешеу сияқты айтылады. Ал physics -s-пен бітсе де, пән біреу. Әріпке емес, мағынасына қара.
 = Смотрим на смысл, а не на -s. trousers, glasses, police — их много: are. news, physics, maths — одно: is. Сумма, срок и расстояние — тоже одно: Ten dollars is enough.
-> trousers, glasses, scissors — әрқашан are. news, physics, maths соңында -s болса да, is. team, family, staff дегенге британдықтар көбіне are қояды. police — тек are. Ал ақша, уақыт, қашықтық — is: Ten dollars is enough.
+> -s-ке емес, мағынасына қара. trousers, glasses, police — «олар»: are. news, physics, maths — біреу: is. Ақша, уақыт, қашықтық та біреу: Ten dollars is enough.
 = trousers — всегда много: are.
 > trousers болса → are.
 = maths — предмет один: is.

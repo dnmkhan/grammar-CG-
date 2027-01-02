@@ -237,6 +237,6 @@
 = Голова болит, и ты просишь сделать музыку тише. Врач тоже советует сбавить темп. up — больше и выше, down — меньше и спокойнее: это видно почти в каждом глаголе.
 > Басың ауырып тұр, музыканы ақырындатшы деп сұрадың. Дәрігер де баяула деп жатыр. up — көбірек, жоғарырақ, down — азырақ, тынышырақ: бұл әр етістіктен дерлік көрініп тұрады.
 = up — вверх и больше: pick up, turn up. down — вниз и меньше: sit down, turn down, slow down. Отдельно: break down — сломаться, let somebody down — подвести.
-> up — жоғары не көбірек (pick up, stand up, turn up). down — төмен, азырақ не құлату (put down, sit down, turn down, slow down, knock down). Мыналарды бөлек жаттап ал: break down (бұзылып қалу), let somebody down (жерге қарату), turn down (бас тарту), write down (жазып алу).
+> up — жоғары, көбірек: pick up, turn up. down — төмен, азырақ: sit down, turn down, slow down. Бөлек жатта: break down — бұзылу, let somebody down — жерге қарату.
 = «Отказаться» — turn down или refuse, но не вместе.
 > «Бас тарту» — turn down не refuse, бірге айтылмайды.

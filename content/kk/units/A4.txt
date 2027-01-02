@@ -203,4 +203,4 @@
 = Подруга умеет плавать, тебе пора отдохнуть, а к вечеру, возможно, дождь. Всё это говорят короткие слова can, should, might. Ведут они себя одинаково: без to и без -s.
 > Құрбың жүзе алады, саған демалған дұрыс, ал кешке жаңбыр жауып қалуы мүмкін. Мұның бәрін қысқа сөздер айтады: can, should, might. Бәрінің мінезі бірдей: to да, -s те жоқ.
 = can, could, may, might, must, should, will, would — перед глаголом, без to и без -s. О прошлом: should have gone. Особый случай — ought to.
-> can, could, may, might, must, should, will, would, shall — бәрі етістіктің алдында to-сыз тұрады (тек ought to бөлек) және he / she болса да өзгермейді. Бұрынғыны айтсаң: осындай сөз + have + V3 (should have gone) немесе басқа сөз: could, had to.
+> can, could, may, might, must, should, will, would етістіктің алдында тұрады: to да, -s те жоқ. Бұрынғыны айтсаң: should have gone. Тек ought to бөлек.
