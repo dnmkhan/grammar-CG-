@@ -54,8 +54,8 @@
 > Тәттіні азайтуға тырысып жүрмін.
 = Другие глаголы с down
 > down-мен тағы бірнешеуі
-= Ещё несколько полезных глаголов: break down (сломаться), close / shut down (закрыться навсегда — о бизнесе), let somebody down (подвести).
-> Мыналар да жиі керек болады: break down (бұзылып қалу), close / shut down (дүкен, кафе біржола жабылса), let somebody down (жерге қарату).
+= down = сломалось, закрылось: break down, close / shut down. down = на бумагу: write down. Целиком: let somebody down, turn down.
+> down = бұзылды, жабылды: break down, close / shut down. down = қағазға: write down. Мыналарды тұтас жатта: let somebody down, turn down.
 = Наша машина сломалась по дороге в Шымкент.
 > Шымкентке бара жатқанда көлігіміз бұзылып қалды.
 = Пожалуйста, запишите дозу и время.

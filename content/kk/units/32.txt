@@ -68,18 +68,24 @@
 > «Керегі жоқ» пен «болмайды» — екі бөлек.
 = needn't have = «сделал зря». Очень полезно для благодарности и утешения: You needn't have bought me a present!
 > needn't have — «бекер істедің». Сыйлыққа рақмет айтқанда да, досыңды жұбатқанда да керек: You needn't have bought me a present!
-= Разница: You mustn't do it / You needn't do it?
-> You mustn't do it пен You needn't do it дегеннің айырмасы не?
-= mustn't — нельзя (запрет). needn't — не нужно (но можно).
-> mustn't — істеуге болмайды. needn't — істемесең де болады.
+= Можешь не разуваться, проходи.
+> Аяқ киіміңді шешпей-ақ қой, кіре бер.
+= Можно не делать → **needn't** (don't have to). Нельзя → mustn't.
+> Істемесең де болады → **needn't** (don't have to). Болмайды → mustn't.
+= mustn't — разуваться нельзя. Можно не разуваться → needn't.
+> mustn't — аяқ киімді шешуге болмайды дегенің. Шешпесең де болады → needn't.
+= После needn't глагол без to: needn't take.
+> needn't-тан кейін to жоқ: needn't take.
 = Что значит I needn't have cooked so much?
 > I needn't have cooked so much деген не?
 = Я приготовил много, а оказалось, что было не нужно — зря.
 > «Тамақты бекер көп жасаппын»: жасап қойдым, сөйтсем, керегі жоқ екен.
-= Разница: He didn't need to buy it / He needn't have bought it?
-> He didn't need to buy it пен He needn't have bought it дегеннің айырмасы не?
-= didn't need to — не было необходимости (возможно, не купил). needn't have bought — купил, но зря.
-> didn't need to — алудың керегі болмады (алмаған да шығар). needn't have bought — алып қойды, бірақ бекер.
+= Мне не пришлось ждать: врач сразу меня принял.
+> Маған күтудің керегі болмады: дәрігер мені бірден қабылдады.
+= Ждать не было нужды, и ты не ждал → **didn't need to wait**. Ждал, но зря → needn't have waited.
+> Күтудің керегі болмады, күткен де жоқсың → **didn't need to wait**. Күттің, бірақ бекер → needn't have waited.
+= needn't have waited — ждал, но зря. Ты вовсе не ждал → didn't need to wait.
+> needn't have waited — күттің, бірақ бекер. Ал сен мүлде күткен жоқсың → didn't need to wait.
 = Времени достаточно → спешить не нужно: needn't + V (или don't need to). Не mustn't — это запрет.
 > Уақыт көп, «асықпасақ та болады» → needn't + V (не don't need to). mustn't десең, тыйып тастайсың.
 = mustn't = «нельзя спешить» — это запрет.

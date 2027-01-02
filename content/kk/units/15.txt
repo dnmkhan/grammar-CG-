@@ -90,10 +90,14 @@
 > Ағылшынша айт: «Мен келсем, лекция бітіп қойған екен»
 = When I arrived, the lecture had already finished. — had + V3, одинаково для всех лиц
 > When I arrived, the lecture had already finished. — had + V3, кім болса да бірдей
-= В чём разница: When I arrived, she left / When I arrived, she had left?
-> When I arrived, she left пен When I arrived, she had left дегеннің айырмасы не?
-= left — она ушла после моего прихода. had left — она ушла до моего прихода.
-> left — мен келдім, сосын ол кетті. had left — мен келгенше ол кетіп қалған.
+= Когда мы приехали на вокзал, поезд уже ушёл.
+> Вокзалға келгенімізде, пойыз кетіп қалған еді.
+= Поезд ушёл раньше, чем вы приехали → **had left**. Ушёл после вашего приезда → left.
+> Пойыз сендер келгенше кетіп қалған → **had left**. Келгеннен кейін кетсе → left.
+= Поезд ушёл до вашего приезда → had left.
+> Пойыз сендер келмей тұрып кеткен → had left.
+= left — ушёл после того, как вы приехали. Ушёл раньше → had left.
+> left — сендер келдіңдер, сосын кетті. Ертерек кетсе → had left.
 = Фильм начался ДО того, как мы пришли (got) → Past perfect: had already started.
 > Киноға келсек, фильм басталып кетіпті → Past perfect: had already started.
 = Без had непонятно, что начался раньше; нужно had already started.

@@ -66,10 +66,14 @@
 > «Қазір солай шығар» деп қалай айтамыз?
 = Как выразить «возможно» о прошлом?
 > «Бұрын солай болған шығар» деп қалай айтамыз?
-= Разница: He couldn't have seen it / He might not have seen it?
-> He couldn't have seen it пен He might not have seen it дегеннің айырмасы не?
-= couldn't have — точно не мог (невозможно). might not have — возможно, не видел.
-> couldn't have — көруі мүмкін емес, сенімдіміз. might not have — көрмеген шығар, анық білмейміз.
+= Не может быть, чтобы он меня видел: я стоял за дверью.
+> Ол мені көрген болуы мүмкін емес: есіктің артында тұрғанмын.
+= Уверен, что этого не было → **couldn't have seen** (can't have seen). Возможно, не было → might not have seen.
+> Болмағанына сенімдісің → **couldn't have seen** (can't have seen). Болмаған шығар десең → might not have seen.
+= might not have — возможно, не видел. «Не может быть» → couldn't have seen.
+> might not have — көрмеген шығар. «Мүмкін емес» десең → couldn't have seen.
+= После could — начальная форма; о прошлом → couldn't have seen.
+> could-тан кейін етістік сөздіктегідей тұрады. Бұрынғыны айтсаң → couldn't have seen.
 = Говорящий не уверен, где Али (I'm not sure) — это догадка о настоящем → may / might / could be.
 > I'm not sure деп тұр, Әлидің қазір қайда екенін шамалап отыр → may / might / could be.
 = maybe — наречие, не глагол. Нужен модальный + be: may be.

@@ -88,10 +88,14 @@
 > I had my car serviced деген не?
 = Мне обслужили машину (сделали в сервисе), я сам не делал.
 > Көлігімді сервисте қараттым, өзім тиіскен жоқпын.
-= Разница: I have repaired my phone / I have had my phone repaired?
-> I have repaired my phone мен I have had my phone repaired дегеннің айырмасы не?
-= have repaired — я сам починил. have had my phone repaired — мне починили.
-> have repaired — өзім жөндедім. have had my phone repaired — жөндетіп алдым.
+= Моей сестре прокололи уши.
+> Әпкемнің құлағын тесіп берді.
+= Прокалывал мастер, не она сама → **has had her ears pierced**. Сама → has pierced.
+> Шебер тесті, өзі емес → **has had her ears pierced**. Өзі тессе → has pierced.
+= has pierced — проколола сама. Прокалывал мастер → has had her ears pierced.
+> has pierced — өзі тесіп алды деген сөз. Шебер тессе → has had her ears pierced.
+= Порядок: have + что + V3 → had her ears pierced.
+> Реті: have + не + V3 → had her ears pierced.
 = Что значит She had her bag stolen?
 > She had her bag stolen деген не?
 = У неё украли сумку (с ней это случилось).

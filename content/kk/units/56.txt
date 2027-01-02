@@ -84,18 +84,26 @@
 > Екі -ing қатар тұрмасын.
 = to смотрит вперёд (то, что предстоит сделать), -ing — назад или на сам процесс (то, что уже было или идёт).
 > to алға қарайды: әлі істейсің. -ing артқа немесе істеп жатқаныңа қарайды: болған я болып жатыр.
-= Разница: I remember locking the door / Remember to lock the door?
-> Айырмасы не: I remember locking the door / Remember to lock the door?
-= remember locking — помню, что запер (было). remember to lock — не забудь запереть (предстоит).
-> remember locking — құлыптағаным есімде (болып қойған). remember to lock — құлыптауды ұмытпа (әлі алда).
-= Разница: He stopped smoking / He stopped to smoke?
-> Айырмасы не: He stopped smoking / He stopped to smoke?
-= stopped smoking — бросил курить. stopped to smoke — остановился, чтобы покурить.
-> stopped smoking — темекіні қойды. stopped to smoke — темекі шегейін деп тоқтады.
-= Разница: go on talking / go on to talk about…?
-> Айырмасы не: go on talking / go on to talk about…?
-= go on talking — продолжать говорить (то же самое). go on to talk about — перейти к новой теме.
-> go on talking — сөйлей беру (баяғы әңгіме). go on to talk about — басқа тақырыпқа көшу.
+= Я помню, что выключил утюг.
+> Үтікті өшіргенім есімде.
+= Помнишь, что уже сделал → **remember turning**. Не забыть сделать потом → remember to turn.
+> Істеп қойғаның есіңде → **remember turning**. Кейін істеуді ұмытпау → remember to turn.
+= remember to — не забыть сделать (впереди). Уже сделал и помнишь → remember turning.
+> remember to — істеуді ұмытпау (әлі алда). Істеп қойғаның есіңде → remember turning.
+= По дороге мы остановились, чтобы выпить кофе.
+> Жолда кофе ішейік деп тоқтадық.
+= Остановились, чтобы что-то сделать → **stopped to have**. Перестали делать → stopped having.
+> Бірдеңе істейік деп тоқтадыңдар → **stopped to have**. Істеуді қойсаңдар → stopped having.
+= stopped having — перестали пить кофе. Остановились ради кофе → stopped to have.
+> stopped having — кофе ішуді қойдыңдар деген сөз. Кофе үшін тоқтасаңдар → stopped to have.
+= Цель → to + глагол: stopped to have (или stopped for a coffee).
+> «Не үшін?» → to + етістік: stopped to have (не stopped for a coffee).
+= Лектор рассказал про сердце, а потом перешёл к лёгким.
+> Лектор жүрек туралы айтты да, сосын өкпеге көшті.
+= Перешёл к новой теме → **went on to talk about**. Продолжал про то же → went on talking.
+> Жаңа тақырыпқа көшті → **went on to talk about**. Баяғысын айта берсе → went on talking.
+= went on talking — продолжал говорить о том же. Новая тема → went on to talk.
+> went on talking — баяғы әңгімесін айта берді. Жаңа тақырып → went on to talk.
 = Помню то, что уже сделал (воспоминание о прошлом) → remember + -ing: remember putting.
 > Кілтті қойып қойған, соны есіне түсіріп отыр → remember + -ing: remember putting.
 = remember to put = не забыть положить (впереди). Тут воспоминание → putting.

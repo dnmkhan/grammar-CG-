@@ -34,8 +34,8 @@
 > Мына аяқ киімді дүкенге қайтаруым керек, кішкентай екен.
 = Другие с away
 > away-мен тағы
-= get away (сбежать, скрыться), get away with (остаться безнаказанным), keep away from (держаться подальше).
-> get away (қашып құтылу), get away with (жазасыз құтылып кету), keep away from (аулақ жүру).
+= away = прочь: give / put / throw away, keep away from, get away. Целиком: get away with (сойти с рук).
+> away = аулақ, кетіп қал: give / put / throw away, keep away from, get away. Тұтас жатта: get away with (жазасыз құтылу).
 = Грабители скрылись на чёрной машине.
 > Тонаушылар қара көлікпен қашып кетті.
 = Пожалуйста, уберите телефоны на время экзамена.
@@ -72,8 +72,8 @@
 > Мұны лақтырып тастама!
 = Другие с back
 > back-пен тағы
-= call / phone back (перезвонить), get back to somebody (ответить позже), look back on (вспоминать, оглядываться на прошлое).
-> call / phone back (қайта звондау), get back to somebody (кейін жауап беру), look back on (артқа қарап, еске алу).
+= back = в ответ, обратно: call / phone back, wave / smile back, pay back. Целиком: get back to somebody, look back on.
+> back = жауап ретінде, кері: call / phone back, wave / smile back, pay back. Тұтас жатта: get back to somebody, look back on.
 = Можешь перезвонить мне после лекции?
 > Лекциядан кейін маған қайта звондайсың ба?
 = Я проверю и отвечу тебе.

@@ -76,10 +76,14 @@
 > prefer to-мен дос: prefer A to B, would prefer to do. Ал would rather to-ны жолатпайды: would rather do, than do.
 = Как сказать «Я предпочитаю чай кофе»?
 > «Кофеден гөрі шайды жақсы көремін» дегенді қалай айтасың?
-= Чем отличается грамматика would prefer и would rather?
-> would prefer мен would rather-дің артына не қоямыз?
-= would prefer + to + V (I'd prefer to walk). would rather + V без to (I'd rather walk).
-> would prefer + to + V (I'd prefer to walk). would rather + V, to жоқ (I'd rather walk).
+= Я бы предпочёл поехать на такси.
+> Таксимен барғанды артық көрер едім.
+= would prefer + **to** + глагол: I'd prefer to take. would rather + глагол без to: I'd rather take.
+> would prefer + **to** + етістік: I'd prefer to take. would rather + етістік, to жоқ: I'd rather take.
+= После would prefer нужен to: I'd prefer to take.
+> would prefer-ден кейін to керек: I'd prefer to take.
+= После would rather глагол без to: I'd rather take.
+> would rather-ден кейін to жоқ: I'd rather take.
 = Как сказать «Я бы предпочёл, чтобы ты не курил здесь»?
 > «Осы жерде темекі шекпесең екен» дегенді қалай айтасың?
 = would rather + not + глагол без to: I'd rather not go.

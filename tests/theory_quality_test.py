@@ -34,6 +34,10 @@ def cq_audit():
                     out.append(f"u-{u['id']} cq[{i}]: the right answer is already in the question")
         # 137–145 (phrasal verbs): one question asks the English form, the answer can't be seen without the English (#125)
         if u['id'] in PHRASAL:
+            # a section «Другие …» groups its verbs by what the particle means, or says «Целиком»: not a bare list (#130)
+            for p in u['p']:
+                if p['h'].startswith(('Другие', 'Ещё')) and (p['d'][0].startswith('Ещё') or not re.search(r'\b[a-z]+ = |значит|Целиком', p['d'][0])):
+                    out.append(f"u-{u['id']} «{p['h']}»: a bare list of verbs, name what the particle means")
             if not any(all(' ' in o and not re.search('[А-Яа-яЁё]', o) for o in c['o']) for c in u['cq']):
                 out.append(f"u-{u['id']} cq: no question asks to choose the English form")
             seen_o = {norm(o) for c in u['cq'] for o in c['o'] if not re.search('[А-Яа-яЁё]', o)}

@@ -90,10 +90,14 @@
 > Ағылшынша айт: «Бітірген бойда звондаймын. Сен келгенше күтемін»
 = I'll call as soon as I finish. I'll wait until you get here. — после when, as soon as, until, before: Present simple
 > I'll call as soon as I finish. I'll wait until you get here. — when, as soon as, until, before тұрса, артынан Present simple
-= Разница if / when о будущем?
-> Ертең туралы айтқанда if пен when-нің айырмасы не?
-= if — возможно, произойдёт. when — точно произойдёт: When I see her (обязательно увижу) / If I see her (может быть, увижу).
-> if — болуы да, болмауы да мүмкін. when — анық болады: When I see her (көретінім анық) / If I see her (көріп қалсам).
+= Если я увижу Дану, я отдам ей твою книгу.
+> Дананы көрсем, кітабыңды оған беремін.
+= Может, увидишь, а может, нет → **if**. Точно увидишь → when. После обоих настоящее время: If I see.
+> Көруің де, көрмеуің де мүмкін → **if**. Анық көресің → when. Екеуінен кейін де осы шақ: If I see.
+= when — точно увидишь. «Если», может и не увидишь → if.
+> when — көретінің анық. «Көрсем», көрмеуім де мүмкін → if.
+= После if о будущем — настоящее время: If I see.
+> Ертеңді айтсаң да, if-тен кейін осы шақ: If I see.
 = Когда после when ставим Present perfect?
 > when-нен кейін Present perfect қашан керек?
 = Чтобы показать, что первое действие закончится до второго: When I've finished, we'll go.

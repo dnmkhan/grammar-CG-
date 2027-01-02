@@ -78,10 +78,14 @@
 > «Істеме» десе: not to + V.
 = tell всегда «держит» человека: tell me / tell her / tell the teacher. Исключения: tell the truth, tell a lie, tell a story.
 > tell адамның қолын жібермейді: tell me / tell her / tell the teacher. Тек мыналар бөлек: tell the truth, tell a lie, tell a story.
-= Разница say и tell?
-> say мен tell-дің айырмасы не?
-= tell — с адресатом (tell me, tell her). say — без адресата или say something to somebody.
-> tell — кімге екені бірден тұрады (tell me, tell her). say — адамсыз не say something to somebody.
+= Он сказал мне, что опоздает.
+> Ол маған кешігетінін айтты.
+= tell + кому: **told me**. say — без «кому» или say to me.
+> tell + кімге: **told me**. say — «кімге» жоқ, не say to me.
+= say не берёт человека сразу: said to me или told me.
+> say-дан кейін адам бірден тұрмайды: said to me не told me.
+= После tell нужно, кому: told me. Без «кому» → said.
+> tell-ден кейін кімге екенін айт: told me. «Кімге» жоқ болса → said.
 = Как передать просьбу "Please open the window"?
 > Біреу "Please open the window" деп өтінді. Мұны қалай жеткізесің?
 = Как передать приказ "Don't touch it"?
