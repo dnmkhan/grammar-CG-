@@ -198,8 +198,6 @@
 > Бізде «-мен», ағылшында with емес, on: congratulate on.
 = congratulate for — ошибка → congratulate on.
 > congratulate for — қате → congratulate on.
-= Пары, которые надо помнить: accuse of, die of, consist of; pay for, thank for; suffer from; depend on, rely on.
-> Жұбымен жатталатындар: accuse of, die of, consist of; pay for, thank for; suffer from; depend on, rely on.
 = Он страдает аллергией. Это зависит от погоды.
 > Ол аллергиядан қиналады. Бұл ауа райына байланысты.
 = Зависеть от → depend on.
@@ -216,3 +214,7 @@
 > apologise to somebody for something — біреуден бір нәрсе үшін кешірім сұрау. Адамның алдында әрқашан to.
 = live on — «жить на что-то»: питаться чем-то или жить на какие-то деньги. С on также depend on, rely on, insist on.
 > live on — «сонымен күн көру»: не жеп, қандай ақшамен жүргенің. depend on, rely on, insist on та on сұрайды.
+= «Страдать чем, от чего» — suffer from.
+> «Немен ауыру» — suffer from.
+= Весной друг страдает от аллергии, и поедете ли вы в горы, зависит от погоды. По-русски оба раза «от», а в английском from и on. Перевод здесь не спасает, глагол и предлог учат парой.
+> Көктемде досың аллергиядан қиналады, тауға бару-бармауларың ауа райына байланысты. Ағылшынша бірі — from, екіншісі — on. Аударма көмектеспейді, жұбын жаттау керек.

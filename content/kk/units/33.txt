@@ -182,8 +182,6 @@
 > Дәл солай: should — жай ғана ақыл.
 = Нет: should — мягкий совет, а не приказ.
 > Жоқ: should ешкімді қыспайды, жұмсақ қана ақыл айтады.
-= Он много занимался? («I should have studied more»)
-> Ол көп оқыған ба? («I should have studied more»)
 = да
 > иә
 = нет
@@ -194,3 +192,11 @@
 > Жоқ: should have studied — «оқуым керек еді», ал ол оқымаған.
 = Отрицание — shouldn't, без don't. Дальше глагол без to: You shouldn't drink…
 > «Жоқ» десең — shouldn't, don't керек емес. Одан кейін to да жоқ: You shouldn't drink…
+= По логике должна сдать: should + глагол без to. must — слишком уверенно.
+> Ойлап қарасаң, тапсыруы керек: should, to жоқ. must десең, тым сеніп айтқандай.
+= Тебя там не было, а зря: should have + come.
+> Келмедің, өкінішті: should have + come.
+= Надо было выйти раньше: ought to have + left. to и have терять нельзя.
+> Ертерек шығуымыз керек еді: ought to have + left. to да, have те керек.
+= «I should have studied more». Занятий хватило?
+> Ол көп оқыған ба? («I should have studied more»)

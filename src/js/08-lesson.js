@@ -10,7 +10,7 @@ const PW="[A-Za-z][A-Za-z'’/-]*(?: [A-Za-z/][A-Za-z'’/-]*)*",PAIR=PW+' → '
 const WRONG=/\((а )?не ([A-Za-z][^()]*?)((?: —|, если| «|: )[^()]*)?\)|\(([A-Za-z][^()\u0400-\u04FF:]*?) емес\)/g;
 const enRuns=t=>{let o='',i=0;for(const m of t.matchAll(EN_RUN)){const a=m.index+m[1].length;o+=esc(t.slice(i,a))+`<span lang="en">${esc((m[2]||'')+m[3])}</span>`;i=m.index+m[0].length;}return o+esc(t.slice(i));};
 function rich(s){const keep=[],hold=h=>'\u0001'+(keep.push(h)-1)+'\u0002';
-  const t=plain(s).replace(PAIRS,(m,a)=>hold(`<span class="prs">${a.split(/[,;] (?=[A-Za-z])(?![^(]*\))/).map(x=>{const p=/^(.*?)( \(.*\))?$/.exec(x.trim());return `<span><span lang="en">${esc(p[1])}</span>${p[2]?`<small>${nbs(enRuns(p[2]))}</small>`:''}</span>`;}).join('')}</span>`))
+  const t=plain(s).replace(PAIRS,(m,a,at,all)=>(all.slice(0,at).match(/\(/g)||[]).length>(all.slice(0,at).match(/\)/g)||[]).length?m:hold(`<span class="prs">${a.split(/[,;] (?=[A-Za-z])(?![^(]*\))/).map(x=>{const p=/^(.*?)( \(.*\))?$/.exec(x.trim());return `<span><span lang="en">${esc(p[1])}</span>${p[2]?`<small>${nbs(enRuns(p[2]))}</small>`:''}</span>`;}).join('')}</span>`))
     .replace(WRONG,(m,a,w,tail,kk)=>hold(kk?`<span class="no">(<del lang="en">${esc(kk)}</del> емес)</span>`:`<span class="no">(${a?'а ':''}не ${w.split(/, (?:а )?не /).map(x=>`<del lang="en">${esc(x)}</del>`).join(', не ')}${tail?nbs(enRuns(tail)):''})</span>`));
   return nbs(t.split(/(\u0001\d+\u0002)/).map(x=>x[0]==='\u0001'?keep[+x.slice(1,-1)]:enRuns(x)).join(''));}
 
@@ -27,7 +27,7 @@ const mix=(s,q)=>/___/.test(s)?md(s):q&&!/\*\*/.test(s)?nbs(enRuns(s)):richMd(s)
 function fmlPart(p,g,z){const sn=x=>x?`<i class="fx-p">${x}</i>`:'',t=p.trim(),sg=(h,e)=>g||e?`<span class="fx-g">${sn(g)}${h}${sn(e)}</span>`:h,ex=t.match(/^([^()]+?)\s+\(([^()]+)\)$/),sm=t.match(/^([^*]+?)\s+(\*\*.+?\*\*)$/);
   if(ex)return `${fmlPart(ex[1],g)}<span class="fx-n">(${rich(ex[2])})${z||''}</span>`;
   if(sm)return `${sg(`<b class="fx-s">${md(sm[1].trim())}</b>`)}<b class="fx-a">${md(sm[2])}</b>${sn(z)}`;
-  const c=/\*\*/.test(t)?'fx-a':/^(V(-ing|-ed|1|2|3)?|to|to V|-ing|-ly|sb|something|sth|adj.*|noun|object)$/i.test(t)||/^V\b|^\(?[\u0400-\u04FF]/.test(t)?'fx-v':'fx-s'; // a frame = a place for a word of one's own, grey = these very words
+  const c=/\*\*|^-(?:ing|ed|ly|er|est|s|es)\??$/.test(t)?'fx-a':/^(V(-ing|-ed|1|2|3)?|to|to V|sb|something|sth|adj.*|noun|object)$/i.test(t)||/^V\b|^\(?[\u0400-\u04FF]/.test(t)?'fx-v':'fx-s'; // a frame = a place for a word of one's own, grey = these very words
   const w=t.length>34,h=`<b class="${c}${/[A-Za-z]/.test(t)?'':' r'}${w?' w':''}">${md(t)}</b>`;return w?sn(g)+h:sg(h,z);}
 /* the first sign re outside brackets, not before `from`: [the text before it, the sign, the text after it] */
 function cutAt(s,re,from=0){let d=0;for(let i=0;i<s.length;i++){if(s[i]==='(')d++;else if(s[i]===')')d--;else if(!d&&i>=from){const m=re.exec(s.slice(i));if(m)return[s.slice(0,i).trim(),m[0].trim(),s.slice(i+m[0].length).trim()];}}return null;}
@@ -46,12 +46,12 @@ function fmlChips(line){let lab='',s=line;const m=s.match(/^([«\u0400-\u04FF][^
   return `<div class="fx-row">${lab?`<div class="fx-lab">${rich(lab)}</div>`:''}<div class="fx-items">${L.map(i=>`<div>${i.cap?`<div class="fx-c">${rich(i.cap)}</div>`:''}${i.h}</div>`).join('')}</div></div>`;}
 /* what the letters mean: only those that stand in the formulas of this topic */
 function fmlLegend(u){const s=u.f.join(' '),o=[];
-  if(/V-ing|(^|[\s(])-ing/.test(s))o.push(['V-ing','глагол с -ing: working']);if(/V3/.test(s))o.push(['V3','третья форма: done, worked']);if(/V2/.test(s))o.push(['V2','прошедшее время: did, worked']);
-  if(/(^|[\s+])V($|[\s.,·)(])/.test(s))o.unshift(['V','глагол без to: work']);
+  if(/V-ing/.test(s))o.push(['V-ing','глагол с -ing: working']);if(/V3/.test(s))o.push(['V3','третья форма: done, worked']);if(/V2/.test(s))o.push(['V2','прошедшее время: did, worked']);
+  if(/(^|[\s+])V($|[\s.,·)(])/.test(s))o.unshift(['V','начальная форма, без to: work']);
   return o.length?`<p class="fx-leg">${o.map(([a,b])=>`<span><b class="fx-v" lang="en">${a}</b> ${nbs(enRuns(b))}</span>`).join('')}</p>`:'';}
 const fmlHTML=(u,n=99)=>{const L=u.f.slice(0,n).flatMap(x=>x.split(/\s+·\s+(?=[«\u0400-\u04FF][^:·]{1,24}:\s)/));return L.length?`<div class="fx-box${L.some(fmlWide)?' wd':''}">${L.map(fmlChips).join('')}</div>`:'';};
 /* a table. Two short columns stand side by side; long sentences go one under another on a phone, each under its heading; the voice is on the right, as in the examples */
-const cmpTwo=x=>{const a=x.slice(1).flat();return x[0].length===2&&a.reduce((s,c)=>s+plain(c[0]).length,0)/Math.max(1,a.length)<=34&&!x.flat().some(c=>/[\p{L}]{13}/u.test(plain(c.join(' '))));}; // a word of 13 letters does not fit half of a phone
+const cmpTwo=x=>{const a=x.slice(1).flat();return x[0].length===2&&a.reduce((s,c)=>s+plain(c[0]).length,0)/Math.max(1,a.length)<=34&&!a.some(c=>/[\p{L}]{13}/u.test(plain(c.join(' '))))&&!x[0].some(c=>/[\p{L}]{16}/u.test(plain(c[0])));}; // a word of 13 letters does not fit half of a phone, in the small heading 16
 /* the first column names the row: on a phone it becomes its heading */
 const CMP_T=/^(время|форма|значение|звук|шақ|уақыт|формасы?|мағына(сы)?|дыбыс)$/i;
 function cmpCell(c,two){const [en,ru]=c,e=plain(en).trim();if(!e)return'';const hasEn=/[A-Za-z]/.test(e),t=hasEn&&!/[\u0400-\u04FF]/.test(e)?`<span lang="en">${md(en)}</span>`:/\*\*/.test(en)?md(en):rich(en),r=ru?`<div class="rt">${nbs(esc(ru))}</div>`:'',v=hasEn&&ru;
@@ -61,8 +61,8 @@ function cmpHTML(x,n=99){if(!x.length)return'';const [head,...rows]=x,two=cmpTwo
   return `<div class="cmp ${two?'two':CMP_T.test(plain(head[0][0]))&&head.length>2?'long many':'long'}" role="table" style="--n:${head.length}"><div class="cmp-h" role="row">${head.map(c=>`<div role="columnheader">${rich(c[0])}</div>`).join('')}</div>${tr(a)}${b.length?`<div class="ls-more" hidden>${tr(b)}</div><button class="lnk ls-mb" type="button">Ещё ${plural(b.length,'строка','строки','строк')}</button>`:''}</div>`;}
 /* «Я сейчас учу английский» → I'm learning English now (не I learn…): the phrase, its English and the usual slip stand in three lines; free text stays text */
 function ruPairs(t){const L=plain(t).split(/(?<=[.!?)»]) (?=«[^»]*»[^→=«]{0,40}(?:→|=) )/).map(x=>/^«(.+?)»([^→=«]{0,40}?) ?(?:→|=) (.+)$/.exec(x));if(!L.length||!L.every(Boolean))return null;
-  return L.map(([,ru,note,rest])=>{let bad='',bn='';const en=rest.replace(WRONG,(m,a,w,tail,kk)=>{if(bad)return m;bad=kk||w;bn=kk?'':(tail||'').replace(/^[\s,:—]+/,'');return'';}).replace(/\s+([.,])/g,'$1').replace(/\s*\.\s*$/,'').trim();return{ru,note:note.trim(),en,bad,bn};});}
-const ruHTML=L=>`<div class="rup">${L.map(t=>{const p=ruPairs(t);return p?p.map(x=>`<div class="rup-i"><div class="rup-r">${nbs(esc(x.ru))}${x.note?` <span class="muted">${nbs(esc(x.note))}</span>`:''}</div><div class="rup-e">${rich(x.en)}</div>${x.bad?`<div class="rup-n"><span class="sr-only">неверно: </span><del lang="en">${esc(x.bad)}</del>${x.bn?` <span class="muted">${rich(x.bn)}</span>`:''}</div>`:''}</div>`).join(''):`<p>${rich(t)}</p>`;}).join('')}</div>`;
+  return L.map(([,ru0,note,rest])=>{let bad=null,bn='';const ru=/[«»]/.test(ru0)?`«${ru0}»`:ru0,en=rest.replace(WRONG,(m,a,w,tail,kk)=>{if(bad)return m;bad=kk?[kk]:w.split(/, (?:а )?не /);bn=kk?'':(tail||'').replace(/^[\s,:—]+/,'');return'';}).replace(/\s+([.,])/g,'$1').replace(/\s*\.\s*$/,'').trim();return{ru,note:note.trim(),en,bad,bn};});}
+const ruHTML=L=>`<div class="rup">${L.map(t=>{const p=ruPairs(t);return p?p.map(x=>`<div class="rup-i"><div class="rup-r">${nbs(esc(x.ru))}${x.note?` <span class="muted">${nbs(esc(x.note))}</span>`:''}</div><div class="rup-e">${rich(x.en)}</div>${x.bad?`<div class="rup-n"><span class="sr-only">неверно: </span>${x.bad.map(w=>`<del lang="en">${esc(w)}</del>`).join(', ')}${x.bn?` <span class="muted">${rich(x.bn)}</span>`:''}</div>`:''}</div>`).join(''):`<p>${rich(t)}</p>`;}).join('')}</div>`;
 const swHTML=L=>`<div class="tags">${L.map(w=>`<span lang="en">${nbs(esc(w))}</span>`).join('')}</div>`;
 const tipHTML=u=>u.tip.length?`<div class="tipb">${u.tip.map(x=>`<p><b>Совет.</b> ${rich(x)}</p>`).join('')}</div>`:'';
 const mistW=w=>{const m=/^(.*?)\s*\(([^()]*[\u0400-\u04FF][^()]*)\)\s*(.*)$/.exec(plain(w));return m?`<del lang="en">${esc((m[1]+' '+m[3]).trim())}</del> <span class="muted">${nbs(esc(m[2]))}</span>`:`<del lang="en">${md(w)}</del>`;};

@@ -4,20 +4,23 @@
    First touches are easy on purpose: choose or put the answer together from words. Typing starts with the last task of «Практика» and goes on in the cards.
    Answers of a lesson are not graded and do not touch the schedule. The place is kept in P.m.lsPos[unit+':k'] = key of the step. */
 const LCH=['Ситуация','Правило','Подробно','Практика','Итог'];
-const LCD=u=>['живой пример','суть и как строится',`${plural(u.p.length,'часть','части','частей')} с примерами`,'','всё коротко'];
+const LCD=u=>['живой пример','суть и как строится',`${plural(lsDet(u).length,'короткая часть','короткие части','коротких частей')}`,'','всё коротко'];
 let LSX=null; /* {u,S steps,i,m the furthest step,r answers by key,box,end} */
 function lsStop(){LSX=null;}
 function lsForget(u){const p=P.m.lsPos;if(p){delete p[u.id+':k'];persist();}}
 const lsAt=(u,S)=>{const k=(P.m.lsPos||{})[u.id+':k'],f=x=>S.findIndex(s=>s.key===x),i=k?k==='guess'&&(P.m.preDone||{})[u.id]?f('core'):f(k)<0?f(k.split('.')[0]):f(k):-1;return i>0&&i<S.length-1?i:0;};
 
 /* ---------- tasks ---------- */
-/* words to put into the gap: the answer and one or two words of a typical mistake (or of the other answers of the topic). null = this answer can't be built from words */
+/* the first gaps are easy. An answer of one word: choose between it and two typical mistakes, whole ones, each with its reason (only such that are really wrong here).
+   An answer of several words: put it together from its words and one or two words of a typical mistake. null = neither is possible, then the answer is typed */
 function lsTiles(c,more){const a=plain(c.a[0]).trim(),A=a.split(/\s+/);if(!a||A.length>5||/[\/…()]|\.\.\./.test(a)||isEmptyAns(a))return null;
   const low=new Set(A.map(w=>w.toLowerCase())),d=[];const put=w=>{const l=w.toLowerCase();if(/^[A-Za-z'’-]+$/.test(w)&&!low.has(l)&&!d.some(x=>x.toLowerCase()===l))d.push(w);};
   (c.w||[]).forEach(w=>{if(Array.isArray(w)&&String(w[0]).split(/\s+/).length<=A.length+1)String(w[0]).split(/\s+/).forEach(put);});(more||[]).forEach(t=>String(t).split(/\s+/).forEach(put));
-  const need=A.length===1?2:A.length===2?2:1;return d.length>=(A.length===1?2:1)?{A,D:d.slice(0,need)}:null;}
-function lsGap(c,more,o){const t=lsTiles(c,more);if(!t)return null;
-  if(t.A.length===1){const op=shuffle([t.A[0],...t.D]);return Object.assign({},c,{u:null,y:'c',o:op,k:op.indexOf(t.A[0]),ow:op.map(x=>{const w=(c.w||[]).find(w=>Array.isArray(w)&&String(w[0])===x);return w?w[1]:'';})},o);}
+  return A.length>1&&d.length?{A,D:d.slice(0,A.length===2?2:1)}:null;}
+function lsGap(c,more,o){const a=plain(c.a[0]).trim();
+  if(!/\s/.test(a)){const seen=[normBase(a)],D=(c.w||[]).filter(w=>{const t=Array.isArray(w)?String(w[0]).trim():'',n=normBase(t);if(!/^[A-Za-z][A-Za-z'’ -]*$/.test(t)||t.split(/\s+/).length>3||seen.includes(n)||judge(c,t).ok)return false;seen.push(n);return true;}).slice(0,2);
+    if(D.length<2)return null;const op=shuffle([[a,''],...D]);return Object.assign({},c,{u:null,y:'c',o:op.map(x=>String(x[0]).trim()),k:op.findIndex(x=>x[0]===a),ow:op.map(x=>x[1]||'')},o);}
+  const t=lsTiles(c,more);if(!t)return null;
   let W=shuffle(t.A.concat(t.D));for(let i=0;i<6&&W.slice(0,t.A.length).join(' ')===t.A.join(' ');i++)W=shuffle(W);
   return Object.assign({},c,{u:null,y:'g',gt:W},o);}
 /* the check of one part stands in the part itself, chosen by hand (q): one sentence with a gap and two wrong answers, each of them a mistake people really make.
@@ -34,22 +37,23 @@ function lsWords(a,o){const A=a.split(/\s+/),low=A.map(w=>w.toLowerCase()),d=[];
 /* «Как правильно?»: the slip and the right sentence of «Частые ошибки». The pair must really be a pair, otherwise the options give themselves away */
 function lsSlips(u){const near=(a,b)=>{const A=normBase(a).split(' '),B=new Set(normBase(b).split(' '));return A.filter(w=>B.has(w)).length/Math.max(A.length,B.size);};
   return u.m.map(([w,r,why])=>{const cm=/\s*\(([^()]*[\u0400-\u04FF][^()]*)\)/.exec(plain(w)),W=plain(w).replace(/\s*\([^()]*[\u0400-\u04FF][^()]*\)/g,'').trim(),R=plain(r).split(' / ')[0].replace(/\s*\([^()]*[\u0400-\u04FF][^()]*\)/g,'').trim();
-    if(!/[A-Za-z]/.test(W)||normBase(W)===normBase(R)||near(R,W)<.5)return null;const o=shuffle([W,R]);return{y:'c',lbl:'Частая ошибка',f:'Как правильно?',ru:cm?cm[1]:'',o,k:o.indexOf(R),x:why,ow:null,full:'',sayF:R};}).filter(Boolean).slice(0,4);}
+    if(!/[A-Za-z]/.test(W)||normBase(W)===normBase(R)||near(R,W)<.5)return null;return{y:'c',lbl:'Частая ошибка',f:'Как правильно?',ru:cm?cm[1]:'',o:[W,R],k:1,x:why,ow:null,full:'',sayF:R};}).filter(Boolean).slice(0,3);}
 const lsOwn=(c,o)=>Object.assign({},c,{u:null},o);
-/* the order of the options is mixed, only «да / нет» keep the usual one */
-const lsOrder=c=>{const i=c.o.findIndex(x=>/^(да|иә)$/i.test(x));return i>=0&&c.o.length===2?[i,1-i]:shuffle(c.o.map((_,k)=>k));};
+/* the order of the options is mixed, only «да / нет» keep the usual one. Three slips in a row never have the right sentence in the same place */
+const lsMixed=L=>{const b=L.map(()=>Math.random()<.5);if(L.length>2&&b.every(x=>x===b[0]))b[Math.floor(Math.random()*b.length)]^=1;L.forEach((c,i)=>c.ord=b[i]?[0,1]:[1,0]);return L;};
+const lsOrder=c=>{if(c.ord)return c.ord;const i=c.o.findIndex(x=>/^(да|иә)$/i.test(x));return i>=0&&c.o.length===2?[i,1-i]:shuffle(c.o.map((_,k)=>k));};
 
 /* ---------- the steps of a lesson ---------- */
 /* one look = one thought: a long part is read in two or three steps, the text, the comparison, the examples. The height is counted from the length of the text
    (a phone of 390 px), so the steps are the same on every device. A long table shows its first rows, the rest opens on a tap. Returns [{d:[from,to],x:rows,e:examples}] */
 const LSH=520;
-/* the sentence that the check will ask about is not shown right before it: it goes to the end, under «Ещё примеры» */
-const lsEx=p=>{const q=p.q||{},t=q.s?plain(q.s[0]).slice(0,20):'',i=q.e!=null?q.e:t?p.e.findIndex(e=>plain(e[0]).startsWith(t)):-1;return i<0||p.e.length<2?p.e:[...p.e.filter((_,k)=>k!==i),p.e[i]];};
-const lsExN=p=>Math.min(2,lsEx(p)===p.e?p.e.length:p.e.length-1);
+/* the sentence that the check will ask about is not shown before it, not even under «Ещё примеры»: the check itself shows it. The rule page has all of them */
+const lsEx=p=>{const q=p.q||{},t=q.s?plain(q.s[0]).slice(0,20):'',i=q.e!=null?q.e:t?p.e.findIndex(e=>plain(e[0]).startsWith(t)):-1;return i<0?p.e:p.e.filter((_,k)=>k!==i);};
+const lsExN=p=>Math.min(2,lsEx(p).length);
 function lsPages(p){const ln=(t,w)=>Math.max(1,Math.ceil(plain(t).length/w)),sum=(L,f)=>L.reduce((a,x)=>a+f(x),0),rows=p.x.slice(1),cols=p.x.length?p.x[0].length:0,two=cols&&cmpTwo(p.x);
   const par=d=>ln(d,35)*26+10+(/→.*[,;] .*→/.test(d)?34:0),cell=(c,a,b)=>c&&c[0]?ln(c[0],a)*24+(c[1]?ln(c[1],b)*20:0):0;
   const row=r=>two?22+Math.max(...r.map(c=>cell(c,14,17))):cols>2?30+sum(r,c=>cell(c,34,42)+22):36+sum(r,c=>cell(c,28,35)+20),hd=two?56:12;
-  const H=k=>hd+sum(rows.slice(0,k),row)+(k<rows.length?46:0),X=cols?H(rows.length):0,xn=lsExN(p),E=p.e.length?sum(lsEx(p).slice(0,xn),e=>ln(e[0],27)*26+ln(e[1]||'',33)*21+26)+(p.e.length>xn?46:0):0;
+  const H=k=>hd+sum(rows.slice(0,k),row)+(k<rows.length?46:0),X=cols?H(rows.length):0,xn=lsExN(p),E=xn?sum(lsEx(p).slice(0,xn),e=>ln(e[0],27)*26+ln(e[1]||'',33)*21+26)+(lsEx(p).length>xn?46:0):0;
   const fold=h=>{let k=Math.min(2,rows.length);while(k<rows.length&&H(k+1)<=h)k++;return k;};
   const out=[],T=sum(p.d,par),cap=T+X+E<=LSH?LSH:LSH*.88;let g={d:[0,0],x:0,e:0},h=0;const next=i=>{out.push(g);g={d:[i,i],x:0,e:0};h=0;};
   p.d.forEach((d,i)=>{const w=par(d);if(h&&h+w>cap)next(i);g.d[1]=i+1;h+=w;});
@@ -64,10 +68,10 @@ function lsScreens(u){const S=[],add=(ch,key,k,o)=>S.push(Object.assign({ch,key,
   u.p.forEach((p,i)=>{lsPages(p).forEach((g,j)=>add(2,'p'+i+(j?'.'+j:''),'part',{i,g,j}));const c=lsPartTask(u,i);if(c)add(2,'p'+i+'q','q',{c,i});});
   if(u.sw.length)add(2,'sig','sig');if(u.ru.length)add(2,'ru','ru');
   const mean=meaningItems(u);if(mean.length>=4)mean.slice(0,4).forEach((x,i)=>add(3,'mean'+i,'q',{c:{y:'c',lbl:'Что это значит?',f:plain(x.en),o:x.opts,k:x.k,x:x.ru?`${plain(x.en)} — ${x.ru}`:'',ow:null,say:x.full}}));
+  lsMixed(lsSlips(u)).forEach((c,i)=>add(3,'slip'+i,'q',{c}));
   const W=workedCards(u,used);if(W.length>=2){add(3,'work','work',{c:W[0]});
     const h=workedHint(W[1])||'Обрати внимание на смысл и слова-сигналы в предложении.',t=c=>c.y==='g'?lsGap(c,[],{})||lsOwn(c):lsOwn(c);
     add(3,'hint','q',{c:Object.assign(t(W[1]),{lbl:'Теперь ты, с подсказкой',hint:h})});if(W[2])add(3,'solo','q',{c:lsOwn(W[2],{lbl:W[2].y==='g'?'Теперь сам: впиши ответ':'Теперь сам'})});}
-  lsSlips(u).forEach((c,i)=>add(3,'slip'+i,'q',{c}));
   add(4,'sum','sum');return S;}
 /* the five parts with their state: on the start card and in the contents */
 function lsMapHTML(u,S,at){const ch=[...new Set(S.map(s=>s.ch))],cur=at?S[at].ch:-1,d=LCD(u),n=S.filter(s=>s.ch===3).length;d[3]=plural(n,'короткое задание','коротких задания','коротких заданий');
@@ -77,7 +81,8 @@ function lsOutHTML(x){const u=x.u,N=s=>s.k==='core'?'Суть':s.k==='form'?'К�
   for(const c of [...new Set(x.S.map(s=>s.ch))]){const L=x.S.map((s,i)=>[s,i]).filter(([s])=>s.ch===c),a=L[0][1],z=L[L.length-1][1],st=x.i>z?'d':x.i>=a?'c':'',sub=L.filter(([s])=>N(s));
     o+=`<li class="${st}"><button type="button" data-go="${a}" ${a>x.m?'disabled':''}><i>${st==='d'?icn('check'):''}</i><b>${LCH[c]}</b></button>${sub.length?`<ul>${sub.map(([s,i],k)=>{const nx=k+1<sub.length?sub[k+1][1]:z+1;return `<li><button type="button" data-go="${i}" class="${x.i>=i&&x.i<nx?'c':''}" ${i>x.m?'disabled':''} ${x.i>=i&&x.i<nx?'aria-current="step"':''}>${rich(N(s))}</button></li>`;}).join('')}</ul>`:''}</li>`;}
   return `<ol class="lout">${o}</ol>`;}
-function lsBarHTML(x){const s=x.S[x.i],L=x.S.filter(y=>y.ch===s.ch),k=L.indexOf(s),pn=s.ch===2&&s.i!=null?` ${s.i+1} из ${x.u.p.length}`:'';
+const lsDet=u=>[...u.p.map((_,i)=>'p'+i),...(u.sw.length?['sig']:[]),...(u.ru.length?['ru']:[])]; /* what «Подробно» consists of */
+function lsBarHTML(x){const s=x.S[x.i],L=x.S.filter(y=>y.ch===s.ch),k=L.indexOf(s),D=lsDet(x.u),pn=s.ch===2?` ${D.indexOf(s.i!=null?'p'+s.i:s.key)+1} из ${D.length}`:'';
   return `<button class="lbar" id="lsMap" type="button" aria-label="Шаг ${x.i+1} из ${x.S.length}: ${LCH[s.ch]}${pn}. Содержание урока">${[...new Set(x.S.map(y=>y.ch))].map(c=>c===s.ch?`<b style="--p:${Math.round((k+1)/L.length*100)}%"><span>${LCH[c]}${pn?`<em>${pn}</em>`:''}</span></b>`:`<i class="${c<s.ch?'d':''}"></i>`).join('')}</button>`;}
 
 /* ---------- what stands on a step that is read ---------- */
@@ -110,7 +115,7 @@ function lsRender(){const x=LSX;if(!x)return;const {u,box}=x,s=x.S[x.i],n=x.S.le
     if(c.y==='c')h+=optsHTML(c,x.ord&&x.ord.k===s.key?x.ord.o:(x.ord={k:s.key,o:lsOrder(c)}).o,r);
     if(r){h+=(c.guess?verdictHTML(c,r)+`<div class="xpl">${r.ok?'Почему именно так, увидишь на следующем шаге.':'Ничего страшного: правило впереди.'}</div>`:backHTML(!r.ok&&c.y==='c'&&c.ow?Object.assign({},c,{x:c.ow[r.pick]||c.x,ow:null}):c,c.y==='c'?{ok:r.ok,pick:r.pick,given:r.given}:r))+`<div class="act"><button class="btn pri big" id="lsNx" type="button" data-primary>Дальше <kbd>Enter</kbd></button></div>`;}
     else if(c.gt)h+=`<div class="bt-pool gt">${c.gt.map((w,i)=>`<button class="tile" type="button" data-gt="${i}">${esc(w)}</button>`).join('')}</div><div class="act">${back}<button class="btn pri big" id="lqChk" type="button" data-primary disabled>Проверить <kbd>Enter</kbd></button><button class="btn ghost" id="lqSkip" type="button">Не знаю</button></div>`;
-    else if(c.y==='c')h+=`<div class="act">${back}<button class="btn ghost ls-sk" id="lqSkip" type="button">Не знаю</button></div>`;
+    else if(c.y==='c')h+=`<div class="act">${back}<button class="btn ghost" id="lqSkip" type="button">Не знаю</button></div>`;
     else h+=inputHTML(c,'lqIn')+`<div class="act">${back}<button class="btn pri big" id="lqChk" type="button" data-primary>Проверить <kbd>Enter</kbd></button><button class="btn ghost" id="lqSkip" type="button">Не знаю</button></div>`;}
   box.innerHTML=h+'</div></div></div>';if(r)sheetWrap(box,c,r);window.scrollTo(0,0);if(r)scrollIntoComfort($('.fc',box));lsBind(x,s,c,r);}
 function lsBind(x,s,c,r){const box=x.box;blocksBind(box);

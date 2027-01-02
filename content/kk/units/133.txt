@@ -222,8 +222,6 @@
 > «-ға» деп тұрсың да, on қойдың. Дұрысы — apply for.
 = без предлога нельзя: apply for.
 > for қалып қойды: apply for.
-= «Обсуждать проблему» — discuss the problem (без about!). Но talk about the problem. «Ждать автобус» — wait for the bus, «просить помощи» — ask for help.
-> «Мәселені талқылау» — discuss the problem, about жоқ! Бірақ talk about the problem. Ал мына екеуінде бізде бөлек сөз жоқ, ағылшында for тұр: «автобус күту» — wait for the bus, «көмек сұрау» — ask for help.
 = Мы обсудили план. Я жду автобус.
 > Жоспарды талқыладық. Автобус күтіп тұрмын.
 = «Мы обсудили проблему.» Как сказать?
@@ -242,3 +240,13 @@
 > discuss (предлогсыз)
 = look for или look after
 > look for мен look after
+= talk — about, а discuss — без предлога.
+> talk — about-пен, ал discuss — предлогсыз.
+= «Спросить дорогу» — ask the way, без предлога.
+> «Жол сұрау» — ask the way, предлогсыз.
+= «Ухаживать за» — care for. Либо look after, но не care after.
+> «Күту, бағу» — care for. Не look after, бірақ care after емес.
+= «Присмотреть за» — look after. look for — «искать».
+> «Қарап тұру» — look after. look for — «іздеу».
+= Вы обсудили план поездки и ждёте автобус. По-русски ждут сразу «автобус», а в английском нужен for. Зато discuss обходится без предлога, хотя так и тянет сказать about.
+> Сапардың жоспарын талқылап, автобус күтіп тұрсыңдар. Күткенде for керек. Ал discuss предлогсыз жүреді, about қойғың келіп тұрса да.

@@ -70,7 +70,9 @@ function bindExplain(box,st,c,rerender){const b=$('#exBtn',box);if(!b)return;b.a
   try{const j=await aiExplain(c,st.res||st.cur);if(st.exFor!==cid)return;st.ex=j;}catch(e){if(st.exFor!==cid)return;st.ex={err:smpErr(e)};}rerender();});}
 /* the one guess before the rule («Попробуй угадать», 08b-lesson-steps.js). Three typed questions stood here first: a beginner met what he could not know,
    and the gain of such questions reaches mostly the asked ones (Pan & Carpenter 2023). Every topic has 3+ choice cards, so the practice keeps enough of them */
-function pretestCard(u){const L=u.c.filter(c=>c.y==='c');return L.length>=2?shuffle(L)[0]:null;}
+/* the guess before the rule is about the thing that the topic is named after: the right option shares the most words with the name and the model sentence. A random card could ask about a side case */
+function pretestCard(u){const L=u.c.filter(c=>c.y==='c');if(L.length<2)return null;const w=s=>normBase(plain(s).replace(/[()…/]/g,' ')).split(' ').filter(Boolean),T=w(u.t),B=u.in?(u.in.en.match(/\*\*.+?\*\*/g)||[]).flatMap(w):[];
+  const sc=c=>{const R=w(c.o[c.k]);return R.reduce((a,x)=>a+(T.includes(x)?2:0)+(B.includes(x)?2:0),0)/Math.max(1,R.length);};if(u.g&&CARD[u.g])return CARD[u.g];let best=null,b=-1;for(const c of L){if((c.f.match(/___/g)||[]).length>1)continue;const v=sc(c);if(v>b+1e-9){b=v;best=c;}}return best;}
 /* spoken answer check */
 function spkTarget(t){return plain(t).replace(/^[^A-Za-z:]*[А-Яа-яЁё][^A-Za-z:]*:\s*/,'').replace(/\s*\((?:[^()]*[А-Яа-яЁё][^()]*|\s*(?:not|AmE|BrE|=)[^()]*)\)/g,' ').replace(/\s[→=]\s/g,' ').replace(/\s+/g,' ').trim();}
 function speakDiff(given,target){const a=normBase(given).split(' ').filter(Boolean),b=normBase(spkTarget(target)).split(' ').filter(Boolean);return a.length?lev(a,b):b.length;}

@@ -264,3 +264,5 @@
 > Сөзін жеткізгенде күндер де ауысады: today → that day, tomorrow → the next day, yesterday → the day before.
 = Он сказал, что не умеет плавать.
 > Ол жүзе алмайтынын айтты.
+= He said — прошлое, поэтому can → could. После could — глагол без to.
+> He said — өткен шақ, сондықтан can → could. Одан кейін to жоқ.

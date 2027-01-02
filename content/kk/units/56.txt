@@ -204,8 +204,6 @@
 > regret to деп жаман хабар айтады. Ал өткенге өкінсең → regret not asking.
 = После regret — -ing: not asking.
 > regret-тен кейін -ing керек: not asking.
-= У некоторых глаголов смысл меняется: remember doing — помнить, что сделал (прошлое); remember to do — не забыть сделать (будущее). Так же forget, regret, stop.
-> Кей етістіктің мағынасы артындағы сөзге қарай өзгереді. remember doing — «істегенім есімде», remember to do — «істеуді ұмытпау». forget, regret, stop та сондай.
 = Я помню, что запер дверь. Не забудь запереть дверь!
 > Есікті құлыптағаным есімде. Есікті құлыптауды ұмытпа!
 = I forgot to take my pills. Таблетки выпиты?
@@ -218,8 +216,6 @@
 > forget to do — істеуді ұмытып кету. Демек, ішпеген.
 = forgot TO take = забыл это сделать.
 > forgot TO take — «ішуді ұмытып кетіппін».
-= I'll never forget seeing the ocean. Он видел океан?
-> I'll never forget seeing the ocean. Ол мұхитты көрген бе?
 = да, и помнит это
 > иә, әлі есінде
 = нет, только мечтает
@@ -234,3 +230,17 @@
 > regret doing мен regret to say
 = go on doing или go on to do
 > go on doing мен go on to do
+= Вспоминаю то, что уже было: remember + -ing. С to — «не забыть сделать».
+> Болған нәрсені еске алып тұрмын: remember + -ing. to болса, «істеуді ұмытпау».
+= «С сожалением сообщаем» — regret to inform. С -ing — жалеть о том, что уже сделано.
+> «Өкінішке орай, хабарлаймыз» — regret to inform. -ing болса, істеп қойғаныңа өкінесің.
+= Продолжил то же самое: went on + -ing. С to — перешёл к другому делу.
+> Сол әңгімесін жалғастырды: went on + -ing. to болса, басқа нәрсеге көшті.
+= Помню то, что уже видел: forget + -ing. С to — «забыть сделать».
+> Көргенім есімнен кетпейді: forget + -ing. to болса, «істеуді ұмытып кету».
+= beginning уже с -ing, второй раз -ing не ставим: beginning to understand.
+> beginning-де -ing бар, екінші рет қоймаймыз: beginning to understand.
+= Ты уже в автобусе, и сосед спрашивает: «Дверь закрыта?» Ты хорошо помнишь, как поворачивался ключ: remember locking. А утром мама просила не забыть: remember to lock.
+> Автобуста отырсың, көршің: «Есікті жаптың ба?» — дейді. Кілтті бұрағаның есіңде: remember locking. Ал таңертең анаң «ұмытпа!» деген: remember to lock.
+= I'll never forget seeing the ocean. Говорящий видел океан?
+> I'll never forget seeing the ocean. Ол мұхитты көрген бе?

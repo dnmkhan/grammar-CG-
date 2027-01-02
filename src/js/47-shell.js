@@ -50,7 +50,7 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[da
 let tapT=false,tapN=0;
 document.addEventListener('pointerdown',e=>{tapT=e.pointerType==='touch';},true);
 document.addEventListener('click',e=>{const b=tapT&&e.target.closest&&e.target.closest('button');if(!b)return;const t=performance.now();
-  if(t-tapN<400&&/^(sdk|qdk|flip|qskip|vskip|gdS|lqSkip)$/.test(b.id)){e.preventDefault();e.stopImmediatePropagation();return;}tapN=b.closest('.flipped')?t:0;},true);
+  if(t-tapN<400&&/^(sdk|qdk|flip|qskip|vskip|gdS|lqSkip)$/.test(b.id)){e.preventDefault();e.stopImmediatePropagation();return;}tapN=b.closest('.flipped,.fc.li')?t:0;},true);
 /* the gap of the sentence shows what is typed; after the check the sentence completes itself */
 document.addEventListener('input',e=>{const t=e.target;if(!t||!t.classList||!t.classList.contains('pin')||t.tagName!=='INPUT')return;const g=$$('.fr .gap',t.closest('.fc')||document);if(g.length!==1)return;g[0].textContent=t.value.trim()||'___';g[0].classList.toggle('tp',!!t.value.trim());});
 function gapFill(c,r){const n=(String(c.f).match(/___/g)||[]).length;if(!'gc'.includes(c.y)||!n)return'';

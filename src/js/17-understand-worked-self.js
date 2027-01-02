@@ -36,7 +36,7 @@ function workedHint(c){const raw=plain(c.x||'').trim();if(!raw)return '';const t
   let h=raw;if(h.includes('→')){const kept=[];for(const p of h.split('→')){const t=p.trim();if(L(t)){const pre=t.split(':')[0].trim();if(pre&&pre!==t&&!L(pre))kept.push(pre);break;}kept.push(t);}h=kept.join(' → ');}
   h=h.replace(/\s*\([^()]*\)/g,m=>L(m)?'':m);
   const tr=h.match(/[:—–]\s*([^:.;!?]+)[.!?]*$/);if(tr&&L(tr[0]))h=h.slice(0,tr.index);
-  if(L(h))h=h.split(/(?<=[.!?])\s+|;\s*/).filter(s=>!L(s)).join(' ');
+  if(L(h))h=h.split(/(?<=[.!?])(?<!(?:^|[\s(])[а-яёәғқңөұүһі]{1,4}\.)\s+|;\s*/i).filter(s=>!L(s)).join(' ');
   if(L(h)&&h.includes(':')){const i=h.indexOf(':');if(!L(h.slice(0,i)))h=h.slice(0,i);}
   h=h.replace(/\s{2,}/g,' ').replace(/^[\s.,;:\-—–→]+|[\s.,;:\-—–→]+$/g,'');
   if(!h||L(h)||h.length<12)return '';
@@ -44,9 +44,9 @@ function workedHint(c){const raw=plain(c.x||'').trim();if(!raw)return '';const t
 function workedCards(u,used){const uSet=used||new Set();
   const pool=shuffle(u.c.filter(c=>(c.y==='c'||(c.y==='g'&&!c.a.some(isEmptyAns)))&&plain(c.x||'').length>=12&&!uSet.has(c.id)));
   if(pool.length<2)return [];
-  const step2=pool.find(c=>workedHint(c))||pool[1];
-  const rest=pool.filter(c=>c!==step2);
-  const res=[rest[0],step2,rest[1]].filter(Boolean);
+  const step2=pool.find(c=>workedHint(c)&&(c.y==='c'||lsGap(c,[],{})))||pool.find(c=>workedHint(c))||pool[1];
+  const rest=pool.filter(c=>c!==step2),solo=rest.length>1&&rest.find(c=>c.y==='g')||rest[1]; // the last one is done alone: typed, when the topic has such a card
+  const res=[rest.find(c=>c!==solo),step2,solo].filter(Boolean);
   res.forEach(c=>uSet.add(c.id));return res;}
 /* self-explanation («объясни своими словами») */
 function selfExHTML(u){const prev=((P.us[u.id]||{}).se)||null;
