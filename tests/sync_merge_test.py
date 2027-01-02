@@ -94,7 +94,9 @@ async def main():
         ok('join: cards of both, the later review wins',len(u['c'])==9 and u['c'][C1[0]][5]==T and u['c'][C1[1]][5]==T-1 and C2[0] in A['u-2']['c'],u['c'])
         ok('join: unit statistics are not reset',u['s']['e']['ca']==40 and len(u['s']['sd'])==3 and u['s']['on']==1,u['s']); await ctx.close()
         # the five steps of a topic: what was done on either device stays done, with the later day
-        acc=account(); acc['u-1']['s'].update(th=T-9,li=T-2); ctx,pg=await case(b,local({'ts':NOW-1000},{C1[0]:st(T+9,T,3)},{'1':{'on':1,'th':T-4,'wr':T-1}},{'1':NOW-1000},1),acc,errs); A,L=await state(pg)
+        acc=account(); acc['u-1']['s'].update(th=T-9,li=T-2); acc['meta']['m']['lsPos']={'1:k':'p1','1:r':{'p0q':0},'2:k':'core'}
+        ctx,pg=await case(b,local({'ts':NOW-1000,'lsPos':{'1:k':'sum','1:r':{}}},{C1[0]:st(T+9,T,3)},{'1':{'on':1,'th':T-4,'wr':T-1}},{'1':NOW-1000},1),acc,errs); A,L=await state(pg)
+        for nm,x in (('account',A['meta']['m']),('device',L['m'])): ok(f'a finished lesson is not open again after a join, an unfinished one keeps its place, {nm}',x.get('lsPos')=={'1:k':'sum','1:r':{},'2:k':'core'},x.get('lsPos'))
         for nm,x in (('account',A['u-1']['s']),('device',L['us']['1'])): ok(f'the steps of a topic are joined, {nm}',[x.get(k) for k in ('th','li','wr')]==[T-4,T-2,T-1],x)
         await ctx.close()
         # 4) a deleted word stays deleted, also after another device joins

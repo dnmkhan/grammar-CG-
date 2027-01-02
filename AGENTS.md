@@ -99,7 +99,7 @@ dist/               build output — never edit, never commit
   `VIEW` (route), `SESS` (card session), `QZ` (quiz), `SH` (listening), `VT` (verbs drill), `BZ` (blitz),
   `GD` (glossary drill), `PLC` (plan runner), `SMP` (AI access).
 - Progress model `P`: `c{cardId:[due,ivl,ease,reps,lapses,lastDay,S,D]}` (FSRS-6), `us{unitId:{on,kn,sd,e,…}}` (`th`, `li`, `wr` = the day the lesson, «Аудио» and an answer without a check
-  were done; the place in an unfinished lesson = `m.lsPos[unitId+':k']`, the key of the step),
+  were done; the place in an unfinished lesson = `m.lsPos[unitId+':k']`, the key of the step, its answers = `m.lsPos[unitId+':r']`),
   (`md` evidence log and `mc` delayed check: see `23-mastery.js`), `ut{unitId:ts}`, `vb{verb:[ok,miss,box,due]}`, `m{…settings, days{YYYY-MM-DD:{n,nw,q,a,w,l}}, plan, mx, du, gl, …}`.
   Saved to `localStorage['egu5.progress.v1']`; in Claude also to the `db` capability as docs `meta`, `verbs`,
   `u-<unitId>` (`buildDoc` stores every `P.c` entry whose card belongs to that unit).

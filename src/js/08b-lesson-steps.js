@@ -2,12 +2,13 @@
    One thought on the screen, then a short task about it. Five parts, the same in every topic; the line on top always says where you are and opens the contents.
    A task is a card-like object and is drawn by the same functions as a card (options, a gap, the verdict in the sheet), so there is only one kind of task to learn.
    First touches are easy on purpose: choose or put the answer together from words. Typing starts with the last task of «Практика» and goes on in the cards.
-   Answers of a lesson are not graded and do not touch the schedule. The place is kept in P.m.lsPos[unit+':k'] = key of the step. */
+   Answers of a lesson are not graded and do not touch the schedule. The place is kept in P.m.lsPos[unit+':k'] = key of the step, the answers of an unfinished lesson in [unit+':r'] = {key:1|0}: after a break
+   the result counts all of them and a check that went wrong still comes back. Neither is deleted («sit», «sum», {} instead): a deleted one would return from another device. */
 const LCH=['Ситуация','Правило','Подробно','Практика','Итог'];
 const LCD=u=>['живой пример','суть и как строится',`${plural(lsDet(u).length,'короткая часть','короткие части','коротких частей')}`,'','всё коротко'];
 let LSX=null; /* {u,S steps,i,m the furthest step,r answers by key,box,end} */
 function lsStop(){LSX=null;}
-function lsForget(u){const p=P.m.lsPos;if(p){delete p[u.id+':k'];persist();}}
+function lsForget(u){(P.m.lsPos||(P.m.lsPos={}))[u.id+':k']='sit';persist();}
 const lsAt=(u,S)=>{const k=(P.m.lsPos||{})[u.id+':k'],f=x=>S.findIndex(s=>s.key===x),i=k?k==='guess'&&(P.m.preDone||{})[u.id]?f('core'):f(k)<0?f(k.split('.')[0]):f(k):-1;return i>0&&i<S.length-1?i:0;};
 
 /* ---------- tasks ---------- */
@@ -99,16 +100,20 @@ const LSV={
   sig:u=>`<h2>Слова-подсказки</h2><p class="lead">Эти слова часто стоят рядом. Увидел такое слово — вспомни тему.</p>${swHTML(u.sw)}${tipHTML(u)}`,
   ru:u=>`<h2>Сравни с русским</h2>${ruHTML(u.ru)}`,
   work:(u,s)=>{const c=s.c,f=fullOf(c);return `<h2>Смотри, как думать</h2><ol class="wk"><li><span>Задание</span><div class="en">${md(c.f)}</div>${c.ru?`<div class="rt">${esc(c.ru)}</div>`:''}</li><li><span>Думаем</span><p>${rich(c.x)}</p></li><li><span>Ответ</span><div class="en ok-t">${f?md(f):esc(ansOf(c))}</div>${f?spkBtn(f):''}</li></ol>`;},
-  sum:(u,s,x)=>{const a=Object.entries(x.r).filter(([k])=>k!=='guess'&&!k.startsWith('r.')),ok=a.filter(([,r])=>r.ok||r.ov).length,p=a.length?Math.round(ok/a.length*100):null;return `<div class="ls-fin">${p==null?tl('check','k-ok'):finRing(p)}<h2>Урок пройден</h2>${p==null?'':`<p class="lead">${ok===a.length?'Ни одной ошибки.':`С первого раза верно ${ok} из ${a.length}. Карточки помогут закрепить.`}</p>`}</div>
+  sum:(u,s,x)=>{const R=Object.assign({},x.b);for(const k in x.r)if(lsCount(k))R[k]=x.r[k].ok||x.r[k].ov?1:0;const a=Object.values(R),ok=a.filter(Boolean).length,p=a.length?Math.round(ok/a.length*100):null;return `<div class="ls-fin">${p==null?tl('check','k-ok'):finRing(p)}<h2>Урок пройден</h2>${p==null?'':`<p class="lead">${ok===a.length?'Ни одной ошибки.':`С первого раза верно ${ok} из ${a.length}. Карточки помогут закрепить.`}</p>`}</div>
     <section class="sumc"><h3>Запомни</h3><p>${rich(u.k)}</p>${/ \+ /.test(u.f[0]||'')&&u.k.length+u.f[0].length<270?fmlHTML(u,1):''}</section>
     <div>${more('Все части урока',u.p.length,`<ol class="suml">${u.p.map(p=>`<li><b>${rich(p.h)}</b>${p.e[0]?`<div lang="en">${md(p.e[0][0])}</div>`:''}</li>`).join('')}</ol>`)}${selfExHTML(u)}</div>`;}};
 
 /* ---------- running ---------- */
-function lsStart(u,box,end){stopAll();const S=lsScreens(u),i=lsAt(u,S);LSX={u,S,i,m:i,r:{},box,end};lsRender();}
+/* a check that went wrong is asked once more at the end of «Практика», three at most */
+function lsAgain(S,s){if(/^p\d+q$/.test(s.key)&&S.filter(y=>y.key.startsWith('r.')).length<3&&!S.some(y=>y.key==='r.'+s.key))S.splice(S.length-1,0,{ch:3,key:'r.'+s.key,k:'q',c:Object.assign({},s.c,{lbl:'Ещё раз'})});}
+const lsCount=k=>k!=='guess'&&!k.startsWith('r.'); /* the guess before the rule and the second tries are not in the result */
+function lsStart(u,box,end){stopAll();const S=lsScreens(u),i=lsAt(u,S),pos=P.m.lsPos||(P.m.lsPos={}),b=pos[u.id+':r']=i?Object.assign({},pos[u.id+':r']):{};
+  S.filter(s=>b[s.key]===0).forEach(s=>lsAgain(S,s));LSX={u,S,i,m:i,r:{},b:Object.assign({},b),box,end};lsRender();}
 function lsGo(i){const x=LSX;if(!x||i<0||i>=x.S.length)return;stopAll();x.i=i;x.m=Math.max(x.m,i);lsRender();}
 function lsDone(){const x=LSX,u=x.u;lsStop();LS_PICK={u:u.id,m:'sum'};if(x.end)x.end();else stgGo(u,stgNext(u));} /* the lesson is done: its step now opens the rule */
 function lsRender(){const x=LSX;if(!x)return;const {u,box}=x,s=x.S[x.i],n=x.S.length,last=x.i===n-1,q=s.k==='q',c=s.c,r=q?x.r[s.key]:null;
-  const pos=P.m.lsPos||(P.m.lsPos={});if(last){delete pos[u.id+':k'];const us=P.us[u.id]||(P.us[u.id]={});if(us.th!==today()){us.th=today();touchUnit(u.id);}}else if(!s.key.startsWith('r.'))pos[u.id+':k']=s.key;
+  const pos=P.m.lsPos||(P.m.lsPos={});if(last){pos[u.id+':k']='sum';pos[u.id+':r']={};const us=P.us[u.id]||(P.us[u.id]={});if(us.th!==today()){us.th=today();touchUnit(u.id);}}else if(!s.key.startsWith('r.'))pos[u.id+':k']=s.key;
   if(s.key==='guess'&&r)(P.m.preDone||(P.m.preDone={}))[u.id]=1;persist();
   box.dataset.pr='l';let h=`<div class="sess lsr"><aside class="ls-side" aria-label="Содержание урока"><div class="kick">${esc(unitLabel(u))}</div><div class="ls-st" lang="en">${nbr(esc(u.t))}</div>${lsOutHTML(x)}</aside><div class="ls-main"><div class="prog">${FXX}${lsBarHTML(x)}</div><div class="fc ${q?r?'flipped '+gapCls(c,r):'':'li'} enter" data-k="${s.k}">`;
   const back=x.i?`<button class="btn ghost ls-bk" id="lsPv" type="button" aria-label="Назад" title="Назад">${icn('back')}</button>`:'';
@@ -130,7 +135,7 @@ function lsBind(x,s,c,r){const box=x.box;blocksBind(box);
   $$('.ls-side [data-go]',box).forEach(b=>b.addEventListener('click',()=>lsGo(+b.dataset.go)));
   $('#lsMap',box).addEventListener('click',()=>{modal(`<h3 style="margin-top:0">Содержание урока</h3>${lsOutHTML(x)}<div class="row" style="justify-content:flex-end"><button class="btn" id="loOk">Закрыть</button></div>`);$('#loOk').addEventListener('click',closeModal);$$('#modalBody [data-go]').forEach(b=>b.addEventListener('click',()=>{closeModal();lsGo(+b.dataset.go);}));});
   if(s.k!=='q'){if(s.k==='sum')selfExBind(x.u,box);srFocus(box,'h2');return;}
-  const fin=v=>{x.r[s.key]=v;if(!v.ok&&/^p\d+q$/.test(s.key)&&x.S.filter(y=>y.key.startsWith('r.')).length<3&&!x.S.some(y=>y.key==='r.'+s.key))x.S.splice(x.S.length-1,0,{ch:3,key:'r.'+s.key,k:'q',c:Object.assign({},c,{lbl:'Ещё раз'})}); // a check that went wrong is asked once more at the end of «Практика»
+  const fin=v=>{x.r[s.key]=v;if(!v.ok)lsAgain(x.S,s);if(lsCount(s.key)){const p=P.m.lsPos,k=x.u.id+':r';(p[k]||(p[k]={}))[s.key]=v.ok?1:0;}
     lsRender();const f=$('.fc',box);if(f&&!c.guess)f.classList.add(v.ok?'fx-ok':'fx-bad');haptic(v.ok?12:[28,40,28]);const t=c.sayF||c.say||fullOf(c);if(t&&sayAns())say(t);};
   if(r){srFocus(box,'.res');return;}
   const sk=$('#lqSkip',box);if(sk)sk.addEventListener('click',()=>fin(c.y==='c'?{ok:false,pick:-1,given:''}:{ok:false,given:'',best:c.a[0]}));

@@ -108,8 +108,9 @@ async def main():
 
         # the place is kept, the tasks explain, the contents lead back
         await pg.evaluate("location.hash='#u-9'"); await pg.wait_for_selector('#lsGo'); await pg.click('#lsGo')
-        for _ in range(9):
-            if (await pg.evaluate('window.__eguLs()'))['k']=='q': await ls_answer(pg)
+        for _ in range(9):   # the first check of a part goes wrong, the break comes after it
+            L=await pg.evaluate('window.__eguLs()')
+            if L['k']=='q': await ls_answer(pg,L['key']!='p0q')
             await pg.click('#lsNx')
         k=(await pg.evaluate('window.__eguLs()'))['key']; await pg.click('.fx-x'); await pg.wait_for_selector('#lsGo')
         ok('left in the middle: the card says «Продолжить» and shows the part',await pg.inner_text('#lsGo')=='Продолжить урок' and 'ты здесь' in await pg.inner_text('.lmap .c'))
@@ -120,6 +121,17 @@ async def main():
         ok('a wrong choice: its own reason, once',ow.replace('**','')[:30] in t and t.count('Почему не')==0,t); await pg.click('#lsNx')
         await pg.click('#lqSkip'); ok('«Не знаю» shows the answer',await pg.is_visible('.opt.ok')); await pg.click('.fx-x'); await pg.wait_for_selector('#lsNew')
         await pg.click('#lsNew'); ok('«Начать с начала»',(await pg.evaluate('window.__eguLs()'))['i']==0)
+
+        # a break in the middle: the result counts the answers before it, the check that went wrong still comes back
+        ks=[s['key'] for s in S['9'] if s['k']=='q' and s['key']!='guess']; await pg.evaluate("location.hash='#home'"); await pg.wait_for_selector('.plan-home'); await pg.evaluate("location.hash='#u-9'"); await pg.wait_for_selector('#lsGo'); await pg.click('#lsGo'); seen=[]
+        for i in range(70):
+            await pg.wait_for_function("!document.body.classList.contains('kb')||document.querySelector('#lqIn')"); L=await pg.evaluate('window.__eguLs()'); seen.append(L['key'])
+            if L['key']=='sum': break
+            if L['key']=='p1q' and not any(x=='break' for x in seen): await pg.click('.fx-x'); await pg.wait_for_selector('#lsGo'); await pg.reload(); await pg.wait_for_selector('#lsGo'); await pg.click('#lsGo'); seen.append('break'); continue
+            if L['k']=='q': await ls_answer(pg,L['key']!='p0q')
+            await pg.click('#lsNx')
+        t=await pg.inner_text('.ls-fin'); ok('after a break: all answers are counted and the wrong check comes back','break' in seen and 'r.p0q' in seen and f'верно {len(ks)-1} из {len(ks)}' in t,(t,len(ks),seen))
+        m=json.loads(await pg.evaluate("(window.__eguFlush(),localStorage.getItem('egu5.progress.v1'))"))['m']['lsPos']; ok('a finished lesson leaves no place to return to',m.get('9:k')=='sum' and m.get('9:r')=={},m)
 
         # the next step is named and opens at once; every step is one card with one button
         await pg.evaluate("location.hash='#home'"); await pg.wait_for_selector('.plan-home'); await pg.evaluate("location.hash='#u-1'"); await pg.wait_for_selector('#lsNext'); ok('a read topic: «Дальше: карточки» and how long it takes',re.fullmatch(r'Дальше: карточки\s+около \d+ минут[аы]?',await pg.inner_text('#lsNext')) is not None,await pg.inner_text('#lsNext'))
