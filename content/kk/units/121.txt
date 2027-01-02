@@ -1,5 +1,3 @@
-= at — точное время (at 7, at midnight), а также at night (запомни). on — дни и даты (on Monday, on 5 May). in — периоды подлиннее (in May, in 2025, in winter). Перед last, next, this, every предлог не ставим: next week, every day.
-> at — сағат нешеде: at 7, at midnight. at night дегенді де жаттап ал. on — қай күні: on Monday, on 5 May. in — ұзағырақ уақыт: in May, in 2025, in winter. last, next, this, every тұрса, предлог қоймайсың: next week, every day.
 = at + время: at 6:30, at midnight, at noon, at lunchtime, at sunset
 > at + сағат, сәт: at 6:30, at midnight, at noon, at lunchtime, at sunset
 = on + день / дата: on Friday, on Fridays, on 9 May, on my birthday, on New Year's Day
@@ -266,3 +264,5 @@
 > «Он минуттан кейін» (қазірден бастап) — in ten minutes.
 = Ты записываешь в календарь лекцию: понедельник, 9:00. И отмечаешь свой день рождения в мае. Час, день и месяц — три размера времени, и у каждого свой предлог.
 > Күнтізбеңе лекцияны жазып жатырсың: дүйсенбі, 9:00. Мамырдағы туған күніңді де белгіледің. Сағат, күн, ай — уақыттың үш өлшемі, әрқайсысының өз предлогы бар.
+= at — час и точка: at 7, at night. on — день: on Monday, on 5 May. in — месяц, год, сезон: in May, in winter. Перед last, next, this, every — ничего.
+> at — сағат нешеде: at 7, at midnight. at night дегенді де жаттап ал. on — қай күні: on Monday, on 5 May. in — ұзағырақ уақыт: in May, in 2025, in winter. last, next, this, every тұрса, предлог қоймайсың: next week, every day.

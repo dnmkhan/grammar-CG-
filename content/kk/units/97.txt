@@ -1,5 +1,3 @@
-= Сокращённые придаточные: the woman talking to Tom (= who is talking — активно), the car parked outside (= which was parked — пассивно).
-> who is, which was дегенді түсіріп, қысқа айтамыз: the woman talking to Tom — «сөйлесіп тұрған әйел» (өзі сөйлесіп тұр), the car parked outside — «қойылған көлік» (оны біреу қойған).
 = сущ. + V-ing … = who / which is / was doing (активно)
 > адам / зат + V-ing … = who / which is / was doing (өзі істейді)
 = сущ. + V3 … = who / which was done (пассивно)
@@ -214,3 +212,5 @@
 > «Мені күтіп тұрған біреу» — anybody waiting. is waiting — тек who-мен бірге.
 = На празднике спрашивают, кто твоя тётя. «Вон та женщина, она разговаривает с Томом». В английском хватает одного предложения и одного слова: the woman talking to Tom.
 > Тойда «нағашы апаң қайсысы?» деп сұрады. «Анау, Томмен сөйлесіп тұрған әйел», — дейсің. Қазақша «сөйлесіп тұрған» бір тіркес қой, ағылшынша да солай: talking to Tom.
+= Короче, чем who is…: the woman talking to Tom — она делает, the car parked outside — с ней сделали.
+> who is, which was дегенді түсіріп, қысқа айтамыз: the woman talking to Tom — «сөйлесіп тұрған әйел» (өзі сөйлесіп тұр), the car parked outside — «қойылған көлік» (оны біреу қойған).

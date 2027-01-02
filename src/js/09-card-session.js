@@ -4,7 +4,7 @@ const sayAns=()=>P.m.sayAns!==false&&!isQuiet();
 const fullOf=c=>c.full||(c.y==='t'||c.y==='e'?c.a[0]:null);
 const ansOf=c=>c.y==='b'?c.full:c.y==='c'?c.o[c.k]:c.y==='q'?plain(c.b):(isEmptyAns(c.a[0])?'— (ничего не нужно)':plain(c.a[0]));
 const isWrite=c=>c.y==='t'||c.y==='e';
-function typeLabel(c){return c.lbl?c.lbl:c.rt===2?'Ты это помнишь: впиши ответ сам':c.rt?'Теперь без вариантов — впиши ответ сам':c.y==='b'?'Собери фразу по-английски':c.gen?'Вставь пропуск · пример из урока':c.my?(c.y==='t'?'Моя фраза — скажи по-английски':'Моя ошибка — исправь'):TYPE[c.y];}
+function typeLabel(c){return c.lbl?c.lbl:c.rt===2?'Ты это помнишь: впиши ответ':c.rt?'Теперь без вариантов: впиши ответ':c.y==='b'?'Собери фразу по-английски':c.gen?'Заполни пропуск · пример из урока':c.my?(c.y==='t'?'Моя фраза — скажи по-английски':'Моя ошибка — исправь'):TYPE[c.y];}
 function gapWords(c){if(c.y!=='g')return 0;const a=c.a.find(x=>!isEmptyAns(x));return a?plain(a).trim().split(/\s+/).filter(w=>w&&!/^(\.\.\.|…|\/)$/.test(w)).length:0;}
 function chLev(a,b){if(Math.abs(a.length-b.length)>3)return 9;return lev(a.split(''),b.split(''));}
 /* Is a one-letter difference a wrong FORM and not a typo? rise / rises, begin / began, a / an, in / on, a lost article.
@@ -86,6 +86,8 @@ function altPick(a0,rest,n){if(rest.length<=n)return rest;const W=s=>new Set(nor
   const out=[],seen=[W(a0)],L=rest.map(x=>[x,W(x)]);
   while(out.length<n){let best=null,bd=-1;for(const e of L){if(out.includes(e[0]))continue;const d=Math.min(...seen.map(s=>gap(s,e[1])));if(d>bd){bd=d;best=e;}}if(!best)break;out.push(best[0]);seen.push(best[1]);}
   return out;}
+/* a task made from an example of the lesson has no reason of its own: it takes the one of its part */
+function whyOf(c){if(c.x||!c.gen)return c.x||'';const m=/^[xb](.+)\.(\d+)\.(\d+)$/.exec(c.id||''),p=m&&UB[m[1]]&&UB[m[1]].p[+m[2]];return p?p.q&&p.q.e===+m[3]&&p.q.x||(p.d.length?lsWhy(p.d[0]):''):'';}
 /* «'ve lived» alone is not a word: it is shown with the word before the gap */
 const altText=(c,a)=>{const t=plain(a),m=/^['’]/.test(t)&&/([A-Za-z]+)\s*___/.exec(plain(c.f));return m?m[1]+t:t;};
 /* «Скажи по-английски» (q with full): b = «the sentence — the rule»; the sentence already stands below with its voice, so the answer line keeps the rule */
@@ -98,9 +100,9 @@ function backHTML(c,r,ai){
   const full=fullOf(c);
   if(full)h+=`<div class="full"><span>${md(full)}</span>${spkBtn(full)}</div>`;
   h+=alt+irrHTML(c,r);
-  if(c.x)h+=`<div class="xpl">${mix(c.x)}</div>`;
+  const wy=whyOf(c);if(wy)h+=`<div class="xpl">${mix(wy)}</div>`;
   if(ai)h+=aiHTML(ai);
-  h+=ruleBtnHTML(c);
+  if(!r||!(r.ok||r.ov)||r.fix)h+=ruleBtnHTML(c);
   return h;
 }
 function aiHTML(ai){
@@ -157,12 +159,13 @@ function sessCard(s,c){c=twinOf(s,c);if(!c||c.y!=='c'||!s||!s.first)return c;con
   return Object.assign({},c,{y:'g',rt,a:[a],w:c.o.map((o,i)=>i!==c.k&&c.ow&&c.ow[i]?[o,c.ow[i]]:null).filter(Boolean)});}
 function maskAns(t,c){let s=String(t||'');for(const a of c.a||[]){const p=plain(a).trim();if(p.length<2||isEmptyAns(a))continue;s=s.replace(new RegExp('(^|[^A-Za-z\'’])'+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z])','gi'),'$1…');}return s.replace(/…\.(?!\.)/g,'…');}
 function practiceOnly(c){const st=P.c[c.id];return !!(st&&st[0]>today());}
-function sessTag(s,c){if(c.id in s.first)return['ещё раз','again'];const st=P.c[c.id];if(!st)return['новая','new'];if(practiceOnly(c))return['тренировка','pr'];return c.tw?['новое предложение','rev']:['повторение','rev'];}
+function sessTag(s,c){if(c.id in s.first)return['ещё раз','again'];const st=P.c[c.id];if(!st)return s.mode==='unit'?['','']:['новая','new']; // in a topic every card is new the first time: the mark would say nothing
+  if(practiceOnly(c))return['тренировка','pr'];return c.tw?['новое предложение','rev']:['повторение','rev'];}
 /* a typo is most often a typo; another wording has to be compared first, so Enter there means «I was wrong» and not a free point */
 const midBtns=(r,yes,no)=>r.typo?`<button class="btn pri" ${yes} data-primary>Да, засчитать</button><button class="btn" ${no}>Нет, ошибся</button>`:`<button class="btn pri" ${no} data-primary>Нет, ошибся</button><button class="btn" ${yes}>Да, тоже верно</button>`;
 function actHTML(c,s){
   const st=P.c[c.id],po=practiceOnly(c);const iv=g=>po&&g>1?'без изменений':g===1?'в этом занятии':fmtIvl(schedule(st,g)[1]);
-  if(c.y==='q'&&!s.res)return `<div class="rate3">${[[1,'Не вспомнил'],[2,'С трудом'],[3,'Вспомнил'],[4,'Легко']].map(([g,l])=>`<button class="rb r${g} ${g===3?'pri':''}" data-g="${g}" ${g===3?'data-primary':''}><b>${l}</b><small>${iv(g)}</small></button>`).join('')}</div><div class="kbd">Клавиши 1–4 · Enter — «Вспомнил»</div>`;
+  if(c.y==='q'&&!s.res)return `<div class="rate3">${[[1,'Не помню'],[2,'С трудом'],[3,'Помню'],[4,'Легко']].map(([g,l])=>`<button class="rb r${g} ${g===3?'pri':''}" data-g="${g}" ${g===3?'data-primary':''}><b>${l}</b><small>${iv(g)}</small></button>`).join('')}</div><div class="kbd">Клавиши 1–4 · Enter — «Помню»</div>`;
   const r=s.res;const ai=s.ai;const aib=aiCan(c,r)&&!ai?`<button class="btn ghost" id="aiChk">Спросить Claude</button>`:exCan(c)&&!s.ex&&!ai?`<button class="btn ghost" id="exBtn">Почему?</button>`:'';
   if(r&&r.mid&&!r.ov&&!(ai&&!ai.busy&&!ai.err))return `<div class="ask"><div class="ask-q">${r.typo?'Это просто опечатка, а грамматика верная?':'Сравни: твой вариант тоже правильный?'}</div><div class="act">${midBtns(r,'data-ov="1"','data-g="1"')}${aib}</div></div>`;
   if(r&&r.fix&&(r.ok||r.ov))return `<div class="act"><button class="btn pri big" data-g="1" data-primary>Дальше <kbd>Enter</kbd></button>${aib}</div><div class="nx small muted">Исправил сам — так правило запоминается лучше. Карточка вернётся через пару карточек, чтобы закрепить.</div>`;
@@ -178,8 +181,8 @@ function renderSession(box){
   audPrefetchCard(c);audPrefetchCard(sessCard(s,CARD[s.queue[s.pos+1]]));
   if(s.orderFor!==c.id){s.order=c.y==='c'?shuffle(c.o.map((_,i)=>i)):[];s.orderFor=c.id;s.ai=null;s.ex=null;s.said=false;s.hint=null;s.t0=performance.now();s.lat=null;s.hid=document.hidden;}s.exFor=c.id;if(s.flipped&&s.lat==null&&s.t0)s.lat=performance.now()-s.t0;
   const [tag,tagc]=sessTag(s,c);
-  const total=s.queue.length,pct=Math.round(s.pos/total*100);
-  let h=`<div class="sess"><div class="prog">${FXX}<span>${s.pos+1} / ${total}</span><div class="bar"><i class="m" style="width:${pct}%"></i></div>${s.undo&&!s.flipped?'<button class="lnk undo" id="sUndo" title="Отменить последний ответ (Z)" aria-label="Отменить последний ответ">↶<span class="u-t"> отменить</span></button>':''}${s.combo>=3&&!(s.flipped&&s.res&&!s.res.ok&&!s.res.ov)?`<span class="combo">${s.combo} подряд</span>`:''}<span class="p-ok" title="верно с первой попытки">${Object.values(s.first).filter(Boolean).length} ✓</span></div><div class="fc ${s.flipped?'flipped '+gapCls(c,s.res):''} ${s.shown!==s.pos+':'+c.id?'enter':''}">`;s.shown=s.pos+':'+c.id;
+  const left=new Set(s.queue.slice(s.pos)).size,total=Math.max(s.n0||0,left),pct=Math.round((total-left)/total*100); // a card that returns is not one more card: it is not done yet
+  let h=`<div class="sess"><div class="prog">${FXX}<span>${total-left+1} / ${total}</span><div class="bar"><i class="m" style="width:${pct}%"></i></div>${s.undo&&!s.flipped?'<button class="lnk undo" id="sUndo" title="Отменить последний ответ (Z)" aria-label="Отменить последний ответ">↶<span class="u-t"> отменить</span></button>':''}${s.combo>=3&&!(s.flipped&&s.res&&!s.res.ok&&!s.res.ov)?`<span class="combo">${s.combo} подряд</span>`:''}<span class="p-ok" title="верно с первой попытки">${Object.values(s.first).filter(Boolean).length} ✓</span></div><div class="fc ${s.flipped?'flipped '+gapCls(c,s.res):''} ${s.shown!==s.pos+':'+c.id?'enter':''}">`;s.shown=s.pos+':'+c.id;
   h+=frontHTML(c,{tag,tagc,showUnit:!s.flipped&&s.mode!=='unit'&&P.m.blind===false,flipped:s.flipped,res:s.res});
   if(!s.flipped){
     if(c.y==='c')h+=optsHTML(c,s.order,null)+`<div class="act"><button class="lnk" id="sdk">Не знаю</button></div>`;

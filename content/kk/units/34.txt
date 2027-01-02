@@ -1,5 +1,3 @@
-= should встречается после глаголов «требования / рекомендации» (suggest, insist, recommend, demand, propose) и после It's important / essential that… Его можно опустить (сослагательная форма).
-> «Сөйтсін» деп ақыл айтса, талап етсе (suggest, insist, recommend, demand, propose) немесе It's important / essential that… десе, артынан should шығады. Оны тастап кетсең де болады, етістік сөздіктегідей қалады.
 = suggest + -ing · suggest that somebody (should) do — но НЕ suggest somebody to do
 > suggest + -ing · suggest that somebody (should) do — ал suggest somebody to do деген ЖОҚ
 = should после suggest, insist, recommend…
@@ -206,3 +204,5 @@
 > I should wait — жұмсақ кеңес: «мен болсам күте тұрар едім». will десең, шешіп қойғансың.
 = Врач настаивает, чтобы пациент бросил курить. Ты пересказываешь его совет: recommended that he stop. Хотя это he, буквы -s нет: перед stop как будто спрятано should.
 > Дәрігер емделушіге «темекіні таста» деп тұр. Сол кеңесін айтып берсең: recommended that he stop. he тұрса да, -s жоқ: stop-тың алдында should жасырынып тұрғандай.
+= После «советую, настаиваю, важно, чтобы…» (suggest, insist, recommend) ставим should + глагол. should можно опустить, тогда глагол остаётся без -s.
+> «Сөйтсін» деп ақыл айтса, талап етсе (suggest, insist, recommend, demand, propose) немесе It's important / essential that… десе, артынан should шығады. Оны тастап кетсең де болады, етістік сөздіктегідей қалады.

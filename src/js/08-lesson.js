@@ -56,9 +56,22 @@ const cmpTwo=x=>{const a=x.slice(1).flat();return x[0].length===2&&a.reduce((s,c
 const CMP_T=/^(время|форма|значение|звук|шақ|уақыт|формасы?|мағына(сы)?|дыбыс)$/i;
 function cmpCell(c,two){const [en,ru]=c,e=plain(en).trim();if(!e)return'';const hasEn=/[A-Za-z]/.test(e),t=hasEn&&!/[\u0400-\u04FF]/.test(e)?`<span lang="en">${md(en)}</span>`:/\*\*/.test(en)?md(en):rich(en),r=ru?`<div class="rt">${nbs(esc(ru))}</div>`:'',v=hasEn&&ru;
   return two?`<div class="c-t">${t}${v?sayIn(en):''}</div>${r}`:`<div class="c-w"><div><div class="c-t">${t}</div>${r}</div>${v?spkBtn(en):''}</div>`;}
-function cmpHTML(x,n=99){if(!x.length)return'';const [head,...rows]=x,two=cmpTwo(x),a=rows.slice(0,n),b=rows.slice(n);
+/* a table that is a list of words («carry out | проводить: They carried out a survey.»): every word with its meaning is seen at once, because that is what has to be learned; its example opens on a tap.
+   Returns [{en,ru,ex,exRu}] or null when it is another kind of table */
+function wordRows(x){if(x.length<5||x[0].length!==2)return null;const L=x.slice(1).map(([a,b])=>{if(!b||!b[0])return null;
+    const nt=/^([^()]+?) \(([^()]*[\u0400-\u04FF][^()]*)\)$/.exec(plain(a[0]).trim()),en=nt?nt[1]:a[0],m=/^([^A-Za-z:]*[\u0400-\u04FF][^:]*?): ((?:\*\*)?["“(]?[A-Z0-9].*)$/.exec(b[0]); // nt = a remark in brackets after the word
+    if(!/[A-Za-z]/.test(en)||/[\u0400-\u04FF".!?…]/.test(en)||plain(en).length>36)return null;
+    if(m)return{en,ru:m[1]+(nt?` (${nt[2]})`:''),ex:m[2],exRu:b[1]||''};const ru=a[1]||(nt?nt[2]:'');
+    return ru&&/^["“(]?[A-Z].*[.!?]/.test(plain(b[0]))?{en,ru,ex:b[0],exRu:b[1]||''}:null;});
+  return L.every(Boolean)?L:null;}
+/* «there will be | There will be a test»: the first column only repeats what is marked in the example, so the examples alone are enough */
+const selfRows=x=>x.length>3&&x[0].length===2&&x.slice(1).every(([a,b])=>b&&b[0]&&!/[\u0400-\u04FF]/.test(a[0])&&/\*\*/.test(b[0])&&normBase(plain(b[0])).includes(normBase(plain(a[0]))));
+const wordHTML=L=>`<div class="cmp wl">${L.map((r,i)=>{const h=`<span class="wl-w"><b lang="en">${nbs(md(r.en))}</b> <span>${nbs(esc(r.ru))}</span></span>`;return `<details class="wl-i" ${i?'':'open'}><summary>${h}<i aria-hidden="true">${icn('go')}</i></summary>${exRow(r.ex,r.exRu)}</details>`;}).join('')}</div>`;
+/* «Глагол | Пример»: the headings say nothing that is not seen, so a phone does not repeat them in every row */
+const cmpPlain=x=>x[0].length===2&&LS_TB.test(x[0].map(c=>plain(c[0])).join('|'));
+function cmpHTML(x,n=99){if(!x.length)return'';const wl=wordRows(x);if(wl)return wordHTML(wl);if(selfRows(x)){const R=x.slice(1).map(r=>r[1]),b=R.slice(n);return `<div class="cmp xs">${R.slice(0,n).map(r=>exRow(...r)).join('')}${b.length?`<div class="ls-more" hidden>${b.map(r=>exRow(...r)).join('')}</div><button class="lnk ls-mb" type="button">Ещё ${plural(b.length,'пример','примера','примеров')}</button>`:''}</div>`;}const [head,...rows]=x,two=cmpTwo(x),a=rows.slice(0,n),b=rows.slice(n);
   const tr=L=>L.map(r=>`<div class="cmp-r" role="row">${r.map((c,i)=>`<div role="cell" data-h="${esc(plain(head[i][0]))}">${cmpCell(c,two)}</div>`).join('')}</div>`).join('');
-  return `<div class="cmp ${two?'two':CMP_T.test(plain(head[0][0]))&&head.length>2?'long many':'long'}" role="table" style="--n:${head.length}"><div class="cmp-h" role="row">${head.map(c=>`<div role="columnheader">${rich(c[0])}</div>`).join('')}</div>${tr(a)}${b.length?`<div class="ls-more" hidden>${tr(b)}</div><button class="lnk ls-mb" type="button">Ещё ${plural(b.length,'строка','строки','строк')}</button>`:''}</div>`;}
+  return `<div class="cmp ${two?'two':CMP_T.test(plain(head[0][0]))&&head.length>2?'long many':cmpPlain(x)?'long nl':'long'}" role="table" style="--n:${head.length}"><div class="cmp-h" role="row">${head.map(c=>`<div role="columnheader">${rich(c[0])}</div>`).join('')}</div>${tr(a)}${b.length?`<div class="ls-more" hidden>${tr(b)}</div><button class="lnk ls-mb" type="button">Ещё ${plural(b.length,'строка','строки','строк')}</button>`:''}</div>`;}
 /* «Я сейчас учу английский» → I'm learning English now (не I learn…): the phrase, its English and the usual slip stand in three lines; free text stays text */
 function ruPairs(t){const L=plain(t).split(/(?<=[.!?)»]) (?=«[^»]*»[^→=«]{0,40}(?:→|=) )/).map(x=>/^«(.+?)»([^→=«]{0,40}?) ?(?:→|=) (.+)$/.exec(x));if(!L.length||!L.every(Boolean))return null;
   return L.map(([,ru0,note,rest])=>{let bad=null,bn='';const ru=/[«»]/.test(ru0)?`«${ru0}»`:ru0,en=rest.replace(WRONG,(m,a,w,tail,kk)=>{if(bad)return m;bad=kk?[kk]:w.split(/, (?:а )?не /);bn=kk?'':(tail||'').replace(/^[\s,:—]+/,'');return'';}).replace(/\s+([.,])/g,'$1').replace(/\s*\.\s*$/,'').trim();return{ru,note:note.trim(),en,bad,bn};});}
@@ -68,8 +81,8 @@ const tipHTML=u=>u.tip.length?`<div class="tipb">${u.tip.map(x=>`<p><b>Сове�
 const mistW=w=>{const m=/^(.*?)\s*\(([^()]*[\u0400-\u04FF][^()]*)\)\s*(.*)$/.exec(plain(w));return m?`<del lang="en">${esc((m[1]+' '+m[3]).trim())}</del> <span class="muted">${nbs(esc(m[2]))}</span>`:`<del lang="en">${md(w)}</del>`;};
 const mistHTML=L=>`<div class="mx">${L.map(([w,r,why])=>`<div class="mx-i"><div class="mx-w"><i aria-hidden="true">${IC.x}</i><span class="sr-only">неверно: </span><div class="mx-t">${mistW(w)}</div></div><div class="mx-r"><i aria-hidden="true">${IC.ok}</i><span class="sr-only">верно: </span><div class="mx-t" lang="en">${md(r)}</div>${spkBtn(r)}</div>${why?`<div class="mx-y">${rich(why)}</div>`:''}</div>`).join('')}</div>`;
 const coreHTML=u=>{const d=diagOf(u);return `<div class="key ${u.k.length>190?'ln':''}">${rich(u.k)}</div>${d?diagHTML(d):''}`;};
-/* how long the lesson takes: 150 words a minute and 12 seconds for a task */
-function readMin(u,S){const t=[u.k,u.in&&u.in.ru,...u.p.flatMap(p=>[p.h,...p.d,...p.e.slice(0,2).map(e=>e[0]+' '+(e[1]||''))]),...u.ru,...u.tip].join(' ');return Math.max(4,Math.round(t.split(/\s+/).length/150+(S||lsScreens(u)).filter(s=>s.k==='q').length/5+.5));}
+/* how long the lesson takes: 130 words a minute and 15 seconds for a task */
+function readMin(u,S){const t=[u.k,u.in&&u.in.ru,...u.p.flatMap(p=>[p.h,...p.d,...p.e.slice(0,2).map(e=>e[0]+' '+(e[1]||''))]),...u.ru,...u.tip].join(' ');return Math.max(4,Math.round(t.split(/\s+/).length/130+(S||lsScreens(u)).filter(s=>s.k==='q').length/4+.5));}
 function cheatText(u){return [unitLabel(u)+' — '+plain(u.t),'Суть: '+plain(u.k),...u.f.map(x=>'• '+plain(x)),...u.p.map(p=>'— '+plain(p.h)+(p.e[0]?': '+plain(p.e[0][0]):'')),u.sw.length?'Подсказки: '+u.sw.join(', '):''].filter(Boolean).join('\n');}
 function lessonRelHTML(u){const ds=duelsOf(u.id),tn=TENSES.some(t=>t.units&&t.units.includes(String(u.id)));if(!ds.length&&!tn)return'';
   return `<section class="rs ls-rel"><h2>Не путай с похожими</h2><div class="chips">${ds.map(d=>`<a class="chip" href="#compare-${esc(d.id)}">${nbs(esc(duelHeads(d).join(' / ')))}</a>`).join('')}${tn?'<a class="chip" href="#tenses">Карта 12 времён</a>':''}</div></section>`;}

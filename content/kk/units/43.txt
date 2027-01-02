@@ -1,5 +1,3 @@
-= Пассив есть почти во всех временах: be в нужной форме + V3. После модальных — be done, в перфекте — been done, в continuous — being done.
-> Пассивті кез келген шақпен дерлік айтуға болады: be өзгереді, V3 сол қалпы. will, must сияқты сөзден кейін — be done, perfect болса — been done, continuous болса — being done.
 = Инфинитив: (to) be + V3 — will be done, must be done, can be done, going to be done
 > will, must, can, to-дан кейін: (to) be + V3 — will be done, must be done, can be done, going to be done
 = Перфектный инфинитив: (to) have been + V3 — should have been done, might have been done
@@ -238,3 +236,9 @@
 > Оны қазір салып жатыр: is being + built.
 = На доске объявление: «Результаты объявят завтра». За окном чинят дорогу. Кто объявит и кто чинит, не сказано. Меняется только время: завтра или прямо сейчас.
 > Тақтада хабарландыру: «Нәтиже ертең айтылады». Терезенің ар жағында жол жөнделіп жатыр. Кім айтады, кім жөндейді — айтылмаған. Тек уақыты басқа: ертең не дәл қазір.
+= Пассив в любом времени — это be + V3. Меняется только be: will be done, has been done, is being done.
+> Пассивті кез келген шақпен дерлік айтуға болады: be өзгереді, V3 сол қалпы. will, must сияқты сөзден кейін — be done, perfect болса — been done, continuous болса — being done.
+= Письмо само себя не отправляет: has been sent.
+> Хат өзін өзі жібермейді: has been sent.
+= После should have нужен been: should have been done.
+> should have-тен кейін been керек: should have been done.

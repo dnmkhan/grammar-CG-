@@ -82,8 +82,6 @@
 > «Алматыда тұрсам, …» (шынында тұрмайсың) → If I lived in Almaty… Қазір туралы болса да, Past simple. If I live десең, «тұрып қалуым мүмкін» болып шығады.
 = После wish (о настоящем) — Past simple.
 > wish қазір туралы болса, артынан Past simple.
-= wish + Past, не would have.
-> wish + Past, would have емес.
 = В части с if — без would.
 > if жағында would тұрмайды.
 = wish = «жаль, что не…»: меняй знак! Жаль, что НЕ знаю → I wish I knew. Жаль, что знаю → I wish I didn't know.
@@ -218,3 +216,5 @@
 > Көлік айдай алмаймын, айдай алсам: could. can — шынымен қолыңнан келсе.
 = «I wish I knew Korean». Корейский уже выучен?
 > «I wish I knew Korean» дейді. Корейше біле ме?
+= После wish — просто had, а не would have.
+> wish + Past, would have емес.

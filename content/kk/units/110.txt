@@ -1,5 +1,3 @@
-= Наречия always, usually, often, never, also, just, already, still, probably, even, all, both стоят в середине: ПЕРЕД обычным глаголом, но ПОСЛЕ be и после первого вспомогательного.
-> always, usually, often, never, also, just, already, still, probably, even, all, both ортада тұрады: жай етістіктің АЛДЫНДА, бірақ am / is / are-дан КЕЙІН, can, have, will сияқты сөздің біріншісінен КЕЙІН.
 = подлежащее + наречие + глагол: She always walks to work
 > кім + always… + етістік: She always walks to work
 = am / is / are / was / were + наречие: He is always late
@@ -248,3 +246,5 @@
 > Соңында тұрса, алдымен always, сосын is. be айтылған, сондықтан does емес, is.
 = Ты рассказываешь о себе: утром ты всегда пьёшь чай. А подруга никогда не опаздывает. always и never стоят в разных местах: одно перед глаголом, другое после is.
 > Өзің туралы айтасың: таңертең әрдайым шай ішесің. Ал құрбың ешқашан кешікпейді. always пен never екі жерде тұр: бірі етістіктің алдында, екіншісі is-тен кейін.
+= always, never, often, just, also, still… стоят в середине: ПЕРЕД обычным глаголом, но ПОСЛЕ am, is, are и после первого помощника (can, have).
+> always, usually, often, never, also, just, already, still, probably, even, all, both ортада тұрады: жай етістіктің АЛДЫНДА, бірақ am / is / are-дан КЕЙІН, can, have, will сияқты сөздің біріншісінен КЕЙІН.

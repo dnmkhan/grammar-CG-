@@ -1,5 +1,3 @@
-= Пересказывая чужие слова, обычно сдвигаем время «на шаг назад» в прошлое, если глагол-вводка в прошлом (said, told).
-> Біз сөзін сол күйі айтып, «деді» дейміз: «шаршадым» деді. Ағылшын олай істемейді: said, told тұрса, шақты бір қадам артқа жылжытады.
 = Past simple → Past simple или Past perfect
 > Past simple → Past simple не Past perfect
 = that можно опустить: She said (that) she was tired
@@ -249,7 +247,7 @@
 = Прямая речь была «I'm tired», а I здесь — это она.
 > Ол «I'm tired» деген, ондағы I — өзі.
 = say — без адресата: Dana says (that)… С tell он нужен: Dana tells me (that)… Вводный глагол в настоящем — время не сдвигаем.
-> say десең, кімге екенін айтпайсың: Dana says (that)… tell десең, «кімге?» керек: Dana tells me (that)… says қазір тұр, сондықтан шақ өзгермейді.
+> say десең, кімге екенін айтпайсың: Dana says (that)… tell десең, «кімге?» керек: Dana tells me (that)… says осы шақта тұр, сондықтан шақ жылжымайды.
 = He said he missed the bus и He said he had missed the bus: как правильно?
 > He said he missed the bus пен He said he had missed the bus: қайсысы дұрыс?
 = Можно и так, и так
@@ -259,10 +257,12 @@
 = Только he had missed
 > Тек he had missed
 = Past simple в пересказе можно оставить или сдвинуть в Past perfect.
-> Біреудің сөзін жеткізгенде Past simple-ды сол күйі қалдырсаң да, Past perfect қылсаң да болады.
+> Біреудің сөзін жеткізгенде Past simple-ді сол күйі қалдырсаң да, Past perfect қылсаң да болады.
 = В пересказе меняются и слова времени: today → that day, tomorrow → the next day, yesterday → the day before.
 > Сөзін жеткізгенде күндер де ауысады: today → that day, tomorrow → the next day, yesterday → the day before.
 = Он сказал, что не умеет плавать.
 > Ол жүзе алмайтынын айтты.
 = He said — прошлое, поэтому can → could. После could — глагол без to.
 > He said — өткен шақ, сондықтан can → could. Одан кейін to жоқ.
+= Пересказываем чужие слова после said или told, и время обычно сдвигается на шаг назад: I'm tired. → She said she was tired.
+> Біз сөзін сол күйі айтып, «деді» дейміз: «шаршадым» деді. Ағылшын олай істемейді: said, told тұрса, шақты бір қадам артқа жылжытады.

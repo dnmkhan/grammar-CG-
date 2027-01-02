@@ -1,5 +1,3 @@
-= no + существительное = not a / not any (I have no time = I don't have any time). none — без существительного или в none of… nothing, nobody, nowhere = not anything, not anybody, not anywhere. Двух отрицаний в одном предложении быть не должно: I didn't see anybody (не I didn't see nobody).
-> no артынан бір зат сұрап тұрады: I have no time = I don't have any time. none жалғыз тұрады не none of… болады. nothing, nobody, nowhere = not anything, not anybody, not anywhere. Бір сөйлемге бір «жоқ» жетеді: I didn't see anybody (I didn't see nobody емес).
 = no + сущ.: There's no bus. = There isn't a bus.
 > no + зат: There's no bus. = There isn't a bus.
 = none (без сущ.) · none of + the / my / them…
@@ -210,3 +208,7 @@
 > «Ешкім» — Nobody. nothing — зат туралы, anybody сөйлем басында «ешкім» болмайды.
 = Весь день тишина: никто не звонил. По-русски в такой фразе отрицаем дважды: «никто» и «не». В английском хватает одного раза, второй будет ошибкой.
 > Күні бойы тыныш: ешкім қоңырау шалмады. Қазақша екі рет «жоқ» дейміз: «ешкім» де, «шалмады» да. Ағылшынша біреуі жетеді, екіншісі — қате.
+= no + слово = not any: I have no time. none — когда слова после него нет. nobody, nothing, nowhere уже отрицают, второе «не» не нужно.
+> no артынан бір зат сұрап тұрады: I have no time = I don't have any time. none жалғыз тұрады не none of… болады. nothing, nobody, nowhere = not anything, not anybody, not anywhere. Бір сөйлемге бір «жоқ» жетеді: I didn't see anybody (I didn't see nobody емес).
+= no стоит прямо перед словом, а с of нужно none.
+> no сөздің алдында тұрады, ал of болса, none керек.

@@ -1,5 +1,3 @@
-= Одни глаголы требуют -ing, другие — to. У некоторых (remember, regret, go on, forget, stop) смысл меняется в зависимости от формы.
-> Кей етістік -ing сұрайды, кейбірі to. Ал remember, regret, go on, forget, stop екеуімен де жүреді, бірақ мағынасы өзгеріп кетеді.
 = Только -ing: admit, avoid, consider, deny, enjoy, fancy, finish, imagine, keep, mind, postpone, risk, suggest
 > Тек -ing: admit, avoid, consider, deny, enjoy, fancy, finish, imagine, keep, mind, postpone, risk, suggest
 = Только to: afford, agree, arrange, decide, deserve, fail, hope, learn, manage, offer, plan, promise, refuse, tend
@@ -244,3 +242,5 @@
 > Автобуста отырсың, көршің: «Есікті жаптың ба?» — дейді. Кілтті бұрағаның есіңде: remember locking. Ал таңертең анаң «ұмытпа!» деген: remember to lock.
 = I'll never forget seeing the ocean. Говорящий видел океан?
 > I'll never forget seeing the ocean. Ол мұхитты көрген бе?
+= Одни глаголы ждут -ing, другие — to. А у remember, forget, regret, stop, go on от этого меняется смысл.
+> Кей етістік -ing сұрайды, кейбірі to. Ал remember, regret, go on, forget, stop екеуімен де жүреді, бірақ мағынасы өзгеріп кетеді.

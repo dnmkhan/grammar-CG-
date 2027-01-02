@@ -1,5 +1,3 @@
-= Вспомогательный глагол (have, do, can, be, will…) заменяет повторение всего глагола: Yes, I have. So do I. Are you? I think so / I hope not.
-> Бәрін басынан қайталамай, бір ғана көмекші сөзбен жауап бересің (have, do, can, be, will…): Yes, I have. So do I. Are you? I think so / I hope not.
 = Краткий ответ: Yes, I do. No, she can't. Yes, they were.
 > Қысқа жауап: Yes, I do. No, she can't. Yes, they were.
 = Переспрос-реакция: Oh, did you? Isn't she? Have they?
@@ -233,7 +231,7 @@
 = «Думаю, закрыта» = I don't think so.
 > «Жабық шығар» десе, I don't think so дер еді.
 = Реакция повторяет форму собеседника: I've been there. — Have you? Но: I don't like it. — Don't you?
-> Ол қалай айтса, сен де солай таңғаласың: I've been there. — Have you? Ал мұнда: I don't like it. — Don't you?
+> Ол қалай айтса, сен де солай таңғаласың: I've been there. — Have you? «Жоқ» десе, сенде де not болады: I don't like it. — Don't you?
 = Вопрос с do — короткий ответ тоже с do.
 > do-мен сұраса, жауабы да do-мен.
 = Оба не едят: neither. his sister — это she, поэтому does.
@@ -242,3 +240,5 @@
 > «Солай ғой деймін» — I think so, yes емес.
 = Подруга кричит из кухни: «Ты уже всё?» Целое предложение в ответ звучит странно, а одно Yes слишком сухо. Англичане берут словечко из вопроса и возвращают его: Yes, I have.
 > Құрбың асханадан айқайлайды: «Бітірдің бе?» Толық сөйлеммен жауап берсең — қызық, жалғыз Yes — тым құрғақ. Ағылшындар сұрақтағы сөзді алып, қайтарып береді: Yes, I have.
+= Не повторяем весь глагол, хватает помощника: Yes, I have. So do I. I think so. I hope not.
+> Бәрін басынан қайталамай, бір ғана көмекші сөзбен жауап бересің (have, do, can, be, will…): Yes, I have. So do I. Are you? I think so / I hope not.

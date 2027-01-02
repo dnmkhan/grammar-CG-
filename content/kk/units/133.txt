@@ -1,5 +1,3 @@
-= talk about и know about, но discuss без about. С for: ask for, apply for, wait for, search for, leave for. take care of (заботиться), care for (ухаживать; not care for — не очень любить), care about (быть небезразличным) — значения разные. look for — искать, look after — присматривать.
-> talk about, know about дейміз, ал discuss-ке about керек емес. for-мен жүретіндер: ask for, apply for, wait for, search for, leave for. take care of — қамын ойлау, care for — күтіп-бағу (not care for — онша ұнатпау), care about — бәрібір емес, уайымдау. Үшеуі үш бөлек. look for — іздеу, look after — қарап тұру, бағу.
 = talk / read / know / do something about · discuss something (без about)
 > talk / read / know / do something about · discuss something (about жоқ)
 = ask (somebody) for · ask somebody the way / the time (без for) · apply for · wait for · search (a place) for · leave (A) for (B)
@@ -250,3 +248,9 @@
 > «Қарап тұру» — look after. look for — «іздеу».
 = Вы обсудили план поездки и ждёте автобус. По-русски ждут сразу «автобус», а в английском нужен for. Зато discuss обходится без предлога, хотя так и тянет сказать about.
 > Сапардың жоспарын талқылап, автобус күтіп тұрсыңдар. Күткенде for керек. Ал discuss предлогсыз жүреді, about қойғың келіп тұрса да.
+= С предлогом: talk about, ask for, wait for, look for (искать), look after (присматривать), take care of (заботиться). Без предлога: discuss.
+> talk about, know about дейміз, ал discuss-ке about керек емес. for-мен жүретіндер: ask for, apply for, wait for, search for, leave for. take care of — қамын ойлау, care for — күтіп-бағу (not care for — онша ұнатпау), care about — бәрібір емес, уайымдау. Үшеуі үш бөлек. look for — іздеу, look after — қарап тұру, бағу.
+= «Ждать кого, что» — wait for.
+> «Кімді, нені күту» — wait for.
+= «Просить что» — ask for.
+> «Не сұрау» — ask for.

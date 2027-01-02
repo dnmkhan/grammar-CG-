@@ -207,7 +207,7 @@
 = Нет: needn't значит, что необходимости нет.
 > Жоқ: needn't — «әкелмесең де болады».
 = С do / don't перед глаголом нужен to: Do I need to bring it? Без to — только needn't: You needn't bring it.
-> do / don't тұрса, етістіктің алдына to керек: Do I need to bring it? to-сыз — тек needn't: You needn't bring it.
+> Do I need…? / I don't need… десең, to керек: Do I need to bring it? needn't десең, to жоқ: You needn't bring it.
 = needn't have done или didn't need to
 > needn't have done мен didn't need to
 = Нельзя будить: mustn't. needn't и don't have to — «не обязательно».
@@ -216,3 +216,5 @@
 > Орынға тапсырыс беріппіз, бекер екен: needn't have + V3.
 = Вставать рано не требовалось — он и не встал: didn't need to.
 > Ерте тұрудың керегі болмады, тұрған да жоқ: didn't need to.
+= Хлеб уже куплен, а был не нужен: needn't have + V3.
+> Нан алынып қойған, бекер екен: needn't have + V3.

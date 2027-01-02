@@ -12,13 +12,20 @@ function quizItems(units,n,self=true,gen=true){
   let gi=Math.max(0,ng);while(out.length<n&&gi<gpool.length)out.push(gpool[gi++]);
   return shuffle(out);
 }
+/* the test of a topic asks about the rule, not about sentences that have just been seen: it takes the second sentences of the cards (content/twins*.txt) and two phrases
+   to put together from words. What is missing is filled from the cards and examples themselves */
+function unitQuiz(u,n=12){const by={g:[],c:[],e:[],t:[]};
+  shuffle(u.c.filter(c=>c.y!=='q'&&!isSusp(c.id))).forEach(c=>{const L=TWN&&TWN[c.id]||[],i=Math.floor(Math.random()*L.length),x=CARD['w:'+c.id+':'+i];if(x&&by[x.y])by[x.y].push(x.id);});
+  const out=shuffle((u.xb||[]).map(c=>c.id)).slice(0,2),T=Object.keys(by);for(let k=0;out.length<n&&T.some(t=>by[t].length);k++){const t=T[k%4];if(by[t].length)out.push(by[t].pop());}
+  if(out.length<n){const have=new Set(out.map(parentOf));out.push(...quizItems([u],n*2).filter(id=>!have.has(id)).slice(0,n-out.length));}
+  return shuffle(out);}
 function startQuiz(box,items,meta){QZ=Object.assign({items,i:0,phase:'q',log:[]},meta);if(meta&&meta.uid)UNIT_QZ[meta.uid]=QZ;renderQuiz(box);}
 function quizCommit(q,c){
   const r=q.cur;if(!r||r.logged)return;r.logged=1;const ok=!!(r.ok||r.ov);
   if(q.diag){q.log.push({cid:c.id,ok,given:r.given});return;}
   if(!ok){mxAdd(c.id);irrMiss(c,r);dkAdd(c,r);}
   qlog(q,{cid:c.id,ok,given:r.given});
-  const pid=parentOf(c.id);if(pid!==c.id){const us=P.us[c.u]||(P.us[c.u]={});(us.tw||(us.tw={}))[pid]=+c.id.split(':')[2]+1;}
+  const pid=parentOf(c.id);if(pid!==c.id&&!q.uid){const us=P.us[c.u]||(P.us[c.u]={});(us.tw||(us.tw={}))[pid]=+c.id.split(':')[2]+1;}
   if(!ok&&!c.gen){const st=P.c[pid];if(st){P.c[pid]=schedule(st,1);}}
 }
 function renderQuiz(box){

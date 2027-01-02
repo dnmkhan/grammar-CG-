@@ -1,5 +1,3 @@
-= Многие глаголы требуют предлога (insist on, dream of, apologise for…). Если после предлога идёт глагол — он с -ing.
-> Көп етістіктің өз предлогы бар: insist on, dream of, apologise for… Предлогтан кейін тағы етістік айтсаң, оған -ing қос.
 = глагол + предлог + -ing: insist on paying, think of moving, succeed in finding
 > етістік + предлог + -ing: insist on paying, think of moving, succeed in finding
 = глагол + кто-то + предлог + -ing: accuse somebody of lying, thank somebody for helping, prevent somebody from doing
@@ -8,8 +6,6 @@
 > Бізде әр етістік өз жалғауын сұрайды: иттен қорқамыз, досқа сенеміз. Ағылшынша да солай, тек жалғаудың орнында предлог: approve of, decide against, dream of, insist on, succeed in. Артынан етістік келсе, -ing қос.
 = Предлог не переводится дословно — запоминай глагол вместе с ним, как одно слово.
 > Предлогты сөзбе-сөз аударма, шатасасың. Етістікпен бірге бір сөздей жаттап ал.
-= После предлога может стоять существительное (dream of a big house) или -ing (dream of becoming). Инфинитив с to — никогда.
-> Предлогтан кейін зат есім тұрады (dream of a big house) немесе -ing (dream of becoming). to become сияқты түр ешқашан тұрмайды.
 = Постарайся сосредоточиться на медленном дыхании.
 > Баяу дем алуға назар аударып көр.
 = Не переживай из-за ошибок.
@@ -228,11 +224,25 @@
 > for shouting — өзі айқайлағаны үшін.
 = apologise for + -ing: извиняются за то, что сделали сами.
 > apologise for + -ing: адам өзі істегені үшін кешірім сұрайды.
-= apologise — особый случай: перед человеком нужен to: apologise to somebody for doing. Сравни без to: thank somebody for doing.
-> apologise ерекше: адамның алдында to тұрады: apologise to somebody for doing. Мұнда to жоқ: thank somebody for doing.
 = worry about, а после предлога — глагол с -ing: making.
 > worry-дің about-ы бар, предлогтан кейін -ing: making.
 = Вы поужинали в кафе. Она сказала «плачу я» и не уступила. А ты опоздал и извинился. У «настоять» и «извиниться» в английском есть свой предлог, а за ним идёт -ing.
 > Кафеде тамақтандыңдар. Ол «мен төлеймін» деп көнбей қойды. Ал сен кешігіп келіп, кешірім сұрадың. Ағылшынша мұндай етістіктің әрқайсысының өз предлогы бар, одан кейін -ing келеді.
 = I'm thinking of changing my job. Говорящий уже сменил работу?
 > I'm thinking of changing my job. Ол жұмысын ауыстырып қойды ма?
+= У многих глаголов есть свой предлог: insist on, dream of, apologise for. Если дальше идёт глагол, он с -ing.
+> Көп етістіктің өз предлогы бар: insist on, dream of, apologise for… Предлогтан кейін тағы етістік айтсаң, оған -ing қос.
+= «Подумывать о» — think of + -ing.
+> «…сам ба деп ойлау» — think of + -ing.
+= «Настоять на» — insist on + -ing.
+> «Айтқанынан қайтпау» — insist on + -ing.
+= Извиниться перед кем — to, за что — for.
+> Кімнен кешірім сұрайсың — to, не үшін — for.
+= «Поздравляю с» — congratulations on, а не with.
+> «…мен құттықтаймын» — with емес, congratulations on.
+= «Обвинить в чём» — accuse of, дальше -ing: of not telling.
+> «Неге айыптау» — accuse of, одан кейін -ing: of not telling.
+= После предлога стоит слово (dream of a big house) или -ing (dream of becoming), но не to + глагол. В look forward to маленькое to — тоже предлог, поэтому look forward to seeing.
+> Предлогтан кейін жай сөз (dream of a big house) не -ing (dream of becoming) тұрады, to + етістік емес. look forward to дегендегі кішкентай to да — предлог, сондықтан look forward to seeing.
+= apologise to + кто-то + for + -ing: apologise to her for being late
+> apologise to + кім + for + -ing: apologise to her for being late

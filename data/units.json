@@ -6,7 +6,7 @@
  "t":"Present continuous (I am doing)",
  "r":"Настоящее длительное время",
  "lv":"A2",
- "k":"Действие идёт прямо сейчас или в текущий период и ещё не закончено — мы «в середине» процесса.",
+ "k":"Действие идёт прямо сейчас или в эти дни и ещё не закончилось. Мы внутри него.",
  "f":[
   "I **am** + V-ing · he / she / it **is** + V-ing · we / you / they **are** + V-ing",
   "Сокращения: I'm, you're, he's, she's, it's, we're, they're",
@@ -69,7 +69,7 @@
  "t":"Present simple (I do)",
  "r":"Настоящее простое время",
  "lv":"A2",
- "k":"Факты, общие истины, привычки и то, что происходит регулярно — не обязательно в эту минуту.",
+ "k":"То, что бывает вообще: факты, привычки, расписание жизни. Не обязательно в эту минуту.",
  "f":[
   "I / you / we / they **work** · he / she / it **works** (+ -s / -es)",
   "Отрицание: I **don't** work · she **doesn't** work (после doesn't — без -s!)",
@@ -252,7 +252,7 @@
  "r":"Прошедшее простое время",
  "lv":"A2",
  "g":"c71f988a",
- "k":"Законченное действие или состояние в прошлом, время которого известно или понятно (вчера, в 2020, когда я был ребёнком).",
+ "k":"Это было и закончилось, и понятно когда: вчера, в 2020, в детстве.",
  "f":[
   "Правильные глаголы: V + **-ed** (worked, lived, stopped, studied)",
   "Неправильные: 2-я форма (go → **went**, see → **saw**, write → **wrote**, cut → **cut**)",
@@ -261,7 +261,7 @@
  ],
  "p":[
   {"h":"Законченное прошлое","d":["Действие произошло и закончилось в прошлом. Часто есть слово-указатель времени.","ago = «назад». Ставим после срока: two days ago, a week ago. С ago — прошедшее время (обычно Past simple), но не Present perfect."],"e":[["Alexander Fleming **discovered** penicillin in 1928.","Александр Флеминг открыл пенициллин в 1928 году."],["He **received** the Nobel Prize in 1945.","Он получил Нобелевскую премию в 1945 году."],["I **finished** school in 2021 and then **went** to university.","Я окончил школу в 2021 году, а потом поступил в университет."],["I **started** university three years **ago**.","Я поступил в университет три года назад."]],"x":[],"q":{"e":0,"o":["has discovered","discovers"],"x":"in 1928 — время прошло, дата названа: discovered. С датой has discovered не ставят."}},
-  {"h":"Правильные и неправильные глаголы","d":["У правильных глаголов окончание -ed (орфография: stop → stopped, study → studied, live → lived). У неправильных — особая форма, её надо выучить (см. Приложение 1)."],"e":[["We **stopped** at a café and **ordered** some tea.","Мы остановились у кафе и заказали чай."],["I **saw** your sister at the hospital yesterday.","Я видел твою сестру в больнице вчера."],["She **wrote** her first article when she was 19.","Она написала свою первую статью в 19 лет."],["It was cold, so I **put** on a jacket.","Было холодно, поэтому я надел куртку."]],"x":[],"q":{"e":2,"o":["writed","written"],"x":"write — неправильный глагол: wrote. written стоит только после have или was."}},
+  {"h":"Правильные и неправильные глаголы","d":["У правильных глаголов просто добавляем -ed: stop → stopped, study → studied, live → lived.","У неправильных — своя форма: go → went, see → saw, take → took. Их учат наизусть, все собраны в разделе «Глаголы»."],"e":[["We **stopped** at a café and **ordered** some tea.","Мы остановились у кафе и заказали чай."],["I **saw** your sister at the hospital yesterday.","Я видел твою сестру в больнице вчера."],["She **wrote** her first article when she was 19.","Она написала свою первую статью в 19 лет."],["It was cold, so I **put** on a jacket.","Было холодно, поэтому я надел куртку."]],"x":[],"q":{"e":2,"o":["writed","written"],"x":"write — неправильный глагол: wrote. written стоит только после have или was."}},
   {"h":"Как произносится -ed","d":["[t] — после глухих звуков: worked, stopped, washed, watched.","[d] — после звонких и гласных: lived, called, studied, played.","[ɪd] — после t и d: wanted, needed, visited, decided. Только тут -ed — отдельный слог.","Не произноси «-ед» везде: worked — это один слог [wɜːkt]."],"e":[["We **waited** for the doctor for an hour.","Мы ждали врача час."],["I **called** my mum after the exam.","После экзамена я позвонил маме."],["He **stopped** smoking last year.","Он бросил курить в прошлом году."],["They **decided** to stay at home.","Они решили остаться дома."]],"x":[],"q":{"f":"В каком слове -ed читается отдельным слогом, [ɪd]?","a":"waited","o":["stopped","called"],"x":"Лишний слог появляется только после t и d: wait-ed, need-ed."}},
   {"h":"Вопросы и отрицания с did / didn't","d":["did «берёт» на себя прошедшее время, поэтому основной глагол — в начальной форме.","Если основной глагол do — его тоже ставим: What did you do?","Короткие ответы: Did you…? — Yes, I did. / No, I didn't."],"e":[["**Did** you **enjoy** the concert?","Тебе понравился концерт?"],["I **didn't go** out last night — I was too tired.","Я не выходил вчера вечером — слишком устал."],["What **did** you **do** at the weekend?","Что ты делал на выходных?"],["How many people **did** they **invite**?","Сколько людей они пригласили?"],["\"Did you sleep well?\" — \"No, I **didn't**.\"","«Ты хорошо спал?» — «Нет»."]],"x":[],"q":{"e":1,"o":["didn't went","don't go"],"b":1,"x":"didn't уже показывает прошлое, дальше просто go. don't — про сейчас."}},
   {"h":"was / were","d":["Прошедшее от be: was (I, he, she, it) / were (we, you, they). В вопросах и отрицаниях did не нужен: Were you…? I wasn't…"],"e":[["I **was** nervous before the exam.","Я нервничал перед экзаменом."],["**Were** you at home last night?","Ты был дома вчера вечером?"],["The tickets **weren't** expensive.","Билеты были недорогими."]],"x":[],"q":{"e":0,"o":["were","am"],"x":"В прошлом с I ставим was, с you, we, they — were. am — это про сейчас."}}
@@ -283,7 +283,7 @@
  ],
  "c":[
   {"y":"q","f":"Как образуются вопрос и отрицание в Past simple?","b":"Did + подлежащее + начальная форма: Did you go? · didn't + начальная форма: I didn't go.","id":"148138f6"},
-  {"y":"q","f":"Напиши 3 формы: go, see, buy, take, make.","b":"go – went – gone · see – saw – seen · buy – bought – bought · take – took – taken · make – made – made","id":"8458cbdb"},
+  {"y":"q","f":"Назови прошедшую форму: go, see, buy, take, make.","b":"went, saw, bought, took, made","id":"8458cbdb"},
   {"y":"g","f":"I ___ (lose) my keys yesterday.","a":["lost"],"x":"yesterday — законченное прошлое → Past simple; lose — неправильный глагол: lost.","full":"I lost my keys yesterday.","id":"c6729ec2","w":[["losed","lose — неправильный глагол, прошедшее время lost."],["have lost","С yesterday Present perfect не используют → lost."],["lose","Нужно прошедшее время: lost."]]},
   {"y":"g","f":"___ you ___ (watch) the match last night?","a":["Did ... watch"],"x":"Вопрос в Past simple: Did + подлежащее + начальная форма глагола (watch без -ed).","full":"Did you watch the match last night?","id":"6f44aed2","w":[["Did ... watched","После did — начальная форма: watch."],["Were ... watch","were и простой глагол нельзя сочетать; нужно Did you watch."]]},
   {"y":"g","f":"We ___ (not / have) time to eat breakfast yesterday.","a":["didn't have","did not have"],"x":"Отрицание в Past simple: didn't + начальная форма глагола → didn't have.","full":"We didn't have time to eat breakfast yesterday.","id":"f89ecfe1","w":[["didn't had","После didn't — начальная форма: have."],["didn't has","После didn't — начальная форма have; has здесь невозможно."]]},
@@ -315,7 +315,7 @@
  "t":"Past continuous (I was doing)",
  "r":"Прошедшее длительное время",
  "lv":"A2",
- "k":"Действие было в процессе в определённый момент прошлого: началось раньше и ещё не закончилось.",
+ "k":"В какой-то момент в прошлом дело было в разгаре: уже началось и ещё не закончилось.",
  "f":[
   "I / he / she / it **was** + V-ing · we / you / they **were** + V-ing",
   "Отрицание: wasn't / weren't + V-ing · Вопрос: Was she working? What were you doing?"
@@ -325,7 +325,7 @@
   {"h":"Was doing (процесс) или did (законченное действие)","d":["Past continuous показывает действие «изнутри»: в тот момент оно шло, и мы не знаем, закончилось ли. Past simple — действие целиком, от начала до конца.","Как отличить: если можно сказать по-русски «был в процессе / как раз делал» — нужен was/were + -ing. Если «сделал, и всё» — нужен Past simple."],"e":[],"x":[[["Past continuous — процесс",""],["Past simple — законченное действие",""]],[["We **were walking** home when it started to rain.","Мы шли домой, когда начался дождь."],["We **walked** home after the party.","Мы пошли (дошли) домой пешком после вечеринки."]],[["She **was reading** when I came in.","Она читала, когда я вошёл."],["She **read** the whole book in one day.","Она прочитала всю книгу за день."]]],"q":{"s":["I **was reading** when the lights went out.","Я читал, когда погас свет."],"o":["read","am reading"],"x":"Свет погас посреди чтения: was reading. Всё было в прошлом, поэтому не am."}},
   {"h":"Одно действие прервало другое","d":["Длинное действие (was doing) — фон. Короткое (did) случилось посреди него. Связки: when, while, as.","while обычно ставим перед длинным действием, when — чаще перед коротким.","Если два длинных действия шли одновременно, оба — в Past continuous: While I was cooking, he was studying."],"e":[["My phone **rang** while I **was driving**.","Мой телефон зазвонил, когда я был за рулём."],["It **was snowing** when we **left** the house.","Шёл снег, когда мы вышли из дома."],["I **cut** my finger while I **was cooking**.","Я порезал палец, когда готовил."],["While I **was cooking**, my roommate **was watching** TV.","Пока я готовил, мой сосед по комнате смотрел телевизор."]],"x":[],"q":{"e":2,"o":["am cooking","was cook"],"b":1,"x":"while показывает, что тянулось в тот момент: was cooking. cut — прошлое, поэтому не am."}},
   {"h":"Последовательные действия → только Past simple","d":["Если одно действие произошло после другого — оба в Past simple.","Сравни: were talking — уже говорили, когда он вошёл. stopped — сначала вошёл, потом замолчали."],"e":[["When the professor came in, we **were talking**.","Когда профессор вошёл, мы разговаривали. (уже говорили до этого)"],["When the professor came in, we **stopped** talking.","Когда профессор вошёл, мы перестали разговаривать. (сначала вошёл, потом замолчали)"],["When the alarm **rang**, I **got** up and **made** coffee.","Когда зазвонил будильник, я встал и сварил кофе."]],"x":[],"q":{"e":1,"o":["were stopping","have stopped"],"x":"Он вошёл — и мы сразу замолчали. Короткое действие: stopped."}},
-  {"h":"Глаголы состояния — без continuous","d":["know, want, like, believe и другие (юнит 4) не ставим в Past continuous. А enjoy — можно: I was enjoying the film."],"e":[["We **knew** each other very well. (not were knowing)","Мы хорошо знали друг друга."],["I **was enjoying** the film, but my friend **wanted** to leave.","Мне нравился фильм, но мой друг хотел уйти."],["I didn't call because I **didn't have** your number.","Я не позвонил, потому что у меня не было твоего номера."],["The patient **seemed** calm, but his hands **were shaking**.","Пациент казался спокойным, но руки у него дрожали."]],"x":[],"q":{"e":2,"o":["wasn't having","didn't had"],"b":1,"x":"have = «иметь» не ставят с -ing. После didn't — просто have."}}
+  {"h":"Глаголы состояния — без continuous","d":["know, want, like, believe и другие (тема 4) не ставим в Past continuous. А enjoy — можно: I was enjoying the film."],"e":[["We **knew** each other very well. (not were knowing)","Мы хорошо знали друг друга."],["I **was enjoying** the film, but my friend **wanted** to leave.","Мне нравился фильм, но мой друг хотел уйти."],["I didn't call because I **didn't have** your number.","Я не позвонил, потому что у меня не было твоего номера."],["The patient **seemed** calm, but his hands **were shaking**.","Пациент казался спокойным, но руки у него дрожали."]],"x":[],"q":{"e":2,"o":["wasn't having","didn't had"],"b":1,"x":"have = «иметь» не ставят с -ing. После didn't — просто have."}}
  ],
  "sw":["at 5 o'clock yesterday","at that moment","this time last year","when","while","as","all evening"],
  "ru":[
@@ -375,7 +375,7 @@
  "t":"Present perfect 1 (I have done)",
  "r":"Present perfect (1): результат сейчас",
  "lv":"A2",
- "k":"Действие в прошлом, у которого есть результат или связь с настоящим. Важно «что имеем сейчас», а не «когда это было».",
+ "k":"Это случилось раньше, а важно сейчас: есть результат. Когда именно, не говорим.",
  "f":[
   "I / you / we / they **have** + V3 (I've done) · he / she / it **has** + V3 (she's done)",
   "V3 (причастие прошедшего времени): правильные — finished, decided; неправильные — lost, done, written, been",
@@ -438,7 +438,7 @@
  "t":"Present perfect 2 (I have done)",
  "r":"Present perfect (2): опыт и незаконченный период",
  "lv":"A2",
- "k":"Говорим о периоде, который длится от прошлого до сейчас: жизнь, «последнее время», сегодня, этот год. Важен опыт, а не точная дата.",
+ "k":"Говорим о времени, которое ещё идёт: вся жизнь, этот год, сегодня. Важно, было ли это и сколько раз, а не когда.",
  "f":[
   "Have you ever + V3? · I've never + V3 · It's the first time I've + V3"
  ],
@@ -499,7 +499,7 @@
  "t":"Present perfect continuous (I have been doing)",
  "r":"Present perfect continuous",
  "lv":"B1",
- "k":"Процесс, который длился какое-то время до сейчас: либо только что закончился (видны следы), либо всё ещё продолжается (how long, for, since).",
+ "k":"Процесс шёл до этой минуты: только что закончился и видны следы или идёт до сих пор. Часто говорим, как долго.",
  "f":[
   "I / you / we / they **have been** + V-ing · he / she / it **has been** + V-ing",
   "Сокращения: I've been working · she's been working",
@@ -520,7 +520,7 @@
  "m":[
   ["I'm waiting for two hours.","I've been waiting for two hours.","Как долго (до сейчас) → Present perfect continuous."],
   ["How long are you learning English?","How long have you been learning English?","how long + до сейчас."],
-  ["She's been working here since two years.","She's been working here for two years.","for + период (см. юнит 12)."]
+  ["She's been working here since two years.","She's been working here for two years.","for + период (смотри тему 12)."]
  ],
  "tip":[
   "Видишь «уже + время» в русском настоящем («учу уже 2 года») — это сигнал для have been + -ing."
@@ -559,7 +559,7 @@
  "t":"Present perfect continuous and simple (I have been doing and I have done)",
  "r":"Perfect continuous или Perfect simple",
  "lv":"B1",
- "k":"Continuous — важен сам процесс (как долго, чем занимался), закончен он или нет. Simple — важен результат: что сделано, сколько, сколько раз.",
+ "k":"Continuous — про сам процесс: что делали и как долго. Simple — про результат: что готово, сколько, сколько раз.",
  "f":[
   "Процесс / как долго → have been + V-ing",
   "Результат / сколько / сколько раз → have + V3"
@@ -615,7 +615,7 @@
  "t":"How long have you (been) … ?",
  "r":"Как долго…? Present perfect вместо настоящего",
  "lv":"B1",
- "k":"Если ситуация началась в прошлом и продолжается сейчас, а мы говорим «как долго» — нужен Present perfect, а не Present simple.",
+ "k":"Началось раньше, длится до сих пор, и мы говорим, как долго? Нужен Present perfect, а не Present simple.",
  "f":[
   "How long **have** you **been** + …? · How long **have** you **known**…? · How long **have** you **been** + V-ing?",
   "I haven't + V3 + since / for … — «не делал с тех пор / уже …»"
@@ -635,8 +635,8 @@
  "m":[
   ["I live here for five years.","I've lived here for five years.","Как долго до сейчас → Present perfect."],
   ["How long are you married?","How long have you been married?","how long + до сейчас."],
-  ["I know him since 2019.","I've known him since 2019.","since → Present perfect."],
-  ["I've always been living here.","I've always lived here.","always → simple."]
+  ["I know him since 2019.","I've known him since 2019.","since — с тех пор и до сейчас, поэтому have known."],
+  ["I've always been living here.","I've always lived here.","С always — просто have lived, без -ing."]
  ],
  "tip":[
   "Видишь for / since + ситуация продолжается → НЕ Present simple. Это главная ошибка русскоговорящих."
@@ -696,7 +696,7 @@
   ["I've been here since three days.","I've been here for three days.","Период → for."],
   ["I've lived here for 2020.","I've lived here since 2020.","Точка начала → since."],
   ["How long did you know her?","How long have you known her?","Как долго до сейчас → Present perfect."],
-  ["When have you arrived?","When did you arrive?","When…? → Past simple."]
+  ["When have you arrived?","When did you arrive?","When…? спрашивает о моменте в прошлом: did you arrive."]
  ],
  "tip":[
   "Тест: можно ли спросить «с какого момента?» → since. «Сколько времени?» → for."
@@ -795,7 +795,7 @@
  "t":"Present perfect and past 2 (I have done and I did)",
  "r":"Present perfect или Past simple (2)",
  "lv":"B1",
- "k":"Законченное время в прошлом (yesterday, last year, ago, in 2019, when I was a child) → Past simple. Незаконченный период до сейчас (today, this week, since…, ever) → Present perfect.",
+ "k":"Время закончилось (yesterday, last year, ago, in 2019) → Past simple. Время ещё идёт (today, this week, since, ever) → Present perfect.",
  "f":[
   "Законченное время: yesterday · last week · two days ago · in 2015 · when…? · what time…? → Past simple",
   "Незаконченный период: today · this week · this year · since 2020 · recently · ever / never → Present perfect"
@@ -811,9 +811,9 @@
   "«Ты уже ходил к врачу на этой неделе?» → Have you been to the doctor this week? (неделя ещё идёт; в американском скажут и Did you go…)."
  ],
  "m":[
-  ["I've seen her two days ago.","I saw her two days ago.","ago → Past simple."],
-  ["When have you finished?","When did you finish?","When…? → Past simple."],
-  ["I've been in Moscow last year.","I was in Moscow last year.","last year → Past simple."],
+  ["I've seen her two days ago.","I saw her two days ago.","two days ago — время прошло: saw."],
+  ["When have you finished?","When did you finish?","When…? — о моменте в прошлом: did you finish."],
+  ["I've been in Moscow last year.","I was in Moscow last year.","last year — время прошло: was."],
   ["He has worked there from 2015 to 2019.","He worked there from 2015 to 2019.","Период закончился → Past simple."]
  ],
  "tip":[
@@ -863,7 +863,7 @@
   {"h":"after, before: Past perfect не обязателен","d":["Если порядок и так ясен из after или before, можно оставить Past simple.","Past perfect с after подчёркивает, что первое действие полностью закончилось.","А с when разница важна. When I arrived, he left — он ушёл после моего прихода. When I arrived, he had left — он ушёл ещё до него."],"e":[["After I **(had) finished** my shift, I went home.","Закончив смену, я пошёл домой."],["We left before the rain **started**.","Мы ушли до того, как начался дождь."],["She**'d** already **left** before I woke up.","Она ушла ещё до того, как я проснулся."]],"x":[],"q":{"e":2,"o":["leave","leaving"],"x":"'d = had, после него V3: leave → left. С before можно и проще, без had: She left before I woke up."}},
   {"h":"Present perfect или Past perfect","d":["Present perfect — «до сейчас». Past perfect — «до того момента в прошлом». Это одна и та же идея, сдвинутая в прошлое."],"e":[],"x":[[["Present perfect (до сейчас)",""],["Past perfect (до момента в прошлом)",""]],[["I'm not hungry. I**'ve** just **eaten**.","Я не голоден. Я только что поел."],["I wasn't hungry. I**'d** just **eaten**.","Я не был голоден. Я только что поел."]],[["I know her face. I**'ve seen** her before.","Мне знакомо её лицо. Я видел её раньше."],["I knew her face. I**'d seen** her before.","Её лицо было мне знакомо. Я видел её раньше."]]],"q":{"s":["I knew her face. I**'d seen** her once before that day.","Её лицо было мне знакомо. Я уже видел её один раз до того дня."],"o":["I've seen","I see"],"b":1,"x":"«Видел раньше того дня» — ещё более раннее прошлое: had seen."}},
   {"h":"Past simple или Past perfect","d":["Past simple — события по порядку: сначала одно, потом другое. Past perfect — одно случилось ДО другого."],"e":[],"x":[[["Past simple — потом",""],["Past perfect — до этого",""]],[["When I arrived, Ali **left**. (я пришёл → он ушёл)","Когда я пришёл, Али ушёл."],["When I arrived, Ali **had left**. (он ушёл до моего прихода)","Когда я пришёл, Али уже ушёл."]],[["The film **started** when we sat down.","Фильм начался, когда мы сели."],["The film **had started** when we sat down.","Когда мы сели, фильм уже начался."]]],"q":{"s":["When I called Dana, she **had gone** to bed.","Когда я позвонил Дане, она уже легла спать."],"o":["went","has gone"],"x":"Сначала легла, потом я позвонил: had gone. went — легла уже после звонка."}},
-  {"h":"It was the first time … + Past perfect","d":["О прошлом: It was the first time I had … — «тогда я впервые…».","Это тот же оборот, что It's the first time I've … (юнит 8), только сдвинутый в прошлое."],"e":[["It was the first time I**'d seen** a real heart.","Тогда я впервые увидел настоящее сердце."],["Was it the first time you**'d flown**?","Ты тогда летел впервые?"],["It was the first time she**'d been** to Almaty.","Она тогда впервые была в Алматы."]],"x":[],"q":{"e":0,"o":["I've seen","I see"],"b":1,"x":"It was the first time — рассказ о прошлом, поэтому had seen. С It is было бы have seen."}}
+  {"h":"It was the first time … + Past perfect","d":["О прошлом: It was the first time I had … — «тогда я впервые…».","Это тот же оборот, что It's the first time I've … (тема 8), только сдвинутый в прошлое."],"e":[["It was the first time I**'d seen** a real heart.","Тогда я впервые увидел настоящее сердце."],["Was it the first time you**'d flown**?","Ты тогда летел впервые?"],["It was the first time she**'d been** to Almaty.","Она тогда впервые была в Алматы."]],"x":[],"q":{"e":0,"o":["I've seen","I see"],"b":1,"x":"It was the first time — рассказ о прошлом, поэтому had seen. С It is было бы have seen."}}
  ],
  "sw":["already","just","never … before","by the time","when","before","after","until"],
  "ru":[
@@ -874,7 +874,7 @@
  "m":[
   ["When I came, the lesson already started.","When I came, the lesson had already started.","Действие раньше другого прошлого → had + V3."],
   ["I didn't know him. I never met him before.","I didn't know him. I had never met him before.","«Никогда до того момента» → Past perfect."],
-  ["She told me she has lost her bag.","She told me she had lost her bag.","Сдвиг в прошлое (см. косвенную речь, юнит 47)."]
+  ["She told me she has lost her bag.","She told me she had lost her bag.","Пересказ чужих слов сдвигает время в прошлое (смотри тему 47)."]
  ],
  "tip":[
   "Нарисуй линию времени: если есть точка в прошлом и действие слева от неё — had + V3."
@@ -913,7 +913,7 @@
  "t":"Past perfect continuous (I had been doing)",
  "r":"Предпрошедшее длительное",
  "lv":"B2",
- "k":"Процесс, который длился какое-то время ДО момента в прошлом (и, возможно, оставил следы).",
+ "k":"Процесс шёл какое-то время ДО момента в прошлом и часто оставил следы.",
  "f":[
   "had been + V-ing (для всех лиц): I'd been waiting · she had been crying"
  ],
@@ -1039,7 +1039,7 @@
   {"h":"Прошлые состояния и факты","d":["Что было правдой раньше, а теперь уже нет — в том числе с be, have, like, think, live."],"e":[["This café **used to be** a bookshop.","Это кафе раньше было книжным магазином."],["I **used to think** that biology was boring.","Раньше я думал, что биология скучная."],["She **used to have** long hair.","Раньше у неё были длинные волосы."],["There **used to be** a cinema here.","Раньше здесь был кинотеатр."]],"x":[],"q":{"e":1,"o":["used to thinking","am used to think"],"x":"used to + глагол без -ing: «раньше думал так». am used to — уже «привык»."}},
   {"h":"Вопросы и отрицания","d":["С did — use to без d: Did you use to…? / didn't use to. Вариант used not to — более формальный.","В разговоре часто вместо didn't use to говорят never used to: I never used to…"],"e":[["**Did** you **use to** wear glasses?","Ты раньше носил очки?"],["I **didn't use to** like coffee, but now I drink it every day.","Раньше я не любил кофе, а теперь пью каждый день."],["Where **did** you **use to** live before Almaty?","Где ты жил раньше, до Алматы?"],["I **never used to** eat breakfast.","Раньше я вообще не завтракал."]],"x":[],"q":{"e":2,"o":["used to","using to"],"b":1,"x":"В вопросе есть did, поэтому use to без -d."}},
   {"h":"Только о прошлом, без «сколько раз» и «как долго»","d":["Для настоящего used to нет. О привычках сейчас — Present simple с usually: I usually walk.","used to не говорит, сколько раз или как долго. Тогда нужен Past simple: I went there three times.","Произношение: used to звучит как [ˈjuːstə] — «юста». Так же звучит use to в вопросах."],"e":[["I **used to** walk to school. Now I **usually** take the bus.","Раньше я ходил в школу пешком. Теперь обычно езжу на автобусе."],["We **went** to Issyk-Kul three times. (not used to go)","Мы ездили на Иссык-Куль три раза."],["I **lived** in a dorm for two years. (not used to live)","Я два года жил в общежитии."]],"x":[],"q":{"e":0,"o":["was used to","use to"],"x":"Раньше пешком, теперь на автобусе: used to walk. was used to — «было привычно»."}},
-  {"h":"used to do, was doing или be used to doing","d":["used to do — регулярно раньше. was doing — был в процессе в конкретный момент. be used to doing — привык к чему-то (юнит 61)."],"e":[],"x":[[["Конструкция",""],["Значение",""]],[["I **used to live** alone.","Раньше я жил один."],["раньше, теперь нет",""]],[["I **was living** alone when I met her.","Я жил один, когда встретил её."],["процесс в момент прошлого",""]],[["I**'m used to living** alone.","Я привык жить один."],["привычка, нормально для меня",""]]],"q":{"s":["I**'m used to** getting up early.","Я привык вставать рано."],"o":["I used to","I use to"],"b":1,"x":"«Я привык» — I'm used to + -ing. I used to — «раньше делал, а теперь нет»."}}
+  {"h":"used to do, was doing или be used to doing","d":["used to do — регулярно раньше. was doing — был в процессе в конкретный момент. be used to doing — привык к чему-то (тема 61)."],"e":[],"x":[[["Конструкция",""],["Значение",""]],[["I **used to live** alone.","Раньше я жил один."],["раньше, теперь нет",""]],[["I **was living** alone when I met her.","Я жил один, когда встретил её."],["процесс в момент прошлого",""]],[["I**'m used to living** alone.","Я привык жить один."],["привычка, нормально для меня",""]]],"q":{"s":["I**'m used to** getting up early.","Я привык вставать рано."],"o":["I used to","I use to"],"b":1,"x":"«Я привык» — I'm used to + -ing. I used to — «раньше делал, а теперь нет»."}}
  ],
  "sw":["used to","didn't use to","any more","no longer","now","these days"],
  "ru":[
@@ -1169,7 +1169,7 @@
   ["I was going to call you, but I called.","I was going to call you, but I forgot.","was going to = намерение, которое НЕ осуществилось."]
  ],
  "tip":[
-  "going to = «уже решено» или «уже видно». Если решаешь прямо сейчас — это will (юнит 21)."
+  "going to = «уже решено» или «уже видно». Если решаешь прямо сейчас — это will (тема 21)."
  ],
  "c":[
   {"y":"q","f":"Два значения be going to?","b":"1) намерение, решение уже принято (I'm going to buy a bike); 2) событие, которое видно по признакам сейчас (It's going to rain).","id":"f13d457d"},
@@ -1218,7 +1218,7 @@
  ],
  "sw":["I think I'll…","I don't think I'll…","I'll…","OK, I'll…","Don't worry, I'll…","I promise","Shall I…?","Shall we…?"],
  "ru":[
-  "«Сейчас позвоню!» (решил прямо сейчас) → I'll call now, а не I call. «Мне открыть окно?» → Shall I open the window?",
+  "«Сейчас позвоню!» (решено прямо сейчас) → I'll call now (не I call). «Мне открыть окно?» → Shall I open the window?",
   "«Машина не заводится» / «Дверь не открывается» (никак) → The car won't start / The door won't open (не The car doesn't want to start).",
   "«Давай я понесу» → I'll carry it / Let me carry it (не I carry it, не Let me to carry it)."
  ],
@@ -1265,7 +1265,7 @@
  "t":"will and shall 2",
  "r":"will и shall (2): прогнозы и мнения о будущем",
  "lv":"B1",
- "k":"will — когда предсказываем или выражаем уверенность / мнение о будущем (не о том, что уже решено и запланировано).",
+ "k":"will — когда говорим, что, по-нашему, будет. Это мнение или прогноз, а не готовый план.",
  "f":[
   "will / won't + V · I think … will · I'm sure … will · … will probably…",
   "shall — только с I / we, формально; в речи обычно I'll / we'll · shan't = shall not"
@@ -1279,7 +1279,7 @@
  ],
  "sw":["I think","I'm sure","probably","I don't think","I wonder","perhaps","maybe","in the future","one day"],
  "ru":[
-  "«Думаю, он не придёт» → I don't think he'll come (отрицание в первой части!), а не I think he won't come (возможно, но реже).",
+  "«Думаю, он не придёт» → I don't think he'll come (не I think he won't come): «не» переезжает в первую часть.",
   "«Ты будешь дома вечером?» → Will you be at home tonight? (не Will you at home? — после will нужен глагол, здесь be).",
   "«Интересно, придёт ли он» → I wonder if he'll come (не I wonder will he come — порядок как в утверждении)."
  ],
@@ -1518,7 +1518,7 @@
  ],
  "sw":["can","can't","could","couldn't","be able to","manage to"],
  "ru":[
-  "«Я смог сдать экзамен» (удалось в конкретный раз) → I was able to / managed to pass, а не I could pass.",
+  "«Мне удалось сдать экзамен» → I was able to pass the exam (не I could pass). Или: I managed to pass.",
   "«Я слышу музыку» / «Я вижу горы» → I can hear music / I can see the mountains (не I'm hearing music)."
  ],
  "m":[
@@ -1564,7 +1564,7 @@
  "t":"could (do) and could have (done)",
  "r":"could и could have done",
  "lv":"B1",
- "k":"could — не только прошлое: «можно было бы» (предложение, возможность сейчас/в будущем, нереальное). could have done — могло быть / можно было, но не случилось.",
+ "k":"could — не только «мог», но и «можно бы»: предложение или возможность. could have done — было можно, но не случилось.",
  "f":[
   "could + V — возможно сейчас / в будущем; предложение",
   "could have + V3 — было возможно, но не произошло · или: «возможно, произошло» (не знаем точно)",
@@ -1642,7 +1642,7 @@
  "m":[
   ["He mustn't be at home — the lights are off.","He can't be at home — the lights are off.","Отрицательный вывод → can't."],
   ["She must be forget.","She must have forgotten.","Вывод о прошлом → must have + V3."],
-  ["They must went out.","They must have gone out.","must + have + V3."]
+  ["They must went out.","They must have gone out.","«Наверняка ушли» — must have + V3: gone."]
  ],
  "tip":[
   "must have done = «наверное, сделал» (уверен). can't have done = «не может быть, что сделал»."
@@ -1799,7 +1799,7 @@
  "t":"have to and must",
  "r":"have to и must: необходимость",
  "lv":"A2",
- "k":"have to — необходимость из-за правил, обстоятельств (факт). must — необходимость по мнению говорящего, а также в письменных правилах. В прошлом — только had to.",
+ "k":"have to — так надо из-за правил и обстоятельств. must — так считаю я сам, а ещё так пишут в правилах. В прошлом только had to.",
  "f":[
   "have / has to + V · do / does / did в вопросах и отрицаниях: Do you have to…? He doesn't have to…",
   "had to (прошлое) · will have to · might have to · have got to (= have to, разговорное)",
@@ -1820,7 +1820,7 @@
   ["Have I to pay now?","Do I have to pay now?","Вопрос с have to → do."],
   ["Yesterday I must work late.","Yesterday I had to work late.","Прошлое → had to."],
   ["You mustn't come if you're busy.","You don't have to come if you're busy.","«Не обязательно» → don't have to."],
-  ["She don't have to go.","She doesn't have to go.","she → doesn't."]
+  ["She don't have to go.","She doesn't have to go.","С she — doesn't have to."]
  ],
  "tip":[
   "mustn't = запрет (красный свет). don't have to = свобода выбора (зелёный свет: хочешь — делай)."
@@ -1880,7 +1880,7 @@
  "m":[
   ["You needn't to come.","You needn't come. / You don't need to come.","needn't — без to."],
   ["You mustn't come early — you can come at 10.","You needn't come early.","«Не нужно» ≠ «нельзя»."],
-  ["I needn't bought the bread — we had some.","I needn't have bought the bread — we had some.","needn't have + V3."]
+  ["I needn't bought the bread — we had some.","I needn't have bought the bread — we had some.","Хлеб уже куплен, а был не нужен: needn't have + V3."]
  ],
  "tip":[
   "needn't have = «сделал зря». Очень полезно для благодарности и утешения: You needn't have bought me a present!"
@@ -1938,7 +1938,7 @@
  "m":[
   ["You should to see a doctor.","You should see a doctor.","После should — без to."],
   ["You should come yesterday.","You should have come yesterday.","О прошлом → should have + V3."],
-  ["You ought see this.","You ought to see this.","ought — с to."]
+  ["You ought see this.","You ought to see this.","ought всегда с to: ought to see."]
  ],
  "tip":[
   "should have done — главная фраза для сожалений: I should have studied harder."
@@ -1977,7 +1977,7 @@
  "t":"should 2",
  "r":"should (2): после suggest, insist; if…should; I should…",
  "lv":"B2",
- "k":"should встречается после глаголов «требования / рекомендации» (suggest, insist, recommend, demand, propose) и после It's important / essential that… Его можно опустить (сослагательная форма).",
+ "k":"После «советую, настаиваю, важно, чтобы…» (suggest, insist, recommend) ставим should + глагол. should можно опустить, тогда глагол остаётся без -s.",
  "f":[
   "suggest / recommend / insist / demand / propose + that + somebody + (should) + V",
   "It's important / essential / vital / necessary that + somebody + (should) + V",
@@ -2056,7 +2056,7 @@
  "m":[
   ["You'd better to hurry.","You'd better hurry.","После had better — без to."],
   ["You'd not better go.","You'd better not go.","Отрицание: had better not."],
-  ["It's time we go home.","It's time we went home.","It's time + Past simple."],
+  ["It's time we go home.","It's time we went home.","После It's time — Past simple, хотя речь о сейчас: went."],
   ["You had better exercise more in general.","You should exercise more.","Общий совет → should."]
  ],
  "tip":[
@@ -2095,7 +2095,7 @@
  "t":"would",
  "r":"would: воображаемое, прошлое от will, привычки в прошлом",
  "lv":"B1",
- "k":"would — воображаемые ситуации («бы»), прошедшее от will (в пересказе), отказ в прошлом (wouldn't), повторяющиеся действия в прошлом (= used to).",
+ "k":"would — это «бы» (воображаем), «сказал, что будет» (will в прошлом), «никак не хотел» (wouldn't) и «бывало, каждый вечер».",
  "f":[
   "would ('d) + V — воображаемое сейчас / в будущем",
   "would have + V3 — воображаемое в прошлом (не случилось)",
@@ -2115,7 +2115,7 @@
  "m":[
   ["I would call you if I would have your number.","I would call you if I had your number.","После if — не would."],
   ["When I was a child, I would have long hair.","When I was a child, I used to have long hair.","Состояние → used to, не would."],
-  ["I'd have came, but I was ill.","I'd have come, but I was ill.","would have + V3."]
+  ["I'd have came, but I was ill.","I'd have come, but I was ill.","После would have — третья форма: come."]
  ],
  "tip":[
   "Различай 'd: I'd go = I would go; I'd gone = I had gone; I'd better = I had better."
@@ -2153,7 +2153,7 @@
  "t":"can/could/would you … ? etc. (Requests, offers, permission and invitations)",
  "r":"Просьбы, предложения, разрешение",
  "lv":"A2",
- "k":"Вежливые формулы: просить сделать (Could you…?), просить вещь (Can I have…?), спрашивать разрешение (Could I…? Do you mind if I…?), предлагать и приглашать (Can I…? Would you like…?).",
+ "k":"Вежливые вопросы. Просим сделать: Could you…? Просим вещь: Can I have…? Спрашиваем разрешения: Could I…? Предлагаем: Would you like…?",
  "f":[
   "Просьба: Can / Could you…? · Do you think you could…?",
   "Попросить вещь: Can / Could I have…? · Can I get…? · May I have…?",
@@ -2233,7 +2233,7 @@
  "m":[
   ["If I would have time, I would help you.","If I had time, I would help you.","В части с if — без would."],
   ["If I win the lottery, I would buy a house.","If I won the lottery, I would buy a house.","Нереально → if + Past."],
-  ["What will you do if you were rich?","What would you do if you were rich?","if + Past → would."]
+  ["What will you do if you were rich?","What would you do if you were rich?","После if стоит Past (were), значит, в другой части would."]
  ],
  "tip":[
   "«Одно would на предложение» — и никогда в части с if."
@@ -2292,7 +2292,7 @@
  ],
  "m":[
   ["I wish I know the answer.","I wish I knew the answer.","После wish (о настоящем) — Past simple."],
-  ["I wish I would have a car.","I wish I had a car.","wish + Past, не would have."],
+  ["I wish I would have a car.","I wish I had a car.","После wish — просто had, а не would have."],
   ["If I would be you, I'd go.","If I were you, I'd go.","В части с if — без would."]
  ],
  "tip":[
@@ -2392,7 +2392,7 @@
  "t":"wish",
  "r":"wish: все случаи",
  "lv":"B1",
- "k":"У wish пять разных случаев: пожелание (I wish you luck), сожаление о настоящем (I wish I knew), сожаление о прошлом (I wish I had known), «жаль, что не могу / не умею» (I wish I could), «хочу, чтобы ты перестал / изменился» (I wish you would…).",
+ "k":"После wish смотрим, о чём жалеем: о том, что сейчас, — Past (I wish I knew), о прошлом — had + V3, о чужой привычке — would. А «желаю удачи» — просто I wish you luck.",
  "f":[
   "wish somebody + luck / all the best / a happy birthday — пожелание",
   "I wish + Past (сейчас) · I wish + had + V3 (прошлое) · I wish I could / could have",
@@ -2453,7 +2453,7 @@
  "t":"Passive 1 (is done / was done)",
  "r":"Пассив (1): Present и Past simple",
  "lv":"A2",
- "k":"Пассив показывает, что происходит С предметом / человеком (а не что он делает). Кто сделал — неважно, неизвестно или очевидно.",
+ "k":"Пассив — когда важно, что случилось С вещью или человеком, а не кто это сделал.",
  "f":[
   "be + V3: am / is / are + V3 (Present) · was / were + V3 (Past)",
   "Исполнитель (если важен): by + …",
@@ -2474,7 +2474,7 @@
  "m":[
   ["The bridge built in 1990.","The bridge was built in 1990.","Пассив = be + V3, be нельзя пропускать."],
   ["I was born at 2004.","I was born in 2004.","Год → in."],
-  ["This book was wrote by Abai.","This book was written by Abai.","V3: write – wrote – written."],
+  ["This book was wrote by Abai.","This book was written by Abai.","После was — третья форма: write – wrote – written."],
   ["The email sent yesterday.","The email was sent yesterday.","Нужен was."]
  ],
  "tip":[
@@ -2514,7 +2514,7 @@
  "t":"Passive 2 (be done / been done / being done)",
  "r":"Пассив (2): с модальными, перфект, continuous",
  "lv":"B1",
- "k":"Пассив есть почти во всех временах: be в нужной форме + V3. После модальных — be done, в перфекте — been done, в continuous — being done.",
+ "k":"Пассив в любом времени — это be + V3. Меняется только be: will be done, has been done, is being done.",
  "f":[
   "Инфинитив: (to) be + V3 — will be done, must be done, can be done, going to be done",
   "Перфектный инфинитив: (to) have been + V3 — should have been done, might have been done",
@@ -2535,8 +2535,8 @@
  "m":[
   ["The work must done today.","The work must be done today.","После модального — be + V3."],
   ["The room is cleaning now.","The room is being cleaned now.","Пассив в continuous → being + V3."],
-  ["The letter has sent.","The letter has been sent.","Perfect passive → has been + V3."],
-  ["It should have be done.","It should have been done.","have been + V3."]
+  ["The letter has sent.","The letter has been sent.","Письмо само себя не отправляет: has been sent."],
+  ["It should have be done.","It should have been done.","После should have нужен been: should have been done."]
  ],
  "tip":[
   "Собери пассив как конструктор: возьми время → поставь be в это время → добавь V3."
@@ -2576,7 +2576,7 @@
  "t":"Passive 3",
  "r":"Пассив (3): I was given…, being done, I was born, get",
  "lv":"B1",
- "k":"Глаголы с двумя дополнениями (give, offer, show…) в пассиве обычно начинаются с человека: I was given… Пассив от -ing: being done. Рождение — только was / were born. get можно использовать вместо be в разговорной речи.",
+ "k":"Если человеку что-то дали, показали или сказали, фразу начинаем с него: I was given… «Когда меня будят» — being woken. «Родиться» — was / were born.",
  "f":[
   "I was given / offered / shown / told / asked / paid + …",
   "being + V3 (после like, remember, without…): I hate being interrupted",
@@ -2637,7 +2637,7 @@
  "t":"it is said that … · he is said to … · he is supposed to …",
  "r":"it is said that, be said to, be supposed to",
  "lv":"B2",
- "k":"It is said that… / He is said to… = «говорят, что…». Так же: believed, thought, expected, reported, known, considered, alleged. supposed to — тоже «говорят», а ещё «должен (по плану / по правилам)».",
+ "k":"Слухи и чужое мнение: It is said that… или He is said to… — «говорят, что…». supposed to — «говорят» или «полагается».",
  "f":[
   "It is + said / believed / reported… + that + предложение",
   "Sb / something + is said / believed… + to + V (сейчас) · to have + V3 (о прошлом) · to be + V-ing (процесс)",
@@ -2645,7 +2645,7 @@
  ],
  "p":[
   {"h":"Две конструкции «говорят, что»","d":["Обе конструкции значат «говорят / считается, что…». Так пишут в новостях и официальной речи, когда источник неважен или неизвестен.","Глаголы: say, believe, think, expect, report, know, consider, allege.","Вторая конструкция: человек / предмет + is said + to + V. О прошлом — to have + V3, о процессе сейчас — to be + V-ing."],"e":[["He **is thought to be** one of the best surgeons in the country.","Его считают одним из лучших хирургов страны."],["The suspect **is alleged to have stolen** the documents.","Подозреваемый предположительно украл документы."],["There **is said to be** a hidden room in the castle.","Говорят, в замке есть тайная комната."],["She **is said to be working** on a new book.","Говорят, она работает над новой книгой."],["The storm **is expected to reach** Almaty tonight.","Ожидается, что буря дойдёт до Алматы сегодня вечером."]],"x":[[["It is said that…",""],["He is said to…",""]],[["It is said that this lake is very deep.","Говорят, это озеро очень глубокое."],["This lake **is said to be** very deep.","Это озеро, говорят, очень глубокое."]],[["It is believed that the virus started in bats.","Считается, что вирус возник у летучих мышей."],["The virus **is believed to have started** in bats.","Считается, что вирус возник у летучих мышей."]],[["It is expected that prices will rise.","Ожидается, что цены вырастут."],["Prices **are expected to rise**.","Ожидается рост цен."]],[["It is reported that two people were injured.","Сообщается, что два человека пострадали."],["Two people **are reported to have been injured**.","Сообщается, что пострадали два человека."]]],"q":{"e":2,"o":["says to be","is said be"],"x":"There is said to be — «говорят, там есть». Нужны и is, и to be."}},
-  {"h":"supposed to = говорят","d":["be supposed to + V — «говорят, что / считается, что». Это мнение других людей, за которое ты не ручаешься: It's supposed to be good — говорят, там хорошо.","О прошлом — supposed to have + V3. Не путай с другим значением supposed to — «должен по плану» (в следующем разделе юнита)."],"e":[["Let's try that café. It**'s supposed to be** really good.","Давай попробуем то кафе. Говорят, там очень хорошо."],["Tea **is supposed to have been** first used as a medicine.","Говорят, чай сначала использовался как лекарство."],["This medicine **is supposed to work** quickly.","Говорят, это лекарство действует быстро."],["The Kolsay Lakes **are supposed to be** beautiful in autumn.","Говорят, озёра Кольсай осенью очень красивые."]],"x":[],"q":{"e":3,"o":["suppose to be","are suppose to be"],"x":"are supposed to be — «говорят, что…». supposed всегда с -d."}},
+  {"h":"supposed to = говорят","d":["be supposed to + V — «говорят, что / считается, что». Это мнение других людей, за которое ты не ручаешься: It's supposed to be good — говорят, там хорошо.","О прошлом — supposed to have + V3. Не путай с другим значением supposed to — «должен по плану». О нём следующая часть."],"e":[["Let's try that café. It**'s supposed to be** really good.","Давай попробуем то кафе. Говорят, там очень хорошо."],["Tea **is supposed to have been** first used as a medicine.","Говорят, чай сначала использовался как лекарство."],["This medicine **is supposed to work** quickly.","Говорят, это лекарство действует быстро."],["The Kolsay Lakes **are supposed to be** beautiful in autumn.","Говорят, озёра Кольсай осенью очень красивые."]],"x":[],"q":{"e":3,"o":["suppose to be","are suppose to be"],"x":"are supposed to be — «говорят, что…». supposed всегда с -d."}},
   {"h":"supposed to = должен (по плану / ожиданию)","d":["Так должно быть по плану, договорённости или правилам — но часто на деле иначе.","was supposed to — «должно было», но не случилось. not supposed to — «нельзя» по правилам.","На слух supposed to звучит как «съпоуста»: d почти не слышно, но на письме его нужно писать."],"e":[["The meeting **was supposed to** start at 10, but it started at 10:30.","Встреча должна была начаться в 10, но началась в 10:30."],["You**'re supposed to** be resting! Why are you working?","Ты должен отдыхать! Почему ты работаешь?"],["I**'m supposed to** meet Dana at 6. I'd better go.","Я должен встретиться с Даной в 6. Мне лучше идти."],["You**'re not supposed to** eat in the lab.","В лаборатории нельзя есть."]],"x":[],"q":{"e":1,"o":["You suppose to","You're suppose to"],"b":1,"x":"You're supposed to — «тебе полагается». Нужны и 're, и -d на конце."}}
  ],
  "sw":["it is said","is believed to","is thought to","is expected to","is reported to","is known to","is supposed to"],
@@ -2694,7 +2694,7 @@
  "t":"have something done",
  "r":"have / get something done: сделать у кого-то",
  "lv":"B1",
- "k":"have something done = кто-то другой делает это для меня (я организую): постричься, починить машину. Второе значение: с кем-то что-то случилось (have your bag stolen).",
+ "k":"have something done — это делает для меня кто-то другой: постричься, починить машину. А иногда это неприятность: have your bag stolen.",
  "f":[
   "have + предмет + V3: I had my hair cut · We're having the kitchen painted",
   "get + предмет + V3 — то же, разговорно: I need to get my phone fixed"
@@ -2752,7 +2752,7 @@
  "t":"Reported speech 1 (he said that …)",
  "r":"Косвенная речь (1): he said that…",
  "lv":"B1",
- "k":"Пересказывая чужие слова, обычно сдвигаем время «на шаг назад» в прошлое, если глагол-вводка в прошлом (said, told).",
+ "k":"Пересказываем чужие слова после said или told, и время обычно сдвигается на шаг назад: I'm tired. → She said she was tired.",
  "f":[
   "am / is → was · are → were · do / does → did · have / has → had · will → would · can → could",
   "Present simple → Past simple · Present continuous → Past continuous · Present perfect → Past perfect",
@@ -2872,7 +2872,7 @@
  "r":"Вопросы (1): порядок слов, do / did, вопросы к подлежащему",
  "lv":"A2",
  "g":"6513dc54",
- "k":"В вопросе вспомогательный глагол стоит ПЕРЕД подлежащим. В Present / Past simple нужен do / does / did — кроме вопросов к подлежащему (Who called?).",
+ "k":"В вопросе помощник (is, have, do, did…) встаёт ПЕРЕД тем, о ком говорим. Если спрашиваем, КТО это сделал, do не нужен: Who called?",
  "f":[
   "(Wh-word) + вспомогательный + подлежащее + основной глагол: Where are you going? Have you seen it?",
   "Present / Past simple: (Wh-word) + do / does / did + подлежащее + V: Where do you live?",
@@ -2934,7 +2934,7 @@
  "t":"Questions 2 (do you know where … ? / he asked me where …)",
  "r":"Вопросы (2): косвенные вопросы",
  "lv":"B1",
- "k":"Если вопрос «встроен» в другое предложение (Do you know…? I wonder… He asked…), порядок слов становится прямым, как в утверждении, и do / does / did исчезают.",
+ "k":"Вопрос внутри другой фразы (Do you know…? He asked…) теряет вид вопроса: порядок слов обычный, do и did исчезают.",
  "f":[
   "Do you know / Can you tell me / I wonder / I don't know + where / what / why… + подлежащее + глагол",
   "Без вопросительного слова → if / whether: I don't know if he's coming",
@@ -2993,7 +2993,7 @@
  "t":"Auxiliary verbs (have/do/can etc.) · I think so / I hope so etc.",
  "r":"Вспомогательные глаголы; So do I; I think so",
  "lv":"A2",
- "k":"Вспомогательный глагол (have, do, can, be, will…) заменяет повторение всего глагола: Yes, I have. So do I. Are you? I think so / I hope not.",
+ "k":"Не повторяем весь глагол, хватает помощника: Yes, I have. So do I. I think so. I hope not.",
  "f":[
   "Краткий ответ: Yes, I do. No, she can't. Yes, they were.",
   "Переспрос-реакция: Oh, did you? Isn't she? Have they?",
@@ -3055,7 +3055,7 @@
  "t":"Question tags (do you? isn't it? etc.)",
  "r":"Разделительные вопросы (…, isn't it?)",
  "lv":"B1",
- "k":"Мини-вопрос в конце предложения: «…, не так ли?» После утверждения — отрицательный хвостик, после отрицания — положительный. Используем вспомогательный глагол.",
+ "k":"Мини-вопрос в конце: «…, правда?» Фраза без not → хвостик с not. Фраза с not → хвостик без not. В хвостике — помощник из фразы.",
  "f":[
   "Утверждение + отрицательный tag: It's cold, isn't it? · She works here, doesn't she?",
   "Отрицание + положительный tag: You aren't busy, are you? · He didn't call, did he?",
@@ -3075,9 +3075,9 @@
  ],
  "m":[
   ["You're a student, isn't it?","You're a student, aren't you?","Хвостик — по подлежащему и глаголу."],
-  ["She likes coffee, isn't she?","She likes coffee, doesn't she?","Present simple → does."],
+  ["She likes coffee, isn't she?","She likes coffee, doesn't she?","likes — это Present simple, в хвостике does, а не is."],
   ["I'm right, am not I?","I'm right, aren't I?","Особая форма: aren't I."],
-  ["Let's go, will we?","Let's go, shall we?","Let's → shall we."]
+  ["Let's go, will we?","Let's go, shall we?","После Let's хвостик всегда shall we."]
  ],
  "tip":[
   "«Плюс → минус, минус → плюс»: It is…, isn't it? / It isn't…, is it?"
@@ -3116,7 +3116,7 @@
  "t":"Verb + -ing (enjoy doing / stop doing etc.)",
  "r":"Глагол + -ing",
  "lv":"B1",
- "k":"После некоторых глаголов следующий глагол ставим только с -ing (не to): enjoy doing, avoid doing, suggest doing…",
+ "k":"После некоторых глаголов следующий — только с -ing, не to: enjoy, avoid, finish, mind, suggest…",
  "f":[
   "enjoy, mind, suggest, stop, finish, recommend, consider, admit, deny, avoid, risk, imagine, fancy, miss, practise + -ing",
   "give up, put off, go on / carry on, keep (on) + -ing",
@@ -3135,10 +3135,10 @@
   "«Представь, что живёшь у моря» → Imagine living by the sea (не Imagine to live)."
  ],
  "m":[
-  ["I enjoy to read.","I enjoy reading.","enjoy + -ing."],
-  ["He suggested to go out.","He suggested going out.","suggest + -ing."],
-  ["Would you mind to close the door?","Would you mind closing the door?","mind + -ing."],
-  ["I finished to write my report.","I finished writing my report.","finish + -ing."]
+  ["I enjoy to read.","I enjoy reading.","После enjoy — только -ing."],
+  ["He suggested to go out.","He suggested going out.","После suggest — только -ing."],
+  ["Would you mind to close the door?","Would you mind closing the door?","После mind — только -ing."],
+  ["I finished to write my report.","I finished writing my report.","После finish — только -ing."]
  ],
  "tip":[
   "Запоминалка «MEGAFIRDS»: Mind, Enjoy, Give up, Avoid, Finish, Imagine, Risk, Deny, Suggest — все + -ing."
@@ -3176,7 +3176,7 @@
  "t":"Verb + to … (decide to … / forget to … etc.)",
  "r":"Глагол + to…",
  "lv":"B1",
- "k":"После некоторых глаголов следующий глагол — с to (инфинитив): decide to do, hope to do, manage to do… Также: seem / pretend + to, вопросительное слово + to (how to do).",
+ "k":"После некоторых глаголов следующий — с to: decide, hope, manage, plan… И ещё: how to, where to, what to do.",
  "f":[
   "plan, arrange, hope, forget, offer, agree, refuse, decide, manage, fail, promise, threaten, deserve, afford, learn, tend, want, need + to + V",
   "Отрицание: not to + V (decided not to go)",
@@ -3196,8 +3196,8 @@
   "«Он сделал вид, что спит» → He pretended to be asleep (не He made a view that…)."
  ],
  "m":[
-  ["I decided going home.","I decided to go home.","decide + to."],
-  ["We agreed meeting at 5.","We agreed to meet at 5.","agree + to."],
+  ["I decided going home.","I decided to go home.","После decide — to + глагол."],
+  ["We agreed meeting at 5.","We agreed to meet at 5.","После agree — to + глагол."],
   ["I don't know what I should to do.","I don't know what to do.","what + to + V. Можно и what I should do: после should — без to."],
   ["I daren't to ask him.","I daren't ask him.","После daren't — без to."]
  ],
@@ -3298,7 +3298,7 @@
  "t":"Verb + -ing or to … 1 (remember, regret etc.)",
  "r":"-ing или to (1): remember, regret, go on",
  "lv":"B1",
- "k":"Одни глаголы требуют -ing, другие — to. У некоторых (remember, regret, go on, forget, stop) смысл меняется в зависимости от формы.",
+ "k":"Одни глаголы ждут -ing, другие — to. А у remember, forget, regret, stop, go on от этого меняется смысл.",
  "f":[
   "Только -ing: admit, avoid, consider, deny, enjoy, fancy, finish, imagine, keep, mind, postpone, risk, suggest",
   "Только to: afford, agree, arrange, decide, deserve, fail, hope, learn, manage, offer, plan, promise, refuse, tend",
@@ -3359,7 +3359,7 @@
  "t":"Verb + -ing or to … 2 (try, need, help)",
  "r":"-ing или to (2): try, need, help",
  "lv":"B1",
- "k":"try to do — пытаться (с усилием). try doing — попробовать, чтобы посмотреть, что выйдет. need to do — нужно сделать самому; something needs doing — нужно, чтобы это сделали. can't help doing — не могу удержаться.",
+ "k":"try to do — стараться изо всех сил, try doing — попробовать, вдруг поможет. need to do — надо сделать, needs doing — надо, чтобы это сделали. can't help doing — не удержаться.",
  "f":[
   "try to + V (стараться) · try + -ing (попробовать как способ)",
   "need to + V (мне нужно) · something needs + -ing (= needs to be done)",
@@ -3378,7 +3378,7 @@
  ],
  "m":[
   ["My hair needs to cut.","My hair needs cutting. / My hair needs to be cut.","Вещь нуждается → needs + -ing."],
-  ["I couldn't help to laugh.","I couldn't help laughing.","can't help + -ing."],
+  ["I couldn't help to laugh.","I couldn't help laughing.","can't help + -ing — «не удержаться от»."],
   ["Try to press the red button — maybe it'll work. (как эксперимент)","Try pressing the red button.","Попробовать как способ → try + -ing."]
  ],
  "tip":[
@@ -3435,9 +3435,9 @@
   "«Я хочу, чтобы ты пришёл» → I'd like you to come (не I'd like that you come)."
  ],
  "m":[
-  ["I'd like going to the cinema tonight.","I'd like to go to the cinema tonight.","would like + to."],
-  ["I enjoy to dance.","I enjoy dancing.","enjoy + -ing."],
-  ["Would you mind to help me?","Would you mind helping me?","mind + -ing."]
+  ["I'd like going to the cinema tonight.","I'd like to go to the cinema tonight.","would like — «хотелось бы», дальше to."],
+  ["I enjoy to dance.","I enjoy dancing.","После enjoy — только -ing."],
+  ["Would you mind to help me?","Would you mind helping me?","После mind — только -ing."]
  ],
  "tip":[
   "would like = want, но вежливее. Если дальше глагол — всегда с to: I'd like to go. Можно и просто существительное: I'd like a coffee."
@@ -3495,9 +3495,9 @@
  ],
  "m":[
   ["I'd rather to stay at home.","I'd rather stay at home.","would rather — без to."],
-  ["I prefer tea than coffee.","I prefer tea to coffee.","prefer A to B."],
-  ["I'd rather you come tomorrow.","I'd rather you came tomorrow.","would rather + somebody + Past simple."],
-  ["I'd rather not to go.","I'd rather not go.","would rather not + V."]
+  ["I prefer tea than coffee.","I prefer tea to coffee.","С prefer ставят to, а не than."],
+  ["I'd rather you come tomorrow.","I'd rather you came tomorrow.","Хочу, чтобы это сделал другой: I'd rather you + Past simple."],
+  ["I'd rather not to go.","I'd rather not go.","После would rather глагол без to, отрицание — просто not."]
  ],
  "tip":[
   "prefer любит to (prefer A to B, would prefer to do), а would rather — нет (would rather do, than do)."
@@ -3535,7 +3535,7 @@
  "t":"Preposition (in/for/about etc.) + -ing",
  "r":"Предлог + -ing",
  "lv":"B1",
- "k":"После любого предлога (in, at, of, for, about, without, before…) глагол ставим с -ing. Важно: to бывает предлогом — тогда тоже -ing (look forward to doing).",
+ "k":"После любого предлога (in, at, for, without, before…) глагол — с -ing. Даже после to, если это предлог: look forward to doing.",
  "f":[
   "предлог + V-ing: interested in learning, good at drawing, thanks for helping, without saying",
   "before / after + -ing · by + -ing (каким способом) · without + -ing",
@@ -3555,8 +3555,8 @@
  "m":[
   ["Thank you for help me.","Thank you for helping me.","После for — -ing."],
   ["I'm looking forward to see you.","I'm looking forward to seeing you.","to здесь — предлог → -ing."],
-  ["Before to leave, turn off the lights.","Before leaving, turn off the lights.","before + -ing."],
-  ["He left without to say anything.","He left without saying anything.","without + -ing."]
+  ["Before to leave, turn off the lights.","Before leaving, turn off the lights.","before — предлог, дальше -ing."],
+  ["He left without to say anything.","He left without saying anything.","without — предлог, дальше -ing."]
  ],
  "tip":[
   "Тест на «to-предлог»: если после to можно поставить it или существительное (look forward to it) — значит, дальше -ing."
@@ -3598,7 +3598,7 @@
  "f":[
   "be used to + существительное / -ing: I'm used to the cold / I'm used to getting up early",
   "get used to + существительное / -ing: You'll get used to it",
-  "Не путать: used to + V = раньше (юнит 18)"
+  "Не путать: used to + V = раньше (тема 18)"
  ],
  "p":[
   {"h":"be used to — уже привык","d":["be used to + существительное или -ing = я привык: ситуация больше не кажется новой, странной или трудной.","Время показывает глагол be: I'm used to — привык сейчас, I wasn't used to — тогда ещё не привык."],"e":[["I**'m used to** studying at night.","Я привык заниматься по ночам."],["She grew up in Astana, so she**'s used to** cold winters.","Она выросла в Астане, так что привыкла к холодным зимам."],["I **wasn't used to** the noise at first.","Поначалу шум был для меня непривычен."],["My mum **is used to** my dad **working** late.","Мама привыкла, что папа работает допоздна."]],"x":[],"q":{"e":1,"o":["she used to","she's use to"],"b":1,"x":"«Она привыкла» — is used to. she used to — «раньше делала»."}},
@@ -3612,8 +3612,8 @@
   "«Я не привык к этому» → I'm not used to it (не I don't used to it / I'm not use to it)."
  ],
  "m":[
-  ["I'm used to wake up early.","I'm used to waking up early.","be used to + -ing."],
-  ["I can't get use to it.","I can't get used to it.","used — с d."],
+  ["I'm used to wake up early.","I'm used to waking up early.","be used to — «привыкнуть к», дальше -ing."],
+  ["I can't get use to it.","I can't get used to it.","used всегда с -d: get used to."],
   ["I used to working at night.","I'm used to working at night. / I used to work at night.","Разные конструкции."]
  ],
  "tip":[
@@ -3652,15 +3652,15 @@
  "t":"Verb + preposition + -ing (succeed in -ing / insist on -ing etc.)",
  "r":"Глагол + предлог + -ing",
  "lv":"B1",
- "k":"Многие глаголы требуют предлога (insist on, dream of, apologise for…). Если после предлога идёт глагол — он с -ing.",
+ "k":"У многих глаголов есть свой предлог: insist on, dream of, apologise for. Если дальше идёт глагол, он с -ing.",
  "f":[
   "глагол + предлог + -ing: insist on paying, think of moving, succeed in finding",
   "глагол + кто-то + предлог + -ing: accuse somebody of lying, thank somebody for helping, prevent somebody from doing",
-  "apologise TO somebody FOR doing"
+  "apologise to + кто-то + for + -ing: apologise to her for being late"
  ],
  "p":[
-  {"h":"Глагол + предлог + -ing","d":["Многие глаголы требуют своего предлога (approve of, decide against, dream of, insist on, succeed in). Если после такого глагола идёт действие, оно стоит в форме -ing.","Предлог не переводится дословно — запоминай глагол вместе с ним, как одно слово.","После предлога может стоять существительное (dream of a big house) или -ing (dream of becoming). Инфинитив с to — никогда."],"e":[["Try to **concentrate on breathing** slowly.","Постарайся сосредоточиться на медленном дыхании."],["Don't **worry about making** mistakes.","Не переживай из-за ошибок."],["He **keeps on interrupting** me.","Он постоянно меня перебивает."]],"x":[[["Глагол + предлог",""],["Пример",""]],[["approve of (одобрять)",""],["My parents don't **approve of** me **working** at night.","Родители не одобряют, что я работаю по ночам."]],[["decide against (решить не)",""],["We **decided against buying** a car.","Мы решили не покупать машину."]],[["dream of (мечтать о)",""],["I **dream of becoming** a neurosurgeon.","Я мечтаю стать нейрохирургом."]],[["feel like (хотеться)",""],["I don't **feel like cooking** tonight.","Мне не хочется готовить сегодня."]],[["insist on (настаивать)",""],["She **insisted on paying** for dinner.","Она настояла на том, чтобы заплатить за ужин."]],[["look forward to (с нетерпением ждать)",""],["I'm **looking forward to starting** my internship.","С нетерпением жду начала стажировки."]],[["succeed in (преуспеть, суметь)",""],["Did you **succeed in finding** a flat?","Тебе удалось найти квартиру?"]],[["think of / about (думать о, подумывать)",""],["I'm **thinking of learning** German.","Я подумываю учить немецкий."]],[["talk about (говорить о)",""],["We **talked about going** to the mountains.","Мы говорили о поездке в горы."]]],"q":{"e":1,"o":["worry to make","worry about make"],"b":1,"x":"worry about, а после предлога — глагол с -ing: making."}},
-  {"h":"Глагол + кто-то + предлог + -ing","d":["Схема: глагол + кто-то + предлог + -ing. Тот, на кого направлено действие, стоит между глаголом и предлогом: accuse him of cheating, congratulate Asel on passing.","В пассиве этот человек становится подлежащим: He was accused of stealing."],"e":[["You can't **stop me (from) doing** what I want.","Ты не можешь помешать мне делать то, что я хочу."],["He accused me **of not telling** the truth.","Он обвинил меня в том, что я не сказал правду."],["He **was accused of stealing** a phone. (пассив)","Его обвинили в краже телефона."],["I **apologised to** my teacher **for being** late. (not apologised my teacher)","Я извинился перед преподавателем за опоздание."]],"x":[[["Глагол",""],["Пример",""]],[["accuse somebody of (обвинять)",""],["They **accused** him **of cheating**.","Его обвинили в списывании."]],[["congratulate somebody on (поздравлять с)",""],["We **congratulated** Asel **on passing** her exams.","Мы поздравили Асель со сдачей экзаменов."]],[["prevent / stop somebody from (помешать)",""],["The rain **prevented** us **from going** out.","Дождь помешал нам выйти."]],[["suspect somebody of (подозревать)",""],["Nobody **suspected** her **of lying**.","Никто не подозревал её во лжи."]],[["thank somebody for (благодарить за)",""],["I **thanked** the nurse **for helping** me.","Я поблагодарил медсестру за помощь."]]],"q":{"e":3,"o":["apologised","apologised for"],"x":"apologise — особый случай: перед человеком нужен to: apologise to somebody for doing. Сравни без to: thank somebody for doing."}}
+  {"h":"Глагол + предлог + -ing","d":["Многие глаголы требуют своего предлога (approve of, decide against, dream of, insist on, succeed in). Если после такого глагола идёт действие, оно стоит в форме -ing.","Предлог не переводится дословно — запоминай глагол вместе с ним, как одно слово.","После предлога стоит слово (dream of a big house) или -ing (dream of becoming), но не to + глагол. В look forward to маленькое to — тоже предлог, поэтому look forward to seeing."],"e":[["Try to **concentrate on breathing** slowly.","Постарайся сосредоточиться на медленном дыхании."],["Don't **worry about making** mistakes.","Не переживай из-за ошибок."],["He **keeps on interrupting** me.","Он постоянно меня перебивает."]],"x":[[["Глагол + предлог",""],["Пример",""]],[["approve of (одобрять)",""],["My parents don't **approve of** me **working** at night.","Родители не одобряют, что я работаю по ночам."]],[["decide against (решить не)",""],["We **decided against buying** a car.","Мы решили не покупать машину."]],[["dream of (мечтать о)",""],["I **dream of becoming** a neurosurgeon.","Я мечтаю стать нейрохирургом."]],[["feel like (хотеться)",""],["I don't **feel like cooking** tonight.","Мне не хочется готовить сегодня."]],[["insist on (настаивать)",""],["She **insisted on paying** for dinner.","Она настояла на том, чтобы заплатить за ужин."]],[["look forward to (с нетерпением ждать)",""],["I'm **looking forward to starting** my internship.","С нетерпением жду начала стажировки."]],[["succeed in (преуспеть, суметь)",""],["Did you **succeed in finding** a flat?","Тебе удалось найти квартиру?"]],[["think of / about (думать о, подумывать)",""],["I'm **thinking of learning** German.","Я подумываю учить немецкий."]],[["talk about (говорить о)",""],["We **talked about going** to the mountains.","Мы говорили о поездке в горы."]]],"q":{"e":1,"o":["worry to make","worry about make"],"b":1,"x":"worry about, а после предлога — глагол с -ing: making."}},
+  {"h":"Глагол + кто-то + предлог + -ing","d":["Схема: глагол + кто-то + предлог + -ing. Тот, на кого направлено действие, стоит между глаголом и предлогом: accuse him of cheating, congratulate Asel on passing.","В пассиве этот человек становится подлежащим: He was accused of stealing."],"e":[["You can't **stop me (from) doing** what I want.","Ты не можешь помешать мне делать то, что я хочу."],["He accused me **of not telling** the truth.","Он обвинил меня в том, что я не сказал правду."],["He **was accused of stealing** a phone. (пассив)","Его обвинили в краже телефона."],["I **apologised to** my teacher **for being** late. (not apologised my teacher)","Я извинился перед преподавателем за опоздание."]],"x":[[["Глагол",""],["Пример",""]],[["accuse somebody of (обвинять)",""],["They **accused** him **of cheating**.","Его обвинили в списывании."]],[["congratulate somebody on (поздравлять с)",""],["We **congratulated** Asel **on passing** her exams.","Мы поздравили Асель со сдачей экзаменов."]],[["prevent / stop somebody from (помешать)",""],["The rain **prevented** us **from going** out.","Дождь помешал нам выйти."]],[["suspect somebody of (подозревать)",""],["Nobody **suspected** her **of lying**.","Никто не подозревал её во лжи."]],[["thank somebody for (благодарить за)",""],["I **thanked** the nurse **for helping** me.","Я поблагодарил медсестру за помощь."]]],"q":{"e":1,"o":["in not telling","to not tell"],"x":"«Обвинить в чём» — accuse of, дальше -ing: of not telling."}}
  ],
  "sw":["insist on","dream of","think of","feel like","succeed in","apologise for","accuse of","congratulate on","prevent from","thank for"],
  "ru":[
@@ -3668,10 +3668,10 @@
   "«Он обвинил меня во лжи» → He accused me of lying (не accused me in lying)."
  ],
  "m":[
-  ["I'm thinking to buy a car.","I'm thinking of buying a car.","think of + -ing."],
-  ["She insisted to pay.","She insisted on paying.","insist on + -ing."],
-  ["I apologised him for the mistake.","I apologised to him for the mistake.","apologise to somebody for something."],
-  ["Congratulations with your birthday!","Congratulations on your birthday! / Happy birthday!","congratulate on."]
+  ["I'm thinking to buy a car.","I'm thinking of buying a car.","«Подумывать о» — think of + -ing."],
+  ["She insisted to pay.","She insisted on paying.","«Настоять на» — insist on + -ing."],
+  ["I apologised him for the mistake.","I apologised to him for the mistake.","Извиниться перед кем — to, за что — for."],
+  ["Congratulations with your exam results!","Congratulations on your exam results!","«Поздравляю с» — congratulations on, а не with."]
  ],
  "tip":[
   "Учи глаголы вместе с предлогом как одно слово: insist‑on, dream‑of, succeed‑in, apologise‑for."
@@ -3731,10 +3731,10 @@
   "«Я трачу много времени на дорогу» → I spend a lot of time travelling (не spend time for travel / to travel)."
  ],
  "m":[
-  ["It's worth to see this film.","This film is worth seeing. / It's worth seeing this film.","worth + -ing."],
-  ["I had difficulty to understand him.","I had difficulty understanding him.","have difficulty + -ing."],
-  ["There's no point to wait.","There's no point in waiting.","no point in + -ing."],
-  ["We went to swim. (как вид отдыха)","We went swimming.","go + -ing."]
+  ["It's worth to see this film.","This film is worth seeing. / It's worth seeing this film.","«Стоит посмотреть» — worth + -ing, без to."],
+  ["I had difficulty to understand him.","I had difficulty understanding him.","«С трудом» — have difficulty + -ing."],
+  ["There's no point to wait.","There's no point in waiting.","«Нет смысла» — no point in + -ing."],
+  ["We went to swim. (как вид отдыха)","We went swimming.","Плавание как отдых — go + -ing: went swimming."]
  ],
  "tip":[
   "После worth — всегда -ing или существительное: worth seeing, worth the money, worth it."
@@ -3772,7 +3772,7 @@
  "t":"to … , for … and so that …",
  "r":"Цель: to, for, so that",
  "lv":"A2",
- "k":"Цель действия: to + глагол («чтобы»). for + существительное. so that + подлежащее + can / could / will / would — когда у второй части своё подлежащее или нужен модальный.",
+ "k":"Зачем? to + глагол (to study) или for + слово (for a coffee). Если дальше целая фраза, «чтобы все слышали», — so that.",
  "f":[
   "to + V — чтобы (I went out to buy milk)",
   "for + существительное — за чем / для чего (I went out for milk)",
@@ -3831,7 +3831,7 @@
  "t":"Adjective + to …",
  "r":"Прилагательное + to",
  "lv":"B1",
- "k":"Прилагательное + to + глагол: easy to learn, nice of you to come, glad to see you, the first to arrive, bound to happen.",
+ "k":"После «какой?» ставим to + глагол: easy to learn, nice of you to come, glad to see you, the first to arrive.",
  "f":[
   "It's hard to understand him = He's hard to understand (без him в конце!)",
   "It's nice / kind / silly … of somebody to + V",
@@ -3852,7 +3852,7 @@
  ],
  "m":[
   ["This book is easy to read it.","This book is easy to read.","Объект не повторяем."],
-  ["It was kind from you to help.","It was kind of you to help.","of somebody, не from."],
+  ["It was kind from you to help.","It was kind of you to help.","«Мило с твоей стороны» — of you, а не from."],
   ["She was the first who finished. (можно, но)","She was the first to finish.","Естественнее the first to + V."]
  ],
  "tip":[
@@ -3891,7 +3891,7 @@
  "t":"to … (afraid to do) and preposition + -ing (afraid of -ing)",
  "r":"afraid to / afraid of; interested; sorry",
  "lv":"B1",
- "k":"Похожие прилагательные — разные конструкции: afraid to do (боюсь сделать) и afraid of something happening (боюсь, что случится); interested in doing и interested to hear; sorry for doing и sorry to hear.",
+ "k":"Похожие фразы, разный смысл. afraid to do — боюсь это сделать, решаю я. afraid of doing — боюсь, что это случится само. sorry to hear — жаль слышать, sorry for doing — извини, что так вышло.",
  "f":[
   "afraid to + V — не решаюсь (из-за риска) · afraid of + -ing — боюсь, что это случится",
   "interested in + -ing — хочу, интересуюсь · interested to + hear / know / see — интересно узнать",
@@ -3966,7 +3966,7 @@
  ],
  "m":[
   ["I saw him to leave.","I saw him leave.","После see somebody — глагол без to."],
-  ["I heard that she was singing. (буквально слышал пение)","I heard her singing.","see / hear + somebody + V-ing."],
+  ["I heard that she was singing. (буквально слышал пение)","I heard her singing.","Слышно своими ушами: hear + кого + -ing."],
   ["I can smell something burn.","I can smell something burning.","smell — только с -ing."]
  ],
  "tip":[
@@ -4005,7 +4005,7 @@
  "t":"-ing clauses (He hurt his knee playing football.)",
  "r":"-ing обороты (деепричастные)",
  "lv":"B2",
- "k":"Оборот с -ing заменяет второе предложение и показывает: действия одновременны (She sat reading), одно случилось во время другого (He hurt his knee playing football), одно было раньше (Having finished…), причину (Feeling tired, I went to bed).",
+ "k":"-ing вместо второй фразы. Два дела сразу: She sat reading. Одно случилось во время другого: He hurt his knee playing football. Сначала одно, потом другое: Having finished…",
  "f":[
   "V-ing — одновременно / во время другого действия",
   "Having + V3 — одно действие закончилось до другого",
@@ -4024,7 +4024,7 @@
  "m":[
   ["Walking home, the rain started. (дождь не шёл домой)","Walking home, I got caught in the rain. / While I was walking home, it started to rain.","Подлежащее оборота = подлежащее главного предложения."],
   ["Finishing the work, she went home. (сначала закончила)","Having finished the work, she went home.","Предшествующее действие → having + V3."],
-  ["Not know what to do, I called my friend.","Not knowing what to do, I called my friend.","Not + -ing."]
+  ["Not know what to do, I called my friend.","Not knowing what to do, I called my friend.","«Не зная» — Not + -ing: Not knowing."]
  ],
  "tip":[
   "Проверка: кто «делает» -ing? Это должен быть тот же человек, что в главной части."
@@ -4062,7 +4062,7 @@
  "t":"Countable and uncountable 1",
  "r":"Исчисляемые и неисчисляемые (1)",
  "lv":"A2",
- "k":"Исчисляемые можно посчитать (an apple, two apples). Неисчисляемые — нет (rice, water, music): у них нет множественного числа и не бывает a / an.",
+ "k":"Яблоки посчитать можно: an apple, two apples. Рис, воду, музыку — нельзя: без a и без -s.",
  "f":[
   "Исчисляемые: a / an + ед. ч. · many, a few, numbers + мн. ч.",
   "Неисчисляемые: без a / an и без -s · much, a little · a piece / a bowl / a glass of…",
@@ -4121,7 +4121,7 @@
  "t":"Countable and uncountable 2",
  "r":"Исчисляемые и неисчисляемые (2): двойное значение и «ловушки»",
  "lv":"B1",
- "k":"Многие слова бывают и исчисляемыми, и неисчисляемыми — с разным смыслом (a paper — газета, paper — бумага). Ряд слов всегда неисчисляемый: advice, information, news, furniture… (хотя по-русски можно сказать «два совета», «две новости»).",
+ "k":"Одно слово, два смысла: a paper — газета, paper — бумага. А advice, information, news, furniture не считают никогда.",
  "f":[
   "Неисчисляемые (без a / an и -s): accommodation, advice, baggage, behaviour, bread, chaos, damage, furniture, information, luck, luggage, news, permission, progress, scenery, traffic, travel, weather, work",
   "Как посчитать: a piece of advice / information / furniture · a loaf of bread"
@@ -4138,9 +4138,9 @@
  ],
  "m":[
   ["She gave me a good advice.","She gave me good advice. / … a good piece of advice.","advice — неисчисляемое."],
-  ["The news are bad.","The news is bad.","news — ед. ч."],
+  ["The news are bad.","The news is bad.","news — одно, хоть и с -s: is."],
   ["We had a nice travel.","We had a nice trip.","travel — неисчисляемое; поездка = trip / journey."],
-  ["There were a lot of traffic.","There was a lot of traffic.","traffic — ед. ч."],
+  ["There were a lot of traffic.","There was a lot of traffic.","traffic не считают: was."],
   ["I have many homeworks.","I have a lot of homework.","homework — неисчисляемое."]
  ],
  "tip":[
@@ -4180,7 +4180,7 @@
  "t":"Countable nouns with a/an and some",
  "r":"Исчисляемые: a / an и some",
  "lv":"A2",
- "k":"Перед исчисляемым существительным в единственном числе всегда нужно маленькое слово: a, the, my, this… Артикль a / an показывает, что это за человек или предмет (профессия, тип): She's a nurse. some с множественным числом значит «несколько» или «некоторые (не все)».",
+ "k":"Одну вещь или одного человека не называем «голым» словом: нужно a, the, my… Кто по профессии — тоже с a: She's a nurse.",
  "f":[
   "a / an + ед. ч.: She's a nurse. It's a good idea.",
   "мн. ч. без артикля: They're nurses. Dogs are animals.",
@@ -4300,7 +4300,7 @@
  "t":"the 1",
  "r":"the (1): единственный, the same, the sun, the cinema…",
  "lv":"A2",
- "k":"the — с тем, что единственное (the sun, the capital, the end), с превосходной степенью (the best). Без артикля — завтраки, TV, номера (room 5, page 10).",
+ "k":"the — когда такое одно: the sun, the end, the best. Без the — завтрак и обед, TV, номера: room 5, page 10.",
  "f":[
   "the + единственное в своём роде: the sun, the moon, the world, the sky, the sea, the equator",
   "the + превосходная степень: the best, the oldest · the same",
@@ -4321,7 +4321,7 @@
  ],
  "m":[
   ["She is best student in our group.","She is the best student in our group.","Превосходная → the."],
-  ["We are in same class.","We are in the same class.","the same."],
+  ["We are in same class.","We are in the same class.","same всегда с the."],
   ["I watched the TV all evening.","I watched TV all evening.","watch TV — без the."],
   ["Our train leaves from the platform 3.","Our train leaves from platform 3.","Номер → без the."]
  ],
@@ -4476,7 +4476,7 @@
  "t":"the 4 (the giraffe / the telephone / the old etc.)",
  "r":"the (4): тип, инструменты, the + прилагательное, национальности",
  "lv":"B1",
- "k":"the + существительное в ед. ч. может означать целый вид / тип (The heart is a muscle; The phone was invented…). the + прилагательное = группа людей (the poor, the elderly). the + некоторые национальности = народ (the French).",
+ "k":"the + слово может значить весь вид: The heart is a muscle. the + «какой?» — людей такого рода: the poor, the elderly. И народы: the French.",
  "f":[
   "the + ед. ч. = вид в целом: the tiger, the smartphone, the euro",
   "play the piano / the guitar — музыкальные инструменты",
@@ -4535,7 +4535,7 @@
  "t":"Names with and without the 1",
  "r":"Имена собственные с the и без (1): страны, горы, реки",
  "lv":"B1",
- "k":"Без the: люди, континенты, большинство стран, города, острова, отдельные горы и озёра. С the: океаны, моря, реки, пустыни, мн. ч. (the Alps, the Philippines), «республики / королевства / штаты».",
+ "k":"Без the: люди, города, страны, континенты, озёра, отдельные горы. С the: моря, реки, пустыни, множественное число (the Alps) и названия с Republic, Kingdom, States.",
  "f":[
   "Без the: Asia, Kazakhstan, Almaty, Cyprus, Mount Everest, Lake Balkhash, Dr Smith",
   "С the: the Pacific, the Caspian Sea, the Ili, the Sahara, the Alps, the UK, the USA, the UAE, the Netherlands",
@@ -4557,7 +4557,7 @@
  ],
  "m":[
   ["I live in the Kazakhstan.","I live in Kazakhstan.","Страна → без the."],
-  ["He's from USA.","He's from the USA.","States → с the."],
+  ["He's from USA.","He's from the USA.","В названии есть States, поэтому the USA."],
   ["We swam in Black Sea.","We swam in the Black Sea.","Моря → с the."],
   ["She climbed the Mount Elbrus.","She climbed Mount Elbrus.","Mount + название → без the."]
  ],
@@ -4597,7 +4597,7 @@
  "t":"Names with and without the 2",
  "r":"Имена собственные с the и без (2): улицы, здания, организации",
  "lv":"B1",
- "k":"Без the: улицы, площади, парки; составные названия «место / имя + здание» (Almaty Airport, Harvard University); магазины с -'s; компании. С the: отели, театры, музеи, большинство зданий, названия с of, газеты и многие организации.",
+ "k":"Без the: улицы, площади, парки, аэропорты, университеты с именем (Harvard University). С the: отели, театры, музеи и всё, где есть of.",
  "f":[
   "Без the: Abay Avenue, Republic Square, Central Park, Astana Airport, Oxford University, McDonald's, Samsung",
   "С the: the Hilton, the Bolshoi Theatre, the Louvre, the White House, the University of Oxford, the BBC, the UN"
@@ -4657,7 +4657,7 @@
  "t":"Singular and plural",
  "r":"Единственное и множественное число: ловушки",
  "lv":"B1",
- "k":"Некоторые слова всегда во множественном (trousers, glasses, scissors), а некоторые слова на -s — в единственном (news, physics, maths). Слова-группы (team, family, staff) в британском английском часто идут с глаголом во множественном числе. police — всегда во множественном. Суммы денег, сроки и расстояния — в единственном: Ten dollars is enough.",
+ "k":"Смотрим на смысл, а не на -s. trousers, glasses, police — их много: are. news, physics, maths — одно: is. Сумма, срок и расстояние — тоже одно: Ten dollars is enough.",
  "f":[
   "Мн. ч. (две части): trousers, jeans, shorts, pyjamas, glasses, scissors + are · a pair of…",
   "Ед. ч. на -ics и др.: physics, maths, economics, politics, athletics, news + is",
@@ -4678,8 +4678,8 @@
   "«Одежда» → clothes — всегда мн. ч.: My clothes are wet (не My clothes is wet; не a clothes)."
  ],
  "m":[
-  ["My trousers is dirty.","My trousers are dirty.","trousers — мн. ч."],
-  ["Maths are difficult.","Maths is difficult.","maths — ед. ч."],
+  ["My trousers is dirty.","My trousers are dirty.","trousers — всегда много: are."],
+  ["Maths are difficult.","Maths is difficult.","maths — предмет один: is."],
   ["The police is coming.","The police are coming.","police — всегда мн. ч."],
   ["There were many persons.","There were many people.","people — обычное мн. ч. от person."],
   ["Two hours are not enough.","Two hours is not enough.","Срок как целое → ед. ч."]
@@ -4720,7 +4720,7 @@
  "t":"Noun + noun (a bus driver / a headache)",
  "r":"Существительное + существительное",
  "lv":"B1",
- "k":"Два существительных подряд: первое работает как прилагательное и описывает второе (a bus driver = водитель автобуса). Главное слово — последнее.",
+ "k":"Два слова подряд: первое описывает второе. a bus driver — водитель автобуса. Главное слово — последнее.",
  "f":[
   "первое (тип / назначение) + второе (главное): a bus driver, a city centre, a phone charger",
   "первое — обычно в ед. ч.: a car park (парковка для машин), a ten-dollar note, a three-hour exam",
@@ -4867,7 +4867,7 @@
   ["He made it hisself.","He made it himself.","Форма — himself."]
  ],
  "tip":[
-  "«Сам сделал» — I did it myself. «Сам по себе / один» — by myself (юнит 83)."
+  "«Сам сделал» — I did it myself. «Сам по себе / один» — by myself (тема 83)."
  ],
  "c":[
   {"y":"q","f":"Когда используются возвратные местоимения?","b":"Когда подлежащее и дополнение — одно лицо (She hurt herself) или для усиления «сам» (I did it myself).","id":"1314b0b6"},
@@ -4921,8 +4921,8 @@
   "«Один мой друг сказал…» → A friend of mine said… (не One my friend said…)."
  ],
  "m":[
-  ["He's a friend of me.","He's a friend of mine.","of + mine."],
-  ["I want an own room.","I want my own room. / … a room of my own.","Не an own."],
+  ["He's a friend of me.","He's a friend of mine.","«Один из моих друзей» — a friend of mine, не of me."],
+  ["I want an own room.","I want my own room. / … a room of my own.","own стоит только после my, your, his: my own room."],
   ["I live by my own.","I live on my own. / I live by myself.","on my own или by myself."]
  ],
  "tip":[
@@ -4983,7 +4983,7 @@
  "m":[
   ["It was a lot of people at the party.","There were a lot of people at the party.","Существование → there."],
   ["Is a bank near here?","Is there a bank near here?","Есть ли… → Is there…?"],
-  ["To walk alone at night is dangerous. (неестественно)","It's dangerous to walk alone at night.","It + adj + to."],
+  ["To walk alone at night is dangerous. (неестественно)","It's dangerous to walk alone at night.","Начинают с It's…, а действие ставят в конец."],
   ["There's a nice day.","It's a nice day.","Погода / день → it."]
  ],
  "tip":[
@@ -5044,7 +5044,7 @@
  "m":[
   ["I don't have some money.","I don't have any money.","Отрицание → any."],
   ["Would you like any tea? (предлагаешь)","Would you like some tea?","Предложение → some."],
-  ["Somebody have called you.","Somebody has called you.","somebody — ед. ч."],
+  ["Somebody have called you.","Somebody has called you.","somebody — один человек: has."],
   ["I didn't see nobody.","I didn't see anybody. / I saw nobody.","Двойное отрицание нельзя."]
  ],
  "tip":[
@@ -5083,7 +5083,7 @@
  "t":"no/none/any · nothing/nobody etc.",
  "r":"no, none, nothing, nobody",
  "lv":"A2",
- "k":"no + существительное = not a / not any (I have no time = I don't have any time). none — без существительного или в none of… nothing, nobody, nowhere = not anything, not anybody, not anywhere. Двух отрицаний в одном предложении быть не должно: I didn't see anybody (не I didn't see nobody).",
+ "k":"no + слово = not any: I have no time. none — когда слова после него нет. nobody, nothing, nowhere уже отрицают, второе «не» не нужно.",
  "f":[
   "no + сущ.: There's no bus. = There isn't a bus.",
   "none (без сущ.) · none of + the / my / them…",
@@ -5105,7 +5105,7 @@
   ["I didn't see nobody.","I didn't see anybody. / I saw nobody.","Только одно отрицание."],
   ["There's none bus.","There's no bus.","Перед существительным → no."],
   ["Nobody didn't come.","Nobody came.","nobody + утвердительный глагол."],
-  ["No of my friends came.","None of my friends came.","none of."]
+  ["No of my friends came.","None of my friends came.","no стоит прямо перед словом, а с of нужно none."]
  ],
  "tip":[
   "Одно отрицание на предложение: либо no- / nothing / nobody, либо not … any-."
@@ -5143,7 +5143,7 @@
  "t":"much, many, little, few, a lot, plenty",
  "r":"much, many, little, few, a lot, plenty",
  "lv":"A2",
- "k":"С неисчисляемыми — much и little (much time). С исчисляемыми во множественном — many и few (many people). a lot of, lots of и plenty of подходят к обоим. Без a слова little и few значат «мало» (и это плохо), а с a — a little и a few — «немного, несколько» (и этого хватает).",
+ "k":"Что не считают: much, little (time, money). Что считают: many, few (people, books). a lot of — для всего. little, few — «мало», a little, a few — «немного есть».",
  "f":[
   "much time, little energy · many friends, few cars · a lot of / lots of / plenty of + оба",
   "little = мало (почти нет) · a little = немного (есть) · few = мало · a few = несколько",
@@ -5165,7 +5165,7 @@
  "m":[
   ["I have much friends.","I have many friends. / I have a lot of friends.","friends — исчисляемое."],
   ["There is many traffic today.","There is a lot of traffic today.","traffic — неисчисляемое."],
-  ["I have only few minutes.","I have only a few minutes.","only a few."],
+  ["I have only few minutes.","I have only a few minutes.","«Всего несколько» — only a few, с a."],
   ["I drank much coffee today. (в утверждении звучит неестественно)","I drank a lot of coffee today.","В утверждении — a lot of."]
  ],
  "tip":[
@@ -5206,7 +5206,7 @@
  "t":"all / all of · most / most of · no / none of etc.",
  "r":"all, most, some, none + of",
  "lv":"B1",
- "k":"all, some, most, many, no + существительное — о предметах и людях вообще: Most people like music. С of — когда группа конкретная: most of the people here, some of my friends. Перед местоимениями of обязателен: all of us, none of them.",
+ "k":"О людях и вещах вообще — без of: Most people. О конкретной группе — с of: most of my friends. Перед us, them of нужен всегда.",
  "f":[
   "some / most / many / all / no + сущ. (вообще): Most students…",
   "some / most / none / any / half / all + of + the / my / these… (конкретно): Most of the students in my group…",
@@ -5227,7 +5227,7 @@
  ],
  "m":[
   ["Most of people use social media.","Most people use social media.","Вообще → без of."],
-  ["Some of students were absent.","Some of the students were absent.","of + the."],
+  ["Some of students were absent.","Some of the students were absent.","После some of нужен the (или my, these)."],
   ["All us agreed.","All of us agreed. / We all agreed.","Перед местоимением → of."],
   ["I spent the most of my time at home.","I spent most of my time at home.","most of — без the."]
  ],
@@ -5267,7 +5267,7 @@
  "t":"both / both of · neither / neither of · either / either of",
  "r":"both, neither, either",
  "lv":"B1",
- "k":"both, neither, either — только про ДВА предмета / человека. both = оба, neither = ни один (из двух), either = любой из двух / (в отрицании) ни один.",
+ "k":"Только про двоих или две вещи: both — оба, neither — ни один, either — любой из двух.",
  "f":[
   "both + мн. ч. · neither / either + ед. ч.: both books, neither book, either book",
   "both of / neither of / either of + the / my / these / us / them",
@@ -5288,8 +5288,8 @@
  "m":[
   ["The both answers are wrong.","Both answers are wrong.","Без the перед both."],
   ["Neither of them didn't come.","Neither of them came.","neither уже отрицательное."],
-  ["Both us were late.","Both of us were late. / We were both late.","both of + us."],
-  ["Neither my mum or my dad knew.","Neither my mum nor my dad knew.","neither … nor."]
+  ["Both us were late.","Both of us were late. / We were both late.","Перед us нужен of: both of us."],
+  ["Neither my mum or my dad knew.","Neither my mum nor my dad knew.","neither стоит в паре с nor."]
  ],
  "tip":[
   "neither = not + either. «Я не видел ни одного из двух» → I didn't see either of them = I saw neither of them."
@@ -5349,7 +5349,7 @@
  "m":[
   ["All were happy.","Everybody was happy.","Вместо одиночного all → everybody."],
   ["He told me all.","He told me everything.","all без существительного — нежелательно."],
-  ["Everybody have a phone.","Everybody has a phone.","everybody → ед. ч."],
+  ["Everybody have a phone.","Everybody has a phone.","everybody — как один человек: has."],
   ["I worked all the day.","I worked all day.","all day — без the."],
   ["I spent the whole money.","I spent all the money.","money — неисчисляемое → all the."]
  ],
@@ -5389,7 +5389,7 @@
  "t":"each and every",
  "r":"each и every",
  "lv":"B1",
- "k":"each — каждый по отдельности, один за другим. every — каждый как часть группы, почти как all. each подходит и когда предметов всего два; every — для частоты (every day).",
+ "k":"each — каждый по отдельности, один за другим. every — каждый в группе, почти «все». Про двоих — только each, про частоту — every day.",
  "f":[
   "each + ед. ч. / each of the… / each one / each (без сущ.)",
   "every + ед. ч. / every one / every one of… (не every of)",
@@ -5409,7 +5409,7 @@
  ],
  "m":[
   ["There's a bus each ten minutes.","There's a bus every ten minutes.","Частота → every."],
-  ["Every of the students got a book.","Each of the students got a book. / Every one of the students got a book.","Не every of."],
+  ["Every of the students got a book.","Each of the students got a book. / Every one of the students got a book.","every с of не стоит. Говорят each of или every one of."],
   ["We have two children, and every has a phone.","We have two children, and each has a phone. / … each of them has a phone.","every не стоит один и не используется для двух → each."]
  ],
  "tip":[
@@ -5448,7 +5448,7 @@
  "t":"Relative clauses 1: clauses with who/that/which",
  "r":"Определительные придаточные (1): who, that, which",
  "lv":"B1",
- "k":"Придаточное (relative clause) уточняет, о каком человеке / предмете речь. Для людей — who / that, для предметов — that / which. what = «то, что».",
+ "k":"Уточняем, о ком или о чём речь: человек — who / that, вещь — that / which. what — это «то, что».",
  "f":[
   "человек + who / that + …: the doctor who treated me",
   "предмет + that / which + …: the phone that I bought",
@@ -5456,7 +5456,7 @@
  ],
  "p":[
   {"h":"who / that — для людей","d":["Придаточное с who / that уточняет, о каком именно человеке речь. Без него предложение было бы неясным: The woman … is a pharmacist — какая женщина?","Для людей используют who (или that). which для людей не используют.","Глагол после who согласуется со словом, к которому оно относится: a doctor who works…, people who are…"],"e":[["The woman **who** lives next door is a pharmacist.","Женщина, которая живёт по соседству, — фармацевт."],["I don't like people **who** are always late.","Не люблю людей, которые вечно опаздывают."],["A surgeon is a doctor **who** performs operations.","Хирург — это врач, который делает операции."],["Do you know anyone **who** speaks Japanese?","Ты знаешь кого-нибудь, кто говорит по-японски?"],["The man **that** called you is waiting outside. (not which)","Мужчина, который тебе звонил, ждёт снаружи."]],"x":[],"q":{"e":4,"o":["which","what"],"x":"О человеке — who или that. which — о вещах, what здесь не ставят."}},
-  {"h":"that / which — для предметов","d":["Для предметов и животных — that или which. В таких уточняющих придаточных верны оба, но that звучит чаще и проще.","Иногда нужно только which (придаточные с запятыми — юнит 95). who для предметов не используют."],"e":[["I lost the bag **that** / **which** had my passport in it.","Я потерял сумку, в которой был паспорт."],["She works for a company **that** makes medical equipment.","Она работает в компании, которая производит медицинское оборудование."],["The app **that** I told you about is free now.","Приложение, о котором я тебе говорил, теперь бесплатное."]],"x":[],"q":{"e":2,"o":["what","who"],"x":"app — вещь: that или which. who — о людях, what здесь не ставят."}},
+  {"h":"that / which — для предметов","d":["Для предметов и животных — that или which. В таких уточняющих придаточных верны оба, но that звучит чаще и проще.","Иногда нужно только which (после запятой, тема 95). who для предметов не используют."],"e":[["I lost the bag **that** / **which** had my passport in it.","Я потерял сумку, в которой был паспорт."],["She works for a company **that** makes medical equipment.","Она работает в компании, которая производит медицинское оборудование."],["The app **that** I told you about is free now.","Приложение, о котором я тебе говорил, теперь бесплатное."]],"x":[],"q":{"e":2,"o":["what","who"],"x":"app — вещь: that или which. who — о людях, what здесь не ставят."}},
   {"h":"Не повторяем he / she / it / they","d":["who / that / which заменяют местоимение. Не добавляй he / it после них."],"e":[["I met a girl. She studies dentistry. → I met a girl **who** studies dentistry.","Я познакомился с девушкой, которая учится на стоматолога."],["Where are the keys **that** were on the table? (not the keys they were)","Где ключи, которые лежали на столе?"],["The doctor **who** examined me was very young. (not who he examined me)","Врач, который меня осматривал, был очень молодой."]],"x":[],"q":{"e":2,"o":["who he","which"],"x":"who уже значит «который», второе he лишнее."}},
   {"h":"what = то, что","d":["what = «то, что» (the thing that). Но после everything, all, nothing, something, anything ставим that, а не what. Это that можно опустить, если после него своё подлежащее: everything (that) I know. Если that само подлежащее — оставляем: everything that happened."],"e":[["**What** happened was my fault.","То, что случилось, — моя вина."],["I can't believe **what** she said.","Не могу поверить в то, что она сказала."],["**Everything that** happened was my fault. (not everything what)","Всё, что случилось, — моя вина."]],"x":[],"q":{"e":2,"o":["Everything what","Every what"],"b":1,"x":"После everything — that. what уже само значит «то, что»."}}
  ],
@@ -5471,10 +5471,10 @@
   ["The man which helped me was very kind.","The man who helped me was very kind.","Люди → who / that."],
   ["The book who I'm reading is great.","The book that I'm reading is great.","Предметы → that / which."],
   ["I met a girl who she studies medicine.","I met a girl who studies medicine.","Без лишнего she."],
-  ["Everything what he said was true.","Everything that he said was true. / Everything he said was true.","everything that."]
+  ["Everything what he said was true.","Everything that he said was true. / Everything he said was true.","После everything — that или ничего, но не what."]
  ],
  "tip":[
-  "who — «кто», для людей. which — «что / который», для вещей. that — универсальный (но не после запятой — юнит 95)."
+  "who — «кто», для людей. which — «что / который», для вещей. that — универсальный (но не после запятой, тема 95)."
  ],
  "c":[
   {"y":"q","f":"Какое слово для людей, какое для предметов?","b":"Люди — who / that. Предметы — that / which. (who для вещей — нельзя.)","id":"f56863ed"},
@@ -5509,7 +5509,7 @@
  "t":"Relative clauses 2: clauses with and without who/that/which",
  "r":"Определительные придаточные (2): когда можно опустить who / that",
  "lv":"B1",
- "k":"Если who / that / which — подлежащее придаточного, его нельзя опустить. Если дополнение (после него идёт другое подлежащее) — можно опустить. Предлог обычно в конце.",
+ "k":"who / that можно выбросить, если дальше стоит тот, кто действует: the book (that) I'm reading. Если действует он сам, нельзя: the man who called. Предлог уходит в конец.",
  "f":[
   "Подлежащее → нельзя опустить: the man who lives here",
   "Дополнение → можно опустить: the man (who) I met, the book (that) I'm reading",
@@ -5568,7 +5568,7 @@
  "t":"Relative clauses 3: whose/whom/where",
  "r":"Определительные придаточные (3): whose, whom, where; the day, the reason",
  "lv":"B1",
- "k":"whose — «чей, у которого»: the man whose car was stolen. whom — «которого, которому», только о людях и в формальной речи. where — «где»: the city where I was born. После the day можно that (или ничего), после the reason — why.",
+ "k":"whose — «чей»: the man whose car was stolen. where — «где»: the city where I was born. whom — строгое «которого». the day we met — можно вообще без слова.",
  "f":[
   "whose + существительное: a girl whose father is a surgeon",
   "whom (формально) = who как дополнение · предлог + whom: with whom, to whom",
@@ -5590,7 +5590,7 @@
  "m":[
   ["I met a girl who's father is a doctor.","I met a girl whose father is a doctor.","Чей → whose."],
   ["The city which I was born is small.","The city where I was born is small. / …the city I was born in…","Место → where (или in в конце)."],
-  ["The reason because I'm late…","The reason (why) I'm late…","the reason (why / that)."],
+  ["The reason because I'm late…","The reason (why) I'm late…","«Причина, по которой» — the reason why или просто the reason."],
   ["The man to who I spoke…","The man to whom I spoke… / The man I spoke to…","После предлога → whom."]
  ],
  "tip":[
@@ -5629,7 +5629,7 @@
  "t":"Relative clauses 4: extra information clauses (1)",
  "r":"Определительные придаточные (4): с запятыми — доп. информация",
  "lv":"B2",
- "k":"Два типа придаточных. Тип 1 (без запятых) — уточняет, о ком / о чём речь. Тип 2 (с запятыми) — даёт дополнительную информацию о том, кто и так понятен. В типе 2 нельзя that и нельзя опускать who / which.",
+ "k":"Без запятых — уточняем, какой именно. С запятыми — добавляем «кстати» о том, кто и так понятен. С запятыми нельзя that и нельзя выбрасывать who.",
  "f":[
   "Тип 1 (определяющие): the doctor who / that treated me — без запятых, that можно, who / that можно опустить (если дополнение)",
   "Тип 2 (описательные): My brother, who lives in Seoul, … — с запятыми, НЕ that, нельзя опустить",
@@ -5686,7 +5686,7 @@
  "t":"Relative clauses 5: extra information clauses (2)",
  "r":"Определительные придаточные (5): of whom / of which; which = «что»",
  "lv":"B2",
- "k":"В придаточных с запятыми: предлог + whom / which (формально), all of whom / most of which / none of which… А which может относиться ко всему предыдущему предложению («что меня удивило»).",
+ "k":"Склеиваем две фразы запятой: all of whom — «все из которых», most of which — «большая часть которых». А which в конце говорит обо всём сразу: «и это меня удивило».",
  "f":[
   "предлог + whom (люди) / which (вещи): to whom, with whom, without which",
   "all / most / many / some / none / both / neither / one + of + whom / which",
@@ -5744,7 +5744,7 @@
  "t":"-ing and -ed clauses (the woman talking to Tom, the boy injured in the accident)",
  "r":"Причастные обороты: -ing и -ed",
  "lv":"B2",
- "k":"Сокращённые придаточные: the woman talking to Tom (= who is talking — активно), the car parked outside (= which was parked — пассивно).",
+ "k":"Короче, чем who is…: the woman talking to Tom — она делает, the car parked outside — с ней сделали.",
  "f":[
   "сущ. + V-ing … = who / which is / was doing (активно)",
   "сущ. + V3 … = who / which was done (пассивно)",
@@ -5860,7 +5860,7 @@
  "t":"Adjectives: a nice new house, you look tired",
  "r":"Порядок прилагательных; прилагательное после глаголов",
  "lv":"B1",
- "k":"Мнение — перед фактом (a nice new car). Факты — по порядку: размер, возраст, цвет, происхождение, материал. После be, look, feel, sound, taste, smell, seem, get — прилагательное (не наречие).",
+ "k":"Сначала мнение, потом факты: a nice new car. Факты по порядку: размер, возраст, цвет, откуда, из чего. После look, feel, sound, smell — «какой?», а не «как?».",
  "f":[
   "мнение → размер → возраст → форма → цвет → происхождение → материал → (назначение) → СУЩ.",
   "be / get / become / seem / look / feel / sound / taste / smell + прилагательное",
@@ -5919,7 +5919,7 @@
  "t":"Adjectives and adverbs 1 (quick/quickly)",
  "r":"Прилагательные и наречия (1): quick / quickly",
  "lv":"A2",
- "k":"Прилагательное описывает существительное (a careful driver). Наречие описывает действие — КАК что-то делают (drive carefully). Обычно наречие = прилагательное + -ly.",
+ "k":"Какой? — careful. Как делает? — carefully. Обычно «как» получается из «какой» + -ly.",
  "f":[
   "прилагательное + -ly = наречие: quick → quickly, careful → carefully, bad → badly",
   "-y → -ily: easy → easily, happy → happily · -le → -ly: terrible → terribly · -ic → -ically: basic → basically",
@@ -6039,7 +6039,7 @@
  "t":"so and such",
  "r":"so и such",
  "lv":"A2",
- "k":"so + прилагательное / наречие (so cold, so quickly). such + (a) + (прилагательное) + существительное (such a cold day, such nice people).",
+ "k":"so — перед словом «какой» или «как»: so cold. such — если дальше есть вещь или человек: such a cold day.",
  "f":[
   "so + adj / adv: so tired, so fast · so much / so many",
   "such a / an + (adj) + сущ. ед. ч.: such a good film · such + (adj) + сущ. мн. ч. / неисчисл.: such nice weather",
@@ -6060,7 +6060,7 @@
  "m":[
   ["It was a so beautiful day.","It was such a beautiful day. / The day was so beautiful.","Перед существительным → such a."],
   ["She is such kind.","She is so kind. / She is such a kind person.","Только прилагательное → so."],
-  ["We had a such good time.","We had such a good time.","such a, не a such."],
+  ["We had a such good time.","We had such a good time.","Сначала such, потом a: such a good time."],
   ["It was such a nice weather.","It was such nice weather.","weather — неисчисл., без a."]
  ],
  "tip":[
@@ -6099,7 +6099,7 @@
  "t":"enough and too",
  "r":"enough и too",
  "lv":"A2",
- "k":"enough = достаточно. После прилагательного — old enough, перед существительным — enough money. too = слишком, ставим перед прилагательным: too hot. Частые схемы: too hot to eat, old enough to drive, enough time for…",
+ "k":"too — «слишком», стоит впереди: too hot to drink. enough — «достаточно»: после «какой» (old enough), но перед вещью (enough money).",
  "f":[
   "прилагательное / наречие + enough: old enough, fast enough (не enough old)",
   "enough + существительное: enough money, enough time",
@@ -6160,7 +6160,7 @@
  "t":"quite, pretty, rather and fairly",
  "r":"quite, pretty, rather, fairly",
  "lv":"B1",
- "k":"quite / pretty = довольно (меньше, чем very). rather = довольно (часто о плохом; о хорошем — «на удивление»). fairly — слабее всех. quite с некоторыми словами = «совершенно» (quite sure, quite right).",
+ "k":"quite, pretty — «довольно», слабее, чем very. rather — чаще о неприятном, fairly — слабее всех. Но quite sure, quite right — «совершенно».",
  "f":[
   "quite / pretty + adj: quite good, pretty good (pretty — разговорное)",
   "quite a / an + adj + сущ.: quite an old house (не a quite old house)",
@@ -6243,7 +6243,7 @@
   ["This phone is more cheap.","This phone is cheaper.","Короткое → -er."],
   ["It's expensiver.","It's more expensive.","Длинное → more."],
   ["She feels more better.","She feels better.","Не удваиваем сравнение."],
-  ["He is taller then me.","He is taller than me.","than (не then)."]
+  ["He is taller then me.","He is taller than me.","Сравниваем словом than. then — «потом»."]
  ],
  "tip":[
   "Удвоение согласной: односложное слово на «одна гласная + одна согласная» → big → bigger, hot → hotter, thin → thinner. Но cheap → cheaper (две гласные), slow → slower (w не удваиваем)."
@@ -6305,7 +6305,7 @@
  "m":[
   ["This is very better.","This is much better.","Усиление сравнения → much, не very."],
   ["I can't wait no longer.","I can't wait any longer.","not … any (без двойного отрицания)."],
-  ["The more you study, more you know.","The more you study, the more you know.","the … the …"],
+  ["The more you study, more you know.","The more you study, the more you know.","«Чем больше, тем больше» — the нужно дважды."],
   ["My brother is elder than me.","My brother is older than me.","elder нельзя с than."]
  ],
  "tip":[
@@ -6363,10 +6363,10 @@
   "«Не такой дорогой, как» → not as expensive as (не not such expensive as / not so expensive like)."
  ],
  "m":[
-  ["She's as tall like her mother.","She's as tall as her mother.","as … as."],
-  ["My bag is the same like yours.","My bag is the same as yours.","the same as."],
-  ["He is older than I. (неестественно в речи)","He is older than me. / … than I am.","than me / than I am."],
-  ["It's two times more expensive. (возможно, но лучше)","It's twice as expensive.","twice as … as."]
+  ["She's as tall like her mother.","She's as tall as her mother.","В паре с as стоит as, а не like."],
+  ["My bag is the same like yours.","My bag is the same as yours.","same стоит в паре с as, а не с like."],
+  ["He is older than I. (неестественно в речи)","He is older than me. / … than I am.","После than обычно me или целое I am."],
+  ["It's two times more expensive. (возможно, но лучше)","It's twice as expensive.","«В два раза» — twice as … as."]
  ],
  "tip":[
   "as … as — «зеркало»: левая и правая части равны. not as … as — левая меньше."
@@ -6405,7 +6405,7 @@
  "t":"Superlative (the longest / the most enjoyable etc.)",
  "r":"Превосходная степень: the longest, the most…",
  "lv":"A2",
- "k":"Превосходная степень — самый: the + -est (короткие) или the most (длинные). После неё — in для мест и групп, of для периодов. Часто + Present perfect (the best I've ever…).",
+ "k":"«Самый»: the + -est для коротких слов, the most для длинных. «В мире, в группе» — in, «в жизни, за год» — of: the best day of my life.",
  "f":[
   "the + adj-est: the cheapest, the biggest, the easiest",
   "the most + длинное adj: the most expensive, the most interesting",
@@ -6427,7 +6427,7 @@
  ],
  "m":[
   ["It's the most cheapest.","It's the cheapest.","Не удваиваем."],
-  ["He's one of the best student.","He's one of the best students.","one of + мн. ч."],
+  ["He's one of the best student.","He's one of the best students.","После «один из» — множественное число: students."],
   ["It's the biggest city of the country.","It's the biggest city in the country.","Место → in."],
   ["She's the eldest in our class.","She's the oldest in our class.","eldest — только в семье."]
  ],
@@ -6468,7 +6468,7 @@
  "t":"Word order 1: verb + object; place and time",
  "r":"Порядок слов (1): глагол + дополнение; место и время",
  "lv":"A2",
- "k":"Глагол и дополнение стоят рядом — между ними ничего не вставляем. Порядок обычно: глагол + дополнение + МЕСТО + ВРЕМЯ.",
+ "k":"Глагол и то, что делают, стоят рядом, между ними ничего: I like coffee very much. Дальше сначала ГДЕ, потом КОГДА.",
  "f":[
   "Подлежащее + глагол + дополнение (+ наречие): I like my job very much (не I like very much my job)",
   "… + место + время: I go to the gym every morning",
@@ -6526,7 +6526,7 @@
  "t":"Word order 2: adverbs with the verb",
  "r":"Порядок слов (2): наречия в середине (always, also, probably)",
  "lv":"B1",
- "k":"Наречия always, usually, often, never, also, just, already, still, probably, even, all, both стоят в середине: ПЕРЕД обычным глаголом, но ПОСЛЕ be и после первого вспомогательного.",
+ "k":"always, never, often, just, also, still… стоят в середине: ПЕРЕД обычным глаголом, но ПОСЛЕ am, is, are и после первого помощника (can, have).",
  "f":[
   "подлежащее + наречие + глагол: She always walks to work",
   "am / is / are / was / were + наречие: He is always late",
@@ -6609,7 +6609,7 @@
   ["She doesn't live here no more.","She doesn't live here any more.","Без двойного отрицания."],
   ["I still haven't finished yet.","I haven't finished yet. / I still haven't finished.","Не нужно оба."],
   ["He yet hasn't called.","He hasn't called yet.","yet — в конце."],
-  ["I am no more a student.","I'm no longer a student. / I'm not a student any more.","no longer."]
+  ["I am no more a student.","I'm no longer a student. / I'm not a student any more.","«Больше не» — no longer или not … any more."]
  ],
  "tip":[
   "still = «до сих пор», yet = «пока ещё (жду)», already = «уже (рано!)», any more = «больше не»."
@@ -6706,7 +6706,7 @@
  "t":"although · though · even though · in spite of · despite",
  "r":"although, though, even though, in spite of, despite",
  "lv":"B1",
- "k":"Все означают «несмотря на / хотя». although / though / even though + предложение (подлежащее + глагол). in spite of / despite + существительное, местоимение или -ing.",
+ "k":"Все эти слова значат «хотя» или «несмотря на». although, though + целая фраза: although it rained. despite, in spite of + слово или -ing: despite the rain.",
  "f":[
   "although / though / even though + подлежащее + глагол",
   "in spite of / despite + сущ. / -ing / this / what… (despite — без of!)",
@@ -6717,7 +6717,7 @@
   {"h":"although + предложение","d":["although = «хотя»: связывает две противоречащие друг другу мысли. После although идёт целое предложение — с подлежащим и глаголом.","Сравни: because объясняет причину, although — неожиданный результат вопреки чему-то."],"e":[["**Although** it was snowing, we went for a walk.","Хотя шёл снег, мы пошли гулять."],["I didn't apply for the job **although** I had the right qualifications.","Я не подал заявку на работу, хотя у меня была нужная квалификация."],["We went out **although** it was cold. / We didn't go out **because** it was cold.","Мы пошли гулять, хотя было холодно. / Мы не пошли гулять, потому что было холодно."]],"x":[],"q":{"e":0,"o":["Despite","In spite of"],"x":"Дальше it was snowing — целое предложение: Although."}},
   {"h":"in spite of / despite + сущ. / -ing","d":["После in spite of / despite — НЕ предложение. Можно: существительное, this / that / what…, -ing, или the fact that + предложение. despite — без of."],"e":[["**In spite of** the snow, we went for a walk.","Несмотря на снег, мы пошли гулять."],["**Despite** the snow, we went for a walk. (not despite of)","Несмотря на снег, мы пошли гулять."],["She was ill, but **despite this** she went to work.","Она болела, но, несмотря на это, пошла на работу."],["He passed the exam **in spite of not studying**.","Он сдал экзамен, несмотря на то что не готовился."],["**Despite the fact that** she was tired, she finished the report.","Несмотря на то что она устала, она закончила отчёт."],["We went out **in spite of** the rain. / We stayed in **because of** the rain.","Мы пошли гулять, несмотря на дождь. / Мы остались дома из-за дождя."]],"x":[],"q":{"e":2,"o":["despite","in spite this"],"x":"«Несмотря на это» — despite this, без of. С in spite of нужно: in spite of this."}},
   {"h":"although или in spite of","d":["Смысл одинаковый, разница в грамматике. После although идёт предложение (подлежащее + глагол). После in spite of / despite — существительное или -ing.","Если хочешь сказать предложение после in spite of, добавь the fact that: in spite of the fact that it was cold."],"e":[["**Although** he's a doctor, he smokes. / **Despite** being a doctor, he smokes.","Хотя он врач, он курит. / Несмотря на то что он врач, он курит."],["**In spite of** sleeping badly, I felt fine.","Несмотря на то что я плохо спал, я чувствовал себя нормально."],["**Despite** the rain, the match went ahead.","Несмотря на дождь, матч состоялся."]],"x":[[["although + предложение",""],["in spite of / despite + сущ. / -ing",""]],[["**Although** the traffic was bad, we arrived on time.","Хотя пробки были большие, мы приехали вовремя."],["**In spite of** the traffic, we arrived on time. (not in spite of the traffic was bad)","Несмотря на пробки, мы приехали вовремя."]],[["I couldn't sleep **although** I was very tired.","Я не мог уснуть, хотя очень устал."],["I couldn't sleep **despite** being very tired. (not despite I was)","Я не мог уснуть, несмотря на сильную усталость."]]],"q":{"e":2,"o":["Although","Despite of"],"x":"the rain — просто слово, без глагола: Despite, и без of."}},
-  {"h":"though и even though","d":["though = although. В разговорной речи though часто стоит в конце предложения и значит «однако, впрочем».","even though — более сильное «хотя». Одно even в значении «хотя» использовать нельзя (см. юнит 112)."],"e":[["I don't love the flat. I like the view **though**.","Квартира мне не очень нравится. Зато вид нравится."],["**Though** he's rich, he's very modest.","Хотя он богат, он очень скромный."],["**Even though** I was exhausted, I couldn't fall asleep.","Хотя я был без сил, я не мог уснуть."]],"x":[],"q":{"e":2,"o":["Even","Despite"],"x":"even though — усиленное «хотя», дальше подлежащее + глагол. Одно even так не работает, а после despite предложение не ставят."}}
+  {"h":"though и even though","d":["though = although. В разговорной речи though часто стоит в конце предложения и значит «однако, впрочем».","even though — более сильное «хотя». Одно even в значении «хотя» использовать нельзя (смотри тему 112)."],"e":[["I don't love the flat. I like the view **though**.","Квартира мне не очень нравится. Зато вид нравится."],["**Though** he's rich, he's very modest.","Хотя он богат, он очень скромный."],["**Even though** I was exhausted, I couldn't fall asleep.","Хотя я был без сил, я не мог уснуть."]],"x":[],"q":{"e":2,"o":["Even","Despite"],"x":"even though — усиленное «хотя», дальше подлежащее + глагол. Одно even так не работает, а после despite предложение не ставят."}}
  ],
  "sw":["although","though","even though","in spite of","despite","despite the fact that","but","however"],
  "ru":[
@@ -6941,7 +6941,7 @@
  "t":"like and as",
  "r":"like или as",
  "lv":"B1",
- "k":"like = как, похожий на (+ существительное / местоимение / -ing). as + предложение = так, как. as + существительное = в роли / в качестве (кем-то являешься).",
+ "k":"like — «как, похоже»: like an angel. as + работа или роль — по-настоящему «в качестве»: as a nurse. as + целая фраза — «так, как»: as I said.",
  "f":[
   "like + сущ. / местоимение / -ing: like a palace, like this, like walking on ice",
   "as + подлежащее + глагол: as I said, as it was · as usual, as always",
@@ -6961,9 +6961,9 @@
  ],
  "m":[
   ["She works like a nurse. (она медсестра)","She works as a nurse.","Профессия, роль → as."],
-  ["Do it as this.","Do it like this.","like this."],
+  ["Do it as this.","Do it like this.","«Вот так» — like this."],
   ["He looks as his father.","He looks like his father.","Похож → like."],
-  ["My car is the same like yours.","My car is the same as yours.","the same as."]
+  ["My car is the same like yours.","My car is the same as yours.","same стоит в паре с as, а не с like."]
  ],
  "tip":[
   "После like — существительное, местоимение или -ing. После as — предложение (S+V) или роль."
@@ -7001,7 +7001,7 @@
  "t":"like · as if",
  "r":"like / as if / as though: как будто",
  "lv":"B1",
- "k":"look, sound, feel + like / as if / as though + предложение = выглядит, звучит, ощущается так, как будто… Если ситуация нереальная, после as if ставим прошедшее время: He talks as if he knew everything.",
+ "k":"look, sound, feel + as if (или like) + фраза — «так, будто…». Если это неправда, после as if ставим прошедшее: as if he knew everything.",
  "f":[
   "look / sound / feel like + сущ. · look / sound / feel like / as if + предложение",
   "It looks like / as if… · It sounds like / as if… — похоже, что…",
@@ -7060,7 +7060,7 @@
  "t":"during · for · while",
  "r":"during, for, while",
  "lv":"A2",
- "k":"during + существительное = во время (когда). for + период = в течение (как долго). while + подлежащее + глагол = пока, в то время как.",
+ "k":"during — во время чего: during the film. for — как долго: for two hours. while — пока кто-то что-то делает: while you were working.",
  "f":[
   "during + сущ.: during the lecture, during the night",
   "for + период: for two hours, for a week",
@@ -7179,7 +7179,7 @@
  "t":"at/on/in (time)",
  "r":"Предлоги времени: at, on, in",
  "lv":"A2",
- "k":"at — точное время (at 7, at midnight), а также at night (запомни). on — дни и даты (on Monday, on 5 May). in — периоды подлиннее (in May, in 2025, in winter). Перед last, next, this, every предлог не ставим: next week, every day.",
+ "k":"at — час и точка: at 7, at night. on — день: on Monday, on 5 May. in — месяц, год, сезон: in May, in winter. Перед last, next, this, every — ничего.",
  "f":[
   "at + время: at 6:30, at midnight, at noon, at lunchtime, at sunset",
   "on + день / дата: on Friday, on Fridays, on 9 May, on my birthday, on New Year's Day",
@@ -7360,7 +7360,7 @@
  "t":"in/at/on (position) 2",
  "r":"Предлоги места (2): in a photo, on the left, at the top, in the corner",
  "lv":"A2",
- "k":"Эти сочетания проще запомнить готовыми. in: in a photo, in a queue, in the sky, in the corner of a room. on: on the left, on a list, on a website, on the second floor. at: at the top, at the bottom, at the end. Угол улицы — at или on the corner.",
+ "k":"Эти места запоминают готовыми: in a photo, in the corner of a room, in the sky; on the left, on a list, on the second floor; at the top, at the end.",
  "f":[
   "in: a line, a row, a queue, a photo, a picture, a book, a newspaper, an office, a department, the sky, the world, the country",
   "on: the left / right, the ground / first floor, a map, a menu, a list, a page, a website, a river, a road, the coast, the way",
@@ -7424,7 +7424,7 @@
  "t":"in/at/on (position) 3",
  "r":"Предлоги места (3): in hospital, at work, at a party, on a bus",
  "lv":"A2",
- "k":"Без артикля говорим in bed, in hospital, at home, at work, at school, at university. На событии — at (at a party, at a concert). Со зданиями: at — когда важно событие или занятие там, in — когда важно, что мы внутри здания. С городами — in. В автобусе, поезде, самолёте — on, а в машине и такси — in.",
+ "k":"in bed, in hospital, at home, at work — без the. Вечеринка, концерт — at. Город — in. Автобус, поезд, самолёт — on, машина и такси — in.",
  "f":[
   "in bed, in hospital, in prison · at home, at work, at school, at university, at college",
   "at + событие: at a party, at a concert, at a conference, at a wedding, at a meeting",
@@ -7446,7 +7446,7 @@
   "«Встретимся в аэропорту / на вокзале» → at the airport / at the station (как точка встречи; не on the station)."
  ],
  "m":[
-  ["I'm on work now.","I'm at work now.","at work."],
+  ["I'm on work now.","I'm at work now.","«На работе» — at work."],
   ["I met him in a party.","I met him at a party.","Событие → at."],
   ["She's in the bus.","She's on the bus.","Автобус → on."],
   ["I live at Astana.","I live in Astana.","Город → in."]
@@ -7488,7 +7488,7 @@
  "t":"to, at, in and into",
  "r":"to, at, in, into: движение и место",
  "lv":"A2",
- "k":"to — движение куда-то (go to the bank). at и in — нахождение где-то (be at the bank, be in Almaty). into — движение внутрь (go into the room). После arrive не ставим to: arrive in — в город или страну, arrive at — в здание или на событие. Перед home предлог не нужен: go home.",
+ "k":"to — куда идёшь, at / in — где ты уже, into — входишь внутрь. arrive без to: arrive in Almaty, arrive at the airport. И просто go home.",
  "f":[
   "go / come / travel / fly / return + to · welcome to · a trip / visit to · on the way to",
   "get to · arrive in + город / страна · arrive at + здание / событие",
@@ -7511,7 +7511,7 @@
  "m":[
   ["We arrived to Astana at 6.","We arrived in Astana at 6.","arrive in + город."],
   ["I went to home early.","I went home early.","home — без to."],
-  ["Welcome in Kazakhstan!","Welcome to Kazakhstan!","welcome to."],
+  ["Welcome in Kazakhstan!","Welcome to Kazakhstan!","«Добро пожаловать в» — welcome to."],
   ["He got in the bus.","He got on the bus.","Автобус → get on."]
  ],
  "tip":[
@@ -7551,7 +7551,7 @@
  "t":"in/on/at (other uses)",
  "r":"in, on, at: устойчивые выражения",
  "lv":"B1",
- "k":"Набор готовых фраз, которые надо просто запомнить: in the rain, in English, in love, in my opinion; on TV, on the phone, on purpose, on holiday, on a diet; at the age of 18, at 100 km/h.",
+ "k":"Готовые фразы, их берут целиком: in the rain, in English, in my opinion; on TV, on the phone, on purpose, on holiday; at the age of 18.",
  "f":[
   "in: the rain / sun / shade / dark, English / dollars, love, a good / bad mood, my opinion",
   "on: TV, the radio, the phone, fire, purpose, the whole, holiday, a trip, business, strike, a diet",
@@ -7571,9 +7571,9 @@
  ],
  "m":[
   ["What's this on English?","What's this in English?","Язык → in."],
-  ["I saw it in TV.","I saw it on TV.","TV → on."],
-  ["I did it by purpose.","I did it on purpose.","on purpose."],
-  ["She went to university in the age of 17.","She went to university at the age of 17.","at the age of."]
+  ["I saw it in TV.","I saw it on TV.","«По телевизору» — on TV."],
+  ["I did it by purpose.","I did it on purpose.","«Нарочно» — on purpose."],
+  ["She went to university in the age of 17.","She went to university at the age of 17.","«В возрасте» — at the age of."]
  ],
  "tip":[
   "Сделай карточки-«пары»: in English, on TV, on purpose, at the age of — и повторяй вслух."
@@ -7611,7 +7611,7 @@
  "t":"by",
  "r":"Предлог by",
  "lv":"A2",
- "k":"У by несколько значений: способ (by bus, by card, by hand), случайность (by chance), автор или исполнитель (a poem by Abai, bitten by a dog), «рядом с» (by the window), разница в числах (increased by 10%).",
+ "k":"by — на чём или чем (by bus, by card), кто автор (by Abai), «рядом» (by the window), «на сколько» (by 10%). И «случайно» — by chance.",
  "f":[
   "by + транспорт без артикля: by car, by bus, by train, by plane · но in my car, on the 8:15 train, on foot",
   "by mistake / by accident / by chance — но on purpose",
@@ -7631,8 +7631,8 @@
   "«Связаться по телефону» → contact by phone / talk on the phone (не by the phone — это «рядом с телефоном»)."
  ],
  "m":[
-  ["I go to work by my car.","I go to work in my car. / … by car.","С my — in."],
-  ["I came by foot.","I came on foot.","on foot."],
+  ["I go to work by my car.","I go to work in my car. / … by car.","by car — без my. С my говорят in my car."],
+  ["I came by foot.","I came on foot.","«Пешком» — on foot."],
   ["I met him by the chance.","I met him by chance.","Без артикля."],
   ["He cut the paper by scissors.","He cut the paper with scissors.","Инструмент → with."]
  ],
@@ -7672,7 +7672,7 @@
  "t":"Noun + preposition (reason for, cause of etc.)",
  "r":"Существительное + предлог: reason for, cause of…",
  "lv":"B1",
- "k":"После многих существительных идёт определённый предлог: reason for, cause of, increase in, solution to, relationship with, difference between. Их нужно запоминать парами.",
+ "k":"У многих слов есть свой предлог: reason for, cause of, increase in, solution to, relationship with, difference between. Учи их парой.",
  "f":[
   "+ for: reason, need, demand, excuse",
   "+ of: cause, picture / photo / map / plan, advantage / disadvantage (но there is an advantage in / to + -ing)",
@@ -7694,10 +7694,10 @@
   "«Приглашение на свадьбу» → an invitation to the wedding (не invitation on the wedding)."
  ],
  "m":[
-  ["What's the reason of your decision?","What's the reason for your decision?","reason for."],
-  ["We found a solution of the problem.","We found a solution to the problem.","solution to."],
-  ["There's an increase of prices.","There's an increase in prices.","increase in."],
-  ["I have a good relationship to my brother.","I have a good relationship with my brother.","relationship with."]
+  ["What's the reason of your decision?","What's the reason for your decision?","«Причина чего» — reason for."],
+  ["We found a solution of the problem.","We found a solution to the problem.","«Решение чего» — solution to."],
+  ["There's an increase of prices.","There's an increase in prices.","«Рост чего» — increase in."],
+  ["I have a good relationship to my brother.","I have a good relationship with my brother.","«Отношения с кем» — relationship with."]
  ],
  "tip":[
   "Учи «сочетание целиком»: reason‑for, cause‑of, solution‑to, increase‑in — как одно слово."
@@ -7735,7 +7735,7 @@
  "t":"Adjective + preposition 1",
  "r":"Прилагательное + предлог (1): nice of / to, angry with, sorry for",
  "lv":"B1",
- "k":"Многие прилагательные требуют определённого предлога: nice of you (оценка поступка), nice to me (отношение ко мне), angry with somebody / about something, pleased with, surprised at / by, tired of, sorry about / for.",
+ "k":"После «какой?» тоже свой предлог: nice of you — о поступке, nice to me — об отношении, angry with somebody, tired of, sorry about.",
  "f":[
   "nice / kind / stupid … OF somebody (to do) — оценка поступка · nice / kind / rude / friendly … TO somebody — как ведёт себя",
   "angry / annoyed / upset ABOUT something, WITH somebody (AmE angry AT) · angry / annoyed with somebody FOR doing · excited / worried / nervous ABOUT",
@@ -7755,10 +7755,10 @@
   "«Я рад за тебя» → I'm happy for you (не happy about you)."
  ],
  "m":[
-  ["She was very kind with me.","She was very kind to me.","kind to somebody."],
-  ["Don't be angry on me.","Don't be angry with me.","angry with somebody."],
+  ["She was very kind with me.","She was very kind to me.","«Добр к кому» — kind to."],
+  ["Don't be angry on me.","Don't be angry with me.","«Злиться на кого» — angry with."],
   ["I'm tired from waiting.","I'm tired of waiting.","tired of (надоело)."],
-  ["I feel sorry about him.","I feel sorry for him.","feel sorry for somebody."]
+  ["I feel sorry about him.","I feel sorry for him.","«Мне его жаль» — feel sorry for."]
  ],
  "tip":[
   "of + человек = оценка поступка (nice of you). to + человек = отношение к нему (nice to you)."
@@ -7796,7 +7796,7 @@
  "t":"Adjective + preposition 2",
  "r":"Прилагательное + предлог (2): afraid of, good at, interested in…",
  "lv":"B1",
- "k":"Ещё набор пар: afraid of, proud of, aware of, full of, good at, married to, similar to, different from, interested in, keen on, dependent on, famous for, responsible for.",
+ "k":"Ещё пары: afraid of, proud of, good at, interested in, married to, similar to, different from, famous for. Учи их сразу с предлогом.",
  "f":[
   "of: afraid / scared / frightened / terrified, proud / ashamed / jealous / fond, aware / conscious, capable, full / short, typical, sure / certain (of / about)",
   "at: good / bad / brilliant / hopeless at",
@@ -7815,10 +7815,10 @@
   "«Я боюсь собак» → I'm afraid of dogs (не I afraid dogs / afraid from dogs)."
  ],
  "m":[
-  ["She is good in maths.","She is good at maths.","good at."],
-  ["He is married with a doctor.","He is married to a doctor.","married to."],
-  ["I'm interesting in history.","I'm interested in history.","interested in."],
-  ["This city is famous with its parks.","This city is famous for its parks.","famous for."]
+  ["She is good in maths.","She is good at maths.","«Хорошо разбираться в» — good at."],
+  ["He is married with a doctor.","He is married to a doctor.","«Замужем за», «женат на» — married to."],
+  ["I'm interesting in history.","I'm interested in history.","Интересно человеку: interested, дальше in."],
+  ["This city is famous with its parks.","This city is famous for its parks.","«Знаменит чем» — famous for."]
  ],
  "tip":[
   "Сделай «предложения о себе» с каждой парой: I'm good at…, I'm afraid of…, I'm interested in… — так пары запоминаются в разы быстрее."
@@ -7856,7 +7856,7 @@
  "t":"Verb + preposition 1 to and at",
  "r":"Глагол + предлог (1): to и at",
  "lv":"B1",
- "k":"Одни глаголы требуют to (listen to, explain to, apologise to), другие — НЕ требуют предлога (call somebody, ask somebody, answer somebody). at — с глаголами «нацеленности»: look at, laugh at, point at.",
+ "k":"С to: listen to, explain to, apologise to. Без предлога: call, phone, ask, answer somebody. at — когда «целишься»: look at, laugh at, shout at.",
  "f":[
   "+ to: talk / speak to, listen to, apologise to, explain something to somebody, describe to, reply to, write to",
   "без предлога: phone / call / email / text somebody, answer somebody / something, ask somebody, thank somebody, discuss something",
@@ -7876,9 +7876,9 @@
   "«Извиниться перед кем-то» → apologise to someone (не apologise before someone)."
  ],
  "m":[
-  ["Can you explain me this?","Can you explain this to me?","explain something to somebody."],
+  ["Can you explain me this?","Can you explain this to me?","Сначала что, потом кому, с to: explain this to me."],
   ["I'll call to you later.","I'll call you later.","call без to."],
-  ["I listen music every day.","I listen to music every day.","listen to."],
+  ["I listen music every day.","I listen to music every day.","listen всегда с to."],
   ["He didn't answer to my question.","He didn't answer my question.","answer без to."]
  ],
  "tip":[
@@ -7917,7 +7917,7 @@
  "t":"Verb + preposition 2 about/for/of/after",
  "r":"Глагол + предлог (2): about, for, care, look for / after",
  "lv":"B1",
- "k":"talk about и know about, но discuss без about. С for: ask for, apply for, wait for, search for, leave for. take care of (заботиться), care for (ухаживать; not care for — не очень любить), care about (быть небезразличным) — значения разные. look for — искать, look after — присматривать.",
+ "k":"С предлогом: talk about, ask for, wait for, look for (искать), look after (присматривать), take care of (заботиться). Без предлога: discuss.",
  "f":[
   "talk / read / know / do something about · discuss something (без about)",
   "ask (somebody) for · ask somebody the way / the time (без for) · apply for · wait for · search (a place) for · leave (A) for (B)",
@@ -7939,8 +7939,8 @@
  ],
  "m":[
   ["Let's discuss about the problem.","Let's discuss the problem.","discuss — без about."],
-  ["I'm waiting the bus.","I'm waiting for the bus.","wait for."],
-  ["She asked me some help.","She asked me for some help.","ask for."],
+  ["I'm waiting the bus.","I'm waiting for the bus.","«Ждать кого, что» — wait for."],
+  ["She asked me some help.","She asked me for some help.","«Просить что» — ask for."],
   ["Who looks for your kids when you work?","Who looks after your kids when you work?","Присматривать → look after."]
  ],
  "tip":[
@@ -7979,7 +7979,7 @@
  "t":"Verb + preposition 3 about and of",
  "r":"Глагол + предлог (3): hear, think, dream, complain, remind",
  "lv":"B1",
- "k":"Один глагол — разные предлоги — разный смысл. hear about — узнать новость, hear of — знать, что такое существует, hear from — получить весточку от кого-то. think about — обдумывать, think of — придумать или иметь мнение. remind about — напомнить, чтобы не забыл; remind of — напоминать (быть похожим, вызывать воспоминание).",
+ "k":"Один глагол, разные предлоги: hear about — узнать новость, hear of — знать, что такое есть, hear from — получить весточку. think about — обдумывать, think of — придумать.",
  "f":[
   "hear about = узнать о · hear of = слышать о (существовании) · hear from = получать вести от",
   "think about = обдумывать · think of = придумать / какое мнение (What do you think of…?)",
@@ -8042,7 +8042,7 @@
  "t":"Verb + preposition 4 of/for/from/on",
  "r":"Глагол + предлог (4): of, for, from, on",
  "lv":"B1",
- "k":"accuse of, approve of, die of, consist of; pay for (но pay the bill), thank / forgive / blame for, blame something on somebody; suffer from, protect from; depend on, rely on, live on, congratulate on.",
+ "k":"Пары для памяти: accuse of, consist of, die of; pay for, thank for; suffer from, protect from; depend on, rely on, live on.",
  "f":[
   "of: accuse / suspect somebody of, approve / disapprove of, die of / from, consist of",
   "for: pay for (но pay a bill / rent / tax), thank / forgive somebody for, apologise (to somebody) for, blame somebody for, be to blame for · blame something on somebody",
@@ -8063,10 +8063,10 @@
   "«Поздравляю с Новым годом!» → Happy New Year! (не I congratulate you on New Year: congratulate on — об успехах и личных событиях, например о свадьбе)."
  ],
  "m":[
-  ["It depends from the weather.","It depends on the weather.","depend on."],
-  ["Water consists from hydrogen and oxygen.","Water consists of hydrogen and oxygen.","consist of."],
+  ["It depends from the weather.","It depends on the weather.","«Зависеть от» — depend on."],
+  ["Water consists from hydrogen and oxygen.","Water consists of hydrogen and oxygen.","«Состоять из» — consist of."],
   ["I paid for the bill.","I paid the bill.","pay a bill — без for."],
-  ["Congratulations with your graduation!","Congratulations on your graduation!","congratulate on."]
+  ["Congratulations with your graduation!","Congratulations on your graduation!","«Поздравляю с» — congratulations on."]
  ],
  "tip":[
   "Медицинские фразы: suffer from (заболеванием), die of (от болезни), complain of (на симптом) — выучи как «медицинский набор»."
@@ -8104,7 +8104,7 @@
  "t":"Verb + preposition 5 in/into/with/to/on",
  "r":"Глагол + предлог (5): in, into, with, to, on",
  "lv":"B1",
- "k":"Глаголы с постоянным предлогом. in: believe in, specialise in, succeed in. into: break into, crash into, divide into, translate into. with: fill with, provide with. to: happen to, invite to, prefer to. on: concentrate on, insist on, spend on.",
+ "k":"Пары для памяти: believe in, succeed in; translate into, divide into, crash into; fill with, provide with; happen to, invite to; concentrate on, insist on.",
  "f":[
   "in: believe in (в существование / в идею), specialise in, succeed in · но believe somebody / something (верить, что правда)",
   "into: break into, crash / bump / run into, divide / cut / split into, translate from … into",
@@ -8125,10 +8125,10 @@
   "«Пригласить на день рождения» → invite to a birthday party (не invite on)."
  ],
  "m":[
-  ["What happened with you?","What happened to you?","happen to."],
-  ["She translated the text on English.","She translated the text into English.","translate into."],
-  ["I spend a lot of money for clothes.","I spend a lot of money on clothes.","spend on."],
-  ["Concentrate at your work.","Concentrate on your work.","concentrate on."]
+  ["What happened with you?","What happened to you?","«Случиться с кем» — happen to."],
+  ["She translated the text on English.","She translated the text into English.","«Перевести на язык» — translate into."],
+  ["I spend a lot of money for clothes.","I spend a lot of money on clothes.","«Тратить на» — spend on."],
+  ["Concentrate at your work.","Concentrate on your work.","«Сосредоточиться на» — concentrate on."]
  ],
  "tip":[
   "into = «внутрь / в результат»: break into, divide into, translate into, crash into."
@@ -8166,7 +8166,7 @@
  "t":"Phrasal verbs 1 Introduction",
  "r":"Фразовые глаголы (1): что это и как работают",
  "lv":"B1",
- "k":"Фразовый глагол = глагол + маленькое слово-частица (on, off, up, out, away, back…). Частица может просто показывать направление (come back — вернуться) или полностью менять смысл (give up — бросить). Если объект — местоимение (it, them), он стоит между глаголом и частицей: turn it on.",
+ "k":"Глагол + маленькое слово (on, up, out…). Иногда смысл виден: come back — вернуться. Иногда совсем новый: give up — бросить. it и them встают в середину: turn it on.",
  "f":[
   "глагол + частица: get on, take off, give up, find out, break down",
   "глагол + частица + предлог: run away from, keep up with, look forward to",
@@ -8226,7 +8226,7 @@
  "t":"Phrasal verbs 2 in/out",
  "r":"Фразовые глаголы (2): in и out",
  "lv":"B1",
- "k":"in — внутрь (get in, move in, check in), out — наружу (get out, move out, check out). Плюс глаголы с особым смыслом: drop in, join in, fill in, eat out, drop out, leave out, cross out.",
+ "k":"in — внутрь: get in, move in, check in. out — наружу: get out, move out, check out. Есть и особые: drop in — заглянуть, eat out — поесть в кафе.",
  "f":[
   "in = внутрь: come / go / get / walk / break / move / check in · in → into + место",
   "out = наружу: go / get / move / check out, locked out · out → out of + место",
@@ -8284,7 +8284,7 @@
  "t":"Phrasal verbs 3 out",
  "r":"Фразовые глаголы (3): out",
  "lv":"B1",
- "k":"out = погаснуть (go out, put out, blow out). work out — много значений (тренироваться, получиться, вычислить, понять). Полезные: find out, carry out, point out, run out of, sort out, turn out, try out, hand out.",
+ "k":"out — погаснуть (go out, put out), закончиться (run out of), узнать (find out), разобраться (work out, sort out).",
  "f":[
   "go out (погаснуть), put out / turn out (потушить, выключить), blow out (задуть)",
   "work out = тренироваться / сложиться / вычислить / понять (= figure out)",
@@ -8304,7 +8304,7 @@
  "m":[
   ["We ran out milk.","We ran out of milk.","run out of + сущ."],
   ["It turned out he is right. (о прошлом)","It turned out that he was right.","О прошлом — согласование времён: turned out (that) he was. that можно опустить."],
-  ["Can you figure it?","Can you figure it out?","figure out."]
+  ["Can you figure it?","Can you figure it out?","«Разобраться» — figure out, it стоит в середине."]
  ],
  "tip":[
   "run out of = «закончилось, иссякло» — супер-частый в жизни: run out of time / money / battery / ideas."
@@ -8342,7 +8342,7 @@
  "t":"Phrasal verbs 4 on/off (1)",
  "r":"Фразовые глаголы (4): on / off — техника, события, одежда, «уехать»",
  "lv":"B1",
- "k":"on и off встречаются в четырёх группах. Техника: turn on, turn off. События: go on (происходить), call off (отменить), put off (отложить). Одежда: put on, try on, take off. Отъезд: set off (отправиться), see off (проводить), take off (взлететь — о самолёте).",
+ "k":"on и off. Техника: turn on, turn off. События: call off (отменить), put off (отложить). Одежда: put on, take off. Отъезд: set off.",
  "f":[
   "Техника: turn / switch on / off, put the kettle / music on, leave the light on",
   "События: go on (происходить), call off (отменить), put off (отложить)",
@@ -8365,7 +8365,7 @@
   ["Open the light, please.","Turn on the light, please.","Включить → turn / switch on (не open)."],
   ["Close the TV.","Turn off the TV.","Выключить → turn / switch off (не close)."],
   ["I dressed my jacket.","I put on my jacket.","Надеть → put on."],
-  ["The meeting was cancelled off.","The meeting was called off. / … was cancelled.","call off = cancel."]
+  ["The meeting was cancelled off.","The meeting was called off. / … was cancelled.","Или call off, или cancel: вместе их не ставят."]
  ],
  "tip":[
   "Свет, телевизор, компьютер — только turn / switch on / off. Open и close здесь не говорят."
@@ -8403,7 +8403,7 @@
  "t":"Phrasal verbs 5 on/off (2)",
  "r":"Фразовые глаголы (5): on = продолжать; get on; off-глаголы",
  "lv":"B1",
- "k":"on = продолжать (go on, carry on, keep on). get on = продвигаться / ладить / продолжать дело. Набор off-глаголов: doze off, finish off, go off, put somebody off, rip off, show off, tell off.",
+ "k":"on — «дальше»: go on, carry on, keep on. get on — ладить, продвигаться. off: go off — сработать, tell off — отругать, show off — хвастаться.",
  "f":[
   "go on / carry on (+ -ing / with something) · keep (on) + -ing · drive on / walk on",
   "get on (как идут дела) · get on (well) with somebody (ладить) · get on with something (продолжить дело)",
@@ -8421,8 +8421,8 @@
   "«Не хвастайся» → Stop showing off (не Don't boast yourself)."
  ],
  "m":[
-  ["I get well with my sister.","I get on well with my sister.","get on well with."],
-  ["Carry on to work.","Carry on working. / Carry on with your work.","carry on + -ing / with."],
+  ["I get well with my sister.","I get on well with my sister.","«Ладить с» — get on well with."],
+  ["Carry on to work.","Carry on working. / Carry on with your work.","«Продолжать» — carry on + -ing или with."],
   ["The alarm went on at 6. (= сработал)","The alarm went off at 6.","Сработать → go off."]
  ],
  "tip":[
@@ -8461,7 +8461,7 @@
  "t":"Phrasal verbs 6 up/down",
  "r":"Фразовые глаголы (6): up и down",
  "lv":"B1",
- "k":"up — вверх или больше (pick up, stand up, turn up). down — вниз, меньше или разрушить (put down, sit down, turn down, slow down, knock down). Отдельно запомни: break down (сломаться), let somebody down (подвести), turn down (отказать), write down (записать).",
+ "k":"up — вверх и больше: pick up, turn up. down — вниз и меньше: sit down, turn down, slow down. Отдельно: break down — сломаться, let somebody down — подвести.",
  "f":[
   "put up ↔ take down · pick up ↔ put down · stand up ↔ sit / lie / bend down · turn up ↔ turn down",
   "knock / blow / cut / burn down — разрушить, снести",
@@ -8482,7 +8482,7 @@
  ],
  "m":[
   ["Can you make the music lower? (неестественно)","Can you turn the music down?","Громкость → turn up / down."],
-  ["He refused down the offer.","He turned down the offer. / He refused the offer.","turn down = refuse."],
+  ["He refused down the offer.","He turned down the offer. / He refused the offer.","«Отказаться» — turn down или refuse, но не вместе."],
   ["Write down it.","Write it down.","Местоимение в середине."]
  ],
  "tip":[
@@ -8521,7 +8521,7 @@
  "t":"Phrasal verbs 7 up (1)",
  "r":"Фразовые глаголы (7): up — подойти, начать, вырасти, оказаться",
  "lv":"B1",
- "k":"up часто значит «до конца», «появиться» или «начать»: come up to (подойти), catch up / keep up, set up, take up, grow up, bring up, tidy up, end up, give up, make up, turn up, use up.",
+ "k":"up — «до конца», «появиться», «начать»: use up, turn up, take up. И ещё: grow up — вырасти, give up — бросить, catch up — догнать.",
  "f":[
   "come / go / walk up (to somebody) — подойти · catch up (with) — догнать · keep up (with) — не отставать",
   "set up — основать · take up — начать заниматься · fix up — договориться",
@@ -8544,7 +8544,7 @@
  ],
  "m":[
   ["I was grown up in Almaty.","I grew up in Almaty.","grow up — не пассив."],
-  ["She ended up to sleep at the airport.","She ended up sleeping at the airport.","end up + -ing."],
+  ["She ended up to sleep at the airport.","She ended up sleeping at the airport.","«В итоге оказаться» — end up + -ing."],
   ["He didn't come up at the meeting. (не пришёл)","He didn't turn up at the meeting.","Появиться → turn up / show up."]
  ],
  "tip":[
@@ -8583,7 +8583,7 @@
  "t":"Phrasal verbs 8 up (2)",
  "r":"Фразовые глаголы (8): up — темы, идеи, настроение и др.",
  "lv":"B1",
- "k":"Ещё полезные up-глаголы: bring up (поднять тему), come up with (придумать), make up (выдумать), cheer up, save up, clear up, blow up, tear up, break up / split up, do up, look up, put up with, hold up, mix up.",
+ "k":"Ещё глаголы с up: come up with — придумать, make up — выдумать, cheer up — не грустить, save up — накопить, put up with — терпеть.",
  "f":[
   "bring up (тему) · come up (о теме) · come up with (идею) · make up (выдумать)",
   "cheer (somebody) up · save up (for) · clear up (о погоде)",
@@ -8604,9 +8604,9 @@
  ],
  "m":[
   ["I can't put up this noise.","I can't put up with this noise.","put up with — три слова."],
-  ["She came up an idea.","She came up with an idea.","come up with."],
+  ["She came up an idea.","She came up with an idea.","«Придумать» — come up with, все три слова."],
   ["Look up it in the dictionary.","Look it up in the dictionary.","Местоимение в середине."],
-  ["She broke with her boyfriend.","She broke up with her boyfriend.","break up with."]
+  ["She broke with her boyfriend.","She broke up with her boyfriend.","«Расстаться с» — break up with."]
  ],
  "tip":[
   "Трёхсловные глаголы (put up with, come up with, catch up with) не разделяются: put up with it (не put it up with)."
@@ -8644,7 +8644,7 @@
  "t":"Phrasal verbs 9 away/back",
  "r":"Фразовые глаголы (9): away и back",
  "lv":"B1",
- "k":"away — прочь, от (go away, run away, give away, throw away, put away). back — обратно, в ответ (come back, give back, call back, pay back, smile back).",
+ "k":"away — прочь: go away, throw away, give away. back — обратно, в ответ: come back, call back, pay back.",
  "f":[
   "away = из дома / от места: go away, drive / fly / run / walk / look away, take away",
   "back = обратно: be back, come / go / get back, give / put / take back",
@@ -8664,7 +8664,7 @@
   "«Уходи!» → Go away! (не Go out! — это «выйди на улицу»)."
  ],
  "m":[
-  ["I'll call to you back.","I'll call you back.","call somebody back."],
+  ["I'll call to you back.","I'll call you back.","«Перезвонить» — call somebody back, без to."],
   ["Give back it to me.","Give it back to me.","Местоимение в середине."],
   ["I returned back home.","I came back home. / I returned home.","return уже значит «вернуться»."]
  ],
@@ -8704,7 +8704,7 @@
  "t":"Regular and irregular verbs",
  "r":"Правильные и неправильные глаголы",
  "lv":"A2",
- "k":"У каждого глагола три формы: V1 (начальная), V2 (Past simple), V3 (причастие: для перфекта и пассива). Правильные получают -ed во 2-й и 3-й формах, неправильные — свои формы, которые надо выучить (тренажёр «Глаголы»).",
+ "k":"У глагола три формы: go – went – gone. Вторая — для Past simple, третья — после have и be. Правильные просто получают -ed, неправильные учим.",
  "f":[
   "Правильные: work – worked – worked · stop – stopped – stopped · study – studied – studied",
   "Неправильные: go – went – gone · see – saw – seen · buy – bought – bought",
@@ -8725,7 +8725,7 @@
   ["I have went there.","I have gone there.","После have — V3."],
   ["Did you saw it?","Did you see it?","После did — V1."],
   ["He catched the ball.","He caught the ball.","catch — неправильный."],
-  ["I have wrote the essay.","I have written the essay.","V3 от write — written."]
+  ["I have wrote the essay.","I have written the essay.","После have — третья форма: written."]
  ],
  "tip":[
   "Учи по 10 глаголов в день в тренажёре «Глаголы» и проговаривай их вслух тройками."
@@ -8760,7 +8760,7 @@
  "t":"Present and past tenses",
  "r":"Настоящие и прошедшие времена: сводка",
  "lv":"B1",
- "k":"Восемь времён настоящего и прошедшего: Simple, Continuous, Perfect и Perfect continuous в Present и Past. Таблица и «как выбрать» — на одной странице.",
+ "k":"Восемь времён — это два вопроса. Когда: сейчас или в прошлом. Как: simple, continuous, perfect, perfect continuous. Всё на одной странице.",
  "f":[
   "Present: do · am doing · have done · have been doing",
   "Past: did · was doing · had done · had been doing"
@@ -8779,7 +8779,7 @@
  "m":[
   ["I am knowing him for years.","I have known him for years.","Состояние + до сейчас → Present perfect."],
   ["When I came, they already left.","When I came, they had already left.","Раньше другого прошлого → Past perfect."],
-  ["I live here since 2020.","I have lived here since 2020.","since → perfect."]
+  ["I live here since 2020.","I have lived here since 2020.","since — с тех пор и до сейчас: have lived."]
  ],
  "tip":[
   "Повторяй таблицу с одним глаголом (work) во всех 8 временах — это лучший способ «почувствовать» систему."
@@ -8816,7 +8816,7 @@
  "t":"The future",
  "r":"Будущее время: сводка",
  "lv":"B1",
- "k":"В английском много способов говорить о будущем — выбор зависит от того, решено ли, запланировано ли, по расписанию ли, прогноз это или решение «сейчас».",
+ "k":"О будущем говорят по-разному: will — решаю сейчас, going to — решено раньше, Present continuous — договорились, Present simple — расписание.",
  "f":[
   "Present continuous — договорились · Present simple — расписание · going to — решил / вижу признаки",
   "will — решаю сейчас / прогноз / обещание · will be doing — в процессе в момент будущего · will have done — к моменту будущего",
@@ -8873,7 +8873,7 @@
  "t":"Modal verbs (can/could/will/would etc.)",
  "r":"Модальные глаголы: сводка",
  "lv":"B1",
- "k":"Модальные глаголы (can, could, may, might, must, should, will, would, shall) стоят перед глаголом без to (но ought to) и не меняются по лицам. О прошлом — модальный + have + V3 (should have gone) или другая форма: could, had to.",
+ "k":"can, could, may, might, must, should, will, would — перед глаголом, без to и без -s. О прошлом: should have gone. Особый случай — ought to.",
  "f":[
   "модальный + V (без to): She can swim. You should go.",
   "модальный + have + V3 — о прошлом: must have gone, should have called, could have been"
@@ -8929,7 +8929,7 @@
  "t":"Short forms (I'm / you've / didn't etc.)",
  "r":"Сокращения: I'm, you've, didn't, 's, 'd",
  "lv":"A2",
- "k":"В разговорной речи и неформальном письме используем сокращения (I'm, don't, she's). Главные ловушки: 's = is / has (или притяжательный), 'd = would / had.",
+ "k":"В разговоре почти всегда сокращают: I'm, don't, she's. Две ловушки: 's — это is или has, 'd — would или had.",
  "f":[
   "am → 'm · is → 's · are → 're · have → 've · has → 's · will → 'll · would / had → 'd",
   "not → n't: isn't, aren't, wasn't, weren't, don't, doesn't, didn't, haven't, hasn't, hadn't, can't, couldn't, won't (will not), shan't, mustn't, shouldn't, wouldn't",
@@ -8987,7 +8987,7 @@
  "t":"Spelling",
  "r":"Орфография: -s, -ing, -ed, -er, -ly",
  "lv":"A2",
- "k":"Правила написания при добавлении окончаний -s / -es, -ing, -ed, -er / -est, -ly: когда добавить e, когда удвоить согласную, когда y меняется на i.",
+ "k":"Добавляем -s, -ing, -ed, -er или -ly, и слово немного меняется: stopping, making, studies. Правил всего несколько.",
  "f":[
   "-s / -es: после s, sh, ch, x, z и часто o → -es (watches, goes) · согласная + y → -ies (studies)",
   "-ing: убираем немую e (make → making) · ie → ying (lie → lying) · удваиваем (stop → stopping)",
@@ -9010,7 +9010,7 @@
   ["makeing","making","Немая e исчезает."],
   ["stoped","stopped","Удвоение после краткой гласной."],
   ["hotest","hottest","Удвоение перед -est."],
-  ["happyly","happily","y → i."]
+  ["happyly","happily","y меняется на i, дальше -ly."]
  ],
  "tip":[
   "Удваиваем последнюю согласную, если слово кончается на одну гласную + одну согласную под ударением: stop, plan, begin, prefer. Но: rain → raining (две гласные), open → opening (ударение не на последнем слоге), fix → fixing (w, x, y не удваиваем)."
@@ -9045,7 +9045,7 @@
  "t":"American English",
  "r":"Американский английский: отличия",
  "lv":"B1",
- "k":"Британский и американский английский почти одинаковы в грамматике, но различаются в словах, некоторых формах и орфографии. Важно понимать оба и быть последовательным в своём письме.",
+ "k":"Грамматика почти общая. Отличаются отдельные слова (flat, apartment), написание (colour, color) и пара привычек. Выбери один вариант и пиши так всегда.",
  "f":[
   "Грамматика: AmE чаще Past simple вместо Present perfect (Did you eat yet?) · have вместо have got · gotten · on the weekend · different than",
   "Слова: flat / apartment, lift / elevator, holiday / vacation, petrol / gas…",

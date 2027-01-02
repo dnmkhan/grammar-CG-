@@ -1,5 +1,3 @@
-= the — с тем, что единственное (the sun, the capital, the end), с превосходной степенью (the best). Без артикля — завтраки, TV, номера (room 5, page 10).
-> Біреу ғана болса — the (the sun, the capital, the end). «Ең» десең де — the (the best). Ал таңғы-түскі-кешкі асқа, TV-ге, нөмірге (room 5, page 10) артикль керек емес.
 = the + единственное в своём роде: the sun, the moon, the world, the sky, the sea, the equator
 > the + дүниеде біреу ғана: the sun, the moon, the world, the sky, the sea, the equator
 = the + превосходная степень: the best, the oldest · the same
@@ -238,3 +236,7 @@
 > vitamin D — жалпы зат, артикль керек емес.
 = Солнце на небе одно, и лучшее кафе в городе тоже одно: такие слова идут с the. А страница 10 и так названа точно, номер уже всё сказал, и the не нужен.
 > Аспанда күн біреу, қаладағы ең жақсы кафе де біреу: мұндай сөз the-мен жүреді. Ал 10-бет десең, нөмірі бәрін айтып тұр, the керек емес.
+= the — когда такое одно: the sun, the end, the best. Без the — завтрак и обед, TV, номера: room 5, page 10.
+> Біреу ғана болса — the (the sun, the capital, the end). «Ең» десең де — the (the best). Ал таңғы-түскі-кешкі асқа, TV-ге, нөмірге (room 5, page 10) артикль керек емес.
+= same всегда с the.
+> same әрқашан the-мен.

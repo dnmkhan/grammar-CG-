@@ -1,5 +1,3 @@
-= У wish пять разных случаев: пожелание (I wish you luck), сожаление о настоящем (I wish I knew), сожаление о прошлом (I wish I had known), «жаль, что не могу / не умею» (I wish I could), «хочу, чтобы ты перестал / изменился» (I wish you would…).
-> wish бес жерде керек: тілек айтсаң (I wish you luck), қазіргіге өкінсең (I wish I knew), бұрынғыға өкінсең (I wish I had known), «істей алсам ғой» десең (I wish I could), біреу бірдеңені қойса екен десең (I wish you would…).
 = wish somebody + luck / all the best / a happy birthday — пожелание
 > wish somebody + luck / all the best / a happy birthday — тілек
 = I wish + Past (сейчас) · I wish + had + V3 (прошлое) · I wish I could / could have
@@ -266,3 +264,5 @@
 > Кеше кеш сенсіз өтті, енді өкінесің. Қасыңда біреу тоқтамай сөйлеп отыр: «Енді үндемесе екен!» Екеуінде де wish тұрады, бірақ ары қарай әртүрлі.
 = Ты ходил на вечеринку?
 > Ол отырысқа барды ма?
+= После wish смотрим, о чём жалеем: о том, что сейчас, — Past (I wish I knew), о прошлом — had + V3, о чужой привычке — would. А «желаю удачи» — просто I wish you luck.
+> wish бес жерде керек: тілек айтсаң (I wish you luck), қазіргіге өкінсең (I wish I knew), бұрынғыға өкінсең (I wish I had known), «істей алсам ғой» десең (I wish I could), біреу бірдеңені қойса екен десең (I wish you would…).

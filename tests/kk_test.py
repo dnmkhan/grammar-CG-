@@ -27,6 +27,8 @@ async def main():
             await go(h); await clean(h)
             if h.startswith('#u-'):   # the rule on one page, every case open
                 await g.click('#lesson [data-lm="sum"]'); await g.click('#rule [data-acall]'); await g.evaluate("document.querySelectorAll('#rule .ls-mb').forEach(b=>b.click())"); await clean(h + ' rule')
+                no = await g.evaluate("[...document.querySelectorAll('#rule .no')].map(e => e.textContent).filter(t => /^\\((а )?не /.test(t))")
+                if no: errs.append(f'{h}: «не» = «или» in Kazakh, right words are struck out: {no[:2]}')
         # the lesson by steps, then the other steps of a topic
         for u in ('1', '15', '29', '89', 'a5'):
             await go('#home', 100); await go('#u-' + u, 200)
@@ -74,8 +76,8 @@ async def main():
             if z[0] < 88 or z[1] < 44 or z[2] > w or z[3] != 2 or z[4] > w: errs.append(f'language switch at {w}px: {z}')
         await g.set_viewport_size({'width': 390, 'height': 844})
         # progress is common: started in Kazakh, seen in Russian
-        await go('#u-2'); await step(g, 'cards', False); await g.click('#addRev'); await g.wait_for_timeout(500); await g.click('#hbLang'); await g.wait_for_url('**/index.html*'); await step(g, 'cards', False)
-        if 'В ежедневном повторении' not in await g.inner_text('#addRev') or await g.get_attribute('#addRev', 'aria-pressed') != 'true': errs.append('progress is not common')
+        await go('#u-2'); await step(g, 'cards'); await g.evaluate("document.querySelector('#sdk,#flip').click()"); await g.click('.flipped [data-primary]'); await g.wait_for_timeout(500); await g.click('.fx-x'); await g.click('#hbLang'); await g.wait_for_url('**/index.html*'); await step(g, 'cards', False)
+        if 'Убрать из ежедневного повторения' not in await g.inner_text('#addRev') or await g.get_attribute('#addRev', 'aria-pressed') != 'true': errs.append('progress is not common')
         await g.goto(SITE); await g.wait_for_selector('#nav a'); await g.wait_for_timeout(300)
         if 'kk.html' in g.url: errs.append('Russian choice is not kept')
         await g.click('#hbLang'); await g.wait_for_url('**/kk.html*'); await g.goto(SITE + '#units'); await g.wait_for_url('**/kk.html*')

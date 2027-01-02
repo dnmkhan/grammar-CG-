@@ -39,6 +39,8 @@ function lsSlips(u){const near=(a,b)=>{const A=normBase(a).split(' '),B=new Set(
   return u.m.map(([w,r,why])=>{const cm=/\s*\(([^()]*[\u0400-\u04FF][^()]*)\)/.exec(plain(w)),W=plain(w).replace(/\s*\([^()]*[\u0400-\u04FF][^()]*\)/g,'').trim(),R=plain(r).split(' / ')[0].replace(/\s*\([^()]*[\u0400-\u04FF][^()]*\)/g,'').trim();
     if(!/[A-Za-z]/.test(W)||normBase(W)===normBase(R)||near(R,W)<.5)return null;return{y:'c',lbl:'Частая ошибка',f:'Как правильно?',ru:cm?cm[1]:'',o:[W,R],k:1,x:why,ow:null,full:'',sayF:R};}).filter(Boolean).slice(0,3);}
 const lsOwn=(c,o)=>Object.assign({},c,{u:null},o);
+/* «I can't swim. Он умеет плавать?» = the sentence and the question about it: the sentence goes into the box, so the question never speaks of something that is not there */
+const lsOwnS=s=>{const m=/^((?:"[^"]+"(?: — "[^"]+")*|[A-Z][^\u0400-\u04FF«»]*?[.?!…])) (?:— )?([\u0400-\u04FF].*|[a-zA-Z'’]+-[\u0400-\u04FF].*)$/.exec(s);return m&&/ /.test(m[1])?[m[1],m[2][0].toUpperCase()+m[2].slice(1)]:null;};
 /* the order of the options is mixed, only «да / нет» keep the usual one. Three slips in a row never have the right sentence in the same place */
 const lsMixed=L=>{const b=L.map(()=>Math.random()<.5);if(L.length>2&&b.every(x=>x===b[0]))b[Math.floor(Math.random()*b.length)]^=1;L.forEach((c,i)=>c.ord=b[i]?[0,1]:[1,0]);return L;};
 const lsOrder=c=>{if(c.ord)return c.ord;const i=c.o.findIndex(x=>/^(да|иә)$/i.test(x));return i>=0&&c.o.length===2?[i,1-i]:shuffle(c.o.map((_,k)=>k));};
@@ -53,15 +55,16 @@ const lsExN=p=>Math.min(2,lsEx(p).length);
 function lsPages(p){const ln=(t,w)=>Math.max(1,Math.ceil(plain(t).length/w)),sum=(L,f)=>L.reduce((a,x)=>a+f(x),0),rows=p.x.slice(1),cols=p.x.length?p.x[0].length:0,two=cols&&cmpTwo(p.x);
   const par=d=>ln(d,35)*26+10+(/→.*[,;] .*→/.test(d)?34:0),cell=(c,a,b)=>c&&c[0]?ln(c[0],a)*24+(c[1]?ln(c[1],b)*20:0):0;
   const row=r=>two?22+Math.max(...r.map(c=>cell(c,14,17))):cols>2?30+sum(r,c=>cell(c,34,42)+22):36+sum(r,c=>cell(c,28,35)+20),hd=two?56:12;
-  const H=k=>hd+sum(rows.slice(0,k),row)+(k<rows.length?46:0),X=cols?H(rows.length):0,xn=lsExN(p),E=xn?sum(lsEx(p).slice(0,xn),e=>ln(e[0],27)*26+ln(e[1]||'',33)*21+26)+(lsEx(p).length>xn?46:0):0;
-  const fold=h=>{let k=Math.min(2,rows.length);while(k<rows.length&&H(k+1)<=h)k++;return k;};
+  const wl=p.x.length?wordRows(p.x):null,xs=p.x.length&&selfRows(p.x),nl=cols===2&&!two&&cmpPlain(p.x);
+  const H=k=>wl?24+wl.length*(wl.some(r=>plain(r.en+' '+r.ru).length>34)?56:47)+70:xs?8+sum(rows.slice(0,k),r=>18+ln(r[1][0],31)*24+ln(r[1][1]||'',38)*20)+(k<rows.length?46:0):nl?12+sum(rows.slice(0,k),r=>26+sum(r,c=>cell(c,30,36)+2))+(k<rows.length?46:0):hd+sum(rows.slice(0,k),row)+(k<rows.length?46:0),X=cols?H(rows.length):0,xn=lsExN(p),E=xn?sum(lsEx(p).slice(0,xn),e=>ln(e[0],27)*26+ln(e[1]||'',33)*21+26)+(lsEx(p).length>xn?46:0):0;
+  const fold=h=>{if(wl)return 99;let k=Math.min(2,rows.length);while(k<rows.length&&H(k+1)<=h)k++;return k;};
   const out=[],T=sum(p.d,par),cap=T+X+E<=LSH?LSH:LSH*.88;let g={d:[0,0],x:0,e:0},h=0;const next=i=>{out.push(g);g={d:[i,i],x:0,e:0};h=0;};
   p.d.forEach((d,i)=>{const w=par(d);if(h&&h+w>cap)next(i);g.d[1]=i+1;h+=w;});
   if(X){if(h&&h+X>LSH&&(h>150||h+H(fold(0))>LSH+30))next(p.d.length);g.x=h+X<=LSH?99:fold(LSH-h);h+=Math.min(X,H(g.x));}
   if(E){if(h&&h+E>LSH)next(p.d.length);g.e=xn;}
   out.push(g);return out;}
 function lsScreens(u){const S=[],add=(ch,key,k,o)=>S.push(Object.assign({ch,key,k},o)),I=u.in,used=new Set();
-  if(I){add(0,'sit','sit');(u.cq||[]).forEach((q,i)=>add(0,'cq'+i,'q',{c:{y:'c',lbl:'Проверь, что понял',ctx:I.en,f:q.q,o:q.o,k:q.k,x:q.x,ow:q.ow}}));}
+  if(I){add(0,'sit','sit');(u.cq||[]).forEach((q,i)=>{const w=lsOwnS(q.q)||[I.en,q.q];add(0,'cq'+i,'q',{c:{y:'c',lbl:'Проверь себя',ctx:w[0],f:w[1],o:q.o,k:q.k,x:q.x,ow:q.ow}});});}
   /* one guess before the rule: it makes you look for the answer in it. Not asked twice */
   const g=!(P.m.preDone||{})[u.id]&&!unitStats(u).seen&&pretestCard(u);if(g){used.add(g.id);add(1,'guess','q',{c:lsOwn(g,{lbl:'Попробуй угадать',x:'',ow:null,guess:1})});}
   add(1,'core','core');if(u.f.length)add(1,'form','form');
@@ -71,7 +74,7 @@ function lsScreens(u){const S=[],add=(ch,key,k,o)=>S.push(Object.assign({ch,key,
   lsMixed(lsSlips(u)).forEach((c,i)=>add(3,'slip'+i,'q',{c}));
   const W=workedCards(u,used);if(W.length>=2){add(3,'work','work',{c:W[0]});
     const h=workedHint(W[1])||'Обрати внимание на смысл и слова-сигналы в предложении.',t=c=>c.y==='g'?lsGap(c,[],{})||lsOwn(c):lsOwn(c);
-    add(3,'hint','q',{c:Object.assign(t(W[1]),{lbl:'Теперь ты, с подсказкой',hint:h})});if(W[2])add(3,'solo','q',{c:lsOwn(W[2],{lbl:W[2].y==='g'?'Теперь сам: впиши ответ':'Теперь сам'})});}
+    add(3,'hint','q',{c:Object.assign(t(W[1]),{lbl:'Теперь ты, с подсказкой',hint:h})});if(W[2])add(3,'solo','q',{c:lsOwn(W[2],{lbl:W[2].y==='g'?'Без подсказки: впиши ответ':'Теперь без подсказки'})});}
   add(4,'sum','sum');return S;}
 /* the five parts with their state: on the start card and in the contents */
 function lsMapHTML(u,S,at){const ch=[...new Set(S.map(s=>s.ch))],cur=at?S[at].ch:-1,d=LCD(u),n=S.filter(s=>s.ch===3).length;d[3]=plural(n,'короткое задание','коротких задания','коротких заданий');
@@ -92,11 +95,11 @@ const LSV={
   sit:u=>`<h2>Начнём с примера</h2><div class="tx"><p>${rich(u.in.ru)}</p></div><div class="ls-model"><div class="en">${md(u.in.en)}</div>${spkBtn(u.in.en)}<div class="rt">${nbs(esc(u.in.tr))}</div></div>`,
   core:u=>`<h2>Суть</h2>${coreHTML(u)}`,
   form:u=>`<h2>Как строится</h2>${fmlHTML(u)}${fmlLegend(u)}`,
-  part:(u,s)=>{const p=u.p[s.i],g=s.g,d=p.d.slice(...g.d);return `${s.j?`<div class="ls-kk">${rich(p.h)}</div>`:''}<h2>${!s.j?rich(p.h):d.length?'И ещё':g.x?LS_TB.test(p.x[0].map(c=>plain(c[0])).join('|'))?'Таблица':'Сравни':'Примеры'}</h2>${txHTML(d)}${g.x?cmpHTML(p.x,g.x):''}${g.e?exsHTML(lsEx(p),g.e):''}`;},
+  part:(u,s)=>{const p=u.p[s.i],g=s.g,d=p.d.slice(...g.d);return `${s.j?`<div class="ls-kk">${rich(p.h)}</div>`:''}<h2>${!s.j?rich(p.h):d.length?'И ещё':g.x?wordRows(p.x)?'Список':LS_TB.test(p.x[0].map(c=>plain(c[0])).join('|'))?'Таблица':'Сравни':'Примеры'}</h2>${txHTML(d)}${g.x?cmpHTML(p.x,g.x):''}${g.e?exsHTML(lsEx(p),g.e):''}`;},
   sig:u=>`<h2>Слова-подсказки</h2><p class="lead">Эти слова часто стоят рядом. Увидел такое слово — вспомни тему.</p>${swHTML(u.sw)}${tipHTML(u)}`,
   ru:u=>`<h2>Сравни с русским</h2>${ruHTML(u.ru)}`,
   work:(u,s)=>{const c=s.c,f=fullOf(c);return `<h2>Смотри, как думать</h2><ol class="wk"><li><span>Задание</span><div class="en">${md(c.f)}</div>${c.ru?`<div class="rt">${esc(c.ru)}</div>`:''}</li><li><span>Думаем</span><p>${rich(c.x)}</p></li><li><span>Ответ</span><div class="en ok-t">${f?md(f):esc(ansOf(c))}</div>${f?spkBtn(f):''}</li></ol>`;},
-  sum:(u,s,x)=>{const a=Object.values(x.r),ok=a.filter(r=>r.ok||r.ov).length,pl=VIEW.r==='plan';return `<div class="ls-fin">${tl('check','k-ok')}<h2>Урок пройден</h2>${a.length?`<p class="lead">Верно ${ok} из ${a.length}${ok<a.length?'. Остальное отработаешь в карточках':''}.</p>`:''}</div>
+  sum:(u,s,x)=>{const a=Object.entries(x.r).filter(([k])=>k!=='guess'&&!k.startsWith('r.')),ok=a.filter(([,r])=>r.ok||r.ov).length,p=a.length?Math.round(ok/a.length*100):null;return `<div class="ls-fin">${p==null?tl('check','k-ok'):finRing(p)}<h2>Урок пройден</h2>${p==null?'':`<p class="lead">${ok===a.length?'Ни одной ошибки.':`С первого раза верно ${ok} из ${a.length}. Карточки помогут закрепить.`}</p>`}</div>
     <section class="sumc"><h3>Запомни</h3><p>${rich(u.k)}</p>${/ \+ /.test(u.f[0]||'')&&u.k.length+u.f[0].length<270?fmlHTML(u,1):''}</section>
     <div>${more('Все части урока',u.p.length,`<ol class="suml">${u.p.map(p=>`<li><b>${rich(p.h)}</b>${p.e[0]?`<div lang="en">${md(p.e[0][0])}</div>`:''}</li>`).join('')}</ol>`)}${selfExHTML(u)}</div>`;}};
 
@@ -105,7 +108,7 @@ function lsStart(u,box,end){stopAll();const S=lsScreens(u),i=lsAt(u,S);LSX={u,S,
 function lsGo(i){const x=LSX;if(!x||i<0||i>=x.S.length)return;stopAll();x.i=i;x.m=Math.max(x.m,i);lsRender();}
 function lsDone(){const x=LSX,u=x.u;lsStop();LS_PICK={u:u.id,m:'sum'};if(x.end)x.end();else stgGo(u,stgNext(u));} /* the lesson is done: its step now opens the rule */
 function lsRender(){const x=LSX;if(!x)return;const {u,box}=x,s=x.S[x.i],n=x.S.length,last=x.i===n-1,q=s.k==='q',c=s.c,r=q?x.r[s.key]:null;
-  const pos=P.m.lsPos||(P.m.lsPos={});if(last){delete pos[u.id+':k'];const us=P.us[u.id]||(P.us[u.id]={});if(us.th!==today()){us.th=today();touchUnit(u.id);}}else pos[u.id+':k']=s.key;
+  const pos=P.m.lsPos||(P.m.lsPos={});if(last){delete pos[u.id+':k'];const us=P.us[u.id]||(P.us[u.id]={});if(us.th!==today()){us.th=today();touchUnit(u.id);}}else if(!s.key.startsWith('r.'))pos[u.id+':k']=s.key;
   if(s.key==='guess'&&r)(P.m.preDone||(P.m.preDone={}))[u.id]=1;persist();
   box.dataset.pr='l';let h=`<div class="sess lsr"><aside class="ls-side" aria-label="Содержание урока"><div class="kick">${esc(unitLabel(u))}</div><div class="ls-st" lang="en">${nbr(esc(u.t))}</div>${lsOutHTML(x)}</aside><div class="ls-main"><div class="prog">${FXX}${lsBarHTML(x)}</div><div class="fc ${q?r?'flipped '+gapCls(c,r):'':'li'} enter" data-k="${s.k}">`;
   const back=x.i?`<button class="btn ghost ls-bk" id="lsPv" type="button" aria-label="Назад" title="Назад">${icn('back')}</button>`:'';
@@ -123,7 +126,8 @@ function lsBind(x,s,c,r){const box=x.box;blocksBind(box);
   $$('.ls-side [data-go]',box).forEach(b=>b.addEventListener('click',()=>lsGo(+b.dataset.go)));
   $('#lsMap',box).addEventListener('click',()=>{modal(`<h3 style="margin-top:0">Содержание урока</h3>${lsOutHTML(x)}<div class="row" style="justify-content:flex-end"><button class="btn" id="loOk">Закрыть</button></div>`);$('#loOk').addEventListener('click',closeModal);$$('#modalBody [data-go]').forEach(b=>b.addEventListener('click',()=>{closeModal();lsGo(+b.dataset.go);}));});
   if(s.k!=='q'){if(s.k==='sum')selfExBind(x.u,box);srFocus(box,'h2');return;}
-  const fin=v=>{x.r[s.key]=v;lsRender();const f=$('.fc',box);if(f&&!c.guess)f.classList.add(v.ok?'fx-ok':'fx-bad');haptic(v.ok?12:[28,40,28]);const t=c.sayF||c.say||fullOf(c);if(t&&sayAns())say(t);};
+  const fin=v=>{x.r[s.key]=v;if(!v.ok&&/^p\d+q$/.test(s.key)&&x.S.filter(y=>y.key.startsWith('r.')).length<3&&!x.S.some(y=>y.key==='r.'+s.key))x.S.splice(x.S.length-1,0,{ch:3,key:'r.'+s.key,k:'q',c:Object.assign({},c,{lbl:'Ещё раз'})}); // a check that went wrong is asked once more at the end of «Практика»
+    lsRender();const f=$('.fc',box);if(f&&!c.guess)f.classList.add(v.ok?'fx-ok':'fx-bad');haptic(v.ok?12:[28,40,28]);const t=c.sayF||c.say||fullOf(c);if(t&&sayAns())say(t);};
   if(r){srFocus(box,'.res');return;}
   const sk=$('#lqSkip',box);if(sk)sk.addEventListener('click',()=>fin(c.y==='c'?{ok:false,pick:-1,given:''}:{ok:false,given:'',best:c.a[0]}));
   $$('.opt',box).forEach(o=>o.addEventListener('click',()=>{const i=+o.dataset.o;fin({ok:i===c.k,pick:i,given:c.o[i],best:c.o[c.k]});}));

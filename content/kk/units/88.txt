@@ -1,5 +1,3 @@
-= all, some, most, many, no + существительное — о предметах и людях вообще: Most people like music. С of — когда группа конкретная: most of the people here, some of my friends. Перед местоимениями of обязателен: all of us, none of them.
-> Жалпы айтсаң, of керек емес: Most people like music. Дәл осы топты айтсаң, of керек: most of the people here, some of my friends. us, them, it алдында of міндетті: all of us, none of them.
 = some / most / many / all / no + сущ. (вообще): Most students…
 > some / most / many / all / no + зат (жалпы): Most students…
 = some / most / none / any / half / all + of + the / my / these… (конкретно): Most of the students in my group…
@@ -232,3 +230,7 @@
 > Кейін сөз жоқ болса, жай most. of-тан кейін бірдеңе тұруы керек.
 = Музыку любит большинство людей на свете, это про всех. А рядом живёт большинство твоих друзей, это про твою компанию. Маленькое of появляется только во второй фразе.
 > Музыканы адамдардың көбі жақсы көреді, бұл — жалпы жұрт. Ал көрші тұратыны — достарыңның көбі, бұл — сенің өз ортаң. Кішкентай of тек екіншісінде шығады.
+= О людях и вещах вообще — без of: Most people. О конкретной группе — с of: most of my friends. Перед us, them of нужен всегда.
+> Жалпы айтсаң, of керек емес: Most people like music. Дәл осы топты айтсаң, of керек: most of the people here, some of my friends. us, them, it алдында of міндетті: all of us, none of them.
+= После some of нужен the (или my, these).
+> some of-тан кейін the керек (не my, these).

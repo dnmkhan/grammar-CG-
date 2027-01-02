@@ -1,5 +1,3 @@
-= Одни глаголы требуют to (listen to, explain to, apologise to), другие — НЕ требуют предлога (call somebody, ask somebody, answer somebody). at — с глаголами «нацеленности»: look at, laugh at, point at.
-> Бір етістікке to керек (listen to, explain to, apologise to), екіншісіне ештеңе керек емес (call somebody, ask somebody, answer somebody). Ал бірдеңеге бағыттасаң — at: look at, laugh at, point at.
 = без предлога: phone / call / email / text somebody, answer somebody / something, ask somebody, thank somebody, discuss something
 > предлогсыз: phone / call / email / text somebody, answer somebody / something, ask somebody, thank somebody, discuss something
 = shout at (зло) / shout to (чтобы услышали) · throw at (попасть) / throw to (поймать)
@@ -230,3 +228,9 @@
 > Біреуге ұрсып айқайлау — shout at. shout to — алыстан дауыстау.
 = Ты торопишься и кричишь брату: «Послушай меня! Я позвоню тебе позже». По-русски «слушать кого», «звонить кому», а в английском наоборот: to нужно после listen, а после phone — нет.
 > Асығып бара жатып, ініңе айқайлайсың: «Мені тыңда! Кейін қоңырау шаламын». listen-нен кейін to керек, ал phone-нан кейін керек емес. Қазақшаға сүйенсең, дәл осы жерде шатасасың.
+= С to: listen to, explain to, apologise to. Без предлога: call, phone, ask, answer somebody. at — когда «целишься»: look at, laugh at, shout at.
+> Бір етістікке to керек (listen to, explain to, apologise to), екіншісіне ештеңе керек емес (call somebody, ask somebody, answer somebody). Ал бірдеңеге бағыттасаң — at: look at, laugh at, point at.
+= Сначала что, потом кому, с to: explain this to me.
+> Алдымен не, сосын кімге, to-мен: explain this to me.
+= listen всегда с to.
+> listen әрқашан to-мен.

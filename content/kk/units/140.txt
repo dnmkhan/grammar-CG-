@@ -1,5 +1,3 @@
-= on и off встречаются в четырёх группах. Техника: turn on, turn off. События: go on (происходить), call off (отменить), put off (отложить). Одежда: put on, try on, take off. Отъезд: set off (отправиться), see off (проводить), take off (взлететь — о самолёте).
-> on мен off төрт жерде керек. Техника: turn on, turn off. Жоспар: go on (болып жату), call off (болдырмай тастау), put off (кейінге қалдыру). Киім: put on, try on, take off. Жолға шығу: set off (жолға шығу), see off (шығарып салу), take off (ұшақтың көтерілуі).
 = Техника: turn / switch on / off, put the kettle / music on, leave the light on
 > Техника: turn / switch on / off, put the kettle / music on, leave the light on
 = События: go on (происходить), call off (отменить), put off (отложить)
@@ -248,3 +246,7 @@
 > Ұшақ көтеріледі — take off.
 = Вы собирались смотреть матч, но его отменили из-за дождя. Остаётся выключить свет и лечь спать. И «выключить», и «отменить» — глаголы с off.
 > Матч көрмек едіңдер, бірақ жаңбырға бола болмай қалды. Енді жарықты өшіріп, жатып ұйықтау ғана қалды. «Өшіру» де, «болмай қалу» да — off-пен жүретін етістік.
+= on и off. Техника: turn on, turn off. События: call off (отменить), put off (отложить). Одежда: put on, take off. Отъезд: set off.
+> on мен off төрт жерде керек. Техника: turn on, turn off. Жоспар: go on (болып жату), call off (болдырмай тастау), put off (кейінге қалдыру). Киім: put on, try on, take off. Жолға шығу: set off (жолға шығу), see off (шығарып салу), take off (ұшақтың көтерілуі).
+= Или call off, или cancel: вместе их не ставят.
+> Не call off, не cancel: екеуі бірге жүрмейді.

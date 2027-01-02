@@ -86,8 +86,6 @@
 > Ұзын → more.
 = Не удваиваем сравнение.
 > Бір сөзді екі рет күшейтпейсің.
-= than (не then).
-> than (then емес).
 = Удвоение согласной: односложное слово на «одна гласная + одна согласная» → big → bigger, hot → hotter, thin → thinner. Но cheap → cheaper (две гласные), slow → slower (w не удваиваем).
 > Соңғы әріп қашан екі рет жазылады? Бір буын болып, соңы «бір дауысты + бір дауыссыз» болса: big → bigger, hot → hotter, thin → thinner. Ал cheap → cheaper (дауыстысы екеу), slow → slower (w екі рет жазылмайды).
 = Когда -er, а когда more?
@@ -217,7 +215,7 @@
 = that — «что / который»; после сравнения нужно than.
 > that — «анау» не «деп». Салыстырсаң, than керек.
 = Наречия на -ly — с more: slowly → more slowly, carefully → more carefully. Формы slowlier нет; в разговоре говорят slower.
-> -ly-ге біткен сөзге more керек: slowly → more slowly, carefully → more carefully. slowlier деген жоқ, ауызекі slower дейді.
+> Соңына -ly жалғанған сөзге (slow → slowly) more керек: slowly → more slowly, carefully → more carefully. slowlier деген жоқ, ауызекі slower дейді.
 = О расстоянии — further или farther, но «дополнительный» — только further: further information.
 > Қашықтық болса — further де, farther да. «Қосымша» десең — тек further: further information.
 = less + слово + than: «менее людно, чем».
@@ -226,3 +224,5 @@
 > Ары қарай than тұр, демек салыстырып тұр: narrower. more мен -er қатар жүрмейді.
 = Ты выбираешь телефон. Этот дешевле, зато тот проще. В английском короткое слово растёт с конца: cheaper. А длинному легче поставить перед собой more.
 > Телефон таңдап тұрсың. Мынау арзанырақ, анау оңайырақ. Ағылшынша қысқа сөздің соңына -er қосылады: cheaper. Ал ұзын сөздің алдына more қоя салады.
+= Сравниваем словом than. then — «потом».
+> than (then емес).

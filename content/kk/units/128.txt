@@ -1,5 +1,3 @@
-= У by несколько значений: способ (by bus, by card, by hand), случайность (by chance), автор или исполнитель (a poem by Abai, bitten by a dog), «рядом с» (by the window), разница в числах (increased by 10%).
-> by — көп жұмысты бір өзі істейтін сөз. Немен, қалай: by bus, by card, by hand. Кездейсоқ: by chance. Кім жазды, кім істеді: a poem by Abai, bitten by a dog. Жанында: by the window. Қаншаға өсті: increased by 10%.
 = by + транспорт без артикля: by car, by bus, by train, by plane · но in my car, on the 8:15 train, on foot
 > by + көлік, артикльсіз: by car, by bus, by train, by plane · бірақ in my car, on the 8:15 train, on foot
 = by mistake / by accident / by chance — но on purpose
@@ -74,8 +72,6 @@
 > «Жаттап алу» → learn by heart (learn by memory емес).
 = «Связаться по телефону» → contact by phone / talk on the phone (не by the phone — это «рядом с телефоном»).
 > «Телефонмен хабарласу» → contact by phone / talk on the phone. by the phone десең, «телефонның жанында» болып шығады.
-= С my — in.
-> my тұрса — in.
 = Без артикля.
 > Артикль керек емес.
 = Инструмент → with.
@@ -203,7 +199,7 @@
 = by идёт с одним словом без my, the, a: by car.
 > by-дан кейін my, the, a тұрмайды, жалғыз сөз ғана: by car.
 = Готовые фразы с by — без артикля: by heart (наизусть), by chance (случайно), by mistake (по ошибке).
-> by тұрған дайын тіркестерде артикль жоқ: by heart (жатқа), by chance (кездейсоқ), by mistake (байқаусызда).
+> by тұрған дайын тіркестерде артикль жоқ: by heart (жатқа), by chance (кездейсоқ), by mistake (қателесіп).
 = Способ — by bus, без the. С on нужно было бы on the bus.
 > Немен барасың — by bus, the жоқ. on болса, on the bus болар еді.
 = Ключ — инструмент: with. by — кто это сделал.
@@ -212,3 +208,9 @@
 > Қаншаға өсті — by 15 per cent.
 = Тебя спрашивают про дорогу, а потом — чьи это стихи. «На автобусе». «Абая». Два таких разных ответа в английском начинаются с одного слова: by.
 > Немен келгеніңді сұрады, сосын «мына өлең кімдікі?» дейді. «Автобуспен». «Абайдікі». Екі бөлек жауап, ағылшынша бір сөзбен басталады: by.
+= by — на чём или чем (by bus, by card), кто автор (by Abai), «рядом» (by the window), «на сколько» (by 10%). И «случайно» — by chance.
+> by — көп жұмысты бір өзі істейтін сөз. Немен, қалай: by bus, by card, by hand. Кездейсоқ: by chance. Кім жазды, кім істеді: a poem by Abai, bitten by a dog. Жанында: by the window. Қаншаға өсті: increased by 10%.
+= by car — без my. С my говорят in my car.
+> my тұрса — in.
+= «Пешком» — on foot.
+> «Жаяу» — on foot.

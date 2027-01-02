@@ -1,5 +1,3 @@
-= Законченное время в прошлом (yesterday, last year, ago, in 2019, when I was a child) → Past simple. Незаконченный период до сейчас (today, this week, since…, ever) → Present perfect.
-> Ол уақыт өтіп кетті (yesterday, last year, ago, in 2019, when I was a child) → Past simple. Әлі жүріп жатыр (today, this week, since…, ever) → Present perfect.
 = Законченное время: yesterday · last week · two days ago · in 2015 · when…? · what time…? → Past simple
 > Өтіп кетті: yesterday · last week · two days ago · in 2015 · when…? · what time…? → Past simple
 = Незаконченный период: today · this week · this year · since 2020 · recently · ever / never → Present perfect
@@ -232,3 +230,11 @@
 > Сапар әлі бітпеді: have + V3. enjoy-дың 3-формасы — enjoyed.
 = Подруга ищет Дану. Вчера вы виделись, и тот день уже закончился. Сегодня ещё нет, но день не кончился. Для «вчера» и для «сегодня» нужны разные времена.
 > Құрбың Дананы іздеп жүр. Кеше көрдің, ол күн өтіп кетті. Бүгін әлі көрген жоқсың, бірақ күн бітпеді ғой. «Кеше» мен «бүгінге» екі бөлек шақ керек.
+= Время закончилось (yesterday, last year, ago, in 2019) → Past simple. Время ещё идёт (today, this week, since, ever) → Present perfect.
+> Ол уақыт өтіп кетті (yesterday, last year, ago, in 2019, when I was a child) → Past simple. Әлі жүріп жатыр (today, this week, since…, ever) → Present perfect.
+= two days ago — время прошло: saw.
+> two days ago — өтіп кеткен уақыт: saw.
+= When…? — о моменте в прошлом: did you finish.
+> When…? өткен сәтті сұрап тұр: did you finish.
+= last year — время прошло: was.
+> last year — өтіп кеткен уақыт: was.
