@@ -2,12 +2,12 @@
 > «Әлдеқайда жақсы» — much better, «сәл арзан» — a bit cheaper. no / not any қоссаң — «еш артық емес». better and better — барған сайын жақсы. the more…, the more… — неғұрлым көп…, соғұрлым көп…
 = much / a lot / far + сравн. (намного) · a bit / a little / slightly + сравн. (немного)
 > much / a lot / far + better, bigger… (әлдеқайда) · a bit / a little / slightly + better, bigger… (сәл)
-= not … any + сравн. / no + сравн.: not any longer, no bigger than
-> not … any + longer, bigger… / no + bigger…: not any longer, no bigger than
+= not … any + сравн.: not any longer · no + сравн.: no bigger than
+> not … any + longer, bigger…: not any longer · no + bigger…: no bigger than
 = сравн. + and + сравн.: better and better, more and more
 > Бір сөз екі рет, ортасында and: better and better, more and more
-= the + сравн. …, the + сравн. …: The sooner, the better.
-> the + -er / more …, the + -er / more …: The sooner, the better.
+= the + сравн., … the + сравн.: The sooner, the better.
+> the + -er / more, … the + -er / more: The sooner, the better.
 = older / elder (elder — только в семье и перед существительным)
 > older / elder (elder — тек отбасы туралы, сөздің алдында: my elder brother)
 = Насколько больше / меньше
@@ -220,3 +220,9 @@
 > much — әлдеқайда, a bit — сәл ғана.
 = much = «намного», a bit = «чуть-чуть», так что much сильнее.
 > much — «әлдеқайда», a bit — «сәл ғана». Демек, much күштірек.
+= Перед more + существительное во мн. ч. ставят many: many more students. С неисчисляемыми — much: much more time.
+> more + санауға болатын зат болса, алдына many: many more students. Санауға болмаса — much: much more time.
+= no + сравнительная степень = «ничуть не»: no more expensive = not any more expensive. Слово more терять нельзя.
+> no more expensive — «одан түк те қымбат емес», not any more expensive деген сөз. more қалып қоймасын.
+= older или elder
+> older мен elder

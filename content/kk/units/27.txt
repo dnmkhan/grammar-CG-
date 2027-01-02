@@ -36,7 +36,7 @@
 > Дәл осы жағдайда «мүмкін» десең, can емес, could. Ал can — «ондай бола береді», жалпы айтқанда.
 = Не ешь этот гриб — он может быть ядовитым.
 > Мына саңырауқұлақты жеме, улы болуы мүмкін.
-= Посылка может прийти в любой день.
+= Посылка может прийти со дня на день.
 > Сәлемдеме енді қай күні болса да келіп қалуы мүмкін.
 = The weather **can** change quickly in the mountains. (вообще) / It's sunny now, but it **could** change later. (сейчас)
 > The weather **can** change quickly in the mountains. (жалпы) / It's sunny now, but it **could** change later. (дәл бүгін)

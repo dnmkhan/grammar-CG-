@@ -196,3 +196,5 @@
 > prefer A to B: көбірек ұнайтыны — A.
 = На первом месте то, что нравится больше: prefer cats to dogs.
 > Көбірек ұнайтыны бірінші тұрады: prefer cats to dogs.
+= После would prefer может стоять существительное: Would you prefer tea? После would rather нужен глагол: Would you rather have tea?
+> would prefer-ден кейін зат тұра алады: Would you prefer tea? would rather-ге етістік керек: Would you rather have tea?

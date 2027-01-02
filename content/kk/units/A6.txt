@@ -98,7 +98,7 @@
 > соңғы әріп екі рет
 = basic → basically, dramatic → dramatically (но public → publicly)
 > basic → basically, dramatic → dramatically (бірақ public → publicly)
-= Удвоение — чтобы сохранить короткий звук гласной: hoping [həʊpɪŋ] (надеяться) vs hopping [hɒpɪŋ] (прыгать).
+= Удвоение — чтобы сохранить короткий звук гласной: hoping [həʊpɪŋ] (надеяться) и hopping [hɒpɪŋ] (прыгать).
 > Бізде де жалғау қоссаң, әріп өзгереді: кітап → кітабы, тарақ → тарағы. Ағылшын әріпті дауысты қысқа оқылсын деп екі рет жазады: hopping [hɒpɪŋ] — «секіру», ал hoping [həʊpɪŋ] — «үміттену».
 = «Она работает в больнице» → She works in a hospital (не She work — в 3-м лице нужно -s).
 > «Ауруханада жұмыс істейді» дегендегі «-ді» сияқты, мұнда -s керек: She works in a hospital (She work емес).
@@ -222,3 +222,7 @@
 > Оқылмайтын e -ing келсе, түсіп қалады: make → making.
 = Немая e не остаётся: makeing — ошибка, правильно making.
 > Оқылмайтын e қалмайды: makeing емес, making.
+= Одна z на конце удваивается, потом -es: quiz → quizzes. После s, sh, ch, x — просто -es: boxes, watches.
+> Соңында жалғыз z тұрса, екі рет жазып, -es қосасың: quiz → quizzes. s, sh, ch, x болса — жай ғана -es: boxes, watches.
+= Короткая ударная гласная + одна согласная → согласная удваивается: swim → swimming, stop → stopping.
+> Екпінді қысқа дауысты + бір дауыссыз болса, соңғы әріпті екі рет жаз: swim → swimming, stop → stopping.

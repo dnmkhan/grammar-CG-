@@ -6,8 +6,8 @@
 > all + зат · all of us · we all · all about · All I… = бар болғаны, тек қана
 = the whole + ед. ч. (the whole book) · all the + неисчисл. (all the money)
 > the whole + біреу (the whole book) · all the + саналмайтын (all the money)
-= every day (как часто) · all day / the whole day (весь день) · all the time vs every time
-> every day (қаншалықты жиі) · all day / the whole day (күні бойы) · all the time мен every time
+= every day (как часто) · all day / the whole day (весь день) · all the time (постоянно) · every time (каждый раз)
+> every day (қаншалықты жиі) · all day / the whole day (күні бойы) · all the time (үнемі) · every time (әр жолы)
 = everybody / everything вместо all
 > all емес, everybody / everything
 = «Все (люди)» = everybody / everyone. «Всё (все вещи)» = everything. Одно all в этих значениях обычно не используют: не All were happy, не He knows all.
@@ -202,3 +202,9 @@
 > everybody, everyone, everything болса, етістік he / she-дегідей.
 = everybody — «каждый», единственное число.
 > everybody — адам көп болса да, ағылшын үшін «біреу».
+= У всех есть билет?
+> Бәрінде билет бар ма?
+= whole или all
+> whole мен all
+= every day или all day / the whole day
+> every day мен all day / the whole day

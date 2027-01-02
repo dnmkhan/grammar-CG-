@@ -1,7 +1,7 @@
 import os, sys
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
 sys.path.insert(0,HERE)
-from common import CHROME
+from common import CHROME, step
 import asyncio, json
 from playwright.async_api import async_playwright
 BASE='http://127.0.0.1:8766/index.html'
@@ -24,8 +24,7 @@ async def main():
         b=await p.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
         ctx=await b.new_context(viewport={'width':390,'height':844}); await ctx.add_init_script(INIT)
         pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
-        await pg.goto(BASE+'#u-12'); await pg.wait_for_selector('.tabs')
-        await pg.click('.tabs button[data-t="speak"]'); await pg.wait_for_selector('#prTask:not([disabled])',timeout=5000)
+        await pg.goto(BASE+'#u-12'); await step(pg,'speak',False); await pg.wait_for_selector('#prTask:not([disabled])',timeout=5000)
         await pg.screenshot(path=HERE+'/shots/40_speak_empty.png',full_page=True)
         await pg.click('#prTask'); await pg.wait_for_selector('.pr-q',timeout=5000)
         await pg.click('[data-st="0"]')
@@ -40,14 +39,14 @@ async def main():
         st=await pg.evaluate("()=>{const p=JSON.parse(localStorage.getItem('egu5.progress.v1')||'{}');return {u12:p.us&&p.us['12'],u74e:p.us&&p.us['74']&&p.us['74'].e,u74my:p.us&&p.us['74']&&p.us['74'].my,wj:(p.m&&p.m.wj||[]).length};}")
         print(json.dumps(st,ensure_ascii=False)[:900])
         # do some cards in unit 13 with mixed ratings
-        await pg.goto(BASE+'#u-13'); await pg.wait_for_selector('.tabs'); await pg.click('.tabs button[data-t="cards"]')
+        await pg.goto(BASE+'#u-13'); await step(pg,'cards')
         for i in range(8):
             if await pg.query_selector('.opt:not([disabled])'): await pg.click('.opt >> nth=0')
             elif await pg.query_selector('#inp'): await pg.fill('#inp','xyz'); await pg.click('#chk')
             elif await pg.query_selector('#flip'): await pg.click('#flip')
             await pg.wait_for_selector('[data-primary]'); await pg.click('[data-primary]')
         # quiz in unit 2
-        await pg.goto(BASE+'#u-2'); await pg.wait_for_selector('.tabs'); await pg.click('.tabs button[data-t="quiz"]')
+        await pg.goto(BASE+'#u-2'); await step(pg,'quiz')
         for i in range(5):
             if await pg.query_selector('.opt:not([disabled])'): await pg.click('.opt >> nth=0')
             elif await pg.query_selector('#qin'): await pg.fill('#qin','xyz'); await pg.click('#qchk')
@@ -58,9 +57,9 @@ async def main():
         await pg.screenshot(path=HERE+'/shots/43_weak.png',full_page=True)
         txt=await pg.inner_text('#app'); print('weak view:',txt[:700].replace('\n',' | '))
         await pg.click('#wTrain'); await pg.wait_for_selector('.fc'); print('weak training card shown')
-        await pg.click('#nav a[data-r="weak"]'); await pg.wait_for_selector('#wQuiz'); await pg.click('#wQuiz'); await pg.wait_for_selector('#quizBox .prog'); print('weak quiz shown')
-        await pg.click('#nav a[data-r="weak"]'); await pg.wait_for_selector('[data-wp]'); await pg.click('[data-wp]'); await pg.wait_for_timeout(500)
-        print('after Скажи своё button: hash',await pg.evaluate('location.hash'),'tab on:',await pg.eval_on_selector('.tabs button.on','b=>b.dataset.t'))
+        await pg.click('.fx-x'); await pg.wait_for_selector('#wQuiz'); await pg.click('#wQuiz'); await pg.wait_for_selector('#quizBox .prog'); print('weak quiz shown')
+        await pg.click('.fx-x'); await pg.wait_for_selector('[data-wp]'); await pg.click('[data-wp]'); await pg.wait_for_timeout(500)
+        print('after Скажи своё button: hash',await pg.evaluate('location.hash'),'tab on:',await pg.eval_on_selector('.stp button.on','b=>b.dataset.t'))
         # review should include my cards
         await pg.goto(BASE+'#review'); await pg.wait_for_timeout(300); print('review:',(await pg.inner_text('#app'))[:200].replace('\n',' | '))
         await pg.goto(BASE+'#prefs'); await pg.wait_for_selector('#about'); await pg.fill('#about','Студент-медик, люблю футбол'); await pg.wait_for_timeout(1500)
@@ -69,7 +68,7 @@ async def main():
         await pg.set_viewport_size({'width':1280,'height':900}); await pg.goto(BASE+'#weak'); await pg.wait_for_selector('h1'); await pg.screenshot(path=HERE+'/shots/44_weak_desktop.png',full_page=True)
         # no-claude case
         ctx2=await b.new_context(viewport={'width':390,'height':844}); pg2=await ctx2.new_page(); pg2.on('pageerror',lambda e:errs.append('2:'+str(e)))
-        await pg2.goto(BASE+'#u-12'); await pg2.wait_for_selector('.tabs'); await pg2.click('.tabs button[data-t="speak"]'); await pg2.wait_for_timeout(1500)
+        await pg2.goto(BASE+'#u-12'); await step(pg2,'speak',False); await pg2.wait_for_timeout(1500)
         print('no-claude:',(await pg2.inner_text('#tab'))[:260].replace('\n',' | '))
         await pg2.goto(BASE+'#weak'); await pg2.wait_for_timeout(300); print('empty weak:',(await pg2.inner_text('#app'))[:160].replace('\n',' | '))
         print('prompts sample:',(await pg.evaluate('window.__prompts||[]'))[:1])

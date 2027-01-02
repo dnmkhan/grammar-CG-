@@ -4,8 +4,8 @@
 > (Wh-word) + көмекші + кім + етістік: Where are you going? Have you seen it?
 = Present / Past simple: (Wh-word) + do / does / did + подлежащее + V: Where do you live?
 > Present / Past simple: (Wh-word) + do / does / did + кім + V: Where do you live?
-= Вопрос к подлежащему (who / what = подлежащее): Who + V без do: Who lives here? What happened?
-> «Кім істеді?», «не болды?» десең (who / what): Who + V, do жоқ: Who lives here? What happened?
+= Вопрос «кто?», «что?»: Who / What + V без do: Who lives here? What happened?
+> «Кім істеді?», «не болды?» десең: Who / What + V, do жоқ: Who lives here? What happened?
 = Вспомогательный — перед подлежащим
 > Көмекші алға шығады
 = В английском вопросе порядок слов меняется: вспомогательный глагол (is, have, will, do, can…) встаёт перед подлежащим, а основной глагол остаётся после.
@@ -262,3 +262,5 @@
 > did-тен кейін you тұр: звондаған — сен, ал кімге екенін сұрап тұр.
 = Это был бы вопрос Who called you? без did.
 > Онда did болмас еді: Who called you?
+= She is studying → Is she studying? Вперёд выходит только is, а studying остаётся на месте в той же форме.
+> She is studying → Is she studying? Алға тек is шығады, studying орнында, сол күйі қалады.

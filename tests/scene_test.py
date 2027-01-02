@@ -31,9 +31,12 @@ async def main():
         ctx,pg=await page(b,P,errs); s=await pg.evaluate(SC)
         ok('a stop for every step, one of them is «you are here»',s['stops']==4 and s['done']==1 and s['cur']==1,s); ok('the yellow line stops on the way',0<s['line']<1,s)
         r=await pg.evaluate("[document.querySelectorAll('.ph-st button').length,document.querySelector('.ph-st').lastElementChild.className,document.querySelector('.ph-st .d').textContent]"); ok('what is left stands first, what is done is one line',r[0]==3 and r[1]=='d' and '1 из 4' in r[2],r)
+        # the main button of the day is seen at once, also with the address bar of Safari and on a small phone
+        for w,h in ((390,844),(390,664),(360,640)):
+            c2,p2=await page(b,P,errs,w=w,h=h); r=await p2.evaluate("[Math.round(document.querySelector('.ph-go [data-prun]').getBoundingClientRect().bottom),Math.round(document.querySelector('#nav').getBoundingClientRect().top)]"); ok(f'{w}×{h}: «Начать» without scrolling',r[0]<=r[1],r); await c2.close()
         # the picture never stands beside a task
         seen=[]
-        for r,js in (('units',''),('u-1',''),('u-1',"document.querySelector('.tabs button[data-t=cards]').click()"),('u-1',"document.querySelector('.tabs button[data-t=quiz]').click()"),('u-1',"document.querySelector('[data-lm=full]').click();document.querySelector('#lsGo').click()"),('review',''),('speak',''),('prefs','')):
+        for r,js in (('units',''),('u-1',''),('u-1',"document.querySelector('.stp button[data-t=cards]').click();document.querySelector('#stGo').click()"),('u-1',"document.querySelector('.stp button[data-t=quiz]').click();document.querySelector('#stGo').click()"),('u-1',"document.querySelector('.stp button[data-t=theory]').click();document.querySelector('[data-lm=full]').click();document.querySelector('#lsGo').click()"),('review',''),('speak',''),('prefs','')):
             await pg.evaluate("location.hash='#home'"); await pg.wait_for_timeout(80); await pg.evaluate("h=>{location.hash=h}",'#'+r); await pg.wait_for_timeout(150)
             if js: await pg.evaluate(js); await pg.wait_for_timeout(150)
             if await pg.query_selector('.sc') or await pg.evaluate("document.body.hasAttribute('data-sky')"): seen.append((r,js))

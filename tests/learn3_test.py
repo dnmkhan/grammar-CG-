@@ -1,7 +1,7 @@
 import os, sys
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
 sys.path.insert(0,HERE)
-from common import CHROME
+from common import CHROME, step
 import asyncio
 from playwright.async_api import async_playwright
 B='http://127.0.0.1:8766/index.html'
@@ -31,7 +31,7 @@ async def main():
         await pg.goto(B+'#plan'); await pg.wait_for_timeout(500); print('plan steps:',(await pg.inner_text('#app'))[300:900].replace(chr(10),' / '))
         await pg.goto(B+'#units'); await pg.wait_for_timeout(500); print('known badges:',await pg.eval_on_selector_all('.ms.msk','e=>e.length'))
         # unit quiz with tiles
-        await pg.goto(B+'#u-13'); await pg.wait_for_selector('.tabs'); await pg.click('.tabs button[data-t="quiz"]'); await pg.wait_for_selector('.fc')
+        await pg.goto(B+'#u-13'); await step(pg,'quiz'); await pg.wait_for_selector('.fc')
         types=[];shot=False
         for i in range(12):
             c=await pg.evaluate('window.__eguCur()'); types.append(c['y'])
@@ -45,8 +45,8 @@ async def main():
             if await pg.query_selector('#selfNo'): await pg.click('#selfNo')
             await pg.click('#qnext'); await pg.wait_for_timeout(30)
         print('unit quiz types',types)
-        print('duel chips:',await pg.eval_on_selector_all('.mixbox a.chip','e=>e.map(x=>x.textContent)'))
-        await pg.click('.mixbox a.chip >> nth=0'); await pg.wait_for_selector('.du-cols'); print('duel page:',await pg.text_content('.du-head h1'))
+        await pg.click('.fin-m summary:has-text("Не путай")'); print('duel chips:',await pg.eval_on_selector_all('.fin-m a.chip[href^="#compare"]','e=>e.map(x=>x.textContent)'))
+        await pg.click('.fin-m a.chip[href^="#compare"] >> nth=0'); await pg.wait_for_selector('.du-cols'); print('duel page:',await pg.text_content('.du-head h1'))
         await pg.goto(B+'#test'); await pg.wait_for_timeout(300); await pg.screenshot(path=HERE+'/shots/j/l_test.png')
         await b.close()
     print('errors',errs)

@@ -3,7 +3,7 @@ The learner found «прочитан/о» and a button text outside its pill on 
 Here: a learner with every status a topic can have, all pages, topics, lesson steps, cards and tests; `LOOK` measures each line of text on the screen."""
 import os, sys, json, time, random, datetime, asyncio
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE); sys.path.insert(0,HERE)
-from common import CHROME, APP, SITE
+from common import CHROME, APP, SITE, ls_answer
 from playwright.async_api import async_playwright
 U=json.load(open(os.path.join(ROOT,'data','units.json'),encoding='utf-8')); IDS=[u['id'] for u in U]
 T=(datetime.date.today()-datetime.date(1970,1,1)).days
@@ -39,7 +39,7 @@ def learner(mode):
         if s:
             for c in u['c']: P['c'][c['id']]=[T+random.randint(-1,40),30,250,4,random.choice([0,0,1,5]),T-3,30.,5.2]
     days={(datetime.date.today()-datetime.timedelta(i)).isoformat():{'n':40,'nw':8,'q':8,'a':50,'w':7} for i in range(24)}
-    P['m']={'newPerDay':15,'days':days,'ts':1,'lastUnit':'8','goal':40,'planLen':15,'diag':1,'sk':[T-123,T],'showRu':mode!=1,'lsPos':{i:'ls-form' for i in IDS[::2]},
+    P['m']={'newPerDay':15,'days':days,'ts':1,'lastUnit':'8','goal':40,'planLen':15,'diag':1,'sk':[T-123,T],'showRu':mode!=1,'lsPos':{i+':k':'core' for i in IDS[::2]},
       'wj':[{'ts':now,'u':IDS[i] if i%3 else '','w':'I have been living in Almaty since five years','r':'I have been living in Almaty for five years','why':'С периодом нужен предлог for.'} for i in range(6)],
       'gl':[{'w':w,'tr':t,'ts':now,'d':T,'b':1} for w,t in (('gastroenterologist','гастроэнтеролог'),('to come down with something','заболеть чем-то'))]}
     return P
@@ -62,20 +62,27 @@ async def walk(b,w,h,mode,units,errs):
     for q in ('appointment','feel','otolaryngologist','карточка'): await pg.evaluate("q=>__eguDx.open(q)",q); await pg.wait_for_timeout(120); await look(pg,w,'card '+q); await pg.keyboard.press('Escape')
     for n,u in enumerate(units):
         await go(pg,'u-'+u.lower()); await look(pg,w,'u-'+u)
-        if n%3==0: # a read topic opens as the cheat sheet, a new one as the lesson: look at the other one too
-            sm=await pg.query_selector('[data-lm=sum].on'); await pg.click('[data-lm=full]' if sm else '[data-lm=sum]'); await look(pg,w,'u-'+u+(' Урок' if sm else ' Шпаргалка'))
-        if n%8==0: # the lesson by steps
-            await pg.click('[data-lm=full]')
-            await pg.click('#lsGo')
-            for s in range(30):
-                await pg.evaluate("document.querySelectorAll('.lsn .chip[data-o]').forEach(b=>b.getClientRects().length&&b.click())"); await pg.wait_for_timeout(30); await look(pg,w,f'u-{u} step {s}')
-                if await pg.inner_text('#lsNx')!='Дальше': break
+        if n%3==0: # a read topic opens as the rule, a new one as the start of its lesson: look at the other one too
+            sm=await pg.query_selector('#rule'); await pg.click('[data-lm=full]' if sm else '[data-lm=sum]'); await look(pg,w,'u-'+u+(' lesson' if sm else ' rule'))
+        if n%8==0: # the lesson by steps, every task before and after the answer
+            if await pg.query_selector('#rule'): await pg.click('[data-lm=full]')
+            await pg.click('#lsNew' if await pg.query_selector('#lsNew') else '#lsGo')
+            for s in range(60):
+                L=await pg.evaluate('window.__eguLs()'); await look(pg,w,f"u-{u} {L['key']}")
+                if L['key']=='sum': break
+                if L['k']=='q': await ls_answer(pg,s%3!=0); await look(pg,w,f"u-{u} {L['key']} answered")
                 await pg.evaluate("document.querySelector('#lsNx').click()")
             await go(pg,'home',60)
+        if n%8==4: # the sound and the speech: the start, the player with its settings, the task
+            for tab,bt in (('listen',['#stGo','#shNext','#shCfg']),('speak',['#prFree'])):
+                await go(pg,'u-'+u.lower()); await pg.evaluate("t=>document.querySelector('.stp button[data-t=\"'+t+'\"]').click()",tab); await pg.wait_for_timeout(90); await look(pg,w,f'u-{u} {tab}')
+                for q in bt:
+                    if await pg.query_selector(q) and await pg.is_visible(q): await pg.evaluate("q=>document.querySelector(q).click()",q); await pg.wait_for_timeout(120); await look(pg,w,f'u-{u} {tab} {q}')
+                await pg.keyboard.press('Escape'); await go(pg,'home',60)
         if n%10==3: # cards and a test: before and after the answer
             for tab in ('cards','quiz'):
-                await go(pg,'home',60); await go(pg,'u-'+u.lower()); await pg.evaluate("t=>document.querySelector('.tabs button[data-t=\"'+t+'\"]').click()",tab); await pg.wait_for_timeout(90)
-                for s in range(24):
+                await go(pg,'home',60); await go(pg,'u-'+u.lower()); await pg.evaluate("t=>document.querySelector('.stp button[data-t=\"'+t+'\"]').click()",tab); await pg.wait_for_timeout(60); await look(pg,w,f'u-{u} {tab}'); await pg.click('#stGo'); await pg.wait_for_timeout(90)
+                for s in range(40):
                     if not await pg.query_selector('.fc'): break
                     await look(pg,w,f'u-{u} {tab} {s}')
                     await pg.evaluate("""s=>{const v=q=>[...document.querySelectorAll(q)].find(e=>e.getClientRects().length&&!e.disabled),n=v('#qnext,.flipped [data-primary]');if(n)return n.click();
@@ -93,11 +100,19 @@ async def taps(b,errs):
         await ctx.add_init_script("if(!localStorage.getItem('egu5.progress.v1'))localStorage.setItem('egu5.progress.v1',"+json.dumps(json.dumps(learner(0)))+")")
         pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
         await pg.goto(APP+'#home'); await pg.wait_for_selector('.plan-home')
+        async def tap(where):
+            for x in await pg.evaluate(TAP): bad.setdefault(('SMALL',x),[]).append((390,where+' '+scheme,''))
         for u in ('1','27'):
-            for lm in ('full','sum'):
-                await go(pg,'home',60); await go(pg,'u-'+u,300)
-                await pg.click(f'[data-lm={lm}]'); await pg.wait_for_timeout(150)
-                for x in await pg.evaluate(TAP): bad.setdefault(('SMALL',x),[]).append((390,f'u-{u} {lm} {scheme}',''))
+            await go(pg,'home',60); await go(pg,'u-'+u,300); await pg.click('[data-acall]'); await tap(f'u-{u} rule'); await pg.click('[data-lm=full]'); await pg.wait_for_timeout(150); await tap(f'u-{u} lesson')
+            await pg.click('#lsNew' if await pg.query_selector('#lsNew') else '#lsGo')
+            for s in range(60):
+                L=await pg.evaluate('window.__eguLs()'); await tap(f"u-{u} {L['key']}")
+                if L['key']=='sum': break
+                if L['k']=='q': await ls_answer(pg); await tap(f"u-{u} {L['key']} answered")
+                await pg.evaluate("document.querySelector('#lsNx').click()")
+            for tab in ('cards','quiz','listen','speak'):
+                await go(pg,'home',60); await go(pg,'u-'+u,200); await pg.click(f'.stp button[data-t="{tab}"]'); await pg.wait_for_timeout(120); await tap(f'u-{u} {tab}')
+                if tab=='listen': await pg.click('#stGo'); await pg.wait_for_timeout(120); await tap(f'u-{u} player')
         await ctx.close()
         for side,url in (('app',APP),('site',SITE+'index.html')): # the settings: the artifact, and the site with the AI key, Gist and offline blocks
             ctx=await b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,reduced_motion='reduce',color_scheme=scheme,service_workers='block')

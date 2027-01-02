@@ -77,7 +77,7 @@ const msDate=d=>{const t=today();return d<=t?'сегодня':d===t+1?'завт�
 function msMissing(m){const e=m.ev,o=[];
   if(e.w<MS.W)o.push('ещё '+plural(Math.ceil(MS.W-e.w),'ответ','ответа','ответов'));
   if(e.days<2)o.push(e.days?'занятие в другой день':'занятия в два разных дня');
-  if(e.w>=3&&e.acc<MS.ACC)o.push(`точность ${Math.floor(e.acc*100)}% → 90%`);
+  if(e.w>=3&&e.acc<MS.ACC)o.push(`90% верных (сейчас ${Math.floor(e.acc*100)}%)`);
   return o;}
 /* one word and one colour for a topic's level on «Темы», in the topic header and on the map of «Прогресс» (the same as .bm-g y / m);
    «пора проверить» is not a level but an action: a cobalt tail after the level */
@@ -88,8 +88,8 @@ function msLabel(u,m){m=m||masteryOf(u);const S=MSTAT[m.level];
   const w='<span class="ms-w">'+S.w+(m.ready?'':', ')+'</span>'; // on a phone the head of a topic shows only what is next, the colour says the status
   if(m.level===2)return{c:S.c,s:m.ready?w+msDue(m):'✓ '+S.w,l:'Освоено: правило держится спустя время'};
   if(m.level===1)return{c:S.c,s:m.ready?w+msDue(m):w+'проверка '+msDate(m.due),l:'Закреплено. Останется доказать, что правило помнится спустя время'};
-  if(m.started)return{c:S.c,s:m.ev.w>=3?`${S.w}, ${Math.floor(m.ev.acc*100)}%`:S.w,l:'До «закреплено»: '+(msMissing(m).join(', ')||'ещё немного')};
-  return{c:'msn',s:'Не начат',l:'Начни с теории и карточек'};
+  if(m.started||(P.us[u.id]||{}).th)return{c:S.c,s:m.ev.w>=3?`${S.w}, ${Math.floor(m.ev.acc*100)}%`:S.w,l:'До «закреплено»: '+(msMissing(m).join(', ')||'ещё немного')};
+  return{c:'msn',s:'Не начат',l:'Начни с урока и карточек'};
 }
 function msInfo(u){u=u&&u.id?u:UB[VIEW.uid];const m=u?masteryOf(u):{level:0,ev:{w:0,days:0,acc:0},n:0};const miss=msMissing(m);
   const st=(i,h,d)=>`<li class="${m.level>=i?'d':m.level===i-1?'c':''}"><i>${m.level>=i?'✓':i}</i><div><b>${h}</b><div class="small muted">${d}</div></div></li>`;
@@ -104,7 +104,7 @@ function msSessionNote(u){const m=masteryOf(u),L=esc(unitLabel(u));
   if(m.level===2)return `<p class="ms-note ok-t">✓ ${L} освоен.</p>`;
   if(m.level===1)return `<p class="ms-note ok-t">${L} закреплён. ${m.ready?'Можно проходить проверку.':'Проверка: '+msDate(m.due)+'.'}</p>`;
   if(!m.ev.w)return '';
-  return `<p class="ms-note muted small">${L}, до «закреплено»: ${esc(msMissing(m).join(', ')||'ещё немного')}.</p>`;
+  return `<p class="ms-note muted small">Чтобы закрепить ${L}, нужно: ${esc(msMissing(m).join(', ')||'ещё немного')}.</p>`;
 }
 /* «Прогресс»: the nearest checks */
 function msNextHTML(){const L=U.map(u=>({u,m:masteryOf(u)})).filter(x=>x.m.level).sort((a,b)=>a.m.due-b.m.due);if(!L.length)return'';

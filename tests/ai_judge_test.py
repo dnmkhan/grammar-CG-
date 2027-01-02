@@ -1,7 +1,7 @@
 import os, sys
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
 sys.path.insert(0,HERE)
-from common import CHROME
+from common import CHROME, step
 import asyncio
 from playwright.async_api import async_playwright
 B='http://127.0.0.1:8766/index.html'
@@ -16,7 +16,7 @@ async def main():
         b=await p.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
         ctx=await b.new_context(viewport={'width':390,'height':844}); await ctx.add_init_script(INIT); await ctx.route(lambda u:'fonts.g' in u, lambda r:r.abort())
         pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
-        await pg.goto(B+'#u-7'); await pg.wait_for_selector('.tabs'); await pg.click('.tabs button[data-t="cards"]'); await pg.wait_for_selector('.fc')
+        await pg.goto(B+'#u-7'); await step(pg,'cards'); await pg.wait_for_selector('.fc')
         for i in range(20):
             c=await pg.evaluate('window.__eguCur()')
             if c['y']=='t': break

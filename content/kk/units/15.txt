@@ -218,3 +218,13 @@
 > Дұрыс: ол жеткенше пойыз кетіп қалған.
 = had left значит, что поезд ушёл ещё до его прихода.
 > Үлгермеді: had left десе, пойыз ол келгенше кетіп қойған.
+= 'd = had, после него V3: leave → left. С before можно и проще, без had: She left before I woke up.
+> 'd деген — had, одан кейін V3: leave → left. before тұрса, had-сыз да айта бересің: She left before I woke up.
+= Её лицо было мне знакомо. Я уже видел её один раз до того дня.
+> Оның түрі маған таныс еді. Ол күнге дейін бір рет көргенмін.
+= Present perfect или Past perfect
+> Present perfect пен Past perfect
+= Past simple или Past perfect
+> Past simple мен Past perfect
+= Когда я позвонил Дане, она уже легла спать.
+> Данаға қоңырау шалсам, ол ұйықтауға жатып қойыпты.

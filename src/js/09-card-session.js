@@ -55,13 +55,13 @@ function frontHTML(c,o){
   let h=`<div class="ty"><span>${typeLabel(c)}</span><span class="ty-r">${o.tag?`<span class="tg ${o.tagc||''}">${o.tag}</span>`:''}${o.showUnit&&u?`<a href="${unitHash(u)}">${esc(unitLabel(u))}</a>`:''}</span></div>`;
   if(c.y==='b'){h+=`<div class="fr fr-ru">${esc(c.ru)}</div>`;return h;}
   if(c.y==='e')h+=`<div class="fr">${o.flipped?mendE(c)+spkBtn(c.a[0]):md(c.f)}</div>`;
-  else h+=`<div class="fr ${!/[А-Яа-яЁё]/.test(c.f)?'':c.y==='t'||c.y==='b'?'fr-ru':c.y==='q'?'fr-rq':''}">${gf?gf+spkBtn(fullOf(c)||plain(c.f).replace('___',ansOf(c))):md(c.f)}</div>`;
+  else h+=`<div class="fr ${!/[А-Яа-яЁё]/.test(c.f)?'':c.y==='t'||c.y==='b'?'fr-ru':c.y==='q'?'fr-rq':''}">${gf?gf+spkBtn(fullOf(c)||plain(c.f).replace('___',ansOf(c))):c.y==='q'?mix(c.f,1):md(c.f)}</div>`;
   if(c.ru)h+=`<div class="ruh">${esc(c.ru)}</div>`;
   return h;
 }
 function optsHTML(c,order,res){
   return `<div class="opts">${order.map((i,n)=>{let cls='';if(res){if(i===c.k)cls='ok';else if(res.pick===i)cls='bad';}
-    return `<button class="opt ${cls}" data-o="${i}" ${res?'disabled':''}><kbd>${n+1}</kbd><span>${esc(c.o[i])}</span>${res&&i===c.k?`<i class="om" role="img" aria-label="правильный ответ">${IC.ok}</i>`:res&&res.pick===i?`<i class="om" role="img" aria-label="твой ответ">${IC.x}</i>`:''}</button>`;}).join('')}</div>`;
+    return `<button class="opt ${cls}" data-o="${i}" ${res?'disabled':''}><kbd>${n+1}</kbd><span${/[\u0400-\u04FF]/.test(c.o[i])?' class="r"':''}>${/[\u0400-\u04FF]/.test(c.o[i])?enRuns(c.o[i]):esc(c.o[i])}</span>${res&&i===c.k?`<i class="om" role="img" aria-label="правильный ответ">${IC.ok}</i>`:res&&res.pick===i?`<i class="om" role="img" aria-label="твой ответ">${IC.x}</i>`:''}</button>`;}).join('')}</div>`;
 }
 function verdictHTML(c,r){
   if(c.y==='q')return '';
@@ -80,7 +80,7 @@ function whyWrong(c,r){
   for(const [wa,why] of c.w){const vs=variants(wa);if(vs.includes(ng))return{lab:'Типичная ошибка',t:why};const d=chLev(ng,normBase(wa));const L=Math.max(ng.length,4);if(d<bd&&d<=Math.max(1,Math.floor(L/14))){bd=d;best=why;}}
   return best?{lab:'Типичная ошибка',t:best}:dg;
 }
-function whyHTML(c,r){const w=whyWrong(c,r);return w?`<div class="whyw"><b>${esc(w.lab)}:</b> ${md(w.t)}</div>`:'';}
+function whyHTML(c,r){const w=whyWrong(c,r);return w?`<div class="whyw"><b>${mix(w.lab,1)}:</b> ${mix(w.t)}</div>`:'';}
 /* a sentence may have 30 accepted variants: show the ones that really say it in another way, not «the bus» / «a bus» */
 function altPick(a0,rest,n){if(rest.length<=n)return rest;const W=s=>new Set(normBase(plain(s)).split(' ')),gap=(a,b)=>{let k=0;for(const w of a)if(!b.has(w))k++;for(const w of b)if(!a.has(w))k++;return k;};
   const out=[],seen=[W(a0)],L=rest.map(x=>[x,W(x)]);
@@ -93,12 +93,12 @@ function qRule(c){const b=c.b,i=b.indexOf(' — ');return c.full&&i>0&&normBase(
 function backHTML(c,r,ai){
   let h=verdictHTML(c,r)+whyHTML(c,r),alt='';
   if(r&&!r.ok&&!r.ov&&r.given&&c.y!=='c'&&!r.same&&String(r.given).trim())h+=diffFar(r.given,r.best)?`<div class="diff"><span class="muted small">Твой ответ:</span> <span class="d-own">${esc(r.given)}</span></div>`:`<div class="diff"><span class="muted small">Твой ответ → правильный:</span><br>${diffHTML(r.given,plain(r.best||''))}</div>`;
-  if(c.y==='q')alt=`<div class="ans ${/[Ѐ-ӿ]/.test(qRule(c))?'ans-r':''}">${md(qRule(c))}</div>`;
+  if(c.y==='q')alt=`<div class="ans ${/[Ѐ-ӿ]/.test(qRule(c))?'ans-r':''}">${mix(qRule(c))}</div>`;
   else if(c.y!=='c'&&c.y!=='b'){const a0=c.a[0],own=r&&(r.ok||r.ov)?normBase(plain(r.given||'')):'',rest=c.a.slice(1).filter(a=>isEmptyAns(a)||normBase(plain(a))!==own);h+=`<div class="ans">${isEmptyAns(a0)?'— (ничего не нужно)':md(a0)}</div>`;if(rest.length){const x=altPick(a0,rest,1)[0];alt=`<div class="alt">Также верно: ${isEmptyAns(x)?'—':`<span lang="en">${esc(altText(c,x))}</span>`}</div>`;}}
   const full=fullOf(c);
   if(full)h+=`<div class="full"><span>${md(full)}</span>${spkBtn(full)}</div>`;
   h+=alt+irrHTML(c,r);
-  if(c.x)h+=`<div class="xpl">${md(c.x)}</div>`;
+  if(c.x)h+=`<div class="xpl">${mix(c.x)}</div>`;
   if(ai)h+=aiHTML(ai);
   h+=ruleBtnHTML(c);
   return h;
@@ -186,7 +186,7 @@ function renderSession(box){
     else if(c.y==='q')h+=`<div class="qhint">${c.full?'Скажи по-английски вслух, потом открой и сравни с образцом.':'Ответь в уме или вслух, потом открой ответ и честно оцени себя.'}</div><div class="act"><button class="btn pri big" id="flip" data-primary>Показать ответ <kbd>Пробел</kbd></button></div>`;
     else if(c.y==='b'){if(!s.bt||s.bt.k!==s.pos+':'+c.id)s.bt={k:s.pos+':'+c.id,pool:btShuffle(c.w.length),ans:[]};const B=s.bt;
       h+=`<div class="bt-ans ${B.ans.length?'':'empty'}">${B.ans.length?B.ans.map((i,k)=>`<button class="tile" data-ba="${k}">${esc(c.w[i])}</button>`).join(''):'<span class="muted small">Нажимай на слова по порядку</span>'}${B.ans.length===c.w.length&&c.end?`<span class="bt-end">${esc(c.end)}</span>`:''}</div><div class="bt-pool">${B.pool.map(i=>B.ans.includes(i)?`<span class="tile ghost">${esc(c.w[i])}</span>`:`<button class="tile" data-bp="${i}">${esc(c.w[i])}</button>`).join('')}</div><div class="act"><button class="btn pri big" id="btChk" data-primary ${B.ans.length===c.w.length?'':'disabled'}>Проверить <kbd>Enter</kbd></button>${B.ans.length?'<button class="lnk" id="btClr">сбросить</button>':''}<button class="btn ghost" id="flip">Не знаю</button></div>`;}
-    else h+=(s.hint?`<div class="whyw fixh" role="status"><b>Не совсем.</b> ${esc(s.hint.lab)}: ${md(s.hint.t)}<div class="small muted" style="margin-top:4px">Исправь свой ответ и нажми «Проверить» ещё раз.${(c.w||[]).some(w=>Array.isArray(w)&&variants(String(w[0])).includes(normBase(s.hint.v)))?'':'<button class="lnk" type="button" id="hOv">Мой ответ тоже верный</button>'}</div></div>`:'')+inputHTML(c,'inp')+(c.rt===2&&!s.hint?'<button class="lnk sh-opt" id="shOpt">Показать варианты</button>':'')+`<div class="miclive" id="mlive"></div><div class="act"><button class="btn pri big" id="chk" data-primary>Проверить <kbd>Enter</kbd></button>${D.api&&(isWrite(c)||gapSay(c))?`<button class="ico mic" id="mic" title="Сказать вслух" aria-label="${gapSay(c)?'Сказать всё предложение вслух':'Сказать вслух'}">${IC.mic}</button>`:''}<button class="btn ghost" id="flip">${s.hint?'Показать ответ':'Не знаю'}</button></div>`;
+    else h+=(s.hint?`<div class="whyw fixh" role="status"><b>Не совсем.</b> ${esc(s.hint.lab)}: ${mix(s.hint.t)}<div class="small muted" style="margin-top:4px">Исправь свой ответ и нажми «Проверить» ещё раз.${(c.w||[]).some(w=>Array.isArray(w)&&variants(String(w[0])).includes(normBase(s.hint.v)))?'':'<button class="lnk" type="button" id="hOv">Мой ответ тоже верный</button>'}</div></div>`:'')+inputHTML(c,'inp')+(c.rt===2&&!s.hint?'<button class="lnk sh-opt" id="shOpt">Показать варианты</button>':'')+`<div class="miclive" id="mlive"></div><div class="act"><button class="btn pri big" id="chk" data-primary>Проверить <kbd>Enter</kbd></button>${D.api&&(isWrite(c)||gapSay(c))?`<button class="ico mic" id="mic" title="Сказать вслух" aria-label="${gapSay(c)?'Сказать всё предложение вслух':'Сказать вслух'}">${IC.mic}</button>`:''}<button class="btn ghost" id="flip">${s.hint?'Показать ответ':'Не знаю'}</button></div>`;
   }else{
     if(c.y==='c')h+=optsHTML(c,s.order,s.res);
     h+=backHTML(c,s.res,s.ai)+exHTML(s.ex)+(s.res&&!(s.res.ok||s.res.ov)||!s.res&&c.y!=='q'?leechHTML(c,s):'')+actHTML(c,s);
@@ -252,16 +252,16 @@ function sessDone(s,box){
   const u=s.uid&&UB[s.uid];
   const ids=Object.keys(s.first),okN=ids.filter(id=>s.first[id]).length,acc=ids.length?Math.round(okN/ids.length*100):0;
   const wrong=ids.filter(id=>!s.first[id]&&CARD[id]&&!isSusp(id));
-  const head=s.done?`<div class="acc ${acc>=90?'ok':acc>=70?'mid':'bad'}">${acc}%</div><p class="muted">С первой попытки верно: ${okN} из ${ids.length}${s.again?`<br>исправлено ошибок: ${wrong.length}`:''}</p>`:'<p class="muted">Карточек для этого режима нет.</p>';
-  const list=wrong.length?`<div class="panel qlist" style="margin-top:16px;text-align:left"><h3 style="font-size:19px;margin:0 0 4px">Над чем поработать</h3><p class="small muted" style="margin:0 0 6px">Эти карточки вызвали ошибку. Они уже стоят в повторении на ближайшие дни.</p>${wrong.map(id=>{const c=twinOf(s,CARD[id]);return `<div class="qi"><div class="small muted">${esc(unitLabel(UB[c.u]))} · ${typeLabel(c)}</div><div>${md(c.f)}</div><div class="small"><b>Верно:</b> ${esc(ansOf(c))}</div>${c.x?`<div class="small muted">${md(c.x)}</div>`:''}</div>`;}).join('')}</div>`:'';
-  sayRItems(s,wrong);const sr=sayRHTML(s);
-  const nt=s.done?nextTimes(s):'';if(s.mode==='plan'){planDone(s.pi);box.innerHTML=`<div class="sess"><div class="done panel ${s.done&&acc>=90?'cele':''}">${s.done&&acc>=90?celeHTML():''}<h2>Шаг выполнен</h2>${head}${u?msSessionNote(u):''}${nt}<div class="row" style="justify-content:center;margin-top:12px">${planNextBtn()}</div></div>${sr}${list}</div>`;bindPlanNext(box);bindSayR(box,s);sceneStep(box);updateBadge();return;}
+  const n=ids.length,w=wrong.length,say=s.done?`С первой попытки верно ${okN} из ${n}.${w?' Ошибки скоро вернутся в повторении.':''}`:'Карточек для этого режима нет.';
+  sayRItems(s,wrong);const fold=more('Мои ошибки',w,wrong.map(id=>errHTML(twinOf(s,CARD[id]),s.wg&&s.wg[id],!u)).join(''))+sayRHTML(s,1)+(s.done?more('Когда карточки вернутся','',nextTimes(s)):'');
+  if(s.mode==='plan'){planDone(s.pi);box.innerHTML=`<div class="sess">${finHTML({p:null,t:'Шаг выполнен',l:say,n:u?msSessionNote(u):'',a:planNextBtn(),m:fold})}</div>`;bindPlanNext(box);bindSayR(box,s);sceneStep(box);updateBadge();return;}
   if(s.mode==='msc')medScDone(s,acc);
-  const nextU=u&&U[u.i+1];
-  box.innerHTML=`<div class="sess"><div class="done panel ${s.done&&acc>=90?'cele':''}">${s.done&&acc>=90?celeHTML():''}<h2>${s.done?(acc===100?'Без ошибок!':'Готово!'):'Здесь пока пусто'}</h2>${head}${u?msSessionNote(u):''}${nt}${u?'':duelAfterHTML(wrong.map(id=>CARD[id].u))}
-    <div class="row" style="justify-content:center;margin-top:12px">${u?`<button class="btn pri" id="toQuiz">Тест по юниту</button>${wrong.length?`<button class="btn" id="againW">Ещё раз ошибки · ${wrong.length}</button>`:''}<button class="btn ghost" id="again">Ещё раз все</button>`:s.mode==='weak'?`${wrong.length?`<button class="btn" id="againW">Ещё раз ошибки · ${wrong.length}</button>`:''}<a class="btn pri" href="#weak">К слабым местам</a>`:`${wrong.length?`<button class="btn" id="againW">Ещё раз ошибки · ${wrong.length}</button>`:''}${s.mode==='mist'&&mxIds().length?`<button class="btn" id="mistMore">Ещё ошибки · ${mxIds().length}</button>`:''}${s.mode==='med'?'<button class="btn" data-med="1">Ещё 12 медицинских карточек</button>':''}${s.mode==='msc'?'<a class="btn pri" href="#med">Все сценарии</a>':'<a class="btn pri" href="#home">На главную</a>'}`}</div>
-    ${u&&nextU&&acc>=80?`<p class="small" style="margin-top:12px">Тема держится — можно идти дальше: <a href="${unitHash(nextU)}">${esc(unitLabel(nextU))} · ${esc(nextU.t)}</a></p>`:''}</div>${sr}${list}</div>`;bindSayR(box,s);
-  const tq=$('#toQuiz',box);if(tq)tq.addEventListener('click',()=>{VIEW.tab='quiz';QZ=null;delete UNIT_QZ[u.id];vUnit($('#app'));window.scrollTo(0,0);});
+  const k=u?stgAfter(u,'cards'):'',againW=w?`<button class="btn" id="againW">Ошибки ещё раз · ${w}</button>`:'';
+  const act=u?`<button class="btn pri big" id="toQuiz" data-primary>${stgLabel(u,k)}</button>${againW}<button class="lnk" id="again">Ещё раз все карточки</button>`
+    :s.mode==='weak'?`<a class="btn pri big" href="#weak">К слабым местам</a>${againW}`
+    :`${s.mode==='msc'?'<a class="btn pri big" href="#med">Все сценарии</a>':'<a class="btn pri big" href="#home">На главную</a>'}${againW}${s.mode==='mist'&&mxIds().length?`<button class="btn" id="mistMore">Ещё ошибки · ${mxIds().length}</button>`:''}${s.mode==='med'?'<button class="btn" data-med="1">Ещё 12 медицинских карточек</button>':''}`;
+  box.innerHTML=`<div class="sess">${finHTML({p:s.done?acc:null,t:!s.done?'Здесь пока пусто':u?acc===100?'Без ошибок!':'Карточки пройдены':finT(acc),l:say,n:u?msSessionNote(u):duelAfterHTML(wrong.map(id=>CARD[id].u)),a:act,m:fold})}</div>`;bindSayR(box,s);stgSync(u);
+  const tq=$('#toQuiz',box);if(tq)tq.addEventListener('click',()=>{delete UNIT_QZ[u.id];stgGo(u,k);});
   const ag=$('#again',box);if(ag)ag.addEventListener('click',()=>{SESS=UNIT_SESS[u.id]=newSess('unit',unitQueue(u),{uid:u.id});renderSession(box);});
   const mm=$('#mistMore',box);if(mm)mm.addEventListener('click',()=>{SESS=newSess('mist',shuffle(mxIds()).slice(0,30));renderSession(box);});
   const aw=$('#againW',box);if(aw)aw.addEventListener('click',()=>{SESS=newSess(s.mode,shuffle(wrong),{uid:s.uid});if(u)UNIT_SESS[u.id]=SESS;renderSession(box);});

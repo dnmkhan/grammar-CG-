@@ -28,13 +28,13 @@ function shellSync(){lsStop();skySync();sameHash=location.hash;const g=placeOf(V
 
 /* ---------- practice screen ---------- */
 const FXX=`<button class="fx-x" type="button" data-fxx aria-label="Закончить занятие" title="Закончить">${icn('x')}</button>`;
-function focusSync(){const on=!!$('#app .sess .fx-x')||!!LSX;if(document.body.classList.contains('focus')!==on){document.body.classList.toggle('focus',on);if(on){window.scrollTo(0,0);fxPush();}else setTimeout(goalSay,400);}
+function focusSync(){const on=!!$('#app .sess .fx-x');if(document.body.classList.contains('focus')!==on){document.body.classList.toggle('focus',on);if(on){window.scrollTo(0,0);fxPush();}else setTimeout(goalSay,400);}
   document.body.classList.toggle('quiet',!on&&!!$('#blX,#sitX,#plBack'));}
 /* «Back» closes the task first and leaves the page only after that: one extra step of the history for the practice screen */
 let fxAt=false;
 function fxPush(){try{if(!(history.state&&history.state.fx))history.pushState({fx:1},'');fxAt=true;}catch(e){}}
 window.addEventListener('popstate',()=>{const was=fxAt;fxAt=!!(history.state&&history.state.fx);if(!was||fxAt)return;
-  if(LSX){const c=LSX.S[LSX.i].s;lsStop();c.scrollIntoView({block:'start'});}else if(document.body.classList.contains('focus'))focusExit();else if(sameHash===location.hash)history.back();});
+  if(document.body.classList.contains('focus'))focusExit();else if(sameHash===location.hash)history.back();});
 let sameHash='';window.addEventListener('hashchange',()=>{fxAt=false;});
 /* the title of a page carries the tile of its kind, the same as in the menu and in the plan */
 function headSync(){const h=$('#app>h1');if(!h||h.classList.contains('hh'))return;const k=VIEW.r==='plan'||VIEW.r==='home'?'':VIEW.r;if(!ICP[k])return;h.classList.add('hh');h.insertAdjacentHTML('afterbegin',tl(k));}
@@ -44,13 +44,13 @@ const isPin=e=>!!(e&&e.matches&&e.matches('.pin,.vin input'));
 document.addEventListener('focusin',e=>{if(isPin(e.target)){clearTimeout(isPin.t);document.body.classList.add('kb');}});
 document.addEventListener('focusout',e=>{if(isPin(e.target)){clearTimeout(isPin.t);isPin.t=setTimeout(()=>{if(!isPin(document.activeElement))document.body.classList.remove('kb');},350);}});
 function focusExit(){const b=['plBack','endS','endQ','vtEnd','gdB','apEnd','bzStop'].map(k=>$('#'+k)).find(Boolean);if(b){b.click();return;}
-  stopAll();const unit=VIEW.r==='unit';SESS=null;QZ=null;if(unit)VIEW.tab='theory';render();window.scrollTo(0,0);}
+  stopAll();lsStop();SESS=null;QZ=null;SH=null;if(PR)PR.open=0;render();window.scrollTo(0,0);} // a topic stays at the same step: its card says «Продолжить»
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-fxx]'))focusExit();});
 /* a double tap on «Дальше» must not press «Не знаю», which comes up in the same place on the next card */
 let tapT=false,tapN=0;
 document.addEventListener('pointerdown',e=>{tapT=e.pointerType==='touch';},true);
 document.addEventListener('click',e=>{const b=tapT&&e.target.closest&&e.target.closest('button');if(!b)return;const t=performance.now();
-  if(t-tapN<400&&/^(sdk|qdk|flip|qskip|vskip|gdS)$/.test(b.id)){e.preventDefault();e.stopImmediatePropagation();return;}tapN=b.closest('.flipped')?t:0;},true);
+  if(t-tapN<400&&/^(sdk|qdk|flip|qskip|vskip|gdS|lqSkip)$/.test(b.id)){e.preventDefault();e.stopImmediatePropagation();return;}tapN=b.closest('.flipped')?t:0;},true);
 /* the gap of the sentence shows what is typed; after the check the sentence completes itself */
 document.addEventListener('input',e=>{const t=e.target;if(!t||!t.classList||!t.classList.contains('pin')||t.tagName!=='INPUT')return;const g=$$('.fr .gap',t.closest('.fc')||document);if(g.length!==1)return;g[0].textContent=t.value.trim()||'___';g[0].classList.toggle('tp',!!t.value.trim());});
 function gapFill(c,r){const n=(String(c.f).match(/___/g)||[]).length;if(!'gc'.includes(c.y)||!n)return'';
@@ -111,4 +111,4 @@ function vSpeakHub(app){const p=tkPend(),bd=BLK?blDue().length:0,bn=BLK?blFresh(
 /* ---------- when the cards come back: real dates of this session ---------- */
 function nextTimes(s){const t=today(),by={};for(const id of Object.keys(s.first)){const st=P.c[id];if(!st||isSusp(id))continue;const d=Math.max(1,st[0]-t);by[d]=(by[d]||0)+1;}
   const ds=Object.keys(by).map(Number).sort((a,b)=>a-b);if(!ds.length)return'';const bk=[[1,1,'завтра'],[2,4,'через 2–4 дня'],[5,10,'через 5–10 дней'],[11,30,'через 11–30 дней'],[31,9999,'позже']].map(([a,b,l])=>[l,ds.filter(d=>d>=a&&d<=b).reduce((x,d)=>x+by[d],0)]).filter(x=>x[1]),mx=Math.max(...bk.map(x=>x[1]));
-  return `<div class="nt"><h3>Когда карточки вернутся</h3><div class="nt-l">${bk.map(([l,n])=>`<span><i style="--k:${(0.45+0.55*Math.sqrt(n/mx)).toFixed(2)}">${n}</i><small>${l}</small></span>`).join('')}</div><p class="small muted">В круге — сколько карточек. Чем увереннее ответ, тем позже карточка придёт, ошибки вернутся первыми.</p></div>`;}
+  return `<div class="nt"><div class="nt-l">${bk.map(([l,n])=>`<span><i style="--k:${(0.45+0.55*Math.sqrt(n/mx)).toFixed(2)}">${n}</i><small>${l}</small></span>`).join('')}</div><p class="small muted">В круге — сколько карточек. Чем увереннее ответ, тем позже карточка придёт, ошибки вернутся первыми.</p></div>`;}

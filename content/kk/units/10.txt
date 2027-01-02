@@ -4,7 +4,7 @@
 > Не істеп жүрсің, қанша уақыттан бері → have been + V-ing
 = Результат / сколько / сколько раз → have + V3
 > Не бітті, қаншасы, неше рет → have + V3
-= Процесс vs результат
+= Процесс или результат
 > «Істеп жүрмін» бе, «істеп қойдым» ба
 = Continuous (have been doing) говорит о самой деятельности: чем ты занимался, сколько времени, какие следы остались (устал, руки грязные). Simple (have done) говорит о результате: что готово, сколько сделано.
 > I've been cleaning десең, немен айналысқаныңды айтасың: шаршадың, қолың кір, бітті ме, жоқ па — бәрібір. I've cleaned десең, «жинап қойдым» дейсің: үй тап-таза, дайын.
@@ -30,7 +30,7 @@
 > Who**'s eaten** all my biscuits? (түгі қалмаған)
 = Кто съел всё моё печенье?
 > Печеньемнің бәрін кім жеп қойды?
-= Как долго vs сколько / сколько раз
+= Как долго или сколько (раз)
 > «Қанша уақыт?» па, «неше рет?» пе
 = How long → continuous. How much / how many / how many times → simple (законченные порции результата).
 > How long → көбіне -ing. How much / how many / how many times → simple, өйткені дайынын санап тұрсың.
@@ -190,3 +190,5 @@
 > Дайынын айтса, I've written three chapters дер еді. Ал all day — «күні бойы».
 = Continuous: how long, for, since, all day · Simple: how much, how many, how many times, already, so far, (число)
 > Continuous: how long, for, since, all day · Simple: how much, how many, how many times, already, so far, (сан)
+= Смотри! Я покрасил дверь. Теперь она зелёная.
+> Қарашы! Есікті бояп қойдым. Енді жасыл.

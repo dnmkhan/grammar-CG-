@@ -248,3 +248,19 @@
 > Ол I деген, біз she дедік: өзін айтып тұр.
 = Прямая речь была «I'm tired», а I здесь — это она.
 > Ол «I'm tired» деген, ондағы I — өзі.
+= say — без адресата: Dana says (that)… С tell он нужен: Dana tells me (that)… Вводный глагол в настоящем — время не сдвигаем.
+> say десең, кімге екенін айтпайсың: Dana says (that)… tell десең, «кімге?» керек: Dana tells me (that)… says қазір тұр, сондықтан шақ өзгермейді.
+= He said he missed the bus и He said he had missed the bus: как правильно?
+> He said he missed the bus пен He said he had missed the bus: қайсысы дұрыс?
+= Можно и так, и так
+> Екеуі де дұрыс
+= Только he missed
+> Тек he missed
+= Только he had missed
+> Тек he had missed
+= Past simple в пересказе можно оставить или сдвинуть в Past perfect.
+> Біреудің сөзін жеткізгенде Past simple-ды сол күйі қалдырсаң да, Past perfect қылсаң да болады.
+= В пересказе меняются и слова времени: today → that day, tomorrow → the next day, yesterday → the day before.
+> Сөзін жеткізгенде күндер де ауысады: today → that day, tomorrow → the next day, yesterday → the day before.
+= Он сказал, что не умеет плавать.
+> Ол жүзе алмайтынын айтты.

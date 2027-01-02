@@ -1,6 +1,6 @@
 """«Скажи правильно»: after a card session with mistakes, up to 3 corrected sentences to say aloud.
-Checks: the block appears only after mistakes, works with dictation (checked) and without it («Сказал»),
-and does not change card scheduling (P.c)."""
+Checks: the block appears only after mistakes (a closed row «Скажи их вслух»), asks one sentence at a time, works with dictation (the right sentence counts at once)
+and without it («Сказал»), and does not change card scheduling (P.c)."""
 import os, sys, json, datetime
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
 sys.path.insert(0,HERE)
@@ -61,7 +61,8 @@ async def main():
         ctx=await mk(); await ctx.route(lambda u:'fonts.g' in u, lambda r:r.abort())
         pg=await open_mist(ctx,ids,True); pg.on('pageerror',lambda e:errs.append(str(e)))
         await run_session(pg,True)
-        await pg.wait_for_selector('#sayR')
+        await pg.wait_for_selector('#sayR'); await pg.click('#sayR summary')
+        if await pg.eval_on_selector_all('.sayr-i.cur','e=>e.map(x=>x.dataset.sri)')!=['0']: errs.append('one sentence at a time: the first one')
         n=await pg.eval_on_selector_all('.sayr-i','e=>e.length'); hl=await pg.eval_on_selector_all('.sayr-i .full b.hl','e=>e.length')
         print('items:',n,'highlighted:',hl)
         if n!=3: errs.append(f'expected 3 sentences, got {n}')
@@ -72,15 +73,16 @@ async def main():
         say0=await pg.get_attribute('.sayr-i[data-sri="0"] [data-say]','data-say')
         await pg.evaluate(f"window.__say={json.dumps(say0.lower().rstrip('.!?'))}")
         await pg.click('[data-srmic="0"]'); await pg.wait_for_timeout(300)
-        print('heard:',await pg.input_value('#srIn0'))
-        await pg.click('[data-srchk="0"]'); await pg.wait_for_selector('.sayr-i[data-sri="0"] .res.ok')
+        await pg.wait_for_selector('.sayr-i[data-sri="0"] .res.ok'); print('heard and right: counted without a second tap')
+        if await pg.eval_on_selector_all('.sayr-i.cur','e=>e.map(x=>x.dataset.sri)')!=['1']: errs.append('the next sentence does not come forward')
         await pg.evaluate("window.__say='banana yellow tomorrow'")
         await pg.click('[data-srmic="1"]'); await pg.wait_for_timeout(300); await pg.press('#srIn1','Enter')
         await pg.wait_for_selector('.sayr-i[data-sri="1"] .diff'); print('wrong:',(await pg.inner_text('.sayr-i[data-sri="1"] .res')).strip())
         if await pg.query_selector('.sayr-i[data-sri="1"] .res.ok'): errs.append('wrong sentence accepted')
+        await pg.click('[data-srself="1"]'); await pg.wait_for_selector('.sayr-i[data-sri="1"] .res.shown')
         await pg.click('[data-srself="2"]'); await pg.wait_for_selector('.sayr-i[data-sri="2"] .res.shown')
         cnt=(await pg.inner_text('.sayr-n')).strip(); print('count:',cnt)
-        if 'Сказано: 2 из 3' not in cnt: errs.append('counter: '+cnt)
+        if 'Сказано: 3 из 3' not in cnt: errs.append('counter: '+cnt)
         await pg.screenshot(path=HERE+'/shots/sayr_mic.png',full_page=True)
         await pg.wait_for_timeout(400)
         after=json.loads(await pg.evaluate("localStorage.getItem('egu5.progress.v1')"))['c']
@@ -89,7 +91,7 @@ async def main():
         # 2) mistakes, no dictation → only «Сказал»
         ctx=await mk(); await ctx.route(lambda u:'fonts.g' in u, lambda r:r.abort())
         pg=await open_mist(ctx,ids[:2],False); pg.on('pageerror',lambda e:errs.append(str(e)))
-        await run_session(pg,True); await pg.wait_for_selector('#sayR')
+        await run_session(pg,True); await pg.wait_for_selector('#sayR'); await pg.click('#sayR summary')
         mics=await pg.eval_on_selector_all('#sayR textarea, #sayR [data-srchk]','e=>e.length'); n=await pg.eval_on_selector_all('.sayr-i','e=>e.length')
         print('no-mic items:',n,'inputs:',mics)
         if mics: errs.append('inputs shown without dictation')

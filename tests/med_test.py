@@ -12,7 +12,7 @@ fully visible and readable at 390 px in light and dark, and says why it is first
 import os, sys, json, re
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
 sys.path.insert(0,HERE)
-from common import CHROME, APP
+from common import CHROME, APP, step
 import asyncio
 from playwright.async_api import async_playwright
 
@@ -109,7 +109,7 @@ async def main():
         pr=await pg.inner_text('.med-act'); check('scenario page: best result and «Ещё раз»','90%' in pr and 'Ещё раз' in pr,pr)
         # not mixed into a unit's own lesson
         await pg.goto(APP+'#u-11'); await pg.wait_for_selector('[data-t="cards"]')
-        await pg.click('[data-t="cards"]'); await pg.wait_for_selector('#tab .fc')
+        await step(pg,'cards'); await pg.wait_for_selector('#tab .fc')
         q=await pg.evaluate('window.__eguQueue()')
         check('unit 11 lesson has no med cards',q and q['mode']=='unit' and len(q['ids'])>5 and not any(x.startswith('med:') for x in q['ids']),q and len(q['ids']))
         # scenario 2 «Назначения и рекомендации» (issue #35): page, full run, progress, units 31–35 stay not started

@@ -67,7 +67,7 @@ async def main():
         for _ in range(12): await answer_q(pg)
         print('tense result:',await pg.inner_text('.done .acc'))
         # glossary: tap word in unit example
-        await pg.goto(B+'#u-1'); await pg.wait_for_selector('.ex .en')
+        await pg.goto(B+'#u-1'); await pg.click('#lesson [data-lm="sum"]'); await pg.click('[data-acall]'); await pg.wait_for_selector('.ex .en')
         pt=await pg.evaluate("""(()=>{const el=document.querySelector('.lsn .ex .en');el.scrollIntoView({block:'center'});const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode()){const m=n.textContent.match(/[A-Za-z]{4,}/);if(m){const r=document.createRange();r.setStart(n,m.index+1);r.setEnd(n,m.index+2);const b=r.getBoundingClientRect();return {x:b.left+b.width/2,y:b.top+b.height/2,w:m[0]};}}})()""")
         await pg.mouse.click(pt['x'],pt['y']); await pg.wait_for_selector('#dx:not([hidden]) [data-dxsave]',timeout=8000)
         pt['w']=await pg.get_attribute('#dx [data-dxsave]','data-dxsave')

@@ -105,7 +105,7 @@ async def main():
         errs+=pg.errs; await pg.context.close()
         # --- one main button of a topic by what it needs now
         day=await b.new_page(); d=await day.evaluate("Math.floor(Date.now()/864e5)"); await day.close()
-        for us,k,txt in (({}, None,'Пройти урок'),({'th':1,'on':1},'cards','К карточкам'),({'th':1,'on':1,'md':[[d-20,8,8],[d-19,8,8]],'mc':{'c':1,'n':0,'d':d-1,'l':0}},'check','Проверить')):
+        for us,k,txt in (({}, None,'Начать урок'),({'th':1,'on':1},'cards','Дальше: карточки'),({'th':1,'on':1,'md':[[d-20,8,8],[d-19,8,8]],'mc':{'c':1,'n':0,'d':d-1,'l':0}},'check','Проверить')):
             pg=await fresh(b,{'c':[],'us':{'5':us}}); await pg.evaluate("location.hash='#u-5'"); await pg.wait_for_selector('.lsn [data-primary]')
             n=await pg.eval_on_selector_all('.lsn [data-primary]','e=>e.map(x=>x.textContent)'); ok(len(n)==1 and txt in n[0],f'main button: {txt}',n)
             if k: await pg.screenshot(path=SH+f'topic-{k}.png'); await pg.click('#lsNext'); await pg.wait_for_selector('.fc'); h=await pg.evaluate('location.hash'); ok((h=='#test')==(k=='check'),'it opens the right thing',h)

@@ -206,3 +206,7 @@
 > the rain — жалғыз сөз, етістігі жоқ → despite.
 = После although нужно целое предложение: although it was raining.
 > although-қа тұтас сөйлем керек: although it was raining.
+= even though — усиленное «хотя», дальше подлежащее + глагол. Одно even так не работает, а после despite предложение не ставят.
+> even though — күшті «…са да», артында кім + етістік. even жалғыз олай істемейді, ал despite-тан кейін сөйлем тұрмайды.
+= although или in spite of
+> although мен in spite of

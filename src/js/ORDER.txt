@@ -6,8 +6,10 @@
 04-speech.js
 05-router.js
 06-home-units.js
+06b-topic-steps.js
 07-diagrams.js
 08-lesson.js
+08b-lesson-steps.js
 09-card-session.js
 10-generated-items.js
 11-quiz.js

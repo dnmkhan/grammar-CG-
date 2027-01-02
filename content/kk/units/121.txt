@@ -254,3 +254,9 @@
 > Ай мен жыл → in.
 = on — только с числом: on 5 May 2004.
 > on — күні айтылса ғана: on 5 May 2004.
+= at night — «ночью, по ночам», без the. in the night — «в одну определённую ночь».
+> at night — «түнде», the жоқ. in the night — «сол түні», бір түн туралы.
+= tomorrow morning, yesterday evening, this morning — без предлога и без the. С днём недели — on: on Friday morning.
+> tomorrow morning, yesterday evening, this morning — предлог та, the да керек емес. Апта күні болса — on: on Friday morning.
+= in the morning или on Monday morning
+> in the morning мен on Monday morning

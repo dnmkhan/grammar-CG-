@@ -65,7 +65,7 @@ function mergeUnit(N,O){
   if(s.mc&&!s.mc.c&&s.mc.l&&s.md)s.md=s.md.filter(x=>x[0]>=s.mc.l); // a failed one clears the evidence before it
   if(a.my||b.my)s.my=joinBy(a.my,b.my,x=>x&&x.id);
   if(Array.isArray(a.sp)&&Array.isArray(b.sp))s.sp=joinBy(a.sp,b.sp,sjson).sort((x,y)=>num(y&&y.ts)-num(x&&x.ts)).slice(0,6);
-  if(a.th||b.th)s.th=Math.max(num(a.th),num(b.th));
+  for(const k of ['th','li','wr'])if(a[k]||b[k])s[k]=Math.max(num(a[k]),num(b[k])); // the lesson, «Аудио» and an answer written without a check: the day they were done
   return{ts:Math.max(num(N.ts),num(O.ts)),c:jcopy(c),s:jcopy(s)};}
 /* verbs: {verb:[right,wrong,box,due]} — keep the side with more answers */
 function mergeVerbs(a,b){const o=Object.assign({},b);for(const [k,x] of Object.entries(a||{})){const y=o[k];if(!y||num(x[0])+num(x[1])>=num(y[0])+num(y[1]))o[k]=x;}return jcopy(o);}

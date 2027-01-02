@@ -31,26 +31,29 @@ function sayRDiff(base,full){
   return out.join(' ');}
 function sayRCheck(c,full,v){const err=speakDiff(v,full);if(err===0)return{ok:true,err:0};
   if(c&&isWrite(c)&&judge(c,v).ok)return{ok:true,err:0};return{ok:false,err};}
-function sayRHTML(s){const it=s.sayr;if(!it||!it.length)return '';const n=it.filter(x=>x.st==='ok'||x.st==='self').length;
-  return `<div class="panel sayr" id="sayR" style="margin-top:16px;text-align:left"><h3 style="font-size:19px;margin:0 0 4px">Скажи правильно</h3>
-    <p class="small muted" style="margin:0 0 6px">Послушай исправленную фразу и повтори её вслух. ${D.api?'Нажми на микрофон — тренажёр проверит. Если сейчас говорить неудобно, просто отметь «Сказал».':'Потом отметь «Сказал».'} На повторение карточек это не влияет.</p>
-    ${it.map(sayRItemHTML).join('')}<div class="small muted sayr-n" role="status">Сказано: ${n} из ${it.length}${n===it.length?' — отлично!':''}</div></div>`;}
-function sayRItemHTML(x,i){const done=x.st==='ok'||x.st==='self';
-  let h=`<div class="sayr-i${done?' done':''}" data-sri="${i}"><div class="full"><span>${md(x.hl)}</span>${spkBtn(x.full)}</div>`;
-  if(x.st==='ok')h+=`<div class="res ok">${IC.ok}Верно — так и говори!</div>`;
-  else if(x.st==='self')h+=`<div class="res shown">${IC.ok}Сказал</div>`;
-  else{
-    if(x.st==='miss')h+=`<div class="res ${x.err<=2?'mid':'bad'}">${x.err<=2?IC.mid+'Почти — '+plural(x.err,'отличие','отличия','отличий'):IC.x+'Есть отличия'}. Послушай и скажи ещё раз.</div><div class="diff"><span class="muted small">Ты сказал → правильно:</span><br>${diffHTML(x.given,spkTarget(x.full))}</div>`;
-    if(D.api)h+=`<textarea class="pin sayr-in" id="srIn${i}" rows="2" placeholder="Здесь появится распознанная фраза (или напиши её)…" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" aria-label="Что ты сказал">${esc(x.given)}</textarea>`;
-    h+=`<div class="act">${D.api?`<button class="ico mic" data-srmic="${i}" title="Сказать вслух" aria-label="Сказать вслух">${IC.mic}</button><button class="btn pri" data-srchk="${i}">Проверить</button>`:''}<button class="btn${D.api?' ghost':' pri'}" data-srself="${i}">Сказал</button></div>`;}
+/* one phrase at a time: said phrases fold into one line, the next ones wait. fold: a closed row at the end of a session, otherwise a panel of its own */
+const srSaid=x=>x.st==='ok'||x.st==='self';
+function sayRHTML(s,fold){const it=s.sayr;if(!it||!it.length)return '';const n=it.filter(srSaid).length,cur=it.findIndex(x=>!srSaid(x));if(fold)s.srF=1;
+  const body=`<p class="small muted">Послушай фразу и повтори её вслух. ${D.api?'Нажми на микрофон, и тренажёр проверит.':'Потом отметь «Сказал».'}</p>${it.map((x,i)=>sayRItemHTML(x,i,i===cur)).join('')}<div class="small muted sayr-n" role="status">Сказано: ${n} из ${it.length}${n===it.length?' — отлично!':''}</div>`;
+  return s.srF?`<details class="more sayr" id="sayR" ${s.srO?'open':''}><summary>Скажи их вслух<b>${it.length}</b></summary>${body}</details>`:`<div class="panel sayr" id="sayR"><h3>Скажи правильно</h3>${body}</div>`;}
+function sayRItemHTML(x,i,cur){const done=srSaid(x);
+  let h=`<div class="sayr-i${done?' done':cur?' cur':''}" data-sri="${i}"><div class="full"><span lang="en">${md(x.hl)}</span>${spkBtn(x.full)}</div>`;
+  if(done)h+=`<div class="res ${x.st==='ok'?'ok':'shown'}">${IC.ok}${x.st==='ok'?'Верно':'Сказал'}</div>`;
+  else if(cur){const v=x.st==='miss';
+    if(v)h+=`<div class="res ${x.err<=2?'mid':'bad'}">${x.err<=2?IC.mid+'Почти — '+plural(x.err,'отличие','отличия','отличий'):IC.x+'Есть отличия'}. Послушай и скажи ещё раз.</div><div class="diff"><span class="muted small">Ты сказал → правильно:</span><br>${diffHTML(x.given,spkTarget(x.full))}</div>`;
+    if(D.api)h+=`<div class="sr-t" ${v?'':'hidden'}><textarea class="pin sayr-in" id="srIn${i}" rows="2" placeholder="Здесь появится распознанная фраза (или напиши её)…" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" aria-label="Что ты сказал">${esc(x.given)}</textarea><button class="btn pri" data-srchk="${i}">Проверить</button></div>`;
+    h+=`<div class="act">${D.api?`<button class="ico mic" data-srmic="${i}" title="Сказать вслух" aria-label="Сказать вслух">${IC.mic}</button>`:''}<button class="btn${D.api?'':' pri'}" data-srself="${i}">Сказал</button></div>`;}
   return h+'</div>';}
 function bindSayR(box,s){const root=$('#sayR',box);if(!root||!s.sayr)return;
-  const rer=i=>{try{D.on&&D.api.stop();}catch(e){}root.outerHTML=sayRHTML(s);bindSayR(box,s);const nr=$('#sayR',box);
-    const nx=nr&&($(`[data-sri="${i}"] .res`,nr)||$('.sayr-n',nr));if(nx)scrollIntoComfort(nx);};
+  if(root.tagName==='DETAILS')root.addEventListener('toggle',()=>{s.srO=root.open;});
+  const rer=i=>{try{D.on&&D.api.stop();}catch(e){}s.srO=true;root.outerHTML=sayRHTML(s);bindSayR(box,s);const nr=$('#sayR',box);
+    const nx=nr&&($('.sayr-i.cur',nr)||$('.sayr-n',nr));if(nx)scrollIntoComfort(nx);};
   $$('[data-srself]',root).forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.srself;s.sayr[i].st='self';rer(i);}));
-  $$('[data-srmic]',root).forEach(b=>b.addEventListener('click',()=>{const inp=$('#srIn'+b.dataset.srmic,root);if(inp)micClick(b,inp);}));
+  $$('[data-srmic]',root).forEach(b=>b.addEventListener('click',()=>{const inp=$('#srIn'+b.dataset.srmic,root);if(inp){inp.parentElement.hidden=false;if(!D.on)inp.value='';micClick(b,inp);}}));
+  const test=(i,v)=>sayRCheck(twinOf(s,CARD[s.sayr[i].id]),s.sayr[i].full,v);
   const chk=i=>{const x=s.sayr[i],inp=$('#srIn'+i,root);const v=inp?inp.value:'';if(!v.trim()){toast('Скажи фразу в микрофон или напиши её');return;}
-    const r=sayRCheck(twinOf(s,CARD[x.id]),x.full,v);x.given=v;x.st=r.ok?'ok':'miss';x.err=r.err;rer(i);if(!r.ok&&sayAns())say(x.full);};
+    const r=test(i,v);x.given=v;x.st=r.ok?'ok':'miss';x.err=r.err;rer(i);if(!r.ok&&sayAns())say(x.full);};
   $$('[data-srchk]',root).forEach(b=>b.addEventListener('click',()=>chk(+b.dataset.srchk)));
-  $$('.sayr-in',root).forEach(inp=>inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();chk(+inp.id.slice(4));}}));
+  /* what the microphone has heard is right: no second tap. Something is missing: the text stays, the phrase may still be going on */
+  $$('.sayr-in',root).forEach(inp=>{const i=+inp.id.slice(4);inp.addEventListener('input',e=>{if(!e.isTrusted&&inp.value.trim()&&test(i,inp.value).ok)chk(i);});inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();chk(i);}});});
 }

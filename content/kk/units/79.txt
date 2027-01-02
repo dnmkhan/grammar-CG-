@@ -214,3 +214,7 @@
 > -ics пен maths — бір пән → is.
 = -s здесь не множественное: предмет один.
 > Мұндағы -s «көп» деген емес: пән біреу-ақ.
+= С a pair of глагол в ед. ч., потому что главное слово — pair: This pair of jeans is… Без pair — мн. ч.: These jeans are…
+> a pair of десең — is, себебі басты сөз pair: This pair of jeans is… pair болмаса — are: These jeans are…
+= police — только с глаголом во мн. ч.: The police are… Один человек — a police officer. А team, family, staff — is или are.
+> police тұрса, әрқашан are: The police are… Бір адам болса — a police officer. Ал team, family, staff — is те, are де болады.

@@ -2,7 +2,7 @@ import os, sys, re, json, asyncio
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from common import CHROME, APP, SITE
+from common import CHROME, APP, SITE, ls_answer, step
 from playwright.async_api import async_playwright
 
 EMPTY = {'ошибка', 'случайно', 'так красивее', 'так принято', 'не знаю'}      # options that nobody would choose: the answer is given away
@@ -69,6 +69,17 @@ HALVES = {'12': (r'начала|since', r'how long'), '25': (r'будущее|wi
           '123': (r'\bon\b', r'\bat\b')}
 def norm(s): return re.sub(r'\s+', ' ', re.sub(r'[^a-z0-9 ]', '', s.replace('**', '').lower().replace("'", ''))).strip()
 
+async def lesson_at(b, url, uid, key, errs, js=''):
+    """A lesson that goes on from the step `key`, in a browser of its own."""
+    ctx = await b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
+    seed = json.dumps({'c': {}, 'ut': {}, 'us': {}, 'vb': {}, 'vts': 0, 'm': {'ts': 1, 'days': {}, 'lsPos': {uid + ':k': key}}})
+    await ctx.add_init_script("if(!localStorage.getItem('egu5.progress.v1'))localStorage.setItem('egu5.progress.v1'," + json.dumps(seed) + ");" + js)
+    pg = await ctx.new_page()
+    pg.on('pageerror', lambda e: errs.append(f'u-{uid}: {e}'))
+    await pg.goto(url + '#u-' + uid)
+    await pg.click('#lsGo')
+    return pg
+
 async def main():
     errs = cq_audit()
     async with async_playwright() as p:
@@ -79,38 +90,32 @@ async def main():
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.on('console', lambda m: errs.append('console: ' + m.text) if m.type == 'error' and '404' not in m.text and 'ERR_FAILED' not in m.text else None)
 
-        # 1. Zero duplicate prompts across PRE, WEX, and ls-check + zero answer leaks in WEX Step 2
+        # 1. No task is asked twice in one lesson, a hint never gives the answer away, every mistake can be listened to
         check_uids = ['1', '10', '12', '23', '38', '41', '55', '61', '89', '109', '111', '137']
-        for uid in check_uids:
-            await pg.goto(APP + f'#u-{uid}')
-            await pg.wait_for_selector('.lsn')
-            info = await pg.evaluate("""() => {
-              const norm = s => (s || '').replace(/\\s+/g, ' ').trim().toLowerCase();
-              const pre = [...document.querySelectorAll('.pre-q .ls-q-f')].map(e => norm(e.textContent));
-              const wex = [...document.querySelectorAll('#ls-work .we .we-t')].map(e => norm(e.textContent));
-              const chk = [...document.querySelectorAll('#ls-check .lc .lc-q')].map(e => norm(e.textContent));
-              const all = [...pre, ...wex, ...chk].filter(Boolean);
-              const dups = all.length - new Set(all).size;
-              const s2 = document.querySelector('#ls-work .we[data-we="1"]');
-              const hint = s2 ? (s2.querySelector('.we-r')?.textContent || '') : '';
-              const opts = s2 ? [...s2.querySelectorAll('[data-wo]')].map(b => b.textContent.trim()) : [];
-              const mxR = document.querySelectorAll('#ls-mist .mx-r').length;
-              const mxSpk = document.querySelectorAll('#ls-mist .mx-r .spk').length;
-              const tocN = document.querySelectorAll('.ls-toc a').length;
-              const secN = document.querySelectorAll('.ls-sec .ls-k i').length;
-              return {dups, pre: pre.length, wex: wex.length, chk: chk.length, hint, opts, mxR, mxSpk, tocN, secN};
-            }""")
-            assert info['dups'] == 0, f"u-{uid}: duplicate prompts found ({info})"
-            assert info['mxR'] == info['mxSpk'] and info['mxR'] > 0, f"u-{uid}: mistake audio buttons mismatch ({info})"
-            assert info['tocN'] == info['secN'], f"u-{uid}: TOC count != section count ({info})"
-            assert '→' not in info['hint'] or len(info['hint']) > 10, f"u-{uid}: empty hint"
-            # Verify none of the explicit choice options appear verbatim as answer after arrow/colon in hint
-            assert not re.search(r'→\s*[a-zA-Z\']+\.?$', info['hint']), f"u-{uid}: hint ends with English answer leak: {info['hint']}"
-        print('1. Dedup, hint-safety, mistake audio, TOC match: OK across', len(check_uids), 'units')
-
-        # 2. Formula chips split subject & aux cleanly on Unit 1; smart legend hides unused swatches on Unit 12
         await pg.goto(APP + '#u-1')
-        await pg.wait_for_selector('#ls-form')
+        await pg.wait_for_selector('#lsGo')
+        for uid in check_uids:
+            q = [x['c'] | {'key': x['key']} for x in await pg.evaluate('id => window.__eguLesson(id)', uid) if x['k'] == 'q']
+            ask = [re.sub(r'\s+', ' ', x['f'] + ' ' + (x['ru'] if not x['key'].startswith('slip') else ' '.join(x['o']))).strip().lower() for x in q]
+            assert len(ask) == len(set(ask)), f"u-{uid}: a task is asked twice: {sorted(a for a in ask if ask.count(a) > 1)[:2]}"
+            for x in q:
+                if x['hint']:
+                    assert len(x['hint']) > 10 and not re.search(r'→\s*[a-zA-Z\']+\.?$', x['hint']), f"u-{uid}: the hint ends with the answer: {x['hint']}"
+            await pg.evaluate("h => { location.hash = '#home'; location.hash = h; }", '#u-' + uid)
+            await pg.wait_for_selector('#lesson')
+            await pg.click('[data-lm="sum"]')
+            await pg.wait_for_selector('#rule')
+            m = await pg.evaluate("() => [document.querySelectorAll('#ls-mist .mx-i').length, document.querySelectorAll('#ls-mist .mx-i .spk').length]")
+            assert m[0] == m[1] and m[0] > 0, f"u-{uid}: mistakes without a sound button {m}"
+        print('1. No task twice, hint safety, mistake audio: OK across', len(check_uids), 'units')
+
+        # 2. Formula chips split subject & aux cleanly on Unit 1; the legend hides unused swatches on Unit 12
+        async def rule(uid):
+            await pg.evaluate("h => { location.hash = '#home'; location.hash = h; }", '#u-' + uid)
+            await pg.wait_for_selector('#lesson')
+            await pg.click('[data-lm="sum"]')
+            await pg.wait_for_selector('#ls-form')
+        await rule('1')
         f1 = await pg.evaluate("""() => ({
           firstS: document.querySelector('#ls-form .fx .fx-s')?.textContent?.trim(),
           firstA: document.querySelector('#ls-form .fx .fx-a')?.textContent?.trim(),
@@ -118,91 +123,41 @@ async def main():
         })""")
         assert f1['firstS'] == 'I' and f1['firstA'] == 'am', f"Unit 1 formula split broken: {f1}"
         assert f1['rel'] >= 2, f"Unit 1 should show duel + tense-map cross-links: {f1}"
-        await pg.goto(APP + '#u-12')
-        await pg.wait_for_selector('#ls-form')
+        await rule('12')
         has_v_leg = await pg.evaluate("() => !!document.querySelector('#ls-form .fx-leg .fx-v')")
         assert not has_v_leg, "Unit 12 formula legend should hide unused verb-form swatch"
         print('2. Formula chips, smart legend, cross-links: OK')
 
-        # 3. 'Пойми смысл': audio BEFORE answering, Russian meaning labels on 38 & 89, skip English-only 48 & 142
-        await pg.goto(APP + '#u-10')
-        await pg.wait_for_selector('#ls-mean')
-        m10 = await pg.evaluate("""() => ({
-          items: document.querySelectorAll('#ls-mean .mi').length,
-          spks: document.querySelectorAll('#ls-mean .mi-s .spk').length
-        })""")
-        assert m10['items'] >= 4 and m10['items'] == m10['spks'], f"Unit 10 meaning audio missing before answer: {m10}"
-        for uid, expected in [('38', ['Реально', 'Нереально']), ('89', ['Два', 'Больше двух'])]:
-            await pg.goto(APP + f'#u-{uid}')
-            await pg.wait_for_selector('#ls-mean')
-            lbls = await pg.eval_on_selector_all('#ls-mean .mi[data-mi="0"] [data-mk]', 'els => els.map(e => e.textContent.trim())')
-            assert lbls == expected, f"u-{uid} meaning labels wrong: got {lbls}, expected {expected}"
-        for uid in ['48', '142']:
-            await pg.goto(APP + f'#u-{uid}')
-            await pg.wait_for_selector('.lsn')
-            assert await pg.query_selector('#ls-mean') is None, f"u-{uid} should not generate English-giveaway meaning quiz"
+        # 3. «Что это значит?»: the sentence can be heard BEFORE the answer, Russian labels on 38 & 89, no questions where the English gives the answer away (48, 142)
+        mean = {u: [x['c'] for x in await pg.evaluate('id => window.__eguLesson(id)', u) if x['key'].startswith('mean')] for u in ('10', '38', '89', '48', '142')}
+        assert len(mean['10']) >= 4, f"Unit 10: meaning questions {mean['10']}"
+        for uid, expected in (('38', ['Реально', 'Нереально']), ('89', ['Два', 'Больше двух'])):
+            assert mean[uid] and mean[uid][0]['o'] == expected, f"u-{uid} meaning labels wrong: got {mean[uid][:1]}, expected {expected}"
+        assert not mean['48'] and not mean['142'], 'u-48 and u-142 should have no meaning questions'
+        last = await pg.evaluate("() => { const S = window.__eguLesson('10'); return S[S.findIndex(s => s.key === 'mean0') - 1].key; }")
+        pg3 = await lesson_at(b, APP, '10', last, errs)
+        if (await pg3.evaluate('window.__eguLs()'))['k'] == 'q':
+            await ls_answer(pg3)
+        await pg3.click('#lsNx')
+        assert (await pg3.evaluate('window.__eguLs()'))['key'] == 'mean0' and await pg3.query_selector('.fr .spk'), 'u-10: no sound button before the answer'
         print('3. Meaning audio & Russian labels: OK')
 
-        # 4. #ruT preserves answers & CTA; switching Урок <-> Шпаргалка preserves .pr-cta AND Plan #plTh
-        await pg.goto(APP + '#u-1')
-        await pg.wait_for_selector('#ruT')
-        await pg.click('.ccq[data-q="0"] button[data-o="1"]')
-        await pg.fill('#seIn', 'Мой черновик объяснения')
+        # 4. «Без перевода» keeps what is open; the main button stays on the rule page and on the start of the lesson
+        await rule('1')
+        await pg.click('.ac >> nth=1')
         await pg.click('#ruT')
-        st = await pg.evaluate("""() => ({
-          hideRu: document.body.classList.contains('hide-ru'),
-          ccqVisible: !document.querySelector('.ccq[data-q="0"] .ccq-f').hidden,
-          draft: document.getElementById('seIn').value,
-          cta: !!document.getElementById('toCards')
-        })""")
-        assert st['hideRu'] and st['ccqVisible'] and st['draft'] == 'Мой черновик объяснения' and st['cta'], f"#ruT lost state: {st}"
+        st = await pg.evaluate("() => ({hide: document.body.classList.contains('hide-ru'), open: document.querySelectorAll('.ac')[1].open, main: document.querySelectorAll('#rule .btn.pri').length})")
+        assert st == {'hide': True, 'open': True, 'main': 1}, f"#ruT lost state: {st}"
         await pg.click('#ruT')  # restore
-        await pg.click('[data-lm="sum"]')
-        await pg.wait_for_selector('#ls-sum')
-        assert await pg.query_selector('#toCards') is not None, "Switching to Шпаргалка erased .pr-cta (#toCards)!"
-        assert await pg.query_selector('#ruT') is None, "Шпаргалка should hide irrelevant #ruT button"
-        await pg.click('[data-lm="full"]')
-        await pg.wait_for_selector('#ls-sit')
-        assert await pg.query_selector('#toCards') is not None, "Switching back to Урок erased .pr-cta (#toCards)!"
-        print('4. #ruT in-place toggle & mode switch CTA preservation: OK')
+        assert not await pg.evaluate("document.body.classList.contains('hide-ru')"), 'the translation does not come back'
+        await pg.click('.rl .ls-go')
+        await pg.wait_for_selector('#lesson')
+        assert await pg.query_selector('#lsGo') is not None, 'the start of the lesson has no main button'
+        print('4. Translation switch in place, main buttons: OK')
 
-        # 5. Diagram coverage >= 115 units (a scheme is shown only where it fits the unit)
-        diag_n = 0
-        for uid in [str(i) for i in range(1, 146)] + ['a' + str(i) for i in range(1, 8)]:
-            await pg.evaluate("h => { location.hash = h; }", '#u-' + uid)
-            await pg.wait_for_selector('.lsn')
-            if await pg.query_selector('.lsn .dg'):
-                diag_n += 1
-        assert diag_n >= 115, f"Expected >=115 units with diagrams, got {diag_n}"
-        print(f'5. Diagram coverage: {diag_n}/152 units: OK')
-
-        # 5b. Daily Plan theory step: switching Шпаргалка <-> Урок and toggling #ruT preserves .pl-th and #plTh
-        await pg.goto(APP + '#plan')
-        await pg.wait_for_selector('[data-run]')
-        th_btn = await pg.evaluate("""() => {
-          const rows = [...document.querySelectorAll('.pl-s')];
-          const idx = rows.findIndex(r => /Теория|Новая тема|Урок/i.test(r.textContent));
-          return idx;
-        }""")
-        if th_btn >= 0:
-            await pg.click(f'.pl-s >> nth={th_btn} >> button[data-run]')
-            await pg.wait_for_selector('#plTh',state='attached')
-            await pg.click('#lsX')  # the plan opens the lesson step by step
-            await pg.click('[data-lm="sum"]')
-            await pg.wait_for_selector('#ls-sum')
-            assert await pg.query_selector('#plTh') is not None, "Plan #plTh erased on switch to Шпаргалка!"
-            assert await pg.query_selector('.pl-th') is not None, "Plan .pl-th erased on switch to Шпаргалка!"
-            await pg.click('[data-lm="full"]')
-            await pg.wait_for_selector('#ls-sit')
-            await pg.click('#ruT')
-            assert await pg.query_selector('#plTh') is not None, "Plan #plTh erased on #ruT!"
-            await pg.click('#ruT')
-            print('5b. Daily Plan theory mode/translation preservation: OK')
-
-        # 6. Rule drawer: diagram + formula chips + signal words + working 'Открыть урок целиком' from same unit's Cards tab
-        await pg.goto(APP + '#u-41')
-        await pg.wait_for_selector('.tabs')
-        await pg.click('.tabs button[data-t="cards"]')
+        # 5. The window with the rule, opened from a card: the same sections, in the same look; «Вся тема» leads to the topic
+        await pg.evaluate("location.hash = '#u-41'")
+        await step(pg, 'cards')
         await pg.wait_for_selector('.fc')
         c = await pg.evaluate('window.__eguCur()')
         if c['y'] == 'c':
@@ -212,28 +167,22 @@ async def main():
         await pg.wait_for_selector('.rl-b')
         await pg.click('.rl-b')
         await pg.wait_for_selector('#rdrawer:not([hidden])')
-        rd = await pg.evaluate("""() => ({
-          dg: !!document.querySelector('#rdrawer .rd-dg .dg'),
-          fx: document.querySelectorAll('#rdrawer .rd-f .fx-row').length,
-          sw: !!document.querySelector('#rdrawer .rd-sw'),
-          ru: !!document.querySelector('#rdrawer .rd-ru'),
-          ms: document.querySelectorAll('#rdrawer .rd-m .spk').length
-        })""")
-        assert rd['dg'] and rd['fx'] > 0 and rd['sw'] and rd['ru'] and rd['ms'] > 0, f"Rule drawer missing elements: {rd}"
+        rd = await pg.evaluate("""() => { const q = s => document.querySelectorAll('#rdrawer ' + s).length;
+          return {dg: q('.dg'), fx: q('[data-s=form] .fx-row'), cases: q('.ac'), sw: q('[data-s=sw]'), ru: q('[data-s=ru]'), ms: q('[data-s=mist] .spk')}; }""")
+        assert all(rd.values()), f"Rule window: something is missing {rd}"
         await pg.click('#rdrawer [data-rfull]')
-        await pg.wait_for_selector('#ls-core')
-        assert await pg.evaluate("document.getElementById('rdrawer').hidden"), "Rule drawer should close after opening full lesson"
-        print('6. Rule drawer rich content & same-unit open-lesson button: OK')
+        await pg.wait_for_selector('#lesson, #rule')
+        assert await pg.evaluate("document.getElementById('rdrawer').hidden"), 'The rule window should close after «Вся тема»'
+        print('5. The rule window and the way to the topic: OK')
 
-        # 7. Site dynamic AI provider name (Gemini)
-        pg2 = await ctx.new_page()
-        pg2.on('pageerror', lambda e: errs.append('site:' + str(e)))
-        await pg2.add_init_script("localStorage.setItem('egu5.aiprov','gemini');localStorage.setItem('egu5.apikey.gemini','AIzaTestKey12345');")
-        await pg2.goto(SITE + '#u-1')
-        await pg2.wait_for_selector('#seGo')
+        # 6. The site names the AI that checks the explanation (Gemini)
+        k = await pg.evaluate("() => { const S = window.__eguLesson('1'); return S[S.length - 2].key; }")
+        pg2 = await lesson_at(b, SITE, '1', k, errs, "localStorage.setItem('egu5.aiprov','gemini');localStorage.setItem('egu5.apikey.gemini','AIzaTestKey12345');")
+        await ls_answer(pg2); await pg2.click('#lsNx')
+        await pg2.click('#ls-self summary')
         se_txt = (await pg2.inner_text('#seGo')).strip()
         assert se_txt == 'Проверить с Gemini', f"Expected dynamic AI name 'Проверить с Gemini', got {se_txt!r}"
-        print('7. Dynamic AI name on site:', se_txt, ': OK')
+        print('6. Dynamic AI name on site:', se_txt, ': OK')
 
         await b.close()
     print('errors:', errs)
